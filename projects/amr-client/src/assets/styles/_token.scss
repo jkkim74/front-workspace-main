@@ -1,0 +1,148 @@
+@charset 'utf-8';
+
+//color :  범정부 UIUX 가이드에서 제공하는 색상견본을 사용 중
+
+$red-5:#feecf0;
+$red-10:#fcd4de;
+$red-20:#f799b1;
+$red-30:#f36689;
+$red-40:#ef3f5f;
+$red:#EB003b;
+$red-60:#d50136;
+$red-70:#8d0023;
+$red-80:#5e0018;
+
+$green-20:#b2dcbb;
+$green-30:#8cca99;
+$green-40:#33a13b;
+$green:#00841e;
+$green-60:#006e18;
+$green-70:#005312;
+
+$blue-10: #D3E1FB;
+$blue-20: #A7C4F7;
+$blue-30: #7CA6F3;
+$blue-40: #5089EF;
+$blue: #246BEB;
+$blue-60: #1D56BC;
+$blue-70: #16408D;
+$blue-80: #0E2B5E;
+
+$yellow-10: #fff6cc;
+$yellow-20: #ffee99; 
+$yellow-30: #ffe566; 
+$yellow: #ffd400;
+$yellow-60: #d6ab00;
+$yellow-70: #a38500;
+
+$gold-30 : #f1ca7a;
+$gold : #e7af22;
+$gold-60 : #b98c1b;
+$gold-70 : #8b6914;
+
+$orange-10: #ffdacc;
+$orange-20: #ffb599;
+$orange-30: #ff8f66;
+$orange-40: #ff6a33;
+$orange: #ff4500;
+$orange-60: #d53209;
+$orange-70: #992900;
+
+$violet-10: #ded1f1;
+$violet-20: #bda2e3;
+$violet-30: #9874d4;
+$violet-40: #7a45c6;
+$violet: #5917b8;
+$violet-70: #350e6e;
+
+$gray-10: #f0f0f0;
+$gray-20: #e4e4e4;
+$gray-30: #d8d8d8;
+$gray-40: #c6c6c6;
+$gray: #8e8e8e;
+$gray-60: #717171;
+$gray-70: #555;
+$gray-80: #2d2d2d;
+
+// 인플랩 제안 컬러
+$am-mono-5 : #f5f5f5;
+$am-mono-10 : #e9e9e9;
+$am-mono-20 : #dadada;
+$am-mono-30 : #cfcfcf;
+$am-mono-40 : #949494;
+$am-mono : #767676;
+$am-black : #202020;
+
+$am-disabled : #e9ecef;
+
+$primary-color-pale: $blue-10;
+$primary-color-tint: $blue-40;
+$primary-color: $blue;
+$point-color: $green;
+$alert-color: $red;
+
+$icon-color-light : $am-mono-30;
+$icon-color-gray : $am-mono ;
+$font-color : $am-black ;
+$font-color-invert : $gray-10 ;
+$sub-color : $am-mono ;
+$border-color: $am-mono-20;
+
+$button-border-color: $am-mono-40;
+$button-color-hover: $am-mono-5;
+$button-color-active: $am-mono-10;
+$button-color-disabled: $am-disabled;
+
+$button-color-hover-primary: #d4e3ff;
+$button-color-active-primary: #87b2ff;
+$button-color-hover-point: #d9f5df;
+$button-color-active-point: #7dd991;
+$button-color-hover-alert: #f5e0d9;
+$button-color-active-alert: #f5a69f;
+
+$table-border-color: $am-mono-40;
+$form-bg-dim: $am-mono-10;
+$main-bg-color: #fff;
+$form-color-hover: $am-mono-5;
+$form-color-active: $am-mono-10;
+$form-color-disabled: $am-disabled;
+$bg-color-nav-hover: $am-mono-5;
+$bg-color-nav-active: $am-mono-10;
+
+$font-size-cardheader : 16px;
+
+//넓이 등 단위 지정
+
+$spacer-large : 32px;
+$spacer-basis : 24px;
+$spacer-small : 16px;
+$spacer-mini : 12px;
+$spacer-form : 6px;
+
+$bd-radius : 0.25rem;
+$border-radius : 0.25rem;
+
+$width-btn : 80px; //최소 크기
+
+$height-header : 60px;
+$height-footer : 40px;
+
+$th-height: 42px;
+$td-height: 38px;
+
+// 기본 스타일
+@mixin border { border: 1px solid $border-color;}
+
+//박스 스타일
+@mixin border-box { padding: .8rem 1rem; border-radius: $border-radius; @include border }
+@mixin flex-basic { display: flex; justify-content: center; align-items:center; }
+@mixin flex-flow { display: flex; align-items:center; flex-wrap: wrap }
+@mixin flex-top { display: flex; justify-content: center; align-items: flex-start; }
+@mixin flex-start { display: flex; justify-content: start; align-items: center; }
+@mixin flex-end { display: flex; justify-content: end; align-items: center;}
+
+
+// css variables
+// :root {
+
+// }

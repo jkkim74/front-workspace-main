@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, AfterViewInit, HostListener, isDevMode, Inject } from '@angular/core';
+import { Component, OnInit, OnDestroy, AfterViewInit, HostListener, isDevMode, Inject,ViewEncapsulation } from '@angular/core';
 import { DOCUMENT, ViewportScroller } from '@angular/common';
 import {
   Router,
@@ -30,7 +30,8 @@ declare var BaseLayout: any;
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
-  styleUrls: ['./app.component.css']
+  styleUrls: ['./app.component.css'],
+  encapsulation: ViewEncapsulation.None  // ← 추가
 })
 export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   public title = 'amr-client';

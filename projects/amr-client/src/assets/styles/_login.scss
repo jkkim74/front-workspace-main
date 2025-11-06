@@ -1,0 +1,74 @@
+@charset "utf-8";
+@use "token" as tk;
+
+.am-login-view {
+  @include tk.flex-basic; flex-wrap: wrap; flex-direction: column;
+  width: 100%;height: 100vh;
+  background: url(../img/login-bg.jpg) no-repeat center center; background-size: cover;
+  > * {position: relative;}
+  &::before {content: ''; display: block; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: #454545; opacity: .5;}
+  footer {
+    padding: 0; width: 100%;
+    @include tk.flex-basic; border: none;
+    color: tk.$font-color-invert;
+    > div {flex: 0 0 auto;}
+  }
+}
+.am-login-content {
+  margin: 0 auto;  width: 500px; height: auto;
+  .am-header {
+    margin-bottom: 2rem; text-align: center;
+    h1 {
+      margin: 2rem auto 1rem; font-size: 2rem;
+      span { display: inline-block; margin-right: .5rem; color: tk.$primary-color;}
+    }
+    p {font-size: 1.125rem;}
+  }
+  section + section {margin-top: tk.$spacer-basis}
+  section{
+    padding: 20px 25px;
+    border-radius: 2rem; background-color: #fff;
+    .am-login-anker {margin: -.5rem 0 1rem;}
+  }
+  select {
+    height: 40px; line-height: 1.2rem;
+    background-image: none; background-color: #eeeeee; border-color: transparent;
+    font-size: .875rem;
+    &::picker-icon {display: initial;color: #303030;}
+  }
+}
+.am-login-btn {
+  .btn {
+    width: 100%; height: auto;
+    --bs-btn-padding-y: 0.75rem;
+    --bs-btn-padding-x: 1rem;
+    --bs-btn-font-size: 1rem;
+  }
+  p { margin-top: .75rem; text-align: center;}
+}
+
+@media (max-width: 550px) {
+  .am-login-view {
+    footer .footer-right {
+      display: none;
+    }
+  }
+  .am-login-content {
+    margin: auto;  width: 90%;
+    .am-header {
+      h1 {
+        margin: 1rem auto;
+        font-size: 1.5rem;
+      span {display: block;}
+      }
+      p {font-size: 1rem;}
+    }
+  }
+}
+@media (max-height: 600px) {
+  .am-login-view {
+    display: block;
+    padding-top: 2rem; height: auto;
+  }
+
+}

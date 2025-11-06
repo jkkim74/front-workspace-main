@@ -1,564 +1,195 @@
-<!-- #Left Sidebar ==================== -->
-        <nav id='mainNav' class='sidebar'>
-            <div class='sidebar-inner'>
-                <!-- ## $Sidebar Header ## -->
-                <div class='sidebar-logo'>
-                    <div class='peers align-items-center flex-nowrap'>
-                        <div class='peer peer-greed'>
-                            <a href='../../index.html'>
-                                <div class='peers align-items-center flex-nowrap'>
-                                    <div class='peer'>
-                                        <div class='logo'>
-                                            <img src='../../assets/img/logo-inplab.svg' width="100%" height="auto" alt='농기계임대 서비스관리' />
-                                        </div>
-                                    </div>
-                                    <div class='peer peer-greed'>
-                                        <h1 class='logo-text'> 해맑군 <small> 농기계임대 서비스관리 </small>
-                                        </h1>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                        <div class='peer'>
-                            <div class='mobile-toggle sidebar-toggle'>
-                                <a href='#'>
-                                    <i class='ri-arrow-left-circle-line'></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- ## $Sidebar Menu ## -->
-                <div id='menuContainer' class='menu-container'>
-                    <ul id='menu' class='sidebar-menu'>
-                        <li class='nav-item'>
-                            <a href='javascript:void(0);' data-bs-target='#favorites'>
-                                <span class='icon-holder'>
-                                    <i class="ri-star-line"></i>
-                                </span>
-                                <span class='label'> 즐겨찾기 </span>
-                            </a>
-                            <ul>
-                                <li class='nav-item'>
-                                    <a class="sidebar-link " href=''>
-                                        <span class='label'> 즐겨찾기한 메뉴 </span>
-                                    </a>
-                                </li>
-                            </ul>
-                        </li>
-                        <li class='nav-item'>
-                            <a class='sidebar-link' href='../../index.html'>
-                                <span class='icon-holder'>
-                                    <i class='ri-dashboard-line'></i>
-                                </span>
-                                <span class='label'> 대시보드 </span>
-                            </a>
-                        </li>
-                        <!-- 임대관리 -->
-                        <li class='nav-item'>
-                            <a class="active" href='javascript:void(0);' data-bs-target='#rentalMgmt'>
-                                <span class='icon-holder'>
-                                    <i class="ri-clipboard-line"></i>
-                                </span>
-                                <span class='label'> 임대관리 </span>
-                            </a>
-                            <ul>
-                                <li>
-                                    <a href='javascript:void(0);' data-bs-target='#rentalReqMgmt'>
-                                        <span class='label'> 임대신청관리 </span>
-                                    </a>
-                                    <ul>
-                                        <li>
-                                            <a class='sidebar-link' href='rental-req.html'>
-                                                <span class='label'> 임대신청 처리현황 </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class='sidebar-link' href='rental-req-complete.html'>
-                                                <span class='label'> 임대신청 완료현황 </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class='sidebar-link' href='ag-work-status.html'>
-                                                <span class='label'> 농작업 처리현황 </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class='sidebar-link' href='ag-work-complete.html'>
-                                                <span class='label'> 농작업 완료현황 </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class='sidebar-link' href='new-rental-req.html'>
-                                                <span class='label'> 신규 임대신청 </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class='sidebar-link' href='account-receivable.html'>
-                                                <span class='label'> 미수금관리 </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class='sidebar-link' href='pay-method-statistics.html'>
-                                                <span class='label'> 결제방식통계 </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class='sidebar-link' href='rental-status-monthly.html'>
-                                                <span class='label'> 월별 임대현황 </span>
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </li>
-                                <!-- 농기계관리 -->
-                                <li>
-                                    <a href='javascript:void(0);' data-bs-target='#amMgmt'>
-                                        <span class='label'> 농기계관리 </span>
-                                    </a>
-                                    <ul>
-                                        <li>
-                                            <a class='sidebar-link' href='am-status.html'>
-                                                <span class='label'> 농기계현황 </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class='sidebar-link' href='am-code.html'>
-                                                <span class='label'> 농기계코드관리</span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class='sidebar-link' href='am-company.html'>
-                                                <span class='label'> 제조사관리 </span>
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </li>
-                                <!-- 교육신청관리 -->
-                                <li>
-                                    <a href='javascript:void(0);' data-bs-target='#eduMgmt'>
-                                        <span class='label'> 교육신청관리 </span>
-                                    </a>
-                                    <ul>
-                                        <li>
-                                            <a class='sidebar-link' href='training-state.html'>
-                                                <span class='label'> 교육과정 진행현황 </span>
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </li>
-                                <!-- 커뮤니티 -->
-                                <li>
-                                    <a class="active" href='javascript:void(0);' data-bs-target='#community'>
-                                        <span class='label'> 커뮤니티 </span>
-                                    </a>
-                                    <ul>
-                                        <li>
-                                            <a class='sidebar-link active' href='../rental/notice-mgmt.html'>
-                                                <span class='label'> 공지사항관리 </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class='sidebar-link' href='../rental/board-mgmt.html'>
-                                                <span class='label'> 게시판관리 </span>
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </li>
-                            </ul>
-                        </li>
-                        <!-- 부품관리 -->
-                        <li class='nav-item'>
-                            <a href='javascript:void(0);' data-bs-target='#partsGroup'>
-                                <span class='icon-holder'>
-                                    <i class="ri-box-3-line"></i>
-                                </span>
-                                <span class='label'> 부품관리 </span>
-                            </a>
-                            <ul>
-                                <li>
-                                    <a href='javascript:void(0);' data-bs-target='#partsMgmt'>
-                                        <span class='label'> 부품관리 </span>
-                                    </a>
-                                    <ul>
-                                        <li>
-                                            <a class='sidebar-link' href="../parts/buss-partner.html">
-                                                <span class='label'> 거래처관리 </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class='sidebar-link' href="../parts/parts-master.html">
-                                                <span class='label'> 부품 마스터관리 </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class='sidebar-link' href="../parts/parts-in.html">
-                                                <span class='label'> 부품 입고관리 </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class='sidebar-link' href="../parts/parts-state.html">
-                                                <span class='label'> 부품 재고관리 </span>
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </li>
-                                <li>
-                                    <a href='javascript:void(0);' data-bs-target='#maintenance'>
-                                        <span class='label'> 정비관리 </span>
-                                    </a>
-                                    <ul>
-                                        <li>
-                                            <a class='sidebar-link' href="../parts/repair.html">
-                                                <span class='label'> 정비관리 </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class='sidebar-link' href="../parts/parts-out.html">
-                                                <span class='label'> 부품 출고현황 </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class='sidebar-link' href="../parts/parts-total.html">
-                                                <span class='label'> 총괄집계표 </span>
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </li>
-                            </ul>
-                        </li>
-                        <!-- 순회관리 -->
-                        <li class='nav-item'>
-                            <a href='javascript:void(0);' data-bs-target='#tourMgmt'>
-                                <span class='icon-holder'>
-                                    <i class="ri-car-line"></i>
-                                </span>
-                                <span class='label'> 순회관리 </span>
-                            </a>
-                            <ul>
-                                <li>
-                                    <a href='javascript:void(0);' data-bs-target='#tourPartsMgmt'>
-                                        <span class='label'> 순회 부품관리 </span>
-                                    </a>
-                                    <ul>
-                                        <li>
-                                            <a class='sidebar-link' href='../tour/tour-parts-master.html'>
-                                                <span class='label'> 부품 마스터관리 </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class='sidebar-link' href='../tour/tour-parts-in.html'>
-                                                <span class='label'> 부품 입고관리 </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class='sidebar-link' href='../tour/tour-parts-state.html'>
-                                                <span class='label'> 부품 재고현황 </span>
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </li>
-                                <li>
-                                    <a href='javascript:void(0);' data-bs-target='#regularMainMgmt'>
-                                        <span class='label'> 순회 정비관리 </span>
-                                    </a>
-                                    <ul>
-                                        <li>
-                                            <a class='sidebar-link' href='../tour/tour-repair.html'>
-                                                <span class='label'> 정비관리 </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class='sidebar-link' href='../tour/tour-parts-out.html'>
-                                                <span class='label'> 부품 출고현황 </span>
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </li>
-                            </ul>
-                        </li>
-                        <!-- 운영관리 -->
-                        <li class='nav-item'>
-                            <a href='javascript:void(0);' data-bs-target='#adminMgmt'>
-                                <span class='icon-holder'>
-                                    <i class="ri-settings-line"></i>
-                                </span>
-                                <span class='label'> 운영관리 </span>
-                            </a>
-                            <ul>
-                                <li>
-                                    <a href='javascript:void(0);' data-bs-target='#membershipMgmt'>
-                                        <span class='label'> 회원관리 </span>
-                                    </a>
-                                    <ul>
-                                        <li>
-                                            <a class='sidebar-link' href='../admin/membership.html'>
-                                                <span class='label'> 회원정보관리 </span>
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </li>
-                                <li>
-                                    <a href='javascript:void(0);' data-bs-target='#userMainMgmt'>
-                                        <span class='label'> 사용자관리 </span>
-                                    </a>
-                                    <ul>
-                                        <li>
-                                            <a class='sidebar-link' href='../admin/user-status.html'>
-                                                <span class='label'> 사용자현황 </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class='sidebar-link' href='../admin/regist-user.html'>
-                                                <span class='label'> 사용자 신규등록 </span>
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </li>
-                                <li>
-                                    <a class="active" href='javascript:void(0);' data-bs-target='#trainingMgmt'>
-                                        <span class='label'> 교육관리 </span>
-                                    </a>
-                                    <ul>
-                                        <li>
-                                            <a class='sidebar-link' href='../rental/training-state.html'>
-                                                <span class='label'> 교육과정 진행현황 </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class='sidebar-link active' href='../admin/new-training.html'>
-                                                <span class='label'> 교육 신규등록 </span>
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </li>
-                                <li>
-                                    <a href='javascript:void(0);' data-bs-target='#accidentMainMgmt'>
-                                        <span class='label'> 사고관리 </span>
-                                    </a>
-                                    <ul>
-                                        <li>
-                                            <a class='sidebar-link' href='../admin/safety-accident.html'>
-                                                <span class='label'> 안전사고현황 </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class='sidebar-link' href='../admin/new-accident.html'>
-                                                <span class='label'> 안전사고등록 </span>
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </li>
-                                <li>
-                                    <a href='javascript:void(0);' data-bs-target='#communityMgmt'>
-                                        <span class='label'> 커뮤니티 </span>
-                                    </a>
-                                    <ul>
-                                        <li>
-                                            <a class='sidebar-link' href='../rental/notice-mgmt.html'>
-                                                <span class='label'> 공지사항관리 </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class='sidebar-link' href='../admin/new-notice.html'>
-                                                <span class='label'> 공지사항 신규등록 </span>
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </li>
-                                <li>
-                                    <a href='javascript:void(0);' data-bs-target='#smsMgmt'>
-                                        <span class='label'> SMS관리 </span>
-                                    </a>
-                                    <ul>
-                                        <li>
-                                            <a class='sidebar-link' href='../admin/sms-history.html'>
-                                                <span class='label'> SMS 발송이력 </span>
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </li>
-                                <li>
-                                    <a href='javascript:void(0);' data-bs-target='#statMgmt'>
-                                        <span class='label'> 통계관리 </span>
-                                    </a>
-                                    <ul>
-                                        <li>
-                                            <a class='sidebar-link' href=''>
-                                                <span class='label'> 임대통계 </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class='sidebar-link' href=''>
-                                                <span class='label'> 지역별회원통계 </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class='sidebar-link' href=''>
-                                                <span class='label'> 농기계 구매실적 </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class='sidebar-link' href=''>
-                                                <span class='label'> 지역별 임대실적 </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class='sidebar-link' href=''>
-                                                <span class='label'> 지역별 운송실적 </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class='sidebar-link' href=''>
-                                                <span class='label'> 회원별 운송실적 </span>
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </li>
-                                <li>
-                                    <a href='javascript:void(0);' data-bs-target='#statusMgmt'>
-                                        <span class='label'> 현황관리 </span>
-                                    </a>
-                                    <ul>
-                                        <li>
-                                            <a class='sidebar-link' href=''>
-                                                <span class='label'> 실시간 단기임대 농기계현황 </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class='sidebar-link' href=''>
-                                                <span class='label'> 실시간 장기임대 농기계현황 </span>
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </li>
-                                <li>
-                                    <a href='javascript:void(0);' data-bs-target='#holydayMgmt'>
-                                        <span class='label'> 공휴일관리 </span>
-                                    </a>
-                                    <ul>
-                                        <li>
-                                            <a class='sidebar-link' href='../admin/set-holyday.html'>
-                                                <span class='label'> 공휴일관리 </span>
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </li>
-                                <li>
-                                    <a href='javascript:void(0);' data-bs-target='#logMgmt'>
-                                        <span class='label'> 로그관리 </span>
-                                    </a>
-                                    <ul>
-                                        <li>
-                                            <a class='sidebar-link' href=''>
-                                                <span class='label'> 로그관리 </span>
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </li>
-                            </ul>
-                        </li>
-                        <!-- 시스템관리 -->
-                        <li class='nav-item'>
-                            <a href='javascript:void(0);' data-bs-target='#systemMgmt'>
-                                <span class='icon-holder'>
-                                    <i class="ri-tools-line"></i>
-                                </span>
-                                <span class='label'> 시스템관리 </span>
-                            </a>
-                            <ul>
-                                <li>
-                                    <a href='javascript:void(0);' data-bs-target='#authMgmt'>
-                                        <span class='label'> 권한관리 </span>
-                                    </a>
-                                    <ul>
-                                        <li>
-                                            <a class='sidebar-link' href='../system/user-role.html'>
-                                                <span class='label'> 사용자역할 </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class='sidebar-link' href='../system/link-role-page.html'>
-                                                <span class='label'> 역할화면연결 </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class='sidebar-link' href='../system/user-auth.html'>
-                                                <span class='label'> 사용자권한 </span>
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </li>
-                                <li>
-                                    <a href='javascript:void(0);' data-bs-target='#menuMgmt'>
-                                        <span class='label'> 메뉴관리 </span>
-                                    </a>
-                                    <ul>
-                                        <li>
-                                            <a class='sidebar-link' href=''>
-                                                <span class='label'> 시스템메뉴 </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class='sidebar-link' href='../system/system-pages.html'>
-                                                <span class='label'> 시스템화면 </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class='sidebar-link' href='../system/link-menu-page.html'>
-                                                <span class='label'> 메뉴화면연결 </span>
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </li>
-                                <li>
-                                    <a href='javascript:void(0);' data-bs-target='#numberingMgmt'>
-                                        <span class='label'> 채번관리 </span>
-                                    </a>
-                                    <ul>
-                                        <li>
-                                            <a class='sidebar-link' href='../system/numbering-mgmt.html'>
-                                                <span class='label'> 채번관리 </span>
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </li>
-                                <li>
-                                    <a href='javascript:void(0);' data-bs-target='#mailMgmt'>
-                                        <span class='label'> 메일관리 </span>
-                                    </a>
-                                    <ul>
-                                        <li>
-                                            <a class='sidebar-link' href='../system/mail-mgmt.html'>
-                                                <span class='label'> 메일 발송현황 </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class='sidebar-link' href='../system/mail-form.html'>
-                                                <span class='label'> 메일 양식관리 </span>
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </li>
-                                <li>
-                                    <a href='javascript:void(0);' data-bs-target='#sysInfoMgmt'>
-                                        <span class='label'> 시스템정보관리 </span>
-                                    </a>
-                                    <ul>
-                                        <li>
-                                            <a class='sidebar-link' href='../system/param-mgmt.html'>
-                                                <span class='label'> 파라미터관리 </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class='sidebar-link' href='../system/common-code.html'>
-                                                <span class='label'> 공통코드관리 </span>
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </li>
-                            </ul>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
+<style>
+/* 사이드바 메뉴 스타일 - 1뎁스, 2뎁스, 3뎁스 모두 동일하게 통일 */
+
+/* 기본 스타일 - 모든 뎁스 동일 */
+.sidebar-menu .treeview > a,
+.sidebar-menu .treeview-menu > li > a,
+.sidebar-menu .treeview-menu > li > .treeview-menu > li > a,
+.sidebar-menu .treeview-menu .sidebar-link,
+.sidebar-menu .treeview-menu > li > a span,
+.sidebar-menu .treeview-menu > li > a .label,
+.sidebar-menu .treeview-menu > li > .treeview-menu > li > a span {
+  font-size: 14px !important;
+  font-weight: normal !important;
+  color: #202020 !important;
+  background-color: #fff !important;
+  padding: 10px 15px !important;
+}
+
+/* hover 상태 - 모든 뎁스 동일 */
+.sidebar-menu .treeview:hover > a,
+.sidebar-menu .treeview-menu > li:hover > a,
+.sidebar-menu .treeview-menu > li > .treeview-menu > li:hover > a {
+  color: #202020 !important;
+  background-color: #e9e9e9 !important;
+}
+
+/* 상위 뎁스 메뉴 - active가 아닌 경우 배경 흰색, 폰트 검정색 */
+.sidebar-menu .treeview:not(.active) > a,
+.sidebar-menu .treeview:not(.active):hover > a,
+.sidebar-menu .treeview.menu-open:not(.active) > a,
+.sidebar-menu .treeview.menu-open:not(.active):hover > a {
+  font-size: 14px !important;
+  font-weight: normal !important;
+  color: #202020 !important;
+  background-color: #fff !important;
+  background: #fff !important;
+}
+.sidebar-menu .treeview:not(.active) > a:before,
+.sidebar-menu .treeview.menu-open:not(.active) > a:before {
+  background: #fff !important;
+  background-color: #fff !important;
+}
+
+/* active/클릭 상태 - 현재 선택한 메뉴만 회색 배경 (파란색 텍스트) */
+.sidebar-menu .treeview.active > a,
+.sidebar-menu .treeview.active:hover > a,
+.sidebar-menu .treeview.active.menu-open > a,
+.sidebar-menu .treeview.active.menu-open:hover > a,
+.sidebar-menu .treeview-menu > li.active > a,
+.sidebar-menu .treeview-menu > li.active > a *,
+.sidebar-menu .treeview-menu > li.active a,
+.sidebar-menu .treeview-menu > li.active a *,
+.sidebar-menu .treeview-menu .sidebar-link.active,
+.sidebar-menu .treeview-menu .sidebar-link.active *,
+.sidebar-menu .treeview-menu > li > .treeview-menu > li.active > a,
+.sidebar-menu .treeview-menu > li > .treeview-menu > li.active > a *,
+.sidebar-menu .treeview-menu > li > .treeview-menu > li.active a,
+.sidebar-menu .treeview-menu > li > .treeview-menu > li.active a * {
+  font-size: 14px !important;
+  font-weight: normal !important;
+  color: #246BEB !important;
+  background-color: #cfcfcf !important;
+}
+
+/* 이전에 선택했던 메뉴 (active가 아닌 경우) - 배경 제거 */
+.sidebar-menu .treeview-menu > li:not(.active) > a,
+.sidebar-menu .treeview-menu > li:not(.active) > a *,
+.sidebar-menu .treeview-menu > li:not(.active) a,
+.sidebar-menu .treeview-menu > li:not(.active) a *,
+.sidebar-menu .treeview-menu .sidebar-link:not(.active),
+.sidebar-menu .treeview-menu .sidebar-link:not(.active) *,
+.sidebar-menu .treeview-menu > li > .treeview-menu > li:not(.active) > a,
+.sidebar-menu .treeview-menu > li > .treeview-menu > li:not(.active) > a *,
+.sidebar-menu .treeview-menu > li > .treeview-menu > li:not(.active) a,
+.sidebar-menu .treeview-menu > li > .treeview-menu > li:not(.active) a * {
+  background-color: #fff !important;
+}
+
+/* 하위 메뉴 리스트 배경 */
+.sidebar-menu .treeview-menu {
+  background-color: #e9e9e9 !important;
+}
+
+/* 모든 자식 요소도 동일하게 - 폰트 크기 및 볼드 제거 */
+.sidebar-menu .treeview > a *,
+.sidebar-menu .treeview-menu > li > a *,
+.sidebar-menu .treeview-menu > li a *,
+.sidebar-menu .treeview-menu > li > .treeview-menu > li > a *,
+.sidebar-menu .treeview-menu > li > .treeview-menu > li a *,
+.sidebar-menu .treeview-menu .sidebar-link *,
+.sidebar-menu .treeview-menu .sidebar-link .label,
+.sidebar-menu .treeview-menu > li > a .label,
+.sidebar-menu .treeview-menu > li > a span,
+.sidebar-menu .treeview-menu > li > .treeview-menu > li > a span {
+  color: inherit !important;
+  font-size: 14px !important;
+  font-weight: normal !important;
+}
+</style>
+
+<aside class="main-sidebar" [ngClass]="{'menu-right': direction === 'rtl'}">
+  <!-- sidebar: style can be found in sidebar.less -->
+  <section class="sidebar">
+    <!-- user-panel -->
+    <div class="user-panel">
+      <!-- <a class="user_basic" style="cursor: pointer;" (click)="navigateUrl('poti/mp/mypage/poti-0103002s')"> -->
+      <a class="user_basic" (click)="click_myinfoPopup()">
+        <!-- a버튼 클릭/터치 시 회원정보 관리 페이지로 이동 -->
+        <div class="user_img" *ngIf="imgPath === 'noImg'"><img [cmmSrc]="'assets/img/user_70x70.png'"
+            onerror="this.src='/amr/angular/assets/img/user_60x60.png'" class="rounded-circle" alt="User Image"></div>
+        <div class="user_img" *ngIf="imgPath !== 'noImg'"><img [src]="imgPath"
+            onerror="this.src='/amr/angular/assets/img/user_60x60.png'" class="rounded-circle" alt="User Image"></div>
+        <div class="info_inner">
+          <strong class="user_name">{{loginUserInfoVo.userNm}} <span><i class="ri-settings-3-line"></i></span></strong>
+        </div>
+      </a>
+      <span class="user_depart">{{loginUserInfoVo.ittNm}}</span>
+    </div>
+    <!-- //user-panel -->
+
+    <!-- sidebar menu: : style can be found in sidebar.less -->
+    <ul class="sidebar-menu">
+      <!-- My Menu -->
+      <li class="header mymenu_point" (click)="activeMymenu = !activeMymenu;" *ngIf="myMenuList.length > 0">
+        {{'T_MY_MENU'|translate}}</li>
+      <li [ngClass]="{'collapse': !activeMymenu}">
+        <div class="treeview-menu" style="display:block;">
+      <li *ngFor="let mymenu of myMenuList; let myIdx=index" [ngClass]="{'active': activeRoute === mymenu.acesUrl}">
+        <a (click)="activeRoute = mymenu.acesUrl; navigateUrl(mymenu.acesUrl);">
+          <i class="fa fa-circle-o"></i> {{mymenu.menuNm}}
+        </a>
+      </li>
+      </div>
+      </li>
+
+      <!-- Mobile Top Menu -->
+      <li *ngIf="currType==='mobile'" class="header" (click)="activeTopmenu = !activeTopmenu;">{{'T_TOP_NAV'|translate}}
+      </li>
+      <li *ngIf="currType==='mobile'" [ngClass]="{'collapse': !activeTopmenu}">
+        <div class="treeview-menu" style="display:block;">
+      <li *ngFor="let topmenu of topMenuList; let topIdx=index" [ngClass]="{'active': activeRoute === topmenu.link}">
+        <a (click)="activeRoute = topmenu.link; navigateUrl(topmenu.link);">
+          <i class="fa fa-circle-o"></i> {{topmenu.menuNm}}
+        </a>
+      </li>
+      </div>
+      </li>
+      <li class="header">{{'T_MAIN_NAV'|translate}}</li>
+      <li class="treeview" *ngFor="let group of primaryGroups; let idx=index"
+        [ngClass]="{'menu-open': isGroupOpen(group), 'active': activeRoute === group.link}">
+        <a *ngIf="group.link" (click)="activeRoute = group.link; navigateUrl(group.link)" 
+          (keydown.enter)="navigateUrl(group.link)" tabindex="0" (focus)="onMenuFocus(group.link)">
+          <i class="{{group.icon}}"></i> <span>{{group.label}}</span>
+        </a>
+        <a *ngIf="!group.link" (click)="toggleGroup(group)" (keydown.enter)="toggleGroup(group)" tabindex="0">
+          <i class="{{group.icon}}"></i> <span>{{group.label}}</span>
+          <span class="pull-right-container" *ngIf="checkChildren(group)">
+            <i class="ri-arrow-down-s-line" *ngIf="isGroupOpen(group)"></i>
+            <i class="ri-arrow-right-s-line" *ngIf="!isGroupOpen(group)"></i>
+          </span>
+        </a>
+        <ul class="treeview-menu" *ngIf="!group.link && isGroupOpen(group) && checkChildren(group)">
+          <li *ngFor="let submenu of group.children; let subIdx=index"
+            [ngClass]="{'active': !checkChildren(submenu) && activeRoute === submenu.acesUrlr}">
+            <a class="sidebar-link" (click)="activeRoute = submenu.acesUrlr; navigateUrl(submenu.acesUrlr);"
+              (keydown.enter)="onEnter_2(submenu.acesUrlr);" tabindex="0" (focus)="onMenuFocus(submenu.acesUrlr)">
+              <span class="label">{{submenu.menuNm}}</span>
+              <span class="pull-right-container" *ngIf="checkChildren(submenu)">
+                <i class="ri-arrow-down-s-line"></i>
+              </span>
+            </a>
+            <ul class="treeview-menu" *ngIf="checkChildren(submenu)">
+              <li *ngFor="let sub2menu of submenu.children; let sub2Idx=index"
+                [ngClass]="{'active': activeRoute === sub2menu.acesUrlr}">
+                <a (click)="activeRoute = sub2menu.acesUrlr; navigateUrl(sub2menu.acesUrlr)" tabindex="0"
+                  (keydown.enter)="onEnter_3(sub2menu.acesUrlr);" (focus)="onMenuFocus(submenu.acesUrlr)">
+                  <span>{{sub2menu.menuNm}}</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <button (click)="openNongcall()" style="margin-top: 20px; display: inline-block; width: 90%; max-width: 400px; background-color: #fff;
+               padding: 6px; margin: 5%; border-radius: 12px; text-align: center; text-decoration: none;
+               box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); border: none; cursor: pointer;
+               transition: background-color 0.3s ease;" onmouseover="this.style.backgroundColor='#e5e5e5'"
+      onmouseout="this.style.backgroundColor='#fff'">
+      <img src="/amr/angular/assets/img/nongcall.png" alt="바로가기"
+        style="max-width: 70%; height: auto; vertical-align: middle;">
+    </button>
+  </section>
+  <!-- /.sidebar -->
+</aside>

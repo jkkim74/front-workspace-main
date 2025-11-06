@@ -1,0 +1,13 @@
+@charset 'utf-8';
+
+//
+//partial scss 목록
+//_token.scss : 사용된 색상,넓이 등 토큰.
+//_oject.scss : 컨텐츠내에 사용하는 UI 기본 구성 스타일
+//_override : styles.css에서 기 사용된 클래스에 스타일 추가
+//_login : 로그인 페이지용 스타일
+//
+
+@use 'override';
+@use 'object';
+@use 'login';

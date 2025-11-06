@@ -1,0 +1,207 @@
+@charset "utf-8";
+@use "token" as tk;
+
+ul,ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+// 기본 css 클래스 override
+.header-container {
+  display: flex;
+
+  // header nav 에 가운데 영역 추가.
+  .nav-center {
+    display: flex;
+    align-items: center;
+    flex: 1 1 auto;
+    align-content: center;
+    padding: 0 tk.$spacer-small;
+    list-style: none;
+    > li+li {
+      padding-left: tk.$spacer-large;
+    }
+    .nav-item {
+      font-weight: 700;
+      a {
+        position: relative; display: block;
+        line-height: tk.$height-header; text-decoration: none; font-size: 1rem; color: tk.$font-color;
+      }
+      a.active,
+      a:hover { color: tk.$primary-color;}
+      a.active::after,
+      a:hover::after {
+        content: '';
+        position: absolute; bottom: 0;
+        display: flex; width: 100%; height: 1px; border-bottom: 3px solid tk.$primary-color;}
+
+    }
+  }
+  .nav-right {
+    flex: 1 0 auto;
+    @include tk.flex-end;
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .header-container {
+    .nav-center {display: none;}
+  }
+}
+// sidebar 스타일 조정
+.logo  {
+  img { max-width: 96%; height:auto;}
+}
+.sidebar-menu > li {
+  a:hover {
+    background-color: tk.$bg-color-nav-hover;
+  }
+  a:active {
+    background-color: tk.$bg-color-nav-active;
+  }
+  > ul {
+    ul {
+      a {color: tk.$sub-color;}
+      a::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 47px;
+        width: 1px; height: 37px;
+        border-left: 1px solid tk.$sub-color;
+      }
+    }
+  }
+}
+.sidebar-menu li a.active { color: tk.$primary-color;}
+.sidebar-menu .sidebar-link.active {
+  background-color: tk.$bg-color-nav-active;
+  font-weight: 500;
+  &::before {border-color: tk.$primary-color;}
+
+}
+
+// 버튼
+.btn { margin: 0 }
+.btn + .btn { margin-left: calc(tk.$spacer-mini / 2) }
+
+// form element
+.form-check-input + label:hover {cursor: pointer;}
+
+// 모달
+@media (max-width: 990px) {
+  .modal-body {
+    .col-md-6 {
+      width: 100%;
+    }
+  }
+}
+.modal-footer {
+  .btn {min-width: tk.$width-btn;}
+}
+
+// toast
+.text-bg-primary .toast-body {
+  color: #f5f5ff;
+}
+
+// pagenation
+.am-pagenation {
+  .page-link { min-width: 34px; height: 35px;}
+  .page-link._icon {padding: .277rem .475rem; min-width: 34px; height: 35px;}
+}
+
+// datepicker
+.daterangepicker {
+  background-color: tk.$main-bg-color; border-color: tk.$border-color;
+  .ranges {margin: 8px 0;}
+  .drp-buttons .btn-primary {
+    color: #fff;
+  }
+  .calendar-table { background-color: transparent;}
+  td.in-range { background-color: tk.$primary-color-pale; color: tk.$font-color;}
+  td.available:hover,
+  th.available:hover,
+  .ranges li:hover {background-color: tk.$primary-color-pale; color: inherit;}
+  .ranges li.active,
+  td.active,
+  td.active:hover { background-color: tk.$primary-color; color: #fff }
+  td.off,
+  td.off.in-range,
+  td.off.start-date,
+  td.off.end-date {
+    background-color: transparent; border-color: transparent; color: tk.$gray-60;
+  }
+  .monthselect,
+  .yearselect,
+  &.show-ranges.ltr .drp-calendar.left,
+  .drp-buttons,
+  .calendar-table { border-color: tk.$border-color;}
+  .monthselect:focus,
+  .yearselect:focus { border-color: tk.$primary-color;}
+  .drp-calendar.right {padding-left: 0;}
+}
+
+// wijmo override
+.am-chart-wrapper {
+  &.wj-flexchart {
+    height: 100%;
+    padding: tk.$spacer-mini;
+    margin: 0;
+    background: transparent;
+    border: none;
+  }
+}
+.card-body.wj-content {
+    display: inline-block;
+    padding: 0;
+    border: none;
+    border-radius: initial;
+    overflow: hidden;
+}
+
+// wj grid
+// .wj-content {
+//   border-width: 1px 0 0 1px;
+// }
+
+
+
+//  jquery ui select menu
+.ui-selectmenu-button .ui-icon,
+.ui-menu-item .ui-icon {display: none}
+.ui-selectmenu-menu ul[id^="icon"] div { padding-left: 30px;}
+// .ui-menu-item {
+//   @include tk.flex-start; align-content: stretch;
+//   .am-icon {flex: 0 0 auto; }
+// }
+.ui-selectmenu-menu ul[id^="icon"] .am-icon {
+  position: absolute;    top: 4px;   left: .5em;
+  margin: auto 0;
+}
+
+// -->role : select
+.ui-selectmenu-button.ui-button {
+    margin: 0; padding: 0.21875rem 2.25rem 0.21875rem 0.75rem; width: 100%;
+    font-weight: 400; line-height: 1.5;font-size: 0.875rem;
+    background-color: transparent;
+    background-image:  url("data:image/svg+xml,%3csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"%3e%3cpath fill="none" stroke="%23343a40" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m2 5 6 6 6-6"/%3e%3c/svg%3e");
+    background-repeat: no-repeat; background-position: right 0.75rem center; background-size: 16px 12px;
+    border: 1px solid tk.$border-color; border-radius: tk.$bd-radius;
+    cursor: pointer;
+    outline: none;
+}
+.ui-selectmenu-text {margin-right: 0}
+.ui-selectmenu-button.ui-button:hover,
+.ui-selectmenu-button.ui-button:active,
+.ui-selectmenu-button.ui-button:focus { background-color: transparent; color: tk.$font-color; border-color: tk.$primary-color;}
+
+// -->roll : option
+.ui-selectmenu-menu .ui-menu { margin-top: .25rem; padding: .25rem 0; border-color: tk.$border-color; border-radius: tk.$bd-radius;}
+.ui-menu .ui-menu-item-wrapper { padding: 0.4rem .8rem; border: none;}
+.ui-menu .ui-menu-item-wrapper.ui-state-focus {margin: 0;}
+.ui-menu .ui-menu-item-wrapper.ui-state-active {margin: 0; background-color: tk.$form-bg-dim; color: tk.$primary-color;}
+.ui-menu .ui-menu-item-wrapper:hover { background-color: tk.$form-bg-dim; color: tk.$font-color; }
+// BS 모달보다 낮은 z-index 값 보정
+.ui-front {z-index: 1200;}

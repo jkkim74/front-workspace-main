@@ -1,0 +1,362 @@
+/**
+ * ============================================
+ * CSS 클래스 매핑 파일
+ * 기존 HTML을 수정하지 않고 새 디자인 스타일 적용
+ * ============================================
+ */
+
+/* ============================================
+ * 1. 페이지 레이아웃 매핑
+ * ============================================ */
+
+/* 기존: section.content → 새: 컨테이너 스타일 */
+section.content {
+    padding: 24px;
+    background-color: #f5f5f5;
+}
+
+/* 기존: .box → 새: .am-table-area 스타일 */
+.box {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    margin-bottom: 20px;
+    border: 1px solid #e0e0e0;
+}
+
+.box-info {
+    border-top: 3px solid #3498db;
+}
+
+/* ============================================
+ * 2. 폼 영역 매핑
+ * ============================================ */
+
+/* 기존: .box-body → 새: .am-searchbox 스타일 */
+.box-body {
+    padding: 20px;
+}
+
+.box-body.no-padding {
+    padding: 0;
+}
+
+.box-body.form-2 {
+    padding: 24px;
+    background-color: #fafafa;
+}
+
+/* 기존: .form-horizontal → 새: 폼 그리드 스타일 */
+.form-horizontal {
+    width: 100%;
+}
+
+.form-horizontal .row.no-margin {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.form-horizontal .form-group {
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+/* ============================================
+ * 3. 라벨 스타일 매핑
+ * ============================================ */
+
+/* 기존: .control-label2 → 새: .form-label 스타일 */
+.control-label2 {
+    font-weight: 500;
+    color: #333333;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    padding-right: 12px;
+}
+
+.label2_tit {
+    background-color: #f0f0f0;
+    padding: 10px 15px;
+    border-radius: 4px;
+}
+
+/* ============================================
+ * 4. 입력 필드 스타일 매핑
+ * ============================================ */
+
+/* 기존: .input-group → 새: .am-form-group 스타일 */
+.input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.input-group input[type="text"],
+.input-group select {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid #d0d0d0;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+.input-group input[type="text"]:focus,
+.input-group select:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+/* ============================================
+ * 5. 버튼 영역 매핑
+ * ============================================ */
+
+/* 기존: .box-footer → 새: .am-btn-group 스타일 */
+.box-footer {
+    padding: 16px 20px;
+    background-color: #f9f9f9;
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.box-header.btn-groups {
+    padding: 16px 20px;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pull-right {
+    margin-left: auto;
+    display: flex;
+    gap: 8px;
+}
+
+/* ============================================
+ * 6. 버튼 스타일 매핑 (cmm-button 래핑)
+ * ============================================ */
+
+/* cmm-button 컴포넌트의 버튼 스타일 재정의 */
+cmm-button button,
+cmm-button .btn {
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* 조회 버튼 (INQT) */
+cmm-button[type="INQT"] button,
+cmm-button[type="INQT"] .btn {
+    background-color: #3498db;
+    color: #ffffff;
+}
+
+cmm-button[type="INQT"] button:hover,
+cmm-button[type="INQT"] .btn:hover {
+    background-color: #2980b9;
+    box-shadow: 0 2px 8px rgba(52, 152, 219, 0.3);
+}
+
+/* 초기화 버튼 (INT) */
+cmm-button[type="INT"] button,
+cmm-button[type="INT"] .btn {
+    background-color: #95a5a6;
+    color: #ffffff;
+}
+
+cmm-button[type="INT"] button:hover,
+cmm-button[type="INT"] .btn:hover {
+    background-color: #7f8c8d;
+}
+
+/* 신규 버튼 (NEW) */
+cmm-button[type="NEW"] button,
+cmm-button[type="NEW"] .btn {
+    background-color: #27ae60;
+    color: #ffffff;
+}
+
+cmm-button[type="NEW"] button:hover,
+cmm-button[type="NEW"] .btn:hover {
+    background-color: #229954;
+}
+
+/* 버튼 아이콘 */
+cmm-button button i,
+cmm-button .btn i {
+    font-size: 16px;
+}
+
+/* ============================================
+ * 7. 그리드 영역 스타일
+ * ============================================ */
+
+/* Wijmo 그리드 래퍼 스타일 */
+.box-body.no-padding {
+    padding: 20px;
+}
+
+cmm-wj-flex-grid {
+    display: block;
+    min-height: 400px;
+    margin-bottom: 16px;
+}
+
+/* Wijmo 그리드 헤더 스타일 개선 */
+.wj-flexgrid .wj-header {
+    background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+    font-weight: 600;
+    color: #495057;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.wj-flexgrid .wj-cell {
+    border-right: 1px solid #e9ecef;
+    border-bottom: 1px solid #e9ecef;
+    padding: 10px 8px;
+}
+
+.wj-flexgrid .wj-row:hover {
+    background-color: #f8f9fa;
+}
+
+.wj-flexgrid .wj-state-selected {
+    background-color: #e3f2fd !important;
+    color: #1976d2;
+}
+
+/* ============================================
+ * 8. 페이징 스타일
+ * ============================================ */
+
+cmm-paging2 {
+    display: block;
+    padding: 16px 0;
+    text-align: center;
+}
+
+/* ============================================
+ * 9. 공통 컴포넌트 스타일 조정
+ * ============================================ */
+
+/* cmm-label 스타일 */
+cmm-label {
+    display: block;
+    font-weight: 500;
+    color: #333333;
+}
+
+/* cmm-textinput 스타일 */
+cmm-textinput input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d0d0d0;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+cmm-textinput input:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+/* cmm-daterange 스타일 */
+cmm-daterange {
+    display: block;
+    width: 100%;
+}
+
+/* ============================================
+ * 10. 반응형 조정
+ * ============================================ */
+
+@media (max-width: 768px) {
+    .form-horizontal .form-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .control-label2 {
+        width: 100%;
+        margin-bottom: 8px;
+    }
+
+    .input-group {
+        width: 100%;
+    }
+
+    .box-footer,
+    .box-header.btn-groups {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .pull-right {
+        margin-left: 0;
+        width: 100%;
+    }
+}
+
+/* ============================================
+ * 11. 추가 스타일 개선
+ * ============================================ */
+
+/* 포커스 가능한 요소 스타일 */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid #3498db;
+    outline-offset: 2px;
+}
+
+/* 비활성화 상태 */
+button:disabled,
+input:disabled,
+select:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* 로딩 상태 애니메이션 */
+.loading {
+    position: relative;
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.loading::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid #3498db;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
