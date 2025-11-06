@@ -1,0 +1,57 @@
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+
+  <div class="box box-info">
+   	<div class="box-body no-padding">
+
+      <div class="row no-margin">
+        <div class="col-sm-6">
+          <wj-flex-grid #flexGrid
+            [itemsSource]="dataList"
+            [selectionMode]="'Row'"
+            [headersVisibility]="'Column'"
+            [style.height.px]="26*11+2"
+            [autoSizeMode]="'Both'"
+            [isReadOnly]="true"
+            (initialized)="event_initGrid(flexGrid)">
+          </wj-flex-grid>
+        </div>
+        <div class="col-sm-6">
+          <wj-flex-pie
+            [itemsSource]="dataList"
+            [binding]="'value'"
+            [bindingName]="'name'">
+          </wj-flex-pie>
+        </div>
+      </div>
+
+      <div class="row no-margin">
+        <div class="col-sm-6">
+          <wj-flex-pie
+            [itemsSource]="dataList"
+            [binding]="'value'"
+            [bindingName]="'name'"
+            [palette]="palette"
+            [innerRadius]="0.2">
+          </wj-flex-pie>
+        </div>
+        <div class="col-sm-6">
+          <wj-flex-pie
+            [itemsSource]="dataList"
+            [binding]="'value'"
+            [bindingName]="'name'"
+            [header]="'Chart Header'"
+            [footer]="'Chart Footer'">
+            <wj-flex-chart-legend [position]="'Bottom'"></wj-flex-chart-legend>
+          </wj-flex-pie>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+

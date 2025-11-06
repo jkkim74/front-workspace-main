@@ -1,0 +1,29 @@
+/*.input-group .form-control {
+  z-index: 0 !important;
+}*/
+
+input[type="radio"], input[type="checkbox"] {
+  /* margin: 4px 0 0; */
+  height: 18px;
+  margin-top: 0px;
+  line-height: normal;
+}
+
+/* Material */
+.cmm-checkbox-group {
+  /*display: flex;
+  flex-direction: row;*/
+  margin: 0;
+  padding: 0;
+  color: #606060;
+  line-height: 21px;
+}
+
+.cmm-checkbox-button {
+  margin: 0px 5px -2px 0;
+  padding: 0;
+}
+
+.cmm-checkbox-margin {
+  margin: 0px 0px -2px 0;
+}

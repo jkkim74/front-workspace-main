@@ -1,0 +1,77 @@
+/* 모바일 input컴포넌트 컨테이너 */
+.mob-input[class*="col-"] {
+  padding: 0 5px;
+}
+
+/* mob-checkbox 높이 사이즈 적용 */
+mob-checkbox > .mat-form-field-appearance-outline .mat-form-field-infix {
+  padding: 4.5px 0 4px 0;
+}
+
+/* mob-radiobox 높이 사이즈 적용 */
+mob-radiobox > .mat-form-field-appearance-outline .mat-form-field-infix {
+  padding: 6.5px 0 6px 0;
+}
+
+/* mob-radiobox 높이 사이즈 적용 */
+mob-label > .mat-form-field-appearance-outline .mat-form-field-infix {
+  padding: 12px 0 12px 0;
+}
+
+/* 컴포넌트 기본 넓이 */
+.mob-input .full-width {
+  width: 100%;
+}
+
+/* checkyn 수동적용시 높이 조정 */
+.mob-input .no-padding.mat-form-field-appearance-outline .mat-form-field-infix {
+  padding: 4.5px 0 4px 0;
+}
+
+/* 아웃라인시 헤더글씨크기 조정 mat-form-field floatLabel font-size: originally scale(0.75) 
+.mat-form-field-can-float.mat-form-field-should-float .mat-form-field-label,
+.mat-form-field-can-float .mat-input-server:focus + .mat-form-field-label-wrapper .mat-form-field-label {
+  transform: translateY(-1.59375em) scale(0.80) !important; 
+} */
+
+/* required marker */
+.mat-placeholder-required.mat-form-field-required-marker {
+  color: red;
+}
+
+/* mob-label */
+mob-label .mat-form-field-appearance-standard .mat-form-field-wrapper {
+  padding-bottom: 0;
+}
+.mat-form-field-underline {
+  bottom: 0;
+}
+
+.mat-expansion-panel-header {
+  background-color: #eee !important;
+  padding: 5px 10px !important;
+  font-size: 14px;
+}
+.mat-expansion-panel-content {
+  font: 400 12px/20px Roboto,"Helvetica Neue",sans-serif;
+}
+
+.mat-form-field-infix > .line-one {
+  height: 13.5px;
+}
+
+/* mob-file-upload */
+mob-file-singleupload .mat-form-field-appearance-outline .mat-form-field-infix {
+  padding: 6px 0;
+}
+
+/* main-header */
+.main-header .mat-badge-primary .mat-badge-content {
+  color: #fff;
+  background: #34a4ec;
+}
+
+/* content-area */
+.content {
+  padding: 0 10px;
+}

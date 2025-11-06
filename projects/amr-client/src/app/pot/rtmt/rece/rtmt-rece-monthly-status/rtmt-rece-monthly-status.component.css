@@ -1,0 +1,156 @@
+body {
+  overflow-y: scroll; /* ← 항상 스크롤바 공간 확보 */
+}
+
+.calendar-wrapper {
+  overflow-x: auto;
+  padding: 8px;
+  user-select: none;      /* 텍스트 선택 방지 */
+  -webkit-user-drag: none; /* 이미지 드래그 방지 (Safari) */
+}
+
+.calendar-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.calendar-table th,
+.calendar-table td {
+  border: 1px solid #ddd;
+  vertical-align: top;
+  min-width: 120px;
+  height: 150px;
+  padding: 4px;
+}
+
+.cell-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.cell-date {
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.cell-content {
+  flex: 1;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  max-height: 100px;
+  transition: all 0.2s ease;
+  scroll-behavior: smooth;
+}
+
+.cell-content.active {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  -ms-overflow-style: auto;
+  scroll-behavior: smooth;
+}
+
+.cell-content.active::-webkit-scrollbar {
+  width: 6px;
+  height: 0px; /* 가로 스크롤 완전히 숨기기 */
+}
+
+.cell-content.active::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+.cell-content.active::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.data-item {
+  display: inline-block; /* 또는 block, 필요에 따라 */
+  cursor: pointer;
+  padding: 2px 4px;
+  margin-bottom: 2px;
+  border-radius: 4px;
+  white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s;
+  font-size: 12px;
+  font-weight: bold;
+
+  min-width: 100%; /* 요소가 내부 스크롤 영역 전체를 채우게 */
+  box-sizing: border-box; /* padding 포함 */
+}
+
+/* 상태별 스타일 */
+/* .statusOdr-ODR001 { background-color: #FFFCF4; } 
+.statusOdr-ODR002 { background-color: #FFCCCC; } 
+.statusOdr-ODR003 { background-color: #F6FFF6; } 
+.statusOdr-ODR004 { background-color: #EAEAEA; } 
+.statusOdr-ODR005 { background-color: #DDF1FF; } 
+.statusOdr-ODR006 { background-color: #F6FFF6; } 
+.statusOdr-ODR007 { background-color: #EAEAEA; }  */
+/* .statusOdr-ODR001 { background-color: #FFF3CC; } 
+.statusOdr-ODR002 { background-color: #FF9999; } 
+.statusOdr-ODR003 { background-color: #B9E6B9; } 
+.statusOdr-ODR004 { background-color: #C0C0C0; } 
+.statusOdr-ODR005 { background-color: #B3DFFF; } 
+.statusOdr-ODR006 { background-color: #B9E6B9; } 
+.statusOdr-ODR007 { background-color: #C0C0C0; }  */
+/* 임대일수별 스타일 */
+.statusPerd-1 { background-color: #FFF3CC; } 
+.statusPerd-2 { background-color: #B9E6B9; } 
+.statusPerd-3 { background-color: #C0C0C0; } 
+/* .statusRcpt-RT0001 { color: #000000; } 
+.statusRcpt-RT0002 { color: #161693; } 
+.statusRcpt-RT0003 { color: #65531B; } 
+.statusRcpt-RT0004 { color: #881620; } 
+.statusRcpt-RT0005 { color: #00885E; }  */
+.statusRcpt-RT0001 { color: #000000; }   
+.statusRcpt-RT0002 { color: #4B3A00; }   
+.statusRcpt-RT0003 { color: #0000CC; }   
+.statusRcpt-RT0004 { color: #B00020; }   
+.statusRcpt-RT0005 { color: #006644; }   
+
+/* 선택된 항목 스타일 */
+.data-item.selected {
+  background-color: #007bff !important;
+  color: white !important;
+  border: 1px solid #0056b3;
+}
+
+.calendar-table thead th {
+  height: 30px; /* 원하는 높이로 조정 */
+  padding: 4px;
+  font-size: 13px;
+  text-align: center;
+  background-color: #f6f6f6; /* 선택 사항 */
+}
+
+.cell-date-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f2f2f2;
+  border-radius: 4px;
+  padding: 2px 4px;
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.cell-date,
+.item-count {
+  display: inline-block;
+}
+
+/* 요일별 색상 유지 */
+.cell-date.sunday,
+.item-count.sunday {
+  color: red;
+}
+
+.cell-date.saturday,
+.item-count.saturday {
+  color: blue;
+}

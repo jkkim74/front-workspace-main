@@ -1,0 +1,116 @@
+
+
+/* Area Layout */
+.main-header[dir="rtl"] .logo { float: right; }
+.main-header[dir="rtl"] .sidebar-toggle { float: right; }
+.main-header[dir="rtl"] .navbar {margin-right:190px; margin-left:0;min-height:40px; height:40px;}
+.main-header[dir="rtl"] .navbar .navbar-custom-menu {float: none;position: relative;top: 0;right:auto}
+.main-header[dir="rtl"] .navbar-custom-menu { left: 0; right:auto; }
+.main-header[dir="rtl"] .navbar-custom-menu > .navbar-nav { float: left; position: absolute; left:0; direction:ltr; }
+.main-header[dir="rtl"] .navbar-custom-menu .navbar-nav > li { float: right; }
+.main-header[dir="rtl"] .navbar .navbar-custom-menu > .navbar-nav > li > .dropdown-menu { position: absolute; left: 0; right: auto; }
+.main-header[dir="rtl"] .topmenubar li:first-child { margin-right: 8px; margin-left: auto; }
+.main-header[dir="rtl"] .navbar .topmenubar li { float: right; }
+.main-header[dir="rtl"] .navbar .collapse, .collapsing {left:auto; right:-8px;}
+.main-header[dir="rtl"] .navbar .moremenubar li { float: right; }
+
+.content-wrapper[dir="rtl"] {margin-right:190px; margin-left:auto;}
+@media screen and (max-width: 767px) {
+	.main-header[dir="rtl"] .logo { float: none !important; }
+	.main-header[dir="rtl"] .navbar { margin: 0; margin-right: 0 !important; }
+	.content-wrapper[dir="rtl"] {margin-right:0; margin-left:auto}
+	.sidebar-open .content-wrapper[dir="rtl"] {transform:translate(-190px, 0);}
+}
+@media screen and (min-width: 768px) {
+	.main-header[dir="rtl"] .navbar .navbar-nav > li { float: right; }
+	.sidebar-mini.sidebar-collapse .content-wrapper[dir="rtl"] {margin-right:40px !important; margin-left:0 !important;}
+	.sidebar-mini.sidebar-collapse .main-header[dir="rtl"] .navbar {margin-right:40px; margin-left:0 !important;}
+}
+
+*[dir="rtl"] .pull-right { float: left !important; }
+/*cmm-bottom-area[dir="rtl"] .main-footer { margin-right:190px; margin-left:auto; }*/
+cmm-left-area[dir="rtl"] .sidebar-menu .treeview-menu > li > a > .fa { right:10px; left:auto; }
+cmm-left-area[dir="rtl"] .sidebar-menu .treeview-menu>li>a { padding: 5px 22px 5px 5px; }
+cmm-left-area[dir="rtl"] .sidebar-menu li > a > .pull-right-container { left: 10px; right:auto; }
+cmm-left-area[dir="rtl"] li.header.mymenu_point:after{ left:15px; right:auto !important;}
+
+@media (max-width: 767px){
+	cmm-left-area[dir="rtl"] .main-sidebar, .left-side {
+    transform: translate(190px, 0);
+	}
+	cmm-left-area[dir="rtl"] .sidebar-open .left-side, .sidebar-open .main-sidebar {
+    -webkit-transform: translate(0,0) !important;
+    transform: translate(0,0) !important;
+	}
+}
+
+.content-wrapper[dir="rtl"] .content-header > .breadcrumb { right:auto; left:35px; }
+.content-wrapper[dir="rtl"] .content-header > .breadcrumb > li + li:before { content: '\f104'; }
+.content-wrapper[dir="rtl"] .pg_helpguide { right:auto; left:15px; }
+.content-wrapper[dir="rtl"] .box-header > .box-tools { right: auto; left: 0;}
+.content-wrapper[dir="rtl"] .box-header .subtitle>span:after { right:0; margin-right:3px; left:auto; margin-left:auto;}
+.content-wrapper[dir="rtl"] .box-header .subtitle > span:before { right:0; left:auto; }
+.content-wrapper[dir="rtl"] .box-header .subtitle > span {margin-left: auto; 
+}
+.content-wrapper[dir="rtl"] .required2 { right: -9px; left: auto; }
+@media screen and (max-width: 992px) {
+	.pg_bookmark { left: 36px; right: auto; }
+}
+
+/*
+.content-wrapper, .right-side, .main-footer {margin-left:190px;}
+@media screen and (max-width: 767px) {
+	.main-header .navbar {margin:0;}
+	.main-header .logo, .main-header .navbar {width:100%;float:none;}
+	.content-wrapper, .right-side, .main-footer {margin-left:0;}
+	.sidebar-open .content-wrapper, .sidebar-open .right-side, .sidebar-open .main-footer {transform:translate(190px, 0);}
+	.main-sidebar, .left-side{padding-top:80px !important;}
+}
+@media screen and (min-width: 768px) {
+	.sidebar-mini.sidebar-collapse .sidebar-menu > li:hover > a > span:not(.pull-right), .sidebar-mini.sidebar-collapse .sidebar-menu > li:hover > .treeview-menu{width:300px;}
+	.form-horizontal .control-label{text-align:left;}
+	.sidebar-mini.sidebar-collapse .main-sidebar {width:40px !important;}
+	.sidebar-mini.sidebar-collapse .content-wrapper {margin-left:40px !important;}
+
+	.sidebar-mini.sidebar-collapse .main-header .logo {width:40px;}
+	.sidebar-mini.sidebar-collapse .main-header .navbar {margin-left:40px;}
+	.sidebar-mini.sidebar-collapse .main-footer {margin-left:40px !important;}
+
+	.sidebar-mini.sidebar-collapse .sidebar-menu > li:hover > a > span {padding:7px 5px 6px 11px;}
+	.sidebar-mini.sidebar-collapse .sidebar-menu > li:hover > a > span:not(.pull-right) {left:40px;}
+	.sidebar-mini.sidebar-collapse .sidebar-menu > li:hover > a > .pull-right-container {left: 305px !important;top: -16px !important;}
+	.sidebar-mini.sidebar-collapse .sidebar-menu > li:hover > .treeview-menu {width:300px;top:30px;left:40px;}
+	.sidebar-mini.sidebar-collapse .sidebar-menu > li > .treeview-menu {padding-top:0;padding-bottom:3px;}
+}
+*/
+
+/* Inputbox delIcon[x] CSS */
+.del-icon-padding8[dir="rtl"] { margin-left: 5px; margin-right: auto !important; }
+.form-control-feedback[dir="rtl"] { right: auto; left: 0; }
+
+/* 달력 등 inputbox 아이콘 */
+.content-wrapper[dir="rtl"] .input-group-addon:first-child {
+	border-left: 0;
+	border-right: 1px solid #ddd;
+}
+.content-wrapper[dir="rtl"] .input-group-addon {
+	border-left: 0;
+	border-right: 1px solid #ddd;
+}
+.content-wrapper[dir="ltr"] .input-group-addon {
+	border-right: 0;
+}
+
+
+/* 메인화면 환율 */
+.content-wrapper[dir="rtl"] .mrate_list li .list_inner .country { position:relative; width:45%; padding-left:32px; }
+.content-wrapper[dir="rtl"] .mrate_list li .list_inner dd { color: #808080; margin-right:0; }
+
+/* Quick팝업 */
+.drag-popup[dir="rtl"] .modal-header .pull-left { float: right !important; }
+.drag-popup[dir="rtl"] .modal-footer { text-align: left; }
+
+/* 일반팝업: close버튼 고정된거 수정필요 */
+.modal-content[dir="rtl"] .modal-header .pull-left { float: right !important; }
+.modal-content[dir="rtl"] .modal-header .close { left: 1px; right: auto; }
+.modal-content[dir="rtl"] .modal-footer { text-align: left; }

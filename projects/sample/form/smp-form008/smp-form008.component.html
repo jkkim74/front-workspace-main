@@ -1,0 +1,248 @@
+
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<section class="content">
+
+  <div class="box">
+    <form class="form-horizontal" [formGroup]="detlForm">
+      <div class="box-body no-padding form-2 top-border bottom-border">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_textarea'" [label]="'cmm-textarea'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textarea [name]="'form_textarea'" formControlName="textarea" [(ngModel)]="detlVo.textarea"></cmm-textarea>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_readOnly'" [label]="'readOnly'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textarea [name]="'form_readOnly'" formControlName="readOnly" [(ngModel)]="detlVo.readOnly" [readOnly]="true"></cmm-textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_maxLength'" [label]="'maxLenth: 50'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textarea [name]="'form_maxLength'" formControlName="maxLength" cmmValid [(ngModel)]="detlVo.maxLength" [maxLength]="50"></cmm-textarea>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_readArea'" [label]="'readArea'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textarea [name]="'form_readArea'" formControlName="readArea" [(ngModel)]="detlVo.readArea" [readArea]="true"></cmm-textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_rows'" [label]="'rows: 5'"></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-textarea [name]="'form_rows'" formControlName="rows" [(ngModel)]="detlVo.rows" [rows]="5"></cmm-textarea>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="box-header"><!-- SubTitle-->
+        <h4 class="subtitle"><span>mention: 단축입력</span></h4>
+      </div>
+
+      <div class="box-body no-padding form-2 bottom-border">
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_mentionStr'" [label]="'mentionType: string'"></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-textarea [name]="'form_mentionStr'" formControlName="mentionStr" [(ngModel)]="detlVo.mentionStr" 
+                [mentionItems]="mentionStrItems"
+                [placeholder]="'@를 입력하면 텍스트를 선택할 수 있습니다.'">
+              </cmm-textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_mentionObj'" [label]="'mentionType: object'"></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-textarea [name]="'form_mentionObj'" formControlName="mentionObj" [(ngModel)]="detlVo.mentionObj" 
+                [mentionType]="'object'" [mentionItems]="mentionObjItems"
+                [placeholder]="'@를 입력하면 코드선택을 통해 값을 입력할 수 있습니다.'">
+              </cmm-textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [label]="'Check Valid'" (click)="click_checkValid()"></cmm-button>
+      </div>
+    </div>
+  </div>
+
+  <cmm-divider></cmm-divider>
+
+  <div class="box">
+    <div class="box-header"><!-- SubTitle-->
+      <h4 class="subtitle"><span>text: span</span></h4>
+    </div>
+    <div class="box-body no-padding form-2 bottom-border">
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'txt-one: nowrap'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group txt-one">
+            <span>Multiple whitespaces are collapsed into one, but the text doesn't wrap to the next line.</span>
+          </div>
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'txt-multi: wordwrap'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group txt-multi">
+            <span>Multiple whitespaces are collapsed into one, but the text doesn't wrap to the next line.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'default span'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group txt-one">
+            <span [tooltip]="'This is tooltip!'">조회용 데이터 처리</span>
+          </div>
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'text-muted'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group txt-one">
+            <span class="text-muted">입력폼에서 비활성 조회데이터 표시</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'class: txt-link'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group txt-one">
+            <span class="txt-link" (click)="event_link($event)">linked text</span>
+          </div>
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'button'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group">
+            <cmm-button [type]="'LINK'" [size]="'SM'" [label]="'link button'" (click)="event_link($event)"></cmm-button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'class: bgc-gray'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group txt-one">
+            <span class="bgc-gray">Learn one way to build applications with Angular</span>
+          </div>
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'class: bgc-yellow'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group txt-one">
+            <span class="bgc-yellow">Learn one way to build applications with Angular</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'class: bgc-aqua'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group txt-one">
+            <span class="bgc-aqua">Learn one way to build applications with Angular</span>
+          </div>
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'class: bgc-orange'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group txt-one">
+            <span class="bgc-orange">Learn one way to build applications with Angular</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'class: text-red'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group txt-one">
+            <span class="text-red">Learn one way to build applications with Angular</span>
+          </div>
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'class: text-orange'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group txt-one">
+            <span class="text-orange">Learn one way to build applications with Angular</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'class: text-light-blue'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group txt-one">
+            <span class="text-light-blue">Learn one way to build applications with Angular</span>
+          </div>
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'class: text-pink'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group txt-one">
+            <span class="text-pink">Learn one way to build applications with Angular</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'class: text-green'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group txt-one">
+            <span class="text-green">Learn one way to build applications with Angular</span>
+          </div>
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'class: text-gray'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group txt-one">
+            <span class="text-gray">Learn one way to build applications with Angular</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+<!-- /.content -->

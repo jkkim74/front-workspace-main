@@ -1,0 +1,141 @@
+
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+
+  <!-- Search Form Start -->
+  <div class="box">
+    <form class="form-horizontal" [formGroup]="numberForm">
+      <div class="box-body no-padding form-2 top-border">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_num'" [label]="'cmm-numberinput'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-numberinput [name]="'form_num'" formControlName="num" [(ngModel)]="numberVo.num" cmmValid></cmm-numberinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_readOnly'" [label]="'readOnly'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-numberinput [name]="'form_readOnly'" formControlName="num" [(ngModel)]="numberVo.num" [readOnly]="true"></cmm-numberinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_int'" [label]="'정수'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-numberinput [name]="'form_int'" formControlName="int" [(ngModel)]="numberVo.int" [digit]="'1.0-0'"></cmm-numberinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_n2'" [label]="'소수점2자리'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-numberinput [name]="'form_n2'" formControlName="n2" [(ngModel)]="numberVo.n2" [digit]="'1.0-2'"></cmm-numberinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_n6'" [label]="'소수점6자리'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-numberinput [name]="'form_n6'" formControlName="n6" [(ngModel)]="numberVo.n6" [digit]="'1.0-6'"></cmm-numberinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_nullable'" [label]="'nullable'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-numberinput [name]="'form_nullable'" formControlName="nullable" [(ngModel)]="numberVo.nullable" [nullable]="true"></cmm-numberinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_max'" [label]="'max: 999'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-numberinput [name]="'form_max'" formControlName="max" [(ngModel)]="numberVo.max" cmmValid></cmm-numberinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_maxLen'" [label]="'maxLength: 3'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-numberinput [name]="'form_maxLen'" formControlName="maxLen" [(ngModel)]="numberVo.maxLen" [maxLength]="3"></cmm-numberinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_percent'" [label]="'백분율'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-numberinput [name]="'form_percent'" formControlName="percent" [(ngModel)]="numberVo.percent" [digit]="'1.2-2'"></cmm-numberinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_currency'" [label]="'통화값'" [addLabel]="'(CFA)'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-numberinput [name]="'form_currency'" formControlName="currency" [(ngModel)]="numberVo.currency" [digit]="'1.1-2'"></cmm-numberinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_groupInput'" [label]="'groupInput'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <div class="col-sm-8 no-padding">
+                <cmm-numberinput [name]="'form_groupInput'" formControlName="groupInput" cmmValid [(ngModel)]="numberVo.groupInput" [groupInput]="true"></cmm-numberinput>
+              </div>
+              <div class="col-sm-4 no-padding">
+                <cmm-selectbox [name]="'form_selectbox'" formControlName="selectbox" [(ngModel)]="numberVo.selectbox" [codeId]="'COM_0022'"></cmm-selectbox>
+              </div>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_blur'" [label]="'event_blured'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-numberinput [name]="'form_blur'" formControlName="num1_0" cmmValid [(ngModel)]="numberVo.num1_0" (blured)="event_blured($event)"></cmm-numberinput>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [label]="'Check Valid'" (click)="click_checkValid()"></cmm-button>
+      </div>
+    </div>
+    
+  </div>
+
+  <div class="box">
+    <div>number Default : {{numberVo.num}} : {{numberVo.num | number}}</div>
+    <div>int(1.0-0) : {{numberVo.int}} : {{numberVo.int | number:'1.0-0'}}</div>
+    <div>n2(1.0-2) : {{numberVo.n2}} : {{numberVo.n2 | number:'1.0-2'}}</div>
+    <div>n6(1.0-6) : {{numberVo.n6}} : {{numberVo.n6 | number:'1.0-6'}}</div>
+    <div>percent(1.2-2) : {{numberVo.percent}} : {{numberVo.percent | number:'1.2-2'}}</div>
+    <div>currency(1.1-2) : {{numberVo.currency}} : {{numberVo.currency | number:'1.1-2'}}</div>
+  </div>
+</section>
+<!-- /.content -->

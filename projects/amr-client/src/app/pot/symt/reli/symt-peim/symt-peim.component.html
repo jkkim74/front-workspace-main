@@ -1,0 +1,189 @@
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+  <div class="box ">
+    <form class="form-horizontal" [formGroup]="searchForm">
+      <div class="box-body no-padding form-2">
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_searchYmd'" [label]="'연도'"></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-yearinput [name]="'form_searchYmd'" formControlName="searchYmd"
+                [(ngModel)]="searchVo.searchYmd"></cmm-yearinput>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+    <div class="box-footer btn-groups">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+      </div>
+    </div>
+
+     <tabset>
+      <tab [heading]="'시군별 농업기계 임대실적'" (selectTab)="event_selectTab(0, $event)">
+        <div class="box-header btn-groups">
+          <cmm-button [type]="'XLS'" [size]="'SM'" [label]="'B_XLS_DWNL'"
+            (click)="exportExcel(flexGrid0, '시군별 농업기계 임대실적')"></cmm-button>
+          <cmm-button [type]="'PDF'" [size]="'SM'" [label]="'B_PDF_DWNL'"
+            (click)="exportPdf(flexGrid0,'시군별 농업기계 임대실적')"></cmm-button>
+        </div>
+        <div class="box-body no-padding">
+          <cmm-wj-flex-grid #flexGrid0 [itemsSource]="gridList" [isReadOnly]="true" [allowSorting]="'MultiColumn'"
+            [allowDragging]="true" [headersVisibility]="'All'" [displayRowCnts]="15"
+            (initialized)="event_initGrid(flexGrid0,0)" [refreshOnEdit]="false" >
+          </cmm-wj-flex-grid>
+          <div style="display:none">
+            <wj-list-box #columnPicker class="column-picker" (click)="onSaveStateClick()"
+              (dragstart)="handleDragStart($event)" (dragover)="handleDragOver($event)" (drop)="handleDrop($event)"
+              (dragend)="handleDragEnd($event)">
+            </wj-list-box>
+          </div>
+          <cmm-paging2 #paging0></cmm-paging2>
+          <cmm-excel-export #group_excelExport></cmm-excel-export>
+        </div>
+      </tab>
+      <tab [heading]="'농업기계별 임대실적'" (selectTab)="event_selectTab(1, $event)" >
+        <div class="box-header btn-groups">
+          <cmm-button [type]="'XLS'" [size]="'SM'" [label]="'B_XLS_DWNL'"
+            (click)="exportExcel(flexGrid1, '농업기계별 임대실적')"></cmm-button>
+          <cmm-button [type]="'PDF'" [size]="'SM'" [label]="'B_PDF_DWNL'"
+            (click)="exportPdf(flexGrid1, '농업기계별 임대실적')"></cmm-button>
+        </div>
+        <div class="box-body no-padding">
+          <cmm-wj-flex-grid #flexGrid1 [itemsSource]="gridList" [isReadOnly]="true" [allowSorting]="'MultiColumn'"
+            [allowDragging]="true" [headersVisibility]="'All'" [displayRowCnts]="15"
+            (initialized)="event_initGrid(flexGrid1,1)" [refreshOnEdit]="false" >
+          </cmm-wj-flex-grid>
+          <div style="display:none">
+            <wj-list-box #columnPicker class="column-picker" (click)="onSaveStateClick()"
+              (dragstart)="handleDragStart($event)" (dragover)="handleDragOver($event)" (drop)="handleDrop($event)"
+              (dragend)="handleDragEnd($event)">
+            </wj-list-box>
+          </div>
+          <cmm-paging2 #paging1></cmm-paging2>
+          <cmm-excel-export #group_excelExport></cmm-excel-export>
+        </div>
+      </tab>
+      <tab [heading]="'수리비 지출현황'" (selectTab)="event_selectTab(2, $event)" >
+        <div class="box-header btn-groups">
+          <cmm-button [type]="'XLS'" [size]="'SM'" [label]="'B_XLS_DWNL'"
+            (click)="exportExcel(flexGrid2, '수리비 지출현황')"></cmm-button>
+          <cmm-button [type]="'PDF'" [size]="'SM'" [label]="'B_PDF_DWNL'"
+            (click)="exportPdf(flexGrid2, '수리비 지출현황')"></cmm-button>
+        </div>
+        <div class="box-body no-padding">
+          <cmm-wj-flex-grid #flexGrid2 [itemsSource]="gridList" [isReadOnly]="true" [allowSorting]="'MultiColumn'"
+            [allowDragging]="true" [headersVisibility]="'All'" [displayRowCnts]="15"
+            (initialized)="event_initGrid(flexGrid2,2)" [refreshOnEdit]="false" >
+          </cmm-wj-flex-grid>
+          <div style="display:none">
+            <wj-list-box #columnPicker class="column-picker" (click)="onSaveStateClick()"
+              (dragstart)="handleDragStart($event)" (dragover)="handleDragOver($event)" (drop)="handleDrop($event)"
+              (dragend)="handleDragEnd($event)">
+            </wj-list-box>
+          </div>
+          <cmm-paging2 #paging2></cmm-paging2>
+          <cmm-excel-export #group_excelExport></cmm-excel-export>
+        </div>
+      </tab>
+      <tab [heading]="'보험가입 현황'" (selectTab)="event_selectTab(3, $event)" >
+        <div class="box-header btn-groups">
+          <cmm-button [type]="'XLS'" [size]="'SM'" [label]="'B_XLS_DWNL'"
+            (click)="exportExcel(flexGrid3, '보험가입 현황')"></cmm-button>
+          <cmm-button [type]="'PDF'" [size]="'SM'" [label]="'B_PDF_DWNL'"
+            (click)="exportPdf(flexGrid3, '보험가입 현황')"></cmm-button>
+        </div>
+        <div class="box-body no-padding">
+          <cmm-wj-flex-grid #flexGrid3 [itemsSource]="gridList" [isReadOnly]="true" [allowSorting]="'MultiColumn'"
+            [allowDragging]="true" [headersVisibility]="'All'" [displayRowCnts]="15"
+            (initialized)="event_initGrid(flexGrid3,3)" [refreshOnEdit]="false">
+          </cmm-wj-flex-grid>
+          <div style="display:none">
+            <wj-list-box #columnPicker class="column-picker" (click)="onSaveStateClick()"
+              (dragstart)="handleDragStart($event)" (dragover)="handleDragOver($event)" (drop)="handleDrop($event)"
+              (dragend)="handleDragEnd($event)">
+            </wj-list-box>
+          </div>
+          <cmm-paging2 #paging3></cmm-paging2>
+          <cmm-excel-export #group_excelExport></cmm-excel-export>
+        </div>
+      </tab>
+      <tab [heading]="'안전사고 발생현황'" (selectTab)="event_selectTab(4, $event)" >
+        <div class="box-header btn-groups">
+          <cmm-button [type]="'XLS'" [size]="'SM'" [label]="'B_XLS_DWNL'"
+            (click)="exportExcel(flexGrid4, '안전사고 발생현황')"></cmm-button>
+          <cmm-button [type]="'PDF'" [size]="'SM'" [label]="'B_PDF_DWNL'"
+            (click)="exportPdf(flexGrid4, '안전사고 발생현황')"></cmm-button>
+        </div>
+        <div class="box-body no-padding">
+          <cmm-wj-flex-grid #flexGrid4 [itemsSource]="gridList" [isReadOnly]="true" [allowSorting]="'MultiColumn'"
+            [allowDragging]="true" [headersVisibility]="'All'" [displayRowCnts]="15"
+            (initialized)="event_initGrid(flexGrid4,4)" [refreshOnEdit]="false" >
+          </cmm-wj-flex-grid>
+          <div style="display:none">
+            <wj-list-box #columnPicker class="column-picker" (click)="onSaveStateClick()"
+              (dragstart)="handleDragStart($event)" (dragover)="handleDragOver($event)" (drop)="handleDrop($event)"
+              (dragend)="handleDragEnd($event)">
+            </wj-list-box>
+          </div>
+          <cmm-paging2 #paging4></cmm-paging2>
+          <cmm-excel-export #group_excelExport></cmm-excel-export>
+        </div>
+      </tab>
+      <tab [heading]="'농작업 대행실적'" (selectTab)="event_selectTab(5, $event)" >
+        <div class="box-header btn-groups">
+          <cmm-button [type]="'XLS'" [size]="'SM'" [label]="'B_XLS_DWNL'"
+            (click)="exportExcel(flexGrid5, '농작업 대행실적')"></cmm-button>
+          <cmm-button [type]="'PDF'" [size]="'SM'" [label]="'B_PDF_DWNL'"
+            (click)="exportPdf(flexGrid5, '농작업 대행실적')"></cmm-button>
+        </div>
+        <div class="box-body no-padding">
+          <cmm-wj-flex-grid #flexGrid5 [itemsSource]="gridList" [isReadOnly]="true" [allowSorting]="'MultiColumn'"
+            [allowDragging]="true" [headersVisibility]="'All'" [displayRowCnts]="15"
+            (initialized)="event_initGrid(flexGrid5,5)" [refreshOnEdit]="false" >
+          </cmm-wj-flex-grid>
+          <div style="display:none">
+            <wj-list-box #columnPicker class="column-picker" (click)="onSaveStateClick()"
+              (dragstart)="handleDragStart($event)" (dragover)="handleDragOver($event)" (drop)="handleDrop($event)"
+              (dragend)="handleDragEnd($event)">
+            </wj-list-box>
+          </div>
+          <cmm-paging2 #paging5></cmm-paging2>
+          <cmm-excel-export #group_excelExport></cmm-excel-export>
+        </div>
+      </tab>
+      <tab [heading]="'구입실적'" (selectTab)="event_selectTab(6, $event)" >
+        <div class="box-header btn-groups">
+          <cmm-button [type]="'XLS'" [size]="'SM'" [label]="'B_XLS_DWNL'"
+            (click)="exportExcel(flexGrid6, '구입실적')"></cmm-button>
+          <cmm-button [type]="'PDF'" [size]="'SM'" [label]="'B_PDF_DWNL'"
+            (click)="exportPdf(flexGrid6, '구입실적')"></cmm-button>
+        </div>
+        <div class="box-body no-padding">
+          <cmm-wj-flex-grid #flexGrid6 [itemsSource]="gridList" [isReadOnly]="true" [allowSorting]="'MultiColumn'"
+            [allowDragging]="true" [headersVisibility]="'All'" [displayRowCnts]="15"
+            (initialized)="event_initGrid(flexGrid6,6)" [refreshOnEdit]="false" >
+          </cmm-wj-flex-grid>
+          <div style="display:none">
+            <wj-list-box #columnPicker class="column-picker" (click)="onSaveStateClick()"
+              (dragstart)="handleDragStart($event)" (dragover)="handleDragOver($event)" (drop)="handleDrop($event)"
+              (dragend)="handleDragEnd($event)">
+            </wj-list-box>
+          </div>
+          <cmm-paging2 #paging6></cmm-paging2>
+          <cmm-excel-export #group_excelExport></cmm-excel-export>
+        </div>
+      </tab>
+    </tabset>
+    <!-- Search Form Start -->
+  </div>
+
+</section>
+<!-- /.content -->
+<div id="grid" style="visibility:hidden"></div>

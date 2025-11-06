@@ -1,0 +1,46 @@
+
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+	<!-- Search Form Start -->
+  	<div class="box box-info">
+  		<!-- form start -->
+    	<form class="form-horizontal">
+      		<div class="box-body">
+            <p>
+              사용자가 필수적으로 확인하지 않아도 되는 간단한 메세지 처리에 사용됩니다.<br>
+              - 조회결과 없음[info] : 목록조회시 조회결과가 없는 경우<br>
+              - 이력조회[info] : 등록/수정 관련 이력 조회시<br>
+              - 항목검증[warning] : Validation 처리결과<br>
+              - 오류처리[error] : 오류발생<br>
+            </p>
+      		</div>
+      		<!-- Search Form Button -->
+      		<div class="box-footer">
+            <button (click)="click_basicToastr()" class="btn btn-default">Basic Toastr</button>
+            <button (click)="click_infoToastr()" class="btn btn-info">Info Message</button>
+            <button (click)="click_successToastr()" class="btn btn-success">Success Toastr</button>
+
+            <button (click)="click_warningToastr()" class="btn btn-warning">Warning Toastr</button>
+            <button (click)="click_errorToastr()" class="btn btn-danger">Error Toastr</button>
+            <button (click)="click_optionToastr()" class="btn btn-default">Option Toastr</button>
+            <br/>
+            <button (click)="click_delToastr()" class="btn btn-info">Delete</button>
+      		</div>
+    	</form>
+  	</div>
+  	<!-- Search Form End -->
+
+  	<div class="box">
+  		<!--
+      <p>
+        popup-001 works!
+      </p>
+      <button (click)="newWindow()" class="btn btn-info">window popup</button>
+      -->
+  	</div>
+
+</section>
+<!-- /.content -->

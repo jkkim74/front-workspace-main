@@ -1,0 +1,15 @@
+projects/amr-client/src/app/cmm/services/menu-list.service.ts merge=ours
+projects/amr-client/src/favicon.ico merge=ours
+projects/amr-client/src/assets/img/logo_amr.png merge=ours
+projects/amr-client/src/assets/img/logo_mini.png merge=ours
+projects/amr-client/src/assets/img/img_seal.bmp merge=ours
+projects/cmm-lib/assets/img/ycg_logo3.png merge=ours
+projects/cmm-lib/src/lib/components/cmm-loading-spinner/cmm-loading-spinner.component.html merge=ours
+projects/cmm-lib/src/lib/components/cmm-loading-spinner/cmm-loading-spinner.component.css merge=ours
+projects/cmm-lib/assets/img/ycg_logo4.png merge=ours
+projects/assets/img/ycg_logo3.png merge=ours
+projects/assets/img/bg_index.png merge=ours
+projects/amr-client/src/assets/img/amr/amr_login_logo.png merge=ours
+projects/amr-client/src/assets/img/amr/main_background.png merge=ours
+projects/sample/com/print/ merge=ours
+projects/amr-client/src/app/com/main-view/components/radial-gauge.component.html merge=ours

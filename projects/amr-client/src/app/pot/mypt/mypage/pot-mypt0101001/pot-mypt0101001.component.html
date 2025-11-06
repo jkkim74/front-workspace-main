@@ -1,0 +1,75 @@
+<cmm-page-header [pageHeader]="pageHeader" [ngClass]="{collapse:!headerVisible}"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+
+	<!-- Search Form Start -->
+  <div class="box box-info" [ngClass]="{collapse:!headerVisible}">
+    <form class="form-horizontal" [formGroup]="searchForm">
+      <div class="box-body no-padding form-2">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_searchKeywordFrom'" [label]="'L_RGSR_DT'" [required]="true" ></cmm-label>  <!-- Date d'enregistrement !==등록일자==! -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-daterange [name]="'searchForm_searchKeywordFrom'" [(daterange)]="searchRange" (changed)="event_changedRange($event)"></cmm-daterange>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_todoReffNo'" [label]="'L_REFF_NO'"></cmm-label>  <!-- N° de référence !==참조번호==! -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'searchForm_todoReffNo'" formControlName="todoReffNo" [(ngModel)]="searchVo.todoReffNo"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_todoBsopTpCd'" [label]="'L_TODO_BSOP_TP'"></cmm-label>  <!-- Catégorie de Mon To-do !==할일업무구분==! -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'searchForm_todoBsopTpCd'" formControlName="todoBsopTpCd" [(ngModel)]="searchVo.todoBsopTpCd" [codeId]="'COM_0015'" [labelType]="'Label'" [addItem]="'all'"></cmm-selectbox>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_todoSttsCd'" [label]="'L_STTS'"></cmm-label>  <!-- Statut !==할일상태코드==! -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'searchForm_todoSttsCd'" formControlName="todoSttsCd" [(ngModel)]="searchVo.todoSttsCd" [codeId]="'COM_0013'" [labelType]="'Label'" [addItem]="'all'"></cmm-selectbox>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+      </div>
+    </div>
+  </div>
+  <!-- Search Form End -->
+
+  <div class="box" [ngClass]="{collapse:!headerVisible}">
+    <!-- GridList Start -->
+    <div class="box-body no-padding mgb10">
+      <cmm-wj-flex-grid #flexGrid
+        [itemsSource]="gridList"
+        [isReadOnly]="true"
+        (initialized)="event_initGrid(flexGrid)"
+        (selectionChanged)="event_selectGrid($event)">
+      </cmm-wj-flex-grid>
+      <cmm-paging #paging (onChangePagingInfo)="event_changedPagingInfo($event)"></cmm-paging>
+    </div>
+    <!-- GridList End -->
+  </div>
+
+  <div class="box-body no-padding" [style.visibility]="isDtlShow ? 'visible' : 'hidden'">
+    <div class="box box-info">
+      <ng-container #compLoader></ng-container>
+    </div>
+  </div>
+</section>

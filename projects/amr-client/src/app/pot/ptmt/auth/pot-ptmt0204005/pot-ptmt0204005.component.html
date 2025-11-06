@@ -1,0 +1,121 @@
+<cmm-page-header [pageHeader]="pageHeader" [ngClass]="{collapse:!headerVisible}"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+
+  <!-- Search Form Start -->
+  <div class="box box-info">
+    <form class="form-horizontal" [formGroup]="searchForm">
+      <div class="box-body no-padding form-2">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'appClsfCd'" [label]="'L_APP_CLSF_CD'" [required]="true"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-selectbox [name]="'appClsfCd'" formControlName="appClsfCd" [(ngModel)]="searchVo.appClsfCd" [codeId]="'COM_0033'"></cmm-selectbox>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'bsopClsfCd'" [label]="'L_BSOP_CLSF_CD'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-selectbox [name]="'bsopClsfCd'" formControlName="bsopClsfCd" [(ngModel)]="searchVo.bsopClsfCd" [codeId]="'COM_0022'" [addItem]="'all'"></cmm-selectbox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'scrnId'" [label]="'L_SCRN_ID'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-textinput [name]="'scrnId'" formControlName="scrnId" [(ngModel)]="searchVo.scrnId" cmmValid [maxLength]="17"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'scrnNm'" [label]="'L_SCRN_NM'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-textinput [name]="'scrnNm'" formControlName="scrnNm" [(ngModel)]="searchVo.scrnNm" cmmValid [maxLength]="150"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+      </div>
+    </div>
+  </div>
+  <!-- Search Form End -->
+
+  <div class="box">
+    <div class="box-body no-padding">
+      <!-- LeftArea Start -->
+      <div class="col-sm-5" style="padding:0 5px 0 0">
+        <div class="box-header no-border">
+          <h4 class="subtitle"><span>{{'T_ROLE'|translate}}</span></h4>
+        </div>
+        <div class="box">
+          <div class="box-body no-padding">
+            <wj-tree-view #treeView
+              [itemsSource]="treeSource"
+              [displayMemberPath]="'nodeNm'"
+              [childItemsPath]="'children'"
+              [autoCollapse]="false"
+              [style.height.px]="26*gridHeight+2"
+              (itemClicked)="navTo()"
+              (loadedItems)="event_initTreeView(treeView)">
+            </wj-tree-view>
+          </div>
+        </div>
+      </div>
+      <!-- LeftArea End -->
+
+      <!-- RightArea Start -->
+      <div class="col-sm-7" style="padding:0 0 0 5px">
+
+        <tabset #tabSet>
+          <tab heading="{{ 'T_SCRN' | translate}}" (selectTab)="event_selectTab(0, $event)">
+            <div class="box">
+              <div class="box-body no-padding">
+                <cmm-wj-flex-grid #flexGrid
+                  [itemsSource]="gridList"
+                  [displayRowCnts]="gridHeight-1"
+                  (initialized)="event_initGrid(flexGrid)">
+                </cmm-wj-flex-grid>
+                <cmm-paging #paging (onChangePagingInfo)="event_changedPagingInfo($event)"></cmm-paging>
+              </div>
+            </div>
+          </tab>
+
+          <tab heading="{{ 'T_RGSR_SCRN' | translate}}" (selectTab)="event_selectTab(1, $event)">
+            <div class="box">
+              <div class="box-body no-padding">
+                <cmm-wj-flex-grid #scrnGrid
+                  [itemsSource]="scrnList"
+                  [displayRowCnts]="gridHeight-1"
+                  (initialized)="event_scrn_initGrid(scrnGrid)">
+                </cmm-wj-flex-grid>
+              </div>
+            </div>
+          </tab>
+        </tabset>
+      </div>
+      <!-- Input Form End -->
+    </div>
+
+    <div class="box-footer">
+      <div class="pull-right">
+        <cmm-button [type]="'RGSR'" [label]="'B_RGSR'" (click)="click_Regist()" [disabled]="! isRegist"></cmm-button>
+        <cmm-button [type]="'DEL'" [label]="'B_DEL'" (click)="click_Delete()" [disabled]="isRegist"></cmm-button>
+      </div>
+    </div>
+  </div>
+
+</section>
+

@@ -1,0 +1,27 @@
+<div class="input-group-sm" class="cmm-checkbox-group">
+  <mat-checkbox *ngIf="addItem === 'all'" class="cmm-checkbox-button" [disabled]="readOnly"
+  [ngClass]="{
+    'cmm-checkbox-margin' : colWidth !== 0, 
+    'col-sm-12' : colWidth === 12, 
+    'col-sm-6' : colWidth === 6, 
+    'col-sm-4' : colWidth === 4,
+    'col-sm-3': colWidth === 3
+  }"
+  [color]="checkColor"
+  id="{{name+'_ALL'}}" name="{{name}}" [(ngModel)]="isAll" [value]="'ALL'" (change)="checkValue($event)">
+    <span [ngStyle]="{'color': color}">{{'L_AL' | translate}}</span>
+  </mat-checkbox>
+  <mat-checkbox *ngFor="let item of dataSource" class="cmm-checkbox-button" [disabled]="readOnly"
+  [ngClass]="{
+    'cmm-checkbox-margin' : colWidth !== 0, 
+    'col-sm-12' : colWidth === 12, 
+    'col-sm-6' : colWidth === 6, 
+    'col-sm-4' : colWidth === 4,
+    'col-sm-3': colWidth === 3
+  }"  
+  [color]="checkColor"
+  id="{{name+'_'+item.item}}" name="{{name}}" [checked]="includeValue(item.item)" [value]="item.item" (change)="checkValue($event)">
+    <span [ngStyle]="{'color': color}">{{item.itemLabel! | translate}}</span>
+  </mat-checkbox>
+</div>
+

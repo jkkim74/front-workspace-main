@@ -1,0 +1,74 @@
+<div class="modal-info">
+  <div class="modal-lg"> <!-- Size : modal-lg, modal-md, modal-sm -->
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title pull-left">{{ 'T_APRV_HIST_INQT' | translate }}</h4> <!-- Voir l'historique d'approbation !==결재이력조회==! -->
+        &nbsp;&nbsp;<small></small>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="bsModalRef.hide()">
+          <i class="fa fa-close"></i>
+        </button>
+      </div>
+
+      <div class="box-body">
+        <div class="box">
+          <div class="box-body no-padding mgt10">
+            <cmm-wj-flex-grid #gridAprvHistoryList
+              [itemsSource]="aprvHistoryList"
+              [isReadOnly]="true"
+              (initialized)="event_initGrid(gridAprvHistoryList)"
+              (selectionChanged)="event_onSelectAprvHistory($event)">
+            </cmm-wj-flex-grid>
+          </div>
+
+          <form class="form-horizontal" [formGroup]="aprvHstForm">
+            <div class="box-body top-border bottom-border no-padding form-2">
+
+              <div class="row no-margin">
+                <div class="form-group form-group-sm">
+                  <div class="col-sm-2 control-label2 label2_tit">
+                    <cmm-label [for]="'aprvHstForm_aprvEmpUserNm'" [label]="'L_APRV_APPN'"></cmm-label> <!-- Approbateur !==결재자==! -->
+                  </div>
+                  <div class="input-group col-sm-4">
+                    <cmm-textinput [name]="'aprvHstForm_aprvEmpUserNm'" formControlName="aprvEmpUserNm" [readOnly]="true" [(ngModel)]="aprvHstVo.aprvEmpUserNm"></cmm-textinput>
+                  </div>
+                  <div class="col-sm-2 control-label2 label2_tit">
+                    <cmm-label [for]="'aprvHstForm_aprvRsltCd'" [label]="'L_APRV_TP'"></cmm-label> <!-- Type d'approbation !==결재구분==! -->
+                  </div>
+                  <div class="input-group col-sm-4">
+                    <cmm-selectbox [name]="'aprvHstForm_aprvRsltCd'" formControlName="aprvRsltCd" [readOnly]="true" [(ngModel)]="aprvHstVo.aprvRsltCd" [itemSource]="code9305" [labelType]="'Label'"></cmm-selectbox>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row no-margin">
+                <div class="form-group form-group-sm">
+                  <div class="col-sm-2 control-label2 label2_tit">
+                    <cmm-label [for]="'aprvHstForm_aprvPrcsDttm'" [label]="'L_APRV_DTTM'"></cmm-label>  <!-- Date d'approbation !==결재일시==! -->
+                  </div>
+                  <div class="input-group col-sm-10">
+                    <cmm-textinput [name]="'aprvHstForm_aprvPrcsDttm'" formControlName="aprvPrcsDttm" [readOnly]="true" [(ngModel)]="aprvHstVo.aprvPrcsDttm"></cmm-textinput>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row no-margin">
+                <div class="form-group form-group-sm">
+                  <div class="col-sm-2 control-label2 label2_tit">
+                    <cmm-label [for]="'aprvHstForm_aprvOpinCn'" [label]="'L_APRV_OPIN'"></cmm-label> <!-- Avis sur l'approbation !==결재의견==! -->
+                  </div>
+                  <div class="input-group col-sm-10">
+                    <cmm-textarea [name]="'aprvHstForm_aprvOpinCn'" formControlName="aprvOpinCn" [readOnly]="true" [(ngModel)]="aprvHstVo.aprvOpinCn" [rows]="3"></cmm-textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" (click)="click_Close($event)">{{ 'B_CLS' | translate }}</button>  <!-- Close !==닫기==! -->
+      </div>
+    </div>
+  </div>
+</div>

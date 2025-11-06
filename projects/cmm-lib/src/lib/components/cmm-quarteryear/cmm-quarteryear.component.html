@@ -1,0 +1,11 @@
+<div class="input-group date">
+  <div class="input-group-addon" [ngClass]="{noApply: readOnly}" (click)="click_showDropdowns()">
+    <i class="fa fa-calendar-plus-o" style="margin-left: -7px;"></i>
+  </div>
+  <input type="text" class="form-control date-own pull-right"
+    name="{{name}}" id="{{name}}" (change)="yearChange()"
+    [readOnly]="readOnly" [disabled]="readOnly" [maxLength]="7" style="font-size: 14px;">
+  <span class="form-control-clear fa fa-remove form-control-feedback"
+    [ngClass]="{'direction-rtl': direction === 'rtl'}"      
+    aria-hidden="true" *ngIf="value !== '' && !readOnly && !inGrid" (click)="click_clear()"></span>
+</div>

@@ -1,0 +1,117 @@
+
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+  <!-- Search Form Start -->
+  <div class="box box-info form-horizontal">
+    <div class="box-body no-padding form-2">
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [for]="'searchForm_schdDate'" [label]="'Schedule Date'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group">
+            <cmm-dateinput [name]="'searchForm_schdDate'" [(ngModel)]="schdDate"></cmm-dateinput>
+          </div>
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="''"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group">
+            
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+      </div>
+    </div>
+  </div>
+  <!-- Search Form End -->
+
+
+  <div class="box">
+    <div class="box-body no-padding">
+			<cmm-schdl-month
+        [schdDate]="schdDate"
+        [schdlList]="schdlList"
+        [editable]="true"
+        (dayClick)="event_dayClick($event)"
+        (eventClick)="event_eventClick($event)"
+      ></cmm-schdl-month>
+    </div>
+
+    <div class="box-header no-border">
+      <h4 class="subtitle"><span>Schedule Input</span></h4>
+    </div>
+    <fieldset [disabled]="!detlEdit">
+    <form class="form-horizontal" [formGroup]="detlForm">
+      <div class="box-body no-padding form-2 top-border">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_schdlId'" [label]="'Schedule ID'" [required]="true"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'detlForm_schdlId'" formControlName="schdlId" [(ngModel)]="detlVo.schdlId"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_title'" [label]="'Title'" [required]="true"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'detlForm_title'" formControlName="title" [(ngModel)]="detlVo.title"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_startDt'" [label]="'Start Date'" [required]="true"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-dateinput [name]="'detlForm_startDt'" formControlName="startDt" [(ngModel)]="detlVo.startDt"></cmm-dateinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_endDt'" [label]="'End Date'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-dateinput [name]="'detlForm_endDt'" formControlName="endDt" [(ngModel)]="detlVo.endDt"></cmm-dateinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_schdlDetl'" [label]="'Detail'" ></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group txt-one">
+              <cmm-textarea [name]="'detlForm_schdlDetl'" formControlName="schdlDetl" [(ngModel)]="detlVo.schdlDetl" [rows]="5"></cmm-textarea>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+    </fieldset>
+
+    <div class="box-footer">
+      <cmm-button [type]="'NEW'" [label]="'B_NEW'" (click)="click_New()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'RGSR'" [label]="'B_RGSR'" (click)="click_Regist()" [disabled]="! isRegist"></cmm-button>
+        <cmm-button [type]="'ATR'" [label]="'B_ATR'" (click)="click_Update()" [disabled]="isRegist"></cmm-button>
+        <cmm-button [type]="'DEL'" [label]="'B_DEL'" (click)="click_Delete()" [disabled]="isRegist"></cmm-button>
+      </div>
+    </div>
+  </div>
+
+</section>
+<!-- /.content -->

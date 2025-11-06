@@ -1,0 +1,200 @@
+<cmm-page-header [pageHeader]="pageHeader" [ngClass]="{collapse:!headerVisible}"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+
+  <!-- Search Form Start -->
+  <div class="box box-info">
+    <form class="form-horizontal" [formGroup]="searchForm">
+      <div class="box-body no-padding form-2">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_appClsfCd'" [label]="'L_APP_CLSF_CD'"></cmm-label><!-- 응용분류코드 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'searchForm_appClsfCd'" formControlName="appClsfCd" [(ngModel)]="searchVo.appClsfCd" [codeId]="'COM_0033'" [addItem]="'all'"></cmm-selectbox>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_bsopClsfCd'" [label]="'L_BSOP_CLSF_CD'"></cmm-label><!-- 업무분류코드 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'searchForm_bsopClsfCd'" formControlName="bsopClsfCd" [(ngModel)]="searchVo.bsopClsfCd" [codeId]="'COM_0022'" [addItem]="'all'" ></cmm-selectbox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_roleId'" [label]="'L_ROLE_ID'"></cmm-label><!-- 역할ID -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'searchForm_roleId'" formControlName="roleId" [(ngModel)]="searchVo.roleId" cmmValid [maxLength]="30"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_roleNm'" [label]="'L_ROLE_NM'"></cmm-label><!-- 역할명 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'searchForm_roleNm'" formControlName="roleNm" [(ngModel)]="searchVo.roleNm" cmmValid [maxLength]="75"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+      </div>
+    </div>
+  </div>
+  <!-- Search Form End -->
+
+  <div class="box">
+    <div class="box-body no-padding">
+      <cmm-wj-flex-grid #flexGrid
+        [itemsSource]="gridList"
+        [isReadOnly]="true"
+        (initialized)="event_initGrid(flexGrid)"
+        (selectionChanged)="event_selectGrid($event)">
+      </cmm-wj-flex-grid>
+      <cmm-paging #paging (onChangePagingInfo)="event_changedPagingInfo($event)"></cmm-paging>
+    </div>
+  </div>
+
+  <tabset #tabSet>
+    <tab heading="{{ 'T_DTL_CN' | translate}}" (selectTab)="event_selectTab(0, $event)">
+      <div class="box">
+        <fieldset [disabled]="!detlEdit">
+        <form class="form-horizontal" [formGroup]="detlForm">
+          <div class="box-body no-padding form-2 top-border">
+
+            <div class="row no-margin">
+              <div class="form-group form-group-sm">
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [for]="'appClsfCd'" [label]="'L_APP_CLSF_CD'" [required]="true"></cmm-label><!-- 응용분류코드 -->
+                </div>
+                <div class="col-sm-4 input-group">
+                  <cmm-selectbox [name]="'appClsfCd'" formControlName="appClsfCd" [(ngModel)]="detlVo.appClsfCd" [codeId]="'COM_0033'" [addItem]="'select'" [readOnly]="!isRegist" (changed)="event_changeAppClsfCd($event)"></cmm-selectbox>
+                </div>
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [for]="'bsopClsfCd'" [label]="'L_BSOP_CLSF_CD'" [required]="true"></cmm-label><!-- 업무분류코드 -->
+                </div>
+                <div class="col-sm-4 input-group">
+                  <cmm-selectbox [name]="'bsopClsfCd'" formControlName="bsopClsfCd" [(ngModel)]="detlVo.bsopClsfCd" [codeId]="'COM_0022'" [addItem]="'select'" [readOnly]="!isRegist"></cmm-selectbox>
+                </div>
+              </div>
+            </div>
+
+            <div class="row no-margin">
+              <div class="form-group form-group-sm">
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [for]="'roleId'" [label]="'L_ROLE_ID'"  ></cmm-label><!-- 역할ID -->
+                </div>
+                <div class="col-sm-10 input-group">
+                  <cmm-textinput [name]="'roleId'" formControlName="roleId" [(ngModel)]="detlVo.roleId" [readOnly]="true" cmmValid [maxLength]="30"></cmm-textinput>
+                </div>
+              </div>
+            </div>
+
+            <div class="box-body no-padding form-2 bottom-border">
+              <div formArrayName="langList" class="multirow_add">
+                <div class="row no-margin" *ngFor="let item of detlVo.langList; let i=index;" [formGroupName]="i">
+                  <div class="form-group form-group-sm">
+                    <div class="col-sm-2 control-label2 label2_tit">
+                      <cmm-label [for]="'detlForm_langCn_'+item.langCd" [label]="'L_LANG_'+item.langCd" [required]="(item.langCd === dmscLangCd)"></cmm-label>
+                    </div>
+                    <div class="input-group col-sm-10">
+                      <cmm-textinput [name]="'detlForm_langCn_'+item.langCd" formControlName="langCn" [(ngModel)]="detlVo.langList[i].langCn" [maxLength]="75"></cmm-textinput>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row no-margin">
+              <div class="form-group form-group-sm">
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [for]="'roleDesc'" [label]="'L_ROLE_DESC'" ></cmm-label><!-- 역할설명 -->
+                </div>
+                <div class="input-group col-sm-10">
+                <cmm-textarea [name]="'roleDesc'" formControlName="roleDesc" [(ngModel)]="detlVo.roleDesc" cmmValid [rows]="6"></cmm-textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="row no-margin">
+              <div class="form-group form-group-sm">
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [for]="'rolePtCd'" [label]="'L_ROLE_PT_CD'" [required]="true"></cmm-label><!-- 역할유형코드 -->
+                </div>
+                <div class="input-group col-sm-10">
+                  <cmm-selectbox [name]="'rolePtCd'" formControlName="rolePtCd" [(ngModel)]="detlVo.rolePtCd" [codeId]="'POT_0015'" [addItem]="'select'" [readOnly]="detlVo.appClsfCd === 'IPT'" (changed)="event_changeRolePtCd($event)"></cmm-selectbox>
+                </div>
+              </div>
+            </div>
+
+            <div class="row no-margin">
+              <div class="form-group form-group-sm">
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [for]="'roleUserTpCd'" [label]="'L_ROLE_USER_TP_CD'"></cmm-label><!-- 역할사용자구분코드 -->
+                </div>
+                <div class="col-sm-4 input-group">
+                  <cmm-selectbox [name]="'roleUserTpCd'" formControlName="roleUserTpCd" [(ngModel)]="detlVo.roleUserTpCd" [itemSource]="codeRoleUserTp" [addItem]="'select'" [readOnly]="detlVo.rolePtCd !== '02'"></cmm-selectbox>
+                </div>
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [for]="'roleBsopTpCd'" [label]="'L_ROLE_BSOP_TP_CD'"></cmm-label><!-- 역할업무구분코드 -->
+                </div>
+                <div class="col-sm-4 input-group">
+                  <cmm-selectbox [name]="'roleBsopTpCd'" formControlName="roleBsopTpCd" [(ngModel)]="detlVo.roleBsopTpCd"  [itemSource]="codeRoleBsopTp" [addItem]="'select'" [readOnly]="detlVo.rolePtCd !== '03'" (changed)="event_changeRoleBsopTpCd($event)"></cmm-selectbox>
+                </div>
+              </div>
+            </div>
+
+            <div class="row no-margin">
+              <div class="form-group form-group-sm">
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [for]="'ittCd'" [label]="'L_ITT_CD'" ></cmm-label><!-- 기관코드 -->
+                </div>
+                <div class="input-group col-sm-10">
+                  <cmm-modal-select #ittCd 
+                    [name]="'ittCd'" formControlName="ittCd" [(ngModel)]="detlVo.ittCd" 
+                    [inputType]="'UPPER'" [readOnly]="detlVo.appClsfCd !== 'OGA' || detlVo.roleBsopTpCd !== '01'"
+                    (popup)="click_popupComItt(ittCd)" (valueChange)="event_changeComItt(ittCd, 5)" >
+                  </cmm-modal-select>
+                </div>
+              </div>
+            </div>
+
+            <div class="row no-margin">
+              <div class="form-group form-group-sm">
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [for]="'useYn'" [label]="'L_USE_YN'" ></cmm-label><!-- 사용여부 -->
+                </div>
+                <div class="input-group col-sm-10">
+                  <cmm-radiobox [name]="'useYn'" formControlName="useYn" [(ngModel)]="detlVo.useYn" [codeId]="'COM_0016'"></cmm-radiobox>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </form>
+        </fieldset>
+        <div class="box-footer">
+          <cmm-button [type]="'NEW'" [label]="'B_NEW'" (click)="click_New()"></cmm-button>
+          <div class="pull-right">
+            <cmm-button [type]="'RGSR'" [label]="'B_RGSR'" (click)="click_Regist()" [disabled]="! isRegist"></cmm-button>
+            <cmm-button [type]="'ATR'" [label]="'B_ATR'" (click)="click_Update()" [disabled]="isRegist"></cmm-button>
+            <cmm-button [type]="'DEL'" [label]="'B_DEL'" (click)="click_Delete()" [disabled]="isRegist"></cmm-button>
+          </div>
+        </div>
+      </div>
+    </tab>
+
+  </tabset>
+
+</section>
+

@@ -1,0 +1,48 @@
+<section class="content-header" *ngIf="headerVisible">
+	<h1>
+		<span (click)="click_headerTitle($event)">{{pageHeader.title | translate}}</span><small>{{scrnId}}</small>
+
+	  <!-- pg_bookmark -->
+		<a (click)="click_bookMark()" class="pg_bookmark" [ngClass]="{active: regMyMenu}" *ngIf="chkMenu&&isLogin"><!-- bookmark add active class -->
+			<span class="blind">Book Mark</span>
+    </a>
+	</h1>
+
+	<ol class="breadcrumb">
+    <li><a routerLink="/main"><i class="xi-home"></i></a></li>
+    <li class="active"><a routerLink="{{pageHeader.topMenuUrl}}">{{pageHeader.topMenuNm}}</a></li>
+    <li class="active" *ngIf="checkNavigate(pageHeader.nav1)">{{pageHeader.nav1 | translate}}</li>
+    <li class="active" *ngIf="checkNavigate(pageHeader.nav2)">{{pageHeader.nav2 | translate}}</li>
+	</ol>
+
+	<!-- pg_helpguide -- 매뉴얼
+		<a (click)="click_helpPdf()" target="_blank" class="pg_helpguide">
+			<i class="xi-help-o"></i><span class="blind">Help Guide</span>
+		</a>
+		
+		<div *ngIf="isPageGuide" class="box pageHeader-guide">
+			<button type="button" class="close pull-right" aria-label="Close" (click)="click_Close($event)">
+				<i class="fa fa-close"></i>
+			</button>
+			<li *ngFor="let item of pageHeader.pageGuide; let idx=index">{{item}}</li>
+		</div>
+	-->
+</section>
+<section class="content-header" *ngIf="!headerVisible">
+	<!--<h1 [ngClass]="{'box_tit':applyStyle==='default'}">
+		<div  [ngClass]="{'box_tit_bul':applyStyle==='default'}">
+			<div></div>
+			<div></div>
+		</div>
+		<span>{{pageHeader.title | translate}}</span>
+  </h1>-->
+	<div class="box-header no-border no-padding">
+		<h3 class="box-title"><span style="font-size: 13px;">{{pageHeader.title | translate}}</span></h3>
+	</div>
+
+  <!-- pg_helpguide -- 매뉴얼
+	<a (click)="click_helpPdf()" target="_blank" class="pg_helpguide">
+		<i class="xi-help-o"></i><span class="blind">Help Guide</span>
+	</a>
+-->
+</section>

@@ -1,0 +1,15 @@
+/**
+ * VO informations des rôles
+ * !==권한정보 Vo==!
+ *
+ * KyouOhk Ahn
+ */
+export class RoleVo {
+    constructor() {
+        this.pbsrNo = '';
+        this.orgnCd = '';
+        this.roleId = '';
+        this.orgnMgmt = '';
+    }
+}
+//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoicm9sZS12by5qcyIsInNvdXJjZVJvb3QiOiIiLCJzb3VyY2VzIjpbInJvbGUtdm8udHMiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUE7Ozs7O0dBS0c7QUFDSCxNQUFNLE9BQU8sTUFBTTtJQVVqQjtRQUNJLElBQUksQ0FBQyxNQUFNLEdBQUcsRUFBRSxDQUFDO1FBQ2pCLElBQUksQ0FBQyxNQUFNLEdBQUcsRUFBRSxDQUFDO1FBQ2pCLElBQUksQ0FBQyxNQUFNLEdBQUcsRUFBRSxDQUFDO1FBQ2pCLElBQUksQ0FBQyxRQUFRLEdBQUcsRUFBRSxDQUFDO0lBQ3ZCLENBQUM7Q0FDRiIsInNvdXJjZXNDb250ZW50IjpbIi8qKlxyXG4gKiBWTyBpbmZvcm1hdGlvbnMgZGVzIHLDtGxlc1xyXG4gKiAhPT3qtoztlZzsoJXrs7QgVm89PSFcclxuICpcclxuICogS3lvdU9oayBBaG5cclxuICovXHJcbmV4cG9ydCBjbGFzcyBSb2xlVm8ge1xyXG4gIC8qKiBOy5ogbWF0cmljdWxlIHNvbGRlICE9PeqzteustOybkOuyiO2YuD09ISAqL1xyXG4gIHB1YmxpYyBwYnNyTm86IHN0cmluZztcclxuICAvKiogQ29kZSBkZSBsJ29yZ2FuaXNtZSAhPT3sobDsp4HsvZTrk5w9PSEgKi9cclxuICBwdWJsaWMgb3JnbkNkOiBzdHJpbmc7XHJcbiAgLyoqIElEIGR1IHLDtGxlICE9Peq2jO2VnElEPT0hICovXHJcbiAgcHVibGljIHJvbGVJZDogc3RyaW5nO1xyXG4gIC8qKiBHZXN0aW9uIGRlIGwnb3JnYW5pc21lICE9PeyhsOyngeq0gOumrD09ISAqL1xyXG4gIHB1YmxpYyBvcmduTWdtdDogc3RyaW5nO1xyXG5cclxuICBjb25zdHJ1Y3Rvcigpe1xyXG4gICAgICB0aGlzLnBic3JObyA9ICcnO1xyXG4gICAgICB0aGlzLm9yZ25DZCA9ICcnO1xyXG4gICAgICB0aGlzLnJvbGVJZCA9ICcnO1xyXG4gICAgICB0aGlzLm9yZ25NZ210ID0gJyc7XHJcbiAgfVxyXG59XHJcbiJdfQ==

@@ -1,0 +1,64 @@
+<!-- Main content -->
+<section class="content" style="padding-top: 5px !important;">
+
+    <div class="row no-margin infoHeader dashboardHeader">
+        <div class="col-sm-6">
+            <div class="box no-margin">
+                <div class="infoHeaderList header_totalPeople" id="state" style="background-color: #BDD7EE;">
+                    <div class="infoArea">
+                        <em class="title" style="font-size: 20px; padding: 0px;">출고대기</em>
+                        <span class="valList"><span class="countVal"
+                                style="color: #2E75B6;">{{selectDlvryServiceCount}}</span></span>
+                    </div>
+                </div>
+                <!-- GridList Start -->
+                <div class="box-body no-padding grid-service">
+                    <cmm-wj-flex-grid-service 
+                        #flexGrid 
+                        [itemsSource]="gridList" 
+                        [isReadOnly]="true" 
+                        [displayRowCnts]="7" 
+                        [displayRowDefaultSize]="40" 
+                        (click)="selectDlvryServicePop()" 
+                        (initialized)="event_initGrid(flexGrid)"
+                        [refreshOnEdit]="false">
+                    </cmm-wj-flex-grid-service >
+                    <!-- <cmm-paging2 #paging></cmm-paging2> -->
+                </div>
+            </div>
+            <cmm-button-service style="width: 100%; font-size: 18px;" (click)="click_selectDlvryServicePop()" [type]="'INFO'"[label]="'출고완료'"></cmm-button-service>
+        </div>
+        <div class="col-sm-6 no-padding">
+            <div class="box no-margin">
+                <div class="infoHeaderList header_totalPeople" id="state" style="background-color: #C5E0B4;">
+                    <div class="infoArea">
+                        <em class="title" style="font-size: 20px; padding: 0px;">입고대기</em>
+                        <span class="valList"><span class="countVal"
+                                style="color: #548235;">{{selectStorServiceCount}}</span></span>
+                    </div>
+                </div>
+                <!-- GridList Start -->
+                <div class="box-body no-padding grid-service">
+                    <cmm-wj-flex-grid-service 
+                        #flexGrid2
+                        [itemsSource]="gridList2" 
+                        [isReadOnly]="true" 
+                        [displayRowCnts]="7" 
+                        [displayRowDefaultSize]="40" 
+                        (click)="selectStorServicePop()" 
+                        (initialized)="event_initGrid2(flexGrid2)"
+                        [refreshOnEdit]="false">
+                    </cmm-wj-flex-grid-service>
+                    <!-- <cmm-paging2 #paging></cmm-paging2> -->
+            <cmm-button-service style="width: 100%; font-size: 18px;" (click)="click_selectStorServicePop()" [type]="'INFO'"[label]="'입고완료'"></cmm-button-service>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- <div #map class="map" name="map" id="map" style="width:100%;height:350px;"></div> -->
+    <!-- <script ng-app ng-csp type="text/javascript"
+        src="http://dapi.kakao.com/v2/maps/sdk.js?appkey=578c38789242ad91376da827200cdd24&autoload=false"></script> -->
+</section>
+<!-- /.content -->
+<div id="grid" style="visibility:hidden"></div>

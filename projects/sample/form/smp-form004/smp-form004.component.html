@@ -1,0 +1,210 @@
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+	
+  <div class="box">
+    <form class="form-horizontal" [formGroup]="dateForm">
+      <div class="box-body no-padding form-2 top-border bottom-border">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_dateinput'" [label]="'cmm-dateinput'" [required]="true"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-dateinput [name]="'form_dateinput'" formControlName="dateinput" [(ngModel)]="dateVo.dateinput" (changed)="event_changedDate($event)"></cmm-dateinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_readOnly'" [label]="'readOnly'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-dateinput [name]="'form_readOnly'" formControlName="readOnly" [(ngModel)]="dateVo.readOnly" [readOnly]="true"></cmm-dateinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_minDate'" [label]="'minDate'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-dateinput [name]="'form_minDate'" formControlName="minDate" [(ngModel)]="dateVo.minDate" [minDate]="minDate"></cmm-dateinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_maxDate'" [label]="'maxDate'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-dateinput [name]="'form_maxDate'" formControlName="maxDate" [(ngModel)]="dateVo.maxDate" [maxDate]="maxDate"></cmm-dateinput>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      
+      <div class="box-header"><!-- SubTitle-->
+        <h4 class="subtitle"><span>DateRange</span></h4>
+      </div>
+
+      <div class="box-body no-padding form-2">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_daterange'" [label]="'cmm-daterange'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-daterange [name]="'form_daterange'" [(daterange)]="searchRange" (changed)="event_changedDaterange($event)"></cmm-daterange>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_addApply'" [label]="'addApply'"></cmm-label>
+            </div><!-- 입력된 날짜를 서버로 전송할지 여부 체크. 값 조회는 viewChild로 access -->
+            <div class="col-sm-4 input-group">
+              <cmm-daterange #applyDate [name]="'form_addApply'" [(daterange)]="searchRange" [addApply]="true" [opens]="'left'"></cmm-daterange>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_isShowRange'" [label]="'isShowRange: false'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-daterange [name]="'form_isShowRange'" [(daterange)]="searchRange" [isShowRange]="false"></cmm-daterange>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_daterangeReadOnly'" [label]="'readOnly'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-daterange [name]="'form_daterangeReadOnly'" [(daterange)]="searchRange" [readOnly]="true" [opens]="'left'"></cmm-daterange>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_daterangeMin'" [label]="'minDate'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-daterange [name]="'form_daterangeMin'" [(daterange)]="searchRange" [minDate]="minDate"></cmm-daterange>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_daterangeMax'" [label]="'maxDate'"></cmm-label>
+            </div><!-- 범위달력이 우측에 위치하는 경우 opens: left -->
+            <div class="col-sm-4 input-group">
+              <cmm-daterange [name]="'form_daterangeMax'" [(daterange)]="searchRange" [maxDate]="maxDate" [opens]="'left'"></cmm-daterange>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="box-header"><!-- SubTitle-->
+        <h4 class="subtitle"><span>Time & Year</span></h4>
+      </div>
+
+      <div class="box-body no-padding form-2">
+        
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_datetime'" [label]="'cmm-datetime'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-datetime [name]="'form_datetime'" formControlName="datetime" [(ngModel)]="dateVo.datetime"></cmm-datetime>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_dtSeconds'" [label]="'seconds: true'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-datetime [name]="'form_dtSeconds'" formControlName="dtSeconds" [(ngModel)]="dateVo.dtSeconds" [seconds]="true" [opens]="'left'"></cmm-datetime>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_timeinput'" [label]="'cmm-timeinput'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-timeinput [name]="'form_timeinput'" formControlName="timeinput" [(ngModel)]="dateVo.timeinput"></cmm-timeinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_timeSeconds'" [label]="'seconds: true'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-timeinput [name]="'form_timeSeconds'" formControlName="timeSeconds" [(ngModel)]="dateVo.timeSeconds" [seconds]="true"></cmm-timeinput>
+            </div>
+          </div>
+        </div>
+        
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_dtMeridian'" [label]="'meridian datetime'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-datetime [name]="'form_dtMeridian'" formControlName="dtMeridian" [(ngModel)]="dateVo.dtMeridian" [meridian]="true"></cmm-datetime>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_timeMeridian'" [label]="'meridian time'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-timeinput [name]="'form_timeMeridian'" formControlName="timeMeridian" [(ngModel)]="dateVo.timeMeridian" [meridian]="true"></cmm-timeinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_yearinput'" [label]="'cmm-yearinput'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-yearinput [name]="'form_yearinput'" formControlName="yearinput" [(ngModel)]="dateVo.yearinput"></cmm-yearinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_quarterinput'" [label]="'cmm-quarteryear'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-quarteryear [name]="'form_quarterinput'" formControlName="quarterinput" [(ngModel)]="dateVo.quarterinput"></cmm-quarteryear>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_dateSelect'" [label]="'cmm-date-select'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-date-select [name]="'form_dateSelect'" formControlName="dateSelect" [(ngModel)]="dateVo.dateSelect"></cmm-date-select>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_monthSelect'" [label]="'daySelect: false'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-date-select [name]="'form_monthSelect'" formControlName="monthSelect" [(ngModel)]="dateVo.monthSelect" [daySelect]="false"></cmm-date-select>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="box-footer">
+        <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+        <div class="pull-right">
+          <cmm-button *ngIf="isRouted" [type]="'LINK'" [label]="'Grid002 목록이동'" (click)="click_routeGrid002()"></cmm-button>
+          <cmm-button [label]="'Check Valid'" (click)="click_checkValid()"></cmm-button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+</section>
+<!-- /.content -->

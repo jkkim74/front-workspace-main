@@ -1,0 +1,15 @@
+* {box-sizing: border-box;}
+.img-zoom-container {
+  position: relative;
+}
+
+#msg {
+  position: absolute;
+  top:50%;
+  left:50%;
+  transform: translate(-50%, -50%);
+  font-size:3rem;
+  color: black;
+  z-index: 2;
+  text-align: center;
+}

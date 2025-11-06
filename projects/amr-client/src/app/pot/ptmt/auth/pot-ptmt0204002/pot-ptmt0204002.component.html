@@ -1,0 +1,212 @@
+<cmm-page-header [pageHeader]="pageHeader" [ngClass]="{collapse:!headerVisible}"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+
+    <div class="box-body no-padding">
+
+      <div class="row no-margin">
+        <div class="col-sm-6">
+          <div class="box-body no-padding">
+            <div class="box-header">
+	            <h4 class="subtitle"><span>{{ 'L_MENU' | translate }}</span></h4>
+            </div>
+          </div>
+          <!-- Search Form Start -->
+          <div class="box box-info">
+            <form class="form-horizontal" [formGroup]="searchForm">
+              <div class="box-body no-padding form-2">
+
+                <div class="row no-margin">
+                  <div class="form-group form-group-sm">
+                    <div class="col-sm-4 control-label2 label2_tit">
+                      <cmm-label [for]="'searchForm_appClsfCd'" [label]="'L_APP_CLSF_CD'" [required]="true"></cmm-label>
+                    </div>
+                    <div class="col-sm-8 input-group">
+                      <cmm-selectbox [name]="'searchForm_appClsfCd'" formControlName="appClsfCd" [(ngModel)]="searchVo.appClsfCd" [codeId]="'COM_0033'" [addItem]="'select'"></cmm-selectbox>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </form>
+            <div class="box-footer">
+              <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+              <div class="pull-right">
+                <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+              </div>
+            </div>
+          </div>
+          <!-- Search Form End -->
+
+          <div class="box-body no-padding">
+            <wj-tree-view #treeView
+              [itemsSource]="treeSource"
+              [displayMemberPath]="'menuNm'"
+              [childItemsPath]="'children'"
+              [showCheckboxes]="false"
+              (loadedItems)="treeLoadedItems($event)"
+              (itemClicked)="navTo()"
+              [style.height.px]="516">
+            </wj-tree-view>
+          </div>
+        </div>
+
+        <div class="col-sm-6">
+          <div class="box-body no-padding">
+            <div class="box-header">
+	            <h4 class="subtitle"><span>{{ 'T_DTL_CN' | translate }}</span></h4>
+            </div>
+          </div>
+          <div class="box">
+            <fieldset [disabled]="!detlEdit">
+            <form class="form-horizontal" [formGroup]="detlForm">
+              <div class="box-body no-padding form-2">
+
+                <div class="row no-margin">
+                  <div class="form-group form-group-sm">
+                    <div class="col-sm-4 control-label2 label2_tit">
+                      <cmm-label [label]="'L_MENU_SRNO'"></cmm-label>
+                    </div>
+                    <div class="col-sm-8 input-group">
+                      <span *ngIf="detlVo.menuSrno > 0">{{detlVo.menuSrno}}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row no-margin">
+                  <div class="form-group form-group-sm">
+                    <div class="col-sm-4 control-label2 label2_tit">
+                      <cmm-label [for]="'detlForm_appClsfCd'" [label]="'L_APP_CLSF_CD'"></cmm-label>
+                    </div>
+                    <div class="col-sm-8 input-group">
+                      <cmm-selectbox [name]="'detlForm_appClsfCd'" formControlName="appClsfCd" [(ngModel)]="detlVo.appClsfCd" [codeId]="'COM_0033'" [addItem]="'select'" [readOnly]="true"></cmm-selectbox>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row no-margin">
+                  <div class="form-group form-group-sm">
+                    <div class="col-sm-4 control-label2 label2_tit">
+                      <cmm-label [for]="'detlForm_bsopClsfCd'" [label]="'L_BSOP_CLSF_CD'" ></cmm-label>
+                    </div>
+                    <div class="col-sm-8 input-group">
+                      <cmm-selectbox #bsopClsfCd [name]="'detlForm_bsopClsfCd'" formControlName="bsopClsfCd" [(ngModel)]="detlVo.bsopClsfCd" [codeId]="'COM_0022'" [addItem]="'select'" [readOnly]="true"></cmm-selectbox>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row no-margin">
+                  <div class="form-group form-group-sm">
+                    <div class="col-sm-4 control-label2 label2_tit">
+                      <cmm-label [for]="'detlForm_uprMenuNm'" [label]="'L_UPR_MENU_SRNO'"  ></cmm-label>
+                    </div>
+                    <div class="col-sm-8 input-group">
+                     <cmm-textinput [name]="'detlForm_uprMenuNm'" formControlName="uprMenuNm" [(ngModel)]="detlVo.uprMenuNm" [readOnly]="true" [maxLength]="4"></cmm-textinput>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row no-margin">
+                  <div class="form-group form-group-sm">
+                    <div class="col-sm-4 control-label2 label2_tit">
+                      <cmm-label [for]="'detlForm_menuIconNm'" [label]="'L_MENU_ICON_NM'"></cmm-label>
+                    </div>
+                    <div class="col-sm-8 input-group">
+                      <cmm-icon-select [name]="'detlForm_menuIconNm'" formControlName="menuIconNm" [(ngModel)]="detlVo.menuIconNm"></cmm-icon-select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row no-margin">
+                  <div class="form-group form-group-sm">
+                    <div class="col-sm-4 control-label2 label2_tit">
+                      <cmm-label [for]="'detlForm_menuIndcOrdr'" [label]="'L_MENU_INDC_ORDR'" [required]="true" ></cmm-label>
+                    </div>
+                    <div class="col-sm-8 input-group">
+                      <cmm-textinput [name]="'detlForm_menuIndcOrdr'" formControlName="menuIndcOrdr" [(ngModel)]="detlVo.menuIndcOrdr" cmmValid [maxLength]="2"></cmm-textinput>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row no-margin">
+                  <div class="form-group form-group-sm">
+                    <div class="col-sm-4 control-label2 label2_tit">
+                      <cmm-label [for]="'detlForm_hsrkMenuYn'" [label]="'L_HSRK_MENU_YN'"></cmm-label>
+                    </div>
+                    <div class="col-sm-8 input-group">
+                      <cmm-radiobox [name]="'detlForm_hsrkMenuYn'" formControlName="hsrkMenuYn" [(ngModel)]="detlVo.hsrkMenuYn" [codeId]="'COM_0016'" [readOnly]="true"></cmm-radiobox>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row no-margin">
+                  <div class="form-group form-group-sm">
+                    <div class="col-sm-4 control-label2 label2_tit">
+                      <cmm-label [for]="'detlForm_menuDesc'" [label]="'L_MENU_DESC'" ></cmm-label>
+                    </div>
+                    <div class="col-sm-8 input-group">
+                      <cmm-textarea [name]="'detlForm_menuDesc'" formControlName="menuDesc" [(ngModel)]="detlVo.menuDesc" cmmValid [rows]="4"></cmm-textarea>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="box-body no-padding form-2 bottom-border" *ngIf="detlVo.langList.length > 0">
+                  <div formArrayName="langList" class="multirow_add">
+                    <div class="row no-margin" *ngFor="let item of detlVo.langList; let i=index;" [formGroupName]="i">
+                      <div class="form-group form-group-sm">
+                        <div class="col-sm-4 control-label2 label2_tit">
+                          <cmm-label [for]="'detlForm_langCn_'+item.langCd" [label]="'L_LANG_'+item.langCd" [required]="(item.langCd === dmscLangCd)"></cmm-label>
+                        </div>
+                        <div class="col-sm-8 input-group">
+                          <cmm-textinput [name]="'detlForm_langCn_'+item.langCd" formControlName="langCn" [(ngModel)]="detlVo.langList[i].langCn" [maxLength]="75"></cmm-textinput>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row no-margin">
+                  <div class="form-group form-group-sm">
+                    <div class="col-sm-4 control-label2 label2_tit">
+                      <cmm-label [for]="'detlForm_useYn'" [label]="'L_USE_YN'"></cmm-label>
+                    </div>
+                    <div class="col-sm-8 input-group">
+                      <cmm-radiobox [name]="'detlForm_useYn'" formControlName="useYn" [(ngModel)]="detlVo.useYn" [codeId]="'COM_0016'"></cmm-radiobox>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="box-body no-padding form-2 bottom-border">
+                  <div class="row no-margin">
+                    <div class="form-group form-group-sm">
+                      <div class="col-sm-4 control-label2 label2_tit">
+                        <cmm-label [for]="'detlForm_oppbMenuYn'" [label]="'L_OPPB_MENU_YN'"></cmm-label>
+                      </div>
+                      <div class="col-sm-8 input-group">
+                        <cmm-radiobox [name]="'detlForm_oppbMenuYn'" formControlName="oppbMenuYn" [(ngModel)]="detlVo.oppbMenuYn" [codeId]="'COM_0016'"></cmm-radiobox>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </form>
+            </fieldset>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="box-footer">
+      <cmm-button [type]="'NEW'" [label]="'B_MENU_ADIT'" (click)="click_New()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'RGSR'" [label]="'B_RGSR'" (click)="click_Regist()" [disabled]="!isRegist"></cmm-button>
+        <cmm-button [type]="'ATR'" [label]="'B_ATR'" (click)="click_Update()" [disabled]="isRegist"></cmm-button>
+        <cmm-button [type]="'DEL'" [label]="'B_DEL'" (click)="click_Delete()" [disabled]="isRegist"></cmm-button>
+      </div>
+    </div>
+
+  </section>

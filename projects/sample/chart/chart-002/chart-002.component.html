@@ -1,0 +1,98 @@
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+
+  <div class="box box-info">
+   	<div class="box-body no-padding">
+
+      <div class="row no-margin">
+        <div class="col-sm-6">
+          <wj-flex-grid #flexGrid
+            [itemsSource]="dataList"
+            [selectionMode]="'Row'"
+            [headersVisibility]="'Column'"
+            [style.height.px]="26*11+2"
+            [autoSizeMode]="'Both'"
+            [isReadOnly]="true"
+            (initialized)="event_initGrid(flexGrid)">
+          </wj-flex-grid>
+        </div>
+        <div class="col-sm-6">
+          <wj-flex-chart
+            [chartType]="'Bar'"
+            [itemsSource]="dataList"
+            [bindingX]="'date'">
+            <wj-flex-chart-axis [wjProperty]="'axisY'" [format]="'MMM yy'"></wj-flex-chart-axis>
+            <wj-flex-chart-series [name]="'Sales'" [binding]="'sales'"></wj-flex-chart-series>
+            <wj-flex-chart-series [name]="'Expenses'" [binding]="'expenses'"></wj-flex-chart-series>
+            <wj-flex-chart-series [name]="'Profit'" [binding]="'profit'" [chartType]="'LineSymbols'"></wj-flex-chart-series>
+          </wj-flex-chart>
+        </div>
+      </div>
+
+      <div class="row no-margin">
+        <div class="col-sm-6">
+          <wj-flex-chart
+            [chartType]="'Bar'"
+            [itemsSource]="dataList"
+            [bindingX]="'date'"
+            [header]="'Chart Header'"
+            [footer]="'Chart Footer'">
+            <wj-flex-chart-axis [wjProperty]="'axisY'"></wj-flex-chart-axis>
+            <wj-flex-chart-series [name]="'Sales'" [binding]="'sales'"></wj-flex-chart-series>
+            <wj-flex-chart-series [name]="'Expenses'" [binding]="'expenses'"></wj-flex-chart-series>
+            <wj-flex-chart-series [name]="'Profit'" [binding]="'profit'"></wj-flex-chart-series>
+          </wj-flex-chart>
+        </div>
+        <div class="col-sm-6">
+          <wj-flex-chart
+            [chartType]="'Bar'"
+            [itemsSource]="dataList"
+            [bindingX]="'date'">
+            <wj-flex-chart-legend [position]="'None'"></wj-flex-chart-legend>
+            <wj-flex-chart-axis [title]="'axis title : dolar'" [wjProperty]="'axisX'" [format]="'n0'"></wj-flex-chart-axis>
+            <wj-flex-chart-series [name]="'Sales'" [binding]="'sales'" [chartType]="'LineSymbols'"></wj-flex-chart-series>
+            <wj-flex-chart-series [name]="'Expenses'" [binding]="'expenses'" [chartType]="'LineSymbols'"></wj-flex-chart-series>
+            <wj-flex-chart-series [name]="'Profit'" [binding]="'profit'" [chartType]="'LineSymbols'"></wj-flex-chart-series>
+          </wj-flex-chart>
+        </div>
+      </div>
+
+      <div class="row no-margin">
+          <div class="col-sm-6">
+            <wj-flex-chart
+              [chartType]="'Bar'"
+              [itemsSource]="dataList"
+              [bindingX]="'date'">
+              <wj-flex-chart-axis [wjProperty]="'axisY'"></wj-flex-chart-axis>
+              <wj-flex-chart-series [name]="'Sales'" [binding]="'sales'"
+                [style]="{fill:'green', stroke:'darkgreen', 'stroke-width': '1'}"></wj-flex-chart-series>
+              <wj-flex-chart-series [name]="'Expenses'" [binding]="'expenses'"
+                [style]="{fill:'red', stroke:'darkred', 'stroke-width': '1'}"></wj-flex-chart-series>
+              <wj-flex-chart-series [name]="'Profit'" [binding]="'profit'" [chartType]="'LineSymbols'"
+                [style]="{stroke:'orange', 'stroke-width': '3'}"
+                [symbolStyle]="{fill:'gold', stroke:'gold'}"></wj-flex-chart-series>
+            </wj-flex-chart>
+          </div>
+          <div class="col-sm-6">
+            <wj-flex-chart
+              [chartType]="'Bar'"
+              [itemsSource]="dataList"
+              [bindingX]="'date'">
+              <wj-flex-chart-legend [position]="'Bottom'"></wj-flex-chart-legend>
+              <wj-flex-chart-axis [wjProperty]="'axisY'" [format]="'MM'" [axisLine]="true" [majorGrid]="true"></wj-flex-chart-axis>
+              <wj-flex-chart-axis [wjProperty]="'axisX'" [format]="'n0'" [max]="2000" [axisLine]="true" [majorGrid]="true"></wj-flex-chart-axis>
+              <wj-flex-chart-series [name]="'Sales'" [binding]="'sales'"></wj-flex-chart-series>
+              <wj-flex-chart-series [name]="'Expenses'" [binding]="'expenses'"></wj-flex-chart-series>
+              <wj-flex-chart-series [name]="'Profit'" [binding]="'profit'"></wj-flex-chart-series>
+            </wj-flex-chart>
+          </div>
+        </div>
+
+    </div>
+  </div>
+
+</section>
+

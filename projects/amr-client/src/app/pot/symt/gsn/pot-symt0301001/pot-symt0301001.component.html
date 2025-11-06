@@ -1,0 +1,166 @@
+<cmm-page-header [pageHeader]="pageHeader" [ngClass]="{collapse:!headerVisible}"></cmm-page-header>
+<!-- Main content -->
+<section class="content">
+
+  <!-- Search Form Start -->
+  <div class="box box-info">
+    <form class="form-horizontal" [formGroup]="searchForm">
+      <div class="box-body no-padding form-2">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_searBsopClsfCd'" [label]="'L_BSOP_CLSF_CD'"></cmm-label><!-- 업무분류코드 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'searchForm_searBsopClsfCd'" formControlName="searBsopClsfCd" [(ngModel)]="searchVo.searBsopClsfCd" [codeId]="'COM_0022'" [addItem]="'select'"></cmm-selectbox>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_searGsnCd'" [label]="'L_GSN_CD'"></cmm-label><!-- 채번코드 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'searchForm_searGsnCd'" formControlName="searGsnCd" [(ngModel)]="searchVo.searGsnCd" cmmValid [maxLength]="6"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_searGsnNm'" [label]="'L_GSN_NM'"></cmm-label><!-- 채번명 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'searchForm_searGsnNm'" formControlName="searGsnNm" [(ngModel)]="searchVo.searGsnNm" cmmValid [maxLength]="150"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_searGsnDescCn'" [label]="'L_GSN_DESC_CN'"></cmm-label><!-- 채번설명내용 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'searchForm_searGsnDescCn'" formControlName="searGsnDescCn" [(ngModel)]="searchVo.searGsnDescCn" cmmValid [maxLength]="4000"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+      </div>
+    </div>
+  </div>
+  <!-- Search Form End -->
+
+  <div class="box">
+    <div class="box-body no-padding">
+      <cmm-wj-flex-grid #flexGrid
+        [itemsSource]="gridList"
+        [isReadOnly]="true"
+        (initialized)="event_initGrid(flexGrid)"
+        (selectionChanged)="event_selectGrid($event)">
+      </cmm-wj-flex-grid>
+      <cmm-paging #paging (onChangePagingInfo)="event_changedPagingInfo($event)"></cmm-paging>
+    </div>
+    
+    <div class="box-header">
+      <h4 class="subtitle"><span>{{'T_DTL_CN'|translate}}</span></h4>
+      <div class="box-tools pull-right">
+        <cmm-button [type]="'HIST'" (click)="click_History()"></cmm-button>
+      </div>
+    </div>
+    <fieldset [disabled]="!detlEdit">
+    <form class="form-horizontal" [formGroup]="detlForm">
+      <div class="box-body no-padding form-2">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_bsopClsfCd'" [label]="'L_BSOP_CLSF_CD'" [required]="true"></cmm-label><!-- 업무분류코드 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox #bsopClsfCd [name]="'detlForm_bsopClsfCd'" formControlName="bsopClsfCd" [(ngModel)]="detlVo.bsopClsfCd" [codeId]="'COM_0022'" [addItem]="'select'" [readOnly]="!isRegist"></cmm-selectbox>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_gsnCd'" [label]="'L_GSN_CD'"></cmm-label><!-- 채번코드 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'detlForm_gsnCd'" formControlName="gsnCd" [(ngModel)]="detlVo.gsnCd" cmmValid [readOnly]="true" [maxLength]="6"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_gsnNm'" [label]="'L_GSN_NM'" [required]="true"></cmm-label><!-- 채번명 -->
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-textinput [name]="'detlForm_gsnNm'" formControlName="gsnNm" [(ngModel)]="detlVo.gsnNm" cmmValid [maxLength]="150"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_srnoSytmCn'" [label]="'L_SRNO_SYTM_CN'"></cmm-label><!-- 채번체계내용 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textarea [name]="'detlForm_srnoSytmCn'" formControlName="srnoSytmCn" [(ngModel)]="detlVo.srnoSytmCn" cmmValid [rows]="6"></cmm-textarea>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_gsnDescCn'" [label]="'L_GSN_DESC_CN'"></cmm-label><!-- 채번설명내용 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textarea [name]="'detlForm_gsnDescCn'" formControlName="gsnDescCn" [(ngModel)]="detlVo.gsnDescCn" cmmValid [rows]="6"></cmm-textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_srnoLen'" [label]="'L_SRNO_LEN'" [required]="true"></cmm-label><!-- 일련번호길이 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-numberinput [name]="'detlForm_srnoLen'" formControlName="srnoLen" [(ngModel)]="detlVo.srnoLen" cmmValid [maxLength]="2"></cmm-numberinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_useYn'" [label]="'L_USE_YN'"></cmm-label><!-- 사용여부 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-radiobox [name]="'detlForm_useYn'" formControlName="useYn" [(ngModel)]="detlVo.useYn" [codeId]="'COM_0016'"></cmm-radiobox>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+    </fieldset>
+    <div class="box-footer">
+      <cmm-button [type]="'NEW'" [label]="'B_NEW'" (click)="click_New()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'RGSR'" [label]="'B_RGSR'" (click)="click_Regist()" [disabled]="! isRegist"></cmm-button>
+        <cmm-button [type]="'ATR'" [label]="'B_ATR'" (click)="click_Update()" [disabled]="isRegist"></cmm-button>
+        <cmm-button [type]="'DEL'" [label]="'B_DEL'" (click)="click_Delete()" [disabled]="isRegist"></cmm-button>
+      </div>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="box-header">
+      <h4 class="subtitle"><span>{{ 'T_GSN_HIST_LST' | translate }}</span></h4><!-- 공통코드상세 목록 -->
+    </div>
+    <div class="box-body no-padding">
+      <cmm-wj-flex-grid #histGrid
+        [itemsSource]="histList"
+        [isReadOnly]="true"
+        (initialized)="event_hist_initGrid(histGrid)">
+      </cmm-wj-flex-grid>
+      <cmm-paging #histPaging (onChangePagingInfo)="event_hist_changedPagingInfo($event)"></cmm-paging>
+    </div>
+  </div>
+
+</section>
+

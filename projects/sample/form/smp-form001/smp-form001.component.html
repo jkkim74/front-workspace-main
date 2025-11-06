@@ -1,0 +1,156 @@
+<cmm-page-header [pageHeader]="pageHeader" [ngClass]="{collapse:!headerVisible}"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+
+  <!-- Search Form Start -->
+  <div class="box box-info">
+    
+    <div class="box-body no-padding form-2">
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [for]="'label_name'" [label]="'Basic'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group">
+            <cmm-textinput [name]="'label_name'"></cmm-textinput>
+          </div>
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [for]="'label_translate'" [label]="'L_COMN_CD_ID'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group txt-one">
+            <span>L_COMN_CD_ID: label ID는 자동 번역</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [for]="'label_required'" [label]="'required'"  [required]="true"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group txt-one">
+            <span>필수항목 처리</span>
+          </div>
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [for]="'searchForm_useYn'" [label]="'L_LAST_AMT'" [addLabel]="'($)'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group txt-one">
+            <span>addLabel: 라벨에 추가기호 표시</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+      </div>
+    </div>
+  </div>
+  <!-- Search Form End -->
+
+  <div class="box">
+    
+    <div class="box-header"><!-- SubTitle-->
+      <h4 class="subtitle"><span>Sub Title</span></h4>
+    </div>
+
+    <!-- Input Form Start -->
+    
+    <div class="box-body no-padding form-2 bottom-border">
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [for]="'label_color'" [label]="'color'" [color]="'blue'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group txt-one">
+            <span>라벨색상</span>
+          </div>
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [for]="'label_2line'" [label]="'ABCDE FGHIJ KLMNO PQRST UVWXY Z'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group txt-one">
+            <span>2줄 이내 권장</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-4 control-label2 label2_tit">
+            <cmm-label [for]="'label_width'" [label]="'width expand'" ></cmm-label>
+          </div>
+          <div class="input-group col-sm-8 txt-one">
+            <span>라벨영역 확장</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [for]="'label_tooltip'" [label]="'tooltip'" [tooltip]="'This is Tooltip!!'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group txt-one">
+            <span>라벨색상 지정 없는 툴팁(오류처리)</span>
+          </div>
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [for]="'label_tooltip2'" [label]="'tooltip'" [color]="'green'" [tooltip]="'This is Tooltip!!'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group txt-one">
+            <span>라벨색상 지정된 툴팁</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row no-margin">
+        <div class="col-sm-12 no-padding">
+          <h5 class="detailtitle"><span>detail Title</span></h5>
+        </div>
+      </div>
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [for]="'label_3line'" [label]="'ABCDE FGHIJ KLMNO PQRST UVWXY Z ABCDE FGHIJ KLMNO'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group">
+            <cmm-textinput [name]="'label_3line'" [placeholder]="'3Line'"></cmm-textinput>
+          </div>
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [for]="'label_3lineR'" [label]="'ABCDE'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group">
+            <cmm-textinput [name]="'label_3lineR'"></cmm-textinput>
+          </div>
+        </div>
+      </div>
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [for]="'label_4lineL'" [label]="'ABCDE'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group">
+            <cmm-textinput [name]="'label_4lineL'"></cmm-textinput>
+          </div>
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [for]="'label_4line'" [label]="'ABCDE FGHIJ KLMNO PQRST UVWXY Z ABCDE FGHIJ KLMNO PQRST UVWXY Z'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group">
+            <cmm-textinput [name]="'label_4line'" [placeholder]="'4Line'"></cmm-textinput>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Input Form End -->
+  </div>
+
+</section>
+

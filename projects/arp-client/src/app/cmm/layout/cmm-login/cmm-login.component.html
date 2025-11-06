@@ -1,0 +1,64 @@
+<div class="wrap login-wrap" [ngClass]="{'collapse': loginMode !== 'LOGIN'}">
+  <!--subtop-->
+  <div class="sub-top">
+    <div class="inner">
+      <a class="back-btn" href="javascript:window.history.back();">
+        <img src="assets/img/icon/ico-back.svg" alt="뒤로가기 버튼">
+      </a>
+      <h2 class="tit-style05">로그인</h2>
+      <ul class="sub-nav">
+        <li>
+          <img src="assets/img/icon/ico-home.svg" alt="홈 아이콘">
+        </li>
+        <li class="txt-style05">HOME &gt; 로그인</li>
+      </ul>
+    </div>
+  </div>
+  <!--login-wrap-->
+  <section class="login-box">
+    <form [formGroup]="loginForm">
+    <div class="inner">
+      <div class="login-area">
+        <div class="input-wrap">
+              <div class="input-list">
+                  <div class="input-box">
+                    <img src="assets/img/icon/ico-login.svg" alt="로그인아이콘">
+                    <label for="user-id"style="display: none;"></label>
+                    <input id= "user-id" type="text" placeholder="{{'L_ID'|translate}}" formControlName="id" [(ngModel)]="loginVo.id">
+                    <!--Identifiant !==ID==!-->
+                  </div>
+                  <div class="input-box">
+                    <img src="assets/img/icon/ico-pw.svg" alt="비밀번호아이콘">
+                    <label for="password"style="display: none;"></label>
+                    <input id= "password"type="password" placeholder="{{'L_PWD'|translate}}" formControlName="password"
+                      [(ngModel)]="loginVo.password"> <!--Mot de passe !==비밀번호==!-->
+                  </div>
+              </div>
+              <button (click)="loginAction()">{{'B_LOGIN'|translate}}</button> <!--로그인 !==Login==!-->
+        </div>
+              <div class="login_chk" style="margin-left: 10px;">
+                <cmm-checkyn [name]="'saveYn'" formControlName="isSaved" [checkLabel]="'L_ID_SAVE'|translate"
+                  (checkColor)="'red'" (changed)="change_checkVal()" [(ngModel)]="loginVo.isSaved"></cmm-checkyn> <!--Se souvenir de moi !==ID저장==!-->
+              </div>
+      </div>
+      <div class="link-area">
+        <div class="link-list link-list2">
+          <p class="txt">이 사이트에 방문이 처음이세요?</p>
+          <ul>
+            <a routerLink="/arp/req-member-reg">회원가입</a>
+          </ul>
+        </div>
+        <div class="link-list">
+          <p class="txt">아이디나 비밀번호를 잊어버리셨나요?</p>
+          <ul>
+            <li>
+              <a routerLink="/findPassword" (click)="click_changeLoginMode('FIND')">{{'B_ID_PWD_INQT'|translate}}</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    </form>
+  </section>
+</div>
+<cmm-find-password (changeLoginMode)="click_changeLoginMode($event)" [ngClass]="{'collapse': loginMode !== 'FIND'}"></cmm-find-password>

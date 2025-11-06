@@ -1,0 +1,12 @@
+.modal-info .modal-body {
+    background-color: #34a4ec !important;
+    font-size: 24px;
+}
+
+.modal-info{
+    height: 100%;
+}
+
+.modal-content {
+    height: 80vh;
+}

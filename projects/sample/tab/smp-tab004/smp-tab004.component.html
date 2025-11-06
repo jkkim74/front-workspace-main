@@ -1,0 +1,126 @@
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+  <div class="box">
+    <div class="box-header no-border">
+      <h4 class="subtitle"><span>Subtitle</span></h4>
+    </div>
+    <div class="box-body no-padding">
+      <tabset>
+        <tab [heading]="'T_TRNP_MDFY_APFM_ADOR_CHG' | translate" (selectTab)="event_selectTab(0, $event)">
+          <div class="box-body no-padding">
+            <cmm-wj-flex-grid #flexGrid
+              [itemsSource]="gridList"
+              [isReadOnly]="true"
+              (initialized)="event_initGrid(flexGrid)">
+            </cmm-wj-flex-grid>
+          </div>
+        </tab>
+        <tab [heading]="'Tab in Tab'" (selectTab)="event_selectTab(1, $event)">
+          <div class="box-body no-padding form-2 top-border bottom-border">
+
+            <div class="row no-margin">
+              <div class="form-group form-group-sm">
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [label]="'L_COMN_CD_ID'"></cmm-label>
+                </div>
+                <div class="col-sm-4 input-group txt-one">
+                  <span></span>
+                </div>
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [label]="'L_COMN_CD_NM'"></cmm-label>
+                </div>
+                <div class="col-sm-4 input-group txt-one">
+                  <span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="row no-margin">
+              <div class="form-group form-group-sm">
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [label]="'L_XTRN_OFR_YN'"></cmm-label>
+                </div>
+                <div class="col-sm-4 input-group">
+                  <cmm-radiobox [name]="'detlForm_xtrnOfrYn'" [codeId]="'COM_0016'"></cmm-radiobox>
+                </div>
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [label]="'L_USE_YN'"></cmm-label>
+                </div>
+                <div class="col-sm-4 input-group">
+                  <cmm-selectbox [name]="'detlForm_useYn'" [codeId]="'COM_0016'"></cmm-selectbox>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="box-header no-border">
+            <h4 class="subtitle"><span>Second Tab</span></h4>
+          </div>
+          <!------ 2차 Tab ------->
+          <tabset class="tabset2 tabTooltip">
+            <tab heading="{{'L_PYMN_TAX' | translate}}">
+              <div class="box">Second Tab1</div>
+            </tab>
+            <tab>
+              <ng-template tabHeading>
+                <span class="tabTooltip-tit" tooltip="{{'T_TRNP_MDFY_APFM_ADOR_CHG' | translate}}">{{'T_TRNP_MDFY_APFM_ADOR_CHG' | translate}}</span>
+              </ng-template>
+              <div class="box">Second Tab2</div>
+            </tab>
+          </tabset>
+        </tab>
+        <tab [heading]="'L_ASED_ORCY_CNTY_CD' | translate" (selectTab)="event_selectTab(2, $event)">
+          <div class="box-body no-padding">
+            <cmm-wj-flex-grid #flexGrid2
+              [itemsSource]="gridList"
+              [isReadOnly]="true"
+              (initialized)="event_initGrid2(flexGrid2)">
+            </cmm-wj-flex-grid>
+          </div>
+        </tab>
+        <tab heading="Color">
+          <div class="box-body no-padding">
+            <div class="col-sm-12">
+              <div class="col-sm-1 colorPic" style="background:#6594b2"><span>#6594b2</span></div>
+              <div class="col-sm-1 colorPic" style="background:#4eb09c"><span>#4eb09c</span></div>
+              <div class="col-sm-1 colorPic" style="background:#d85c5e"><span>#d85c5e</span></div>
+              <div class="col-sm-1 colorPic" style="background:#8480c2"><span>#8480c2</span></div>
+              <div class="col-sm-8 colorPic" style="background:#ffffff"><span></span></div>
+            </div>
+            <div class="col-sm-12">
+              <div class="col-sm-1 colorPic" style="background:#86bee2"><span>#86bee2</span></div>
+              <div class="col-sm-1 colorPic" style="background:#75d8c4"><span>#75d8c4</span></div>
+              <div class="col-sm-1 colorPic" style="background:#f49798"><span>#f49798</span></div>
+              <div class="col-sm-1 colorPic" style="background:#b5b3da"><span>#b5b3da</span></div>
+              <div class="col-sm-1 colorPic" style="background:#fde373"><span>#fde373</span></div>
+              <div class="col-sm-1 colorPic" style="background:#f9b067"><span>#f9b067</span></div>
+              <div class="col-sm-1 colorPic" style="background:#d4d8e3"><span>#d4d8e3</span></div>
+              <div class="col-sm-5 colorPic" style="background:#ffffff"><span></span></div>
+            </div>
+            <div class="col-sm-12">
+              <div class="col-sm-1 colorPic" style="background:#3693ce"><span>#3693ce</span></div>
+              <div class="col-sm-1 colorPic" style="background:#19be9d"><span>#19be9d</span></div>
+              <div class="col-sm-1 colorPic" style="background:#ed5153"><span>#ed5153</span></div>
+              <div class="col-sm-1 colorPic" style="background:#8480c2"><span>#8480c2</span></div>
+              <div class="col-sm-1 colorPic" style="background:#fcd116"><span>#fcd116</span></div>
+              <div class="col-sm-1 colorPic" style="background:#f57c01"><span>#f57c01</span></div>
+              <div class="col-sm-1 colorPic" style="background:#515b75"><span>#515b75</span></div>
+              <div class="col-sm-5 colorPic" style="background:#ffffff"><span></span></div>
+            </div>
+          </div>
+        </tab>
+      </tabset>
+    </div>
+    <div class="box-footer">
+      
+    </div>
+  </div>
+
+
+</section>
+<!-- /.content -->
+

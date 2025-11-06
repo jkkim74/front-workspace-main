@@ -1,0 +1,46 @@
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+
+  <div class="box box-info">
+   	<div class="box-body no-padding">
+
+      <div class="row no-margin">
+        <div class="col-sm-6">
+          <wj-flex-grid #flexGrid
+            [itemsSource]="dataList"
+            [selectionMode]="'Row'"
+            [headersVisibility]="'Column'"
+            [style.height.px]="26*11+2"
+            [autoSizeMode]="'Both'"
+            [isReadOnly]="true"
+            (initialized)="event_initGrid(flexGrid)">
+          </wj-flex-grid>
+        </div>
+        <div class="col-sm-6">
+
+        </div>
+      </div>
+
+      <div class="row no-margin">
+        <div class="col-sm-12">
+          <wj-flex-chart
+            [chartType]="'Bubble'"
+            [itemsSource]="dataList"
+            [bindingX]="'pop'"
+            [tooltipContent]="'<b>{country}</b>:<br/>{pci:n0} US$/year/capita'">
+            <wj-flex-chart-axis [wjProperty]="'axisX'" [title]="'Population (millions)'" [format]="'g4,,'" [logBase]="10" [axisLine]="true"></wj-flex-chart-axis>
+            <wj-flex-chart-axis [wjProperty]="'axisY'" [title]="'GDP (US$ billions)'" [format]="'g4,'" [logBase]="10" [axisLine]="true"></wj-flex-chart-axis>
+            <wj-flex-chart-legend [position]="'None'"></wj-flex-chart-legend>
+            <wj-flex-chart-series [name]="'GDP'" [binding]="'gdp,pci'" [symbolStyle]="{ fill:'gold', stroke:'orange'}"></wj-flex-chart-series>
+          </wj-flex-chart>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+

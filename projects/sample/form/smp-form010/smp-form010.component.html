@@ -1,0 +1,195 @@
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+
+  <!-- Search Form Start -->
+  <div class="box box-info">
+    <form class="form-horizontal" [formGroup]="searchForm">
+      <div class="box-body no-padding form-2">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_comnCd'" [label]="'Code ID'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-textinput [name]="'searchForm_comnCd'" formControlName="comnCd" cmmValid [(ngModel)]="searchVo.comnCd"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_comnCdNm'" [label]="'Code ID Name'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-textinput [name]="'searchForm_comnCdNm'" formControlName="comnCdNm" cmmValid [(ngModel)]="searchVo.comnCdNm"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="box-footer">
+        <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+        <div class="pull-right">
+          <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+        </div>
+      </div>
+    </form>
+  </div>
+  <!-- Search Form End -->
+
+  <div class="box">
+    <div class="box-header grid-button-area">
+      <cmm-excel-import #excelImport></cmm-excel-import>
+      <div class="box-tools pull-right">
+        <cmm-button [type]="'GRID'" [label]="'B_NEW'" (click)="click_newGrid()"></cmm-button>
+        <cmm-button [type]="'GRID'" [label]="'B_SAVE'" (click)="click_saveGrid()"></cmm-button>
+        <cmm-button [type]="'GRID'" [label]="'B_DEL'" (click)="click_delGrid()"></cmm-button>
+        <span> | </span>
+        <cmm-button [type]="'ROW_ADD'" [label]="'B_ROW_ADD'" (click)="click_addRowGrid()"></cmm-button>
+        <cmm-button [type]="'ROW_DEL'" [label]="'B_ROW_DEL'" (click)="click_delRowGrid()"></cmm-button>
+        <span> | </span>
+        <cmm-button [type]="'GRID'" [label]="'L_OTHS'" (click)="click_etcActionGrid()"></cmm-button>
+      </div>
+    </div>
+    <!-- GridList Start -->
+   	<div class="box-body no-padding">
+			<cmm-wj-flex-grid #flexGrid
+        [itemsSource]="gridList"
+        [displayRowCnts]="5"
+        [isReadOnly]="true"
+        (initialized)="event_initGrid(flexGrid)"
+        (selectionChanged)="event_selectGrid($event)">
+			</cmm-wj-flex-grid>
+	 		<cmm-paging #paging (onChangePagingInfo)="event_changedPagingInfo($event)"></cmm-paging>
+    </div>
+    <!-- GridList End -->
+
+    <div class="box-header"><!-- SubTitle-->
+      <h4 class="subtitle"><span>Sub Title</span></h4>
+      <div class="box-tools pull-right">
+        <cmm-button [type]="'HIST'" (click)="click_History()"></cmm-button>
+      </div>
+    </div>
+
+    <!-- Input Form Start -->
+    <fieldset [disabled]="!detlEdit">
+    <form class="form-horizontal" [formGroup]="detlForm">
+      <div class="box-body no-padding form-2">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_comnCd'" [label]="'L_COMN_CD_ID'" [required]="true"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-textinput [name]="'detlForm_comnCd'" formControlName="comnCd" cmmValid [(ngModel)]="detlVo.comnCd"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_comnCdNm'" [label]="'L_COMN_CD_NM'" [required]="true"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-textinput [name]="'detlForm_comnCdNm'" formControlName="comnCdNm" cmmValid [(ngModel)]="detlVo.comnCdNm"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_cdDesc'" [label]="'L_COMN_CD_DESC'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-textinput [name]="'detlForm_cdDesc'" formControlName="cdDesc" cmmValid [(ngModel)]="detlVo.cdDesc"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'Button in Form'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-button [size]="'SM'" [label]="'Form안에 버튼'" (click)="click_buttonInForm()"></cmm-button>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_bsopClsfCd'" [label]="'L_BSOP_CLSF_CD'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-textinput [name]="'detlForm_bsopClsfCd'" formControlName="bsopClsfCd" cmmValid [(ngModel)]="detlVo.bsopClsfCd"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_useYn'" [label]="'L_USE_YN'" [required]="true"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-radiobox [name]="'detlForm_useYn'" formControlName="useYn" cmmValid [(ngModel)]="detlVo.useYn"
+                [itemSource]="codeYN"></cmm-radiobox>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+    </fieldset>
+
+    <div class="box-footer">
+      <cmm-button [type]="'NEW'" [label]="'B_NEW'" (click)="click_New()"></cmm-button>
+      <cmm-button [type]="'LINK'" [label]="'화면이동'" (click)="click_routeLink()"></cmm-button>
+      <cmm-button [type]="'POPUP'" [label]="'조회팝업'" (click)="click_searchPopup()"></cmm-button>
+      <cmm-button [type]="'XLS'" [label]="'B_XLS_DWNL'" (click)="click_exportExcel()"></cmm-button>
+      <cmm-button [type]="'INFO'" [label]="'실시간배치호출_예외'" (click)="click_callBatch()"></cmm-button>
+      <cmm-button [type]="'INFO'" [label]="'실시간배치호출_실행'" (click)="click_callBatch2()"></cmm-button>
+      <cmm-print-btn [label]="'B_STFN_CRPP_PRN'" [title]="'B_STFN_CRPP_PRN'" [compClick]="false" (click)="click_print($event)"></cmm-print-btn>
+
+      <div class="pull-right">
+        <cmm-button [type]="'RGSR'" [label]="'B_RGSR'" (click)="click_Regist()" [disabled]="! isRegist"></cmm-button>
+        <cmm-button [type]="'ATR'" [label]="'B_ATR'" (click)="click_Update()" [disabled]="isRegist"></cmm-button>
+        <cmm-button [type]="'DEL'" [label]="'B_DEL'" (click)="click_Delete()" [disabled]="isRegist"></cmm-button>
+      </div>
+    </div>
+
+    <!-- Input Form End -->
+  </div>
+
+  <br><br><br><br>
+  <!-- Button Start -->
+  <div>기본크기(btn): 검색영역, 화면하단 메인버튼에 적용</div>
+  <div class="mgb10">
+  	<cmm-button [type]="'PRIMARY'" [label]="'primary button'" (click)="click_primary()"></cmm-button>
+  	<cmm-button [type]="'SUCCESS'" [label]="'success button'" (click)="click_success()"></cmm-button>
+  	<cmm-button [type]="'INFO'" [label]="'info button'" (click)="click_info()"></cmm-button>
+  	<cmm-button [type]="'WARN'" [label]="'warning button'" (click)="click_warning()"></cmm-button>
+  	<cmm-button [type]="'DANGER'" [label]="'danger button'" (click)="click_danger()"></cmm-button>
+  	<cmm-button [type]="'NEW'" [label]="'result button'" (click)="click_result()"></cmm-button>
+  	<cmm-button [type]="'POPUP'" [label]="'popup button'" (click)="click_popup()"></cmm-button>
+  	<cmm-button [type]="'LINK'" [label]="'link button'" (click)="click_link()"></cmm-button>
+  	<cmm-button [type]="'DEFAULT'" [label]="'default button'" (click)="click_default()"></cmm-button>
+  </div>
+  <div>작은크기(btn btn-sm): 화면 중간에 버튼 필요시 적용</div>
+  <div class="mgb10">
+  	<cmm-button [type]="'PRIMARY'" [size]="'SM'" [label]="'primary button'"></cmm-button>
+  	<cmm-button [type]="'SUCCESS'" [size]="'SM'" [label]="'success button'"></cmm-button>
+  	<cmm-button [type]="'INFO'" [size]="'SM'" [label]="'info button'"></cmm-button>
+  	<cmm-button [type]="'WARN'" [size]="'SM'" [label]="'warning button'"></cmm-button>
+  	<cmm-button [type]="'DANGER'" [size]="'SM'" [label]="'danger button'"></cmm-button>
+  	<cmm-button [type]="'NEW'" [size]="'SM'" [label]="'result button'"></cmm-button>
+  	<cmm-button [type]="'GRID'" [size]="'SM'" [label]="'grid button'" (click)="click_grid()"></cmm-button>
+  	<cmm-button [type]="'POPUP'" [size]="'SM'" [label]="'popup button'"></cmm-button>
+  	<cmm-button [type]="'LINK'" [size]="'SM'" [label]="'link button'"></cmm-button>
+  	<cmm-button [type]="'DEFAULT'" [size]="'SM'" [label]="'default button'"></cmm-button>
+  </div>
+  <div>가장작은크기(btn btn-xs): 그리드 내 버튼, 댓글 관련 처리에 적용</div>
+  <div class="mgb20">
+  	<cmm-button [type]="'PRIMARY'" [size]="'XS'" [label]="'primary button'"></cmm-button>
+  	<cmm-button [type]="'SUCCESS'" [size]="'XS'" [label]="'success button'"></cmm-button>
+  	<cmm-button [type]="'INFO'" [size]="'XS'" [label]="'info button'"></cmm-button>
+  	<cmm-button [type]="'WARN'" [size]="'XS'" [label]="'warning button'"></cmm-button>
+  	<cmm-button [type]="'DANGER'" [size]="'XS'" [label]="'danger button'"></cmm-button>
+  	<cmm-button [type]="'NEW'" [size]="'XS'" [label]="'result button'"></cmm-button>
+  	<cmm-button [type]="'POPUP'" [size]="'XS'" [label]="'popup button'"></cmm-button>
+  	<cmm-button [type]="'LINK'" [size]="'XS'" [label]="'link button'"></cmm-button>
+  	<cmm-button [type]="'DEFAULT'" [size]="'XS'" [label]="'default button'"></cmm-button>
+  </div>
+<!-- //Button End -->
+
+</section>
+

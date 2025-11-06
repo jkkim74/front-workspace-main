@@ -1,0 +1,21 @@
+<div class="navbar-custom-menu">
+  <ul class="nav navbar-nav">
+    <!-- Control Sidebar Toggle Button -->
+    <li>
+      <a (click)="click_controlSidebar($event);" data-toggle="control-sidebar"><i class="fa fa-gears"></i></a>
+    </li>
+
+    <!--<cmm-change-language></cmm-change-language>-->
+    <li class="dropdown messages-menu" cmm-change-language></li>
+
+    <!-- Logout Button -->
+    <li style="cursor: pointer;">
+      <ng-template [ngIf]="cmmLoginService.isLogin">
+        <a (click)="logoutAction()" class="logout"><i class="xi-power-off"></i><span>{{'B_LGN_OUT' | translate}}</span></a>
+      </ng-template>
+      <ng-template [ngIf]="!cmmLoginService.isLogin">
+        <a routerLink="/login" class="logout"><i class="xi-power-off"></i><span>{{'B_LGN' | translate}}</span></a>
+      </ng-template>
+    </li>
+  </ul>
+</div>

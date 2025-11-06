@@ -1,0 +1,9 @@
+<cmm-textinput
+  [name]="cell?.col.binding + cell?.row.index"
+  [inGrid]="true"
+  [readOnly]="readOnly"
+  [maxLength]="maxLength"
+  [inputType]="inputType"
+  [patternType]="patternType"
+  [(ngModel)]="cell?.item[cell?.col.binding]"
+  (blured)="event_blured($event)"></cmm-textinput>

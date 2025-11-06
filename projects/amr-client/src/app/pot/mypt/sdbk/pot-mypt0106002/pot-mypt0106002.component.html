@@ -1,0 +1,117 @@
+<cmm-page-header [pageHeader]="pageHeader" [ngClass]="{collapse:!headerVisible}"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+
+  <!-- Search Form Start -->
+  <div class="box box-info">
+    <form class="form-horizontal" [formGroup]="searchForm">
+      <div class="box-body no-padding form-2">
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_bsopClsfCd'" [label]="'L_BSOP_CLSF_CD'"></cmm-label><!-- !==업무분류코드==! -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'searchForm_bsopClsfCd'" formControlName="bsopClsfCd" [(ngModel)]="searchVo.bsopClsfCd" [codeId]="'COM_0022'" [addItem]="'all'"></cmm-selectbox>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_scrnId'" [label]="'L_SCRN_ID'"></cmm-label><!-- !==화면ID==! -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'searchForm_scrnId'" formControlName="scrnId" [(ngModel)]="searchVo.scrnId" [maxLength]="17"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_scrnNm'" [label]="'L_SCRN_NM'"></cmm-label><!-- !==화면명==! -->
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-textinput [name]="'searchForm_scrnNm'" formControlName="scrnNm" [(ngModel)]="searchVo.scrnNm" [maxLength]="150"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+      </div>
+    </div>
+  </div>
+  <!-- Search Form End -->
+
+  <div class="box">
+    <!-- GridList Start -->
+   	<div class="box-body no-padding">
+      <cmm-wj-flex-grid #flexGrid
+        [itemsSource]="gridList"
+        [isReadOnly]="true"
+        (initialized)="event_initGrid(flexGrid)"
+        (selectionChanged)="event_selectGrid($event)">
+      </cmm-wj-flex-grid>
+      <cmm-paging #paging (onChangePagingInfo)="event_changedPagingInfo($event)"></cmm-paging>
+    </div>
+    <!-- GridList End -->
+    <!-- SubTitle -->
+    <div class="box-header">
+      <h4 class="subtitle"><span>{{ 'T_DTL_CN' | translate }}</span></h4>
+      <div class="box-tools pull-right">
+        <cmm-button [type]="'HIST'" (click)="click_History()"></cmm-button>
+      </div>
+    </div>
+    <!-- SubTitle End -->
+    <form class="form-horizontal" [formGroup]="detlForm">
+      <div class="box-body no-padding form-2">
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'L_SCRN_ID'"></cmm-label><!-- !==화면ID==! -->
+            </div>
+            <div class="col-sm-4 input-group txt-one">
+              <span>{{detlVo.scrnId}}</span>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'L_SCRN_NM'"></cmm-label><!-- !==화면명==! -->
+            </div>
+            <div class="col-sm-4 input-group txt-one">
+              <span>{{detlVo.scrnNm}}</span>
+            </div>
+          </div>
+        </div>
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'L_BSOP_CLSF_CD'"></cmm-label><!-- !==업무분류코드==! -->
+            </div>
+            <div class="col-sm-4 input-group txt-one">
+              <span>{{detlVo.bsopClsfCd | code:'COM_0022'}}</span>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'L_APP_CLSF_CD'"></cmm-label><!-- !==응용분류코드==! -->
+            </div>
+            <div class="col-sm-4 input-group txt-one">
+              <span>{{detlVo.appClsfCd | code:'COM_0033'}}</span>
+            </div>
+          </div>
+        </div>
+        <ng-container *ngFor="let item of detlVo?.langList; let i=index;">
+          <div class="row no-margin" *ngIf="item.langCn">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [label]="'L_MANL_' + item.langCd"></cmm-label>
+              </div>
+              <div class="col-sm-10 input-group">
+                <cmm-file-singleupload #fileUploader [title]="item.langCd" [bsopClsfCd]="'POT'" [allowedFileType]="fileTypes" [manualYn]="'Y'" [readOnly]="true" [oppbYn]="'Y'"></cmm-file-singleupload>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </form>
+    <div class="box-footer"></div>
+  </div>
+</section>

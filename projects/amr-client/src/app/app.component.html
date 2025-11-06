@@ -1,0 +1,18 @@
+<cmm-loading-spinner></cmm-loading-spinner>
+<cmm-login (logined)="event_logined($event)" *ngIf="!cmmLoginService.isLogin"></cmm-login>
+<div class="wrapper" [ngClass]="{collapse: !cmmLoginService.isLogin}" style="overflow-y:hidden;">
+
+  <cmm-top-area></cmm-top-area>
+  <cmm-left-area cmmRtl></cmm-left-area>
+  <div class="content-wrapper" [ngClass]="{
+    'main-style': viewStyle === 'main', 
+    'sub-style': viewStyle !== 'main'
+  }" cmmRtl>
+
+    <router-outlet></router-outlet>
+  </div>
+  <cmm-bottom-area cmmRtl></cmm-bottom-area>
+
+  <!-- Control Sidebar -->
+  <!-- <cmm-control-sidebar></cmm-control-sidebar> -->
+</div>

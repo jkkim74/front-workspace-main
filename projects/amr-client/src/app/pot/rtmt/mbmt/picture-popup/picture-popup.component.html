@@ -1,0 +1,22 @@
+<cmm-loading-spinner></cmm-loading-spinner>
+<div class="modal-info" cmmRtl>
+  
+  <div class="modal-header">
+    <h4 class="modal-title pull-left">{{title|translate}}</h4>
+    &nbsp;&nbsp;<small>{{scrnId}}</small>
+    <button type="button" class="close pull-right" aria-label="Close" (click)="click_Close($event)">
+      <i class="fa fa-close"></i>
+    </button>
+  </div>
+  <div class="box-body">
+    <div class="box" style="text-align: center;">
+      <video #video autoplay playsinline width="70%" height="50%"></video>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <cmm-button [type]="'OUTLINE'" [label]="'카메라변경'" (click)="switchCamera()"></cmm-button>
+    <cmm-button [type]="'OUTLINE'" [label]="'B_CLICK_PIC'" (click)="click_Confirm($event)"></cmm-button>
+    <cmm-button [type]="'OUTLINE'" [label]="'B_CLS'" (click)="click_Close($event)"></cmm-button>
+  </div>
+    
+</div>

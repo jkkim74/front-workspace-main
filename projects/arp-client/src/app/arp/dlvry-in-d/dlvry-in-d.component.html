@@ -1,0 +1,171 @@
+<div class="wrap join-wrap">
+    <!--subtop-->
+    <div class="sub-top">
+        <div class="inner">
+            <a class="back-btn" href="javascript:window.history.back();">
+                <img src="assets/img/icon/ico-back.svg" alt="뒤로가기 버튼">
+            </a>
+            <h2 class="tit-style05">운송출고 상세</h2>
+            <ul class="sub-nav">
+                <li>
+                    <img src="assets/img/icon/ico-home.svg" alt="홈 아이콘">
+                </li>
+            <li class="txt-style05">HOME > 공지사항 > 상세보기</li>
+            </ul>
+        </div>
+    </div>
+    <!--step-wrap-->
+    <section class="step-wrap">
+        <div class="inner arp-inner">
+            <fieldset>
+                <form class="form-horizontal" [formGroup]="detlForm">
+                    <div class="box-body no-padding form-2">
+            
+                        <div class="row">
+                            <div class="form-group form-group-sm">
+                                <div class="col-sm-2 control-label2 label2_tit">
+                                    <cmm-label [for]="'detlForm_mbrNm'" [label]="'임차인'"
+                                        [required]="false"></cmm-label><!-- 임차인 -->
+                                </div>
+                                <div class="col-sm-10 input-group">
+                                    {{detlVo.mbrNm}}
+                                    <!-- <cmm-textinput [name]="'detlForm_mbrNm'" formControlName="mbrNm" [readOnly]="true"
+                                        [(ngModel)]="detlVo.mbrNm" cmmValid></cmm-textinput> -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="form-group form-group-sm">
+                                <div class="col-sm-2 control-label2 label2_tit">
+                                    <cmm-label [for]="'detlForm_mbrNm'" [label]="'전화번호'"
+                                        [required]="false"></cmm-label><!-- 임차인 -->
+                                </div>
+                                <div class="col-sm-10 input-group">
+                                    {{detlVo.mobileNumber}}
+                                    <!-- <cmm-textinput [name]="'detlForm_mbrNm'" formControlName="mbrNm" [readOnly]="true"
+                                        [(ngModel)]="detlVo.mbrNm" cmmValid></cmm-textinput> -->
+                                </div>
+                            </div>
+                        </div>
+            
+                        <div class="row">
+                            <div class="form-group form-group-sm">
+                                <div class="col-sm-2 control-label2 label2_tit">
+                                    <cmm-label [for]="'detlForm_mbrNm'" [label]="'임대장비'"
+                                        [required]="false"></cmm-label><!-- Détail 내용 -->
+                                </div>
+                                <div class="col-sm-10 input-group">
+                                    {{detlVo.mchnDtlNm}}
+                                    <!-- <cmm-textarea [name]="'detlForm_ntcCn'" formControlName="ntcCn" [(ngModel)]="detlVo.ntcCn"
+                                        [rows]="10" cmmValid></cmm-textarea> -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="form-group form-group-sm">
+                                <div class="col-sm-2 control-label2 label2_tit">
+                                    <cmm-label [for]="'detlForm_mbrNm'" [label]="'임대사업소'"
+                                        [required]="false"></cmm-label><!-- Détail 내용 -->
+                                </div>
+                                <div class="col-sm-10 input-group">
+                                    {{detlVo.rentlOffCd}}
+                                    <!-- <cmm-textarea [name]="'detlForm_ntcCn'" formControlName="ntcCn" [(ngModel)]="detlVo.ntcCn"
+                                        [rows]="10" cmmValid></cmm-textarea> -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="form-group form-group-sm">
+                                <div class="col-sm-2 control-label2 label2_tit">
+                                    <cmm-label [for]="'detlForm_mbrNm'" [label]="'배달주소지'"
+                                        [required]="false"></cmm-label><!-- Détail 내용 -->
+                                </div>
+                                <div class="col-sm-10 input-group">
+                                    {{detlVo.roadNoAddr}}
+                                    <!-- <cmm-textarea [name]="'detlForm_ntcCn'" formControlName="ntcCn" [(ngModel)]="detlVo.ntcCn"
+                                        [rows]="10" cmmValid></cmm-textarea> -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="form-group form-group-sm">
+                                <div class="col-sm-2 control-label2 label2_tit">
+                                    <cmm-label [for]="'detlForm_mbrNm'" [label]="'운송메모'"
+                                        [required]="false"></cmm-label><!-- Détail 내용 -->
+                                </div>
+                                <div class="col-sm-10 input-group">
+                                    {{detlVo.dlvryAgentMm}}
+                                    <!-- <cmm-textarea [name]="'detlForm_ntcCn'" formControlName="ntcCn" [(ngModel)]="detlVo.ntcCn"
+                                        [rows]="10" cmmValid></cmm-textarea> -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="form-group form-group-sm">
+                                <div class="col-sm-2 control-label2 label2_tit">
+                                    <cmm-label [for]="'detlForm_mbrNm'" [label]="'임대시작일'"
+                                        [required]="false"></cmm-label><!-- Détail 내용 -->
+                                </div>
+                                <div class="col-sm-10 input-group">
+                                    {{detlVo.rentBgnYmd}}
+                                    <!-- <cmm-textarea [name]="'detlForm_ntcCn'" formControlName="ntcCn" [(ngModel)]="detlVo.ntcCn"
+                                        [rows]="10" cmmValid></cmm-textarea> -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="form-group form-group-sm">
+                                <div class="col-sm-2 control-label2 label2_tit">
+                                    <cmm-label [for]="'detlForm_mbrNm'" [label]="'임대종료일'"
+                                        [required]="false"></cmm-label><!-- Détail 내용 -->
+                                </div>
+                                <div class="col-sm-10 input-group">
+                                    {{detlVo.rentEndYmd}}
+                                    <!-- <cmm-textarea [name]="'detlForm_ntcCn'" formControlName="ntcCn" [(ngModel)]="detlVo.ntcCn"
+                                        [rows]="10" cmmValid></cmm-textarea> -->
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <!-- <div class="row no-margin">
+                            <div class="form-group form-group-sm">
+                                <div class="col-sm-2 control-label2 label2_tit">
+                                    <cmm-label [label]="'L_ATCH'"></cmm-label>
+                                </div>
+                                <div class="col-sm-10 input-group">
+                                    <cmm-file-multiupload-arp 
+                                        #fileUploader
+                                        [bsopClsfCd]="'POT'"
+                                        [readOnly] = "true"
+                                        [oppbYn]="'Y'">
+                                    </cmm-file-multiupload-arp>
+                                </div>
+                            </div>
+                        </div> -->
+
+                    <div class="btn-wrap">
+                        <button routerLink="/arp/dlvry-in" >목록</button>
+                        <button class="green" (click)="click_Out()">
+                            운송입고
+                        </button>
+                    </div> 
+                    <div class="box-footer btn-groups">
+                        <div class="pull-right">
+                        <cmm-button [label]="'지도보기'" (click)="click_mapPopUp()"></cmm-button>
+                        </div>          
+                    </div>
+                    </div>
+                </form>
+            </fieldset>
+        </div>
+    </section>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/signature_pad@2.3.2/dist/signature_pad.min.js"></script>

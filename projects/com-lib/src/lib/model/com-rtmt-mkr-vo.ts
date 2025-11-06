@@ -1,0 +1,73 @@
+import { CmmUploadInf } from 'cmm-lib';
+import { DefaultVo } from 'cmm-lib';
+import { ItemInf } from 'cmm-lib';
+import { ValidUtil } from 'cmm-lib';
+
+/**
+ * 게시판 조회 Vo
+ *
+ * jsj
+ */
+export class COmRtmtMkrVo extends DefaultVo {
+
+  // public ntarSrno: number;
+  public mkrId: number;
+  public mkrNm: string;
+  public reptNm: string;
+  public bizRegNo: string;
+  public reptPhNo: string;
+  public faxNo: string;
+  public hmPage: string;
+  public chrgrNm: string;
+  public chrgrPhNo: string;
+  public chrgrEMail: string;
+  public lotNoAddr: string;
+  public roadNoAddr: string;
+  public zipCode: string;
+  public dtlAddr: string;
+
+
+  /** 최초등록자ID **/
+  public frstRegstId: string;
+  /** 최초등록일시 **/
+  public frstRgsrDttm: string;
+  /** 최종변경자ID **/
+  public lastChprId: string;
+  /** 최종변경일시 **/
+  public lastChgDttm: string;
+
+
+  constructor(){
+    super();
+
+    // this.ntarSrno = 0;
+    this.mkrId = 0;
+    this.mkrNm = '';
+    this.reptNm = '';
+    this.bizRegNo = '';
+    this.reptPhNo = '';
+    this.faxNo = '';
+    this.hmPage = '';
+    this.chrgrNm = '';
+    this.chrgrPhNo = '';
+    this.chrgrEMail = '';
+    this.lotNoAddr = '';
+    this.roadNoAddr = '';
+    this.zipCode = '';
+    this.dtlAddr = '';
+
+
+    this.frstRegstId = '';
+    this.frstRgsrDttm = '';
+    this.lastChprId = '';
+    this.lastChgDttm = '';
+  }
+
+  public searchValid = {
+    mkrNm: ValidUtil.maxLength(300),
+  };
+
+  public inputValid = {
+    mkrNm: [ValidUtil.required, ValidUtil.maxLength(300)]
+  };
+}

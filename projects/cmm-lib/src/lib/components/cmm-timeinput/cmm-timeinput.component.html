@@ -1,0 +1,17 @@
+<div class="input-group bootstrap-timepicker">
+  <div class="input-group-addon" [ngClass]="{noApply: readOnly}" (click)="pop.toggle()">
+    <i class="fa fa-clock-o" style="margin-left: -7px;"></i>
+  </div>
+  <input #pop="bs-popover" name="{{name}}" id="{{name}}" class="form-control" autocomplete='off'
+    [ngModel]="value" (ngModelChange)= "changeValue($event)" (blur)="event_blur($event)"
+    [popover]="popTemplate" [outsideClick]="true" placement="bottom" [disabled]="readOnly" style="font-size: 14px;"/>
+  <span class="form-control-clear fa fa-remove form-control-feedback"
+    [ngClass]="{'direction-rtl': direction === 'rtl'}"    
+    aria-hidden="true" *ngIf="value !== '' && !readOnly" (click)="click_clear()"></span>
+</div>
+<ng-template #popTemplate>
+  <timepicker [showMeridian]="meridian" [showSeconds]="seconds" [disabled]="readOnly" dir="ltr"
+    [minuteStep]="minuteStep" [secondsStep]="secondsStep"
+    [ngModel]="time" (ngModelChange)= "changeTime($event)">
+  </timepicker>
+</ng-template>

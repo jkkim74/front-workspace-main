@@ -1,0 +1,33 @@
+<!--<li class="dropdown messages-menu">-->
+  <a class="dropdown-toggle" data-toggle="dropdown" [tooltip]="'L_LANG_CHG' | translate" placement="bottom">
+    <i class="xi-globus"></i>
+    <span class="label label-warning">{{getCurrentLocale()}}</span>
+  </a>
+  <ul class="dropdown-menu language">
+    <li class="header"><span class="hero_badge"><i class="xi-globus"></i></span> {{'L_LANG_CHG'|translate}}</li>
+    <li>
+      <ul class="menu">
+        <li>
+          <a href="javascript:;" (click)="click_changeLocale('en-US')">
+            <div class="inner">
+              <div class="inner_cont">
+                <span class="cont_list">English</span>
+              </div>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a href="javascript:;" (click)="click_changeLocale('ko-KR')">
+            <div class="inner">
+              <div class="inner_cont">
+                <span class="cont_list">한국어</span>
+              </div>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+<!--</li>-->
+
+

@@ -1,0 +1,186 @@
+
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+	<!-- Search Form Start -->
+  <div class="box box-info">
+    <form class="form-horizontal" [formGroup]="searchForm">
+      <div class="box-body no-padding form-2">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_searchKeywordFrom'" [label]="'L_RGSR_DT'" [required]="true"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-daterange [name]="'searchForm_searchKeywordFrom'" [(daterange)]="searchRange" (changed)="event_changedRange($event)"></cmm-daterange>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_comnCd'" [label]="'L_COMN_CD_ID'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-textinput [name]="'searchForm_comnCd'" formControlName="comnCd" cmmValid [(ngModel)]="searchVo.comnCd"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_comnCdNm'" [label]="'L_COMN_CD_NM'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-textinput [name]="'searchForm_comnCdNm'" formControlName="comnCdNm" cmmValid [(ngModel)]="searchVo.comnCdNm"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_useYn'" [label]="'L_USE_YN'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-radiobox [name]="'searchForm_useYn'" formControlName="useYn" [codeId]="'COM_0016'" [(ngModel)]="searchVo.useYn"></cmm-radiobox>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button><!-- Initialiser  !== 초기화 ==! -->
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button><!-- Voir  !== 조회 ==! -->
+      </div>
+    </div>
+  </div>
+  <!-- Search Form End -->
+
+  <div class="box">
+    <tabset #tabSet>
+      <tab heading="Basic" (selectTab)="event_selectTab(0, $event)">
+        <!-- GridList Start -->
+        <div class="box-body no-padding">
+          <cmm-wj-flex-grid #flexGrid
+            [itemsSource]="gridList"
+            [isReadOnly]="true"
+            (initialized)="event_initGrid(flexGrid)"
+            (selectionChanged)="event_selectGrid($event)">
+          </cmm-wj-flex-grid>
+          <cmm-paging #paging (onChangePagingInfo)="event_changedPagingInfo($event)"></cmm-paging>
+        </div>
+        <!-- GridList End -->
+
+        <div class="box-header"><!-- SubTitle-->
+          <h4 class="subtitle"><span>Code Detail</span></h4>
+        </div>
+        <!-- GridList Start -->
+        <div class="box-body no-padding">
+          <cmm-wj-flex-grid #detlGrid
+            [itemsSource]="detlList"
+            [isReadOnly]="true"
+            (initialized)="event_initDetlGrid(detlGrid)">
+          </cmm-wj-flex-grid>
+        </div>
+        <!-- GridList End -->
+      </tab>
+
+
+
+
+      <tab heading="Grid in Grid" (selectTab)="event_selectTab(1, $event)">
+        <!-- GridList Start -->
+        <div class="box-body no-padding">
+          <cmm-wj-flex-grid #tabGrid
+            [itemsSource]="gridList"
+            [headersVisibility]="'All'"
+            [isReadOnly]="true"
+            (initialized)="event_initGrid(tabGrid)"
+            (selectionChanged)="event_selectGrid($event)">
+            <ng-template wjFlexGridDetail [detailVisibilityMode]="'ExpandSingle'">
+
+              <cmm-wj-flex-grid #tabGridDetail
+                [itemsSource]="detlList"
+                [displayRowCnts]="5"
+                [isReadOnly]="true"
+                (initialized)="event_initDetlGrid(tabGridDetail)">
+              </cmm-wj-flex-grid>
+
+            </ng-template>
+          </cmm-wj-flex-grid>
+          <cmm-paging #tabPaging (onChangePagingInfo)="event_changedPagingInfo($event)"></cmm-paging>
+        </div>
+        <!-- GridList End -->
+      </tab>
+
+
+
+
+
+      <tab heading="Table in Grid" (selectTab)="event_selectTab(2, $event)">
+        <!-- GridList Start -->
+        <div class="box-body no-padding">
+          <cmm-wj-flex-grid #tab2Grid
+            [itemsSource]="gridList"
+            [headersVisibility]="'All'"
+            [isReadOnly]="true"
+            (initialized)="event_initGrid(tab2Grid)">
+            <ng-template wjFlexGridDetail [detailVisibilityMode]="'ExpandSingle'" let-item="item">
+              <div class="box box-info">
+                <div class="box-body no-padding form-2">
+
+                  <div class="row no-margin">
+                    <div class="form-group form-group-sm">
+                      <div class="col-sm-2 control-label2 label2_tit">
+                        <cmm-label [label]="'L_COMN_CD_ID'"></cmm-label>
+                      </div>
+                      <div class="col-sm-4 input-group txt-one">
+                        <span class="text-muted">{{item.comnCd}}</span>
+                      </div>
+                      <div class="col-sm-2 control-label2 label2_tit">
+                        <cmm-label [label]="'L_COMN_CD_NM'"></cmm-label>
+                      </div>
+                      <div class="col-sm-4 input-group txt-one">
+                        <span class="text-muted">{{item.comnCdNm}}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row no-margin">
+                    <div class="form-group form-group-sm">
+                      <div class="col-sm-2 control-label2 label2_tit">
+                        <cmm-label [label]="'L_COMN_CD_DESC'" ></cmm-label>
+                      </div>
+                      <div class="col-sm-10 input-group txt-one">
+                        <span class="text-muted">{{item.cdDesc}}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row no-margin">
+                    <div class="form-group form-group-sm">
+                      <div class="col-sm-2 control-label2 label2_tit">
+                        <cmm-label [label]="'L_BSOP_CLSF_CD'"></cmm-label>
+                      </div>
+                      <div class="col-sm-4 input-group txt-one">
+                        <span class="text-muted">{{item.bsopClsfCd}}</span>
+                      </div>
+                      <div class="col-sm-2 control-label2 label2_tit">
+                        <cmm-label [label]="'L_USE_YN'"></cmm-label>
+                      </div>
+                      <div class="col-sm-4 input-group txt-one">
+                        <span class="text-muted">{{item.useYn}}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </ng-template>
+          </cmm-wj-flex-grid>
+        </div>
+        <!-- GridList End -->
+      </tab>
+    </tabset>
+  </div>
+
+</section>
+<!-- /.content -->

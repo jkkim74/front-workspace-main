@@ -1,0 +1,16 @@
+<!-- all default grid values/template goes here -->
+<!-- default row header template, it will be used if no rowHeader template is defined when instantiating extended-grid -->
+<ng-template wjFlexGridCellTemplate [cellType]="'RowHeader'" let-cell="cell">
+    {{cell.row.index+1}}
+</ng-template>
+  
+<ng-container [ngTemplateOutlet]="template">
+    <!-- 
+        container for all templates that goes in wj-flex-grid but outside wj-flex-grid-column
+      -->
+</ng-container>
+<ng-content>
+    <!-- 
+        container for all the content except ng-template
+      -->
+</ng-content>

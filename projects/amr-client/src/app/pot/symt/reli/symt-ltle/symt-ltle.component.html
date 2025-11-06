@@ -1,0 +1,51 @@
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+
+  <div class="box">
+    <div class="box-header btn-groups">
+      <cmm-button [type]="'XLS'" [size]="'SM'" [label]="'B_XLS_DWNL'"
+        (click)="exportExcel(flexGrid, '농기계 현황(장기임대)')"></cmm-button>
+      <cmm-button [type]="'PDF'" [size]="'SM'" [label]="'B_PDF_DWNL'"
+        (click)="exportPdf(flexGrid, '농기계 현황(장기임대)')"></cmm-button>
+    </div>
+
+    <!-- GridList Start -->
+    <div class="box-body no-padding">
+      <cmm-wj-flex-grid #flexGrid [itemsSource]="gridList" [isReadOnly]="true" [allowSorting]="'MultiColumn'"
+        [allowDragging]="true" [headersVisibility]="'All'" [displayRowCnts]="15"
+        (initialized)="event_initGrid(flexGrid)" [refreshOnEdit]="false">
+      </cmm-wj-flex-grid>
+      <!-- 
+(keydown.enter)="click_Search()"
+-->
+      <div style="display:none">
+        <wj-list-box #columnPicker class="column-picker" (click)="onSaveStateClick()"
+          (dragstart)="handleDragStart($event)" (dragover)="handleDragOver($event)" (drop)="handleDrop($event)"
+          (dragend)="handleDragEnd($event)">
+        </wj-list-box>
+      </div>
+      <cmm-paging2 #paging></cmm-paging2>
+      <cmm-excel-export #group_excelExport></cmm-excel-export>
+    </div>
+    <!-- <cmm-button [type]="'NEW'" [label]="'B_SAVE_RESET'" (click)="onResetStateClick()"></cmm-button> -->
+    <!-- GridList End -->
+    <!-- <cmm-button [type]="'NEW'" [label]="'B_SAVE_GRID'" (click)="onSaveStateClick()"></cmm-button> -->
+  </div>
+  <cmm-button [type]="'NEW'" [label]="'그래프 다운로드'" (click)="export('png')"></cmm-button>
+  <wj-flex-chart #theChart [chartType]="'Column'" [header]="'단체당 임대 농기계수'" [itemsSource]="dataList" [bindingX]="'numNm'"
+    [tooltipContent]="tooltipContent"
+    style="width: -webkit-fill-available; padding-right: 1rem !important; padding-left: 1rem !important">
+    <wj-flex-chart-legend [position]="'Bottom'"></wj-flex-chart-legend>
+    <wj-flex-chart-axis [wjProperty]="'axisX'"></wj-flex-chart-axis>
+    <wj-flex-chart-data-label [content]="'{y}'"></wj-flex-chart-data-label>
+    <wj-flex-chart-series [name]="'단체명'" [binding]="'sumVal'">
+      <wj-flex-chart-axis #axisY wjProperty="axisY" position="Left" title="임대 농기계수(대)" [min]="0" [axisLine]="true">
+      </wj-flex-chart-axis>
+    </wj-flex-chart-series>
+  </wj-flex-chart>
+
+</section>
+<!-- /.content -->
+<div id="grid" style="visibility:hidden"></div>

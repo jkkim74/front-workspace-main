@@ -1,0 +1,558 @@
+<p>rtmt-rece-mgr-d works!</p>
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+<!-- Main content -->
+<section class="content">
+    <div class="box ">
+        <div class="box-header"><!-- SubTitle-->
+            <h4 class="subtitle"><span>{{ 'T_MCHN_INF' | translate }}</span></h4>
+            <div class="box-tools pull-right">
+                <cmm-button [type]="'HIST'" (click)="click_History()"></cmm-button>
+            </div>
+        </div>
+
+        <form class="form-horizontal" [formGroup]="detlForm">
+            <div class="box-body no-padding form-2">
+
+                <fieldset [disabled]="!detlEdit">
+
+                    <div class="row no-margin">
+                        <div class="form-group">
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="' '" [label]="'L_USER_NM'" [required]="true"></cmm-label><!-- 이름 -->
+                            </div>
+                            <div class="col-sm-4 input-group">
+                                <cmm-textinput [name]="' '" formControlName="lotNoAddr"></cmm-textinput>
+                            </div>
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="' '" [label]="'L_GNDR'" [required]="true"></cmm-label><!-- 성별 -->
+                            </div>
+                            <div class="col-sm-4 input-group">
+                                <cmm-textinput [name]="' '" formControlName="roadNoAddr"></cmm-textinput>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="row no-margin">
+                        <div class="form-group">
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="' '" [label]="'L_YR_BRTH'" [required]="true"></cmm-label><!-- 출생년도 -->
+                            </div>
+                            <div class="col-sm-4 input-group">
+                                <cmm-textinput [name]="' '" formControlName="userNm" cmmValid></cmm-textinput>
+                            </div>
+                            <div class="col-sm-6 input-group no-padding">
+                                <div class="col-sm-3 control-label2 label2_tit">
+                                    <cmm-label [for]="' '" [label]="'L_MOBL_NO'"
+                                        [required]="true"></cmm-label><!-- 휴대전화번호 -->
+                                </div>
+                                <div class="col-sm-3 input-group">
+                                    <cmm-textinput [name]="' '" formControlName="mobileNumber" cmmValid></cmm-textinput>
+                                </div>
+                                <div class="col-sm-3 control-label2 label2_tit">
+                                    <cmm-label [for]="' '" [label]="'L_BUP_PNUM'"></cmm-label><!-- 전화번호 -->
+                                </div>
+                                <div class="col-sm-3 input-group" style="float:none;">
+                                    <cmm-textinput [name]="' '" formControlName="phoneNumber" cmmValid></cmm-textinput>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row no-margin">
+                        <div class="form-group form-group-sm">
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'searchForm_roadNoAddr'"
+                                    [label]="'L_DTL_ADDR'"></cmm-label><!-- 상세주소 -->
+                            </div>
+                            <div class="col-sm-10 input-group">
+                                <cmm-textinput [name]="''" formControlName="roadNoAddr" cmmValid></cmm-textinput>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row no-margin">
+                        <div class="form-group form-group-sm">
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'searchForm_roadNoAddr'"
+                                    [label]="'L_RTL_OFFC'"></cmm-label><!-- 임대사업소 -->
+                            </div>
+                            <div class="col-sm-10 input-group">
+                                <cmm-textinput [name]="''" formControlName="roadNoAddr" cmmValid></cmm-textinput>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row no-margin">
+                        <div class="form-group form-group-sm">
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'searchForm_roadNoAddr'"
+                                    [label]="'L_RDCT_GRD'"></cmm-label><!-- 감면등급 -->
+                            </div>
+                            <div class="col-sm-10 input-group">
+                                <cmm-textinput [name]="''" formControlName="roadNoAddr" cmmValid></cmm-textinput>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row no-margin">
+                        <div class="form-group form-group-sm">
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'searchForm_roadNoAddr'" [label]="'L_MEMO'"></cmm-label><!-- 메모 -->
+                            </div>
+                            <div class="col-sm-10 input-group">
+                                <cmm-textinput [name]="''" formControlName="roadNoAddr" cmmValid></cmm-textinput>
+                            </div>
+                        </div>
+                    </div>
+
+                </fieldset>
+
+
+
+
+                <tabset #tabSet>
+
+                    <tab heading="{{ 'L_INSR_INFO' | translate}}" (selectTab)="event_selectTab(0, $event)">
+                        <div class="box">
+                            <div class="box-header">
+                                <h4 class="subtitle"><span>{{ 'L_INSR_INFO' | translate}}{{'B_LST'|translate}}</span>
+                                </h4>
+                                <div class="box-tools pull-right">
+                                    <cmm-button [type]="'GRID'" [label]="'B_BNDL_APLY'"
+                                        (click)="click_applyAll(insrList, 'insr')"></cmm-button>
+                                    <cmm-button [type]="'ROW_ADD'" [label]="'B_ROW_ADD'"
+                                        (click)="click_insertEditRow(insrList, 'insr')"></cmm-button>
+                                    <cmm-button [type]="'ROW_DEL'" [label]="'B_ROW_DEL'"
+                                        (click)="click_deleteEditRow(insrList, 'insr')"></cmm-button>
+                                </div>
+                            </div>
+                            <div class="form-horizontal no-padding">
+                                <cmm-wj-flex-grid #flexGrid1 [selectionMode]="'Cell'">
+                                    <wj-flex-grid-column [header]="''" [binding]="'chkSel'"
+                                        [width]="40"></wj-flex-grid-column>
+                                    <wj-flex-grid-column [header]="'L_INSR_NM'|translate" [binding]="'insrCd'"
+                                        [width]="'*'" [cssClass]="'cmm-cell-edit'"></wj-flex-grid-column>
+                                    <wj-flex-grid-column [header]="'L_VALD_STRT_DT'|translate" [binding]="'valdStrYmd'"
+                                        [width]="120" [cssClass]="'cmm-cell-edit'">
+                                        <ng-template wjFlexGridCellTemplate [cellType]="'Cell'" let-cell="cell">
+                                        </ng-template>
+                                    </wj-flex-grid-column>
+                                    <wj-flex-grid-column [header]="'L_VALD_END_DT'|translate" [binding]="'valdEndYmd'"
+                                        [width]="120" [cssClass]="'cmm-cell-edit'">
+                                        <ng-template wjFlexGridCellTemplate [cellType]="'Cell'" let-cell="cell">
+                                        </ng-template>
+                                    </wj-flex-grid-column>
+                                </cmm-wj-flex-grid>
+                            </div>
+                        </div>
+                    </tab>
+
+                    <tab heading="{{ 'L_CRTFITE_INFO' | translate}}" (selectTab)="event_selectTab(0, $event)">
+                        <div class="box">
+                            <div class="box-header">
+                                <h4 class="subtitle"><span>{{ 'L_CRTFITE_INFO' | translate}}{{'B_LST'|translate}}</span>
+                                </h4>
+                                <div class="box-tools pull-right">
+                                    <cmm-button [type]="'GRID'" [label]="'B_BNDL_APLY'"
+                                        (click)="click_applyAll(insrList, 'insr')"></cmm-button>
+                                    <cmm-button [type]="'ROW_ADD'" [label]="'B_ROW_ADD'"
+                                        (click)="click_insertEditRow(insrList, 'insr')"></cmm-button>
+                                    <cmm-button [type]="'ROW_DEL'" [label]="'B_ROW_DEL'"
+                                        (click)="click_deleteEditRow(insrList, 'insr')"></cmm-button>
+                                </div>
+                            </div>
+                            <div class="form-horizontal no-padding">
+                                <cmm-wj-flex-grid #flexGrid1 [selectionMode]="'Cell'">
+                                    <wj-flex-grid-column [header]="'L_CRTFITE_NM'|translate" [binding]="'chkSel'"
+                                        [width]="200"></wj-flex-grid-column>
+                                    <wj-flex-grid-column [header]="'L_STRT_DT'|translate" [binding]="'insrCd'"
+                                        [width]="100" [cssClass]="'cmm-cell-edit'"></wj-flex-grid-column>
+                                    <wj-flex-grid-column [header]="'L_XPIR_DT_01'|translate" [binding]="'valdStrYmd'"
+                                        [width]="100" [cssClass]="'cmm-cell-edit'">
+                                        <ng-template wjFlexGridCellTemplate [cellType]="'Cell'" let-cell="cell">
+                                        </ng-template>
+                                    </wj-flex-grid-column>
+                                    <wj-flex-grid-column [header]="'L_RMRK'|translate" [binding]="'valdEndYmd'"
+                                        [width]="'*'" [cssClass]="'cmm-cell-edit'">
+                                        <ng-template wjFlexGridCellTemplate [cellType]="'Cell'" let-cell="cell">
+                                        </ng-template>
+                                    </wj-flex-grid-column>
+                                </cmm-wj-flex-grid>
+                            </div>
+                        </div>
+                    </tab>
+
+
+                    <tab heading="{{ 'L_EDC_HTY' | translate}}" (selectTab)="event_selectTab(0, $event)">
+                        <div class="box">
+                            <div class="box-header">
+                                <h4 class="subtitle"><span>{{ 'L_EDC_HTY' | translate}}{{'B_LST'|translate}}</span></h4>
+                                <div class="box-tools pull-right">
+                                    <cmm-button [type]="'GRID'" [label]="'B_BNDL_APLY'"
+                                        (click)="click_applyAll(insrList, 'insr')"></cmm-button>
+                                    <cmm-button [type]="'ROW_ADD'" [label]="'B_ROW_ADD'"
+                                        (click)="click_insertEditRow(insrList, 'insr')"></cmm-button>
+                                    <cmm-button [type]="'ROW_DEL'" [label]="'B_ROW_DEL'"
+                                        (click)="click_deleteEditRow(insrList, 'insr')"></cmm-button>
+                                </div>
+                            </div>
+                            <div class="form-horizontal no-padding">
+                                <cmm-wj-flex-grid #flexGrid1 [selectionMode]="'Cell'">
+                                    <wj-flex-grid-column [header]="'L_TRNG_TITLE'|translate" [binding]="'chkSel'"
+                                        [width]="200"></wj-flex-grid-column>
+                                    <wj-flex-grid-column [header]="'L_STRT_DT'|translate" [binding]="'insrCd'"
+                                        [width]="100" [cssClass]="'cmm-cell-edit'"></wj-flex-grid-column>
+                                    <wj-flex-grid-column [header]="'L_XPIR_DT_01'|translate" [binding]="'valdStrYmd'"
+                                        [width]="100" [cssClass]="'cmm-cell-edit'">
+                                        <ng-template wjFlexGridCellTemplate [cellType]="'Cell'" let-cell="cell">
+                                        </ng-template>
+                                    </wj-flex-grid-column>
+                                    <wj-flex-grid-column [header]="'L_RMRK'|translate" [binding]="'valdEndYmd'"
+                                        [width]="'*'" [cssClass]="'cmm-cell-edit'">
+                                        <ng-template wjFlexGridCellTemplate [cellType]="'Cell'" let-cell="cell">
+                                        </ng-template>
+                                    </wj-flex-grid-column>
+                                </cmm-wj-flex-grid>
+                            </div>
+                        </div>
+                    </tab>
+
+
+                    <tab heading="{{ 'T_RQST_BRKD' | translate}}" (selectTab)="event_selectTab(0, $event)">
+                        <div class="box">
+                            <div class="box-header">
+                                <h4 class="subtitle"><span>{{ 'T_RQST_BRKD' | translate}}{{'B_LST'|translate}}</span>
+                                </h4>
+                                <div class="box-tools pull-right">
+                                    <cmm-button [type]="'GRID'" [label]="'B_BNDL_APLY'"
+                                        (click)="click_applyAll(insrList, 'insr')"></cmm-button>
+                                    <cmm-button [type]="'ROW_ADD'" [label]="'B_ROW_ADD'"
+                                        (click)="click_insertEditRow(insrList, 'insr')"></cmm-button>
+                                    <cmm-button [type]="'ROW_DEL'" [label]="'B_ROW_DEL'"
+                                        (click)="click_deleteEditRow(insrList, 'insr')"></cmm-button>
+                                </div>
+                            </div>
+                            <div class="form-horizontal no-padding">
+                                <cmm-wj-flex-grid #flexGrid1 [selectionMode]="'Cell'">
+                                    <wj-flex-grid-column [header]="'L_RSRV_NO'|translate" [binding]="'chkSel'"
+                                        [width]="70"></wj-flex-grid-column>
+                                    <wj-flex-grid-column [header]="'L_FRM_MCHN_NM'|translate" [binding]="'chkSel'"
+                                        [width]="80"></wj-flex-grid-column>
+                                    <wj-flex-grid-column [header]="'L_RSRV_DT'|translate" [binding]="'chkSel'"
+                                        [width]="70"></wj-flex-grid-column>
+                                    <wj-flex-grid-column [header]="'L_ACAP_DT'|translate" [binding]="'chkSel'"
+                                        [width]="70"></wj-flex-grid-column>
+                                    <wj-flex-grid-column [header]="'L_DLVRY_DT'|translate" [binding]="'chkSel'"
+                                        [width]="70"></wj-flex-grid-column>
+                                    <wj-flex-grid-column [header]="'L_RENTL_END_YMD'|translate" [binding]="'chkSel'"
+                                        [width]="90"></wj-flex-grid-column>
+                                    <wj-flex-grid-column [header]="'L_ACTL_RENTL_END_YMD'|translate"
+                                        [binding]="'chkSel'" [width]="70"></wj-flex-grid-column>
+                                    <wj-flex-grid-column [header]="'L_RSN'|translate" [binding]="'chkSel'"
+                                        [width]="'*'">
+                                        <ng-template wjFlexGridCellTemplate [cellType]="'Cell'" let-cell="cell">
+                                        </ng-template>
+                                    </wj-flex-grid-column>
+                                </cmm-wj-flex-grid>
+                            </div>
+                        </div>
+                    </tab>
+
+
+                </tabset>
+
+
+                <tabset #tabSet>
+
+                    <tab heading="{{ 'T_RSRV_INFO' | translate }}">
+                        <div class="box">
+                            <div class="box-header">
+                                <h4 class="subtitle"><span>{{ 'T_RSRV_INFO' | translate}}</span></h4>
+                            </div>
+                            <div class="box form-horizontal no-padding">
+                            </div>
+
+                            <div class="row no-margin">
+                                <div class="form-group">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="' '" [label]="'L_INTGRD_SRCH'"
+                                            [required]="true"></cmm-label><!-- 통합검색 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-textinput [name]="' '" formControlName="lotNoAddr"></cmm-textinput>
+                                    </div>
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="''" [label]="'L_MCHN_TYPE'"
+                                            [required]="true"></cmm-label><!-- 동력기종류 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-textinput [name]="' '" formControlName="lotNoAddr"></cmm-textinput>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="row no-margin">
+                                <div class="form-group">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="' '" [label]="'L_MCHN_JOB_TYPE'"
+                                            [required]="true"></cmm-label><!-- 작업기종류 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-textinput [name]="' '" formControlName="lotNoAddr"></cmm-textinput>
+                                    </div>
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="' '" [label]="'L_MCHN_GRP'"
+                                            [required]="true"></cmm-label><!-- 농기계그룹 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-textinput [name]="' '" formControlName="roadNoAddr"></cmm-textinput>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row no-margin">
+                                <div class="form-group">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="' '" [label]="'L_STR_DT_INQY'"
+                                            [required]="true"></cmm-label><!-- 조회시작일 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-textinput [name]="' '" formControlName="lotNoAddr"></cmm-textinput>
+                                    </div>
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="' '" [label]="'L_RENT_TYPE'"
+                                            [required]="true"></cmm-label><!-- 임대일수(임대기간) -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-textinput [name]="' '" formControlName="roadNoAddr"></cmm-textinput>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </tab>
+
+                    <tab heading="{{ 'T_PYMT_INFO' | translate }}">
+                        <div class="box">
+                            <div class="box-header">
+                                <h4 class="subtitle"><span>{{ 'T_PYMT_INFO' | translate}}</span></h4>
+                            </div>
+                            <div class="box form-horizontal no-padding">
+                            </div>
+
+                            <div class="row no-margin">
+                                <div class="form-group">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="' '" [label]="'L_WRK_TYPE'"
+                                            [required]="true"></cmm-label><!-- 작업종류 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-textinput [name]="' '" formControlName="lotNoAddr"></cmm-textinput>
+                                    </div>
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="''" [label]="'L_WRKLD'"
+                                            [required]="true"></cmm-label><!-- 작업량 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-textinput [name]="' '" formControlName="lotNoAddr"></cmm-textinput>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="row no-margin">
+                                <div class="form-group">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="' '" [label]="'L_MCHN_JOB_TYPE'"
+                                            [required]="true"></cmm-label><!-- 결제방법 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-radiobox [name]="''" formControlName="gndrCd"
+                                            [codeId]="'POT_0071'"></cmm-radiobox>
+                                    </div>
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="' '" [label]="'L_DSCT_RT'"
+                                            [required]="true"></cmm-label><!-- 감면율 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-textinput [name]="' '" formControlName="roadNoAddr"></cmm-textinput>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row no-margin">
+                                <div class="form-group">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="' '" [label]="'L_DPSTR_NM'"
+                                            [required]="true"></cmm-label><!-- 입금자명 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-textinput [name]="' '" formControlName="lotNoAddr"></cmm-textinput>
+                                    </div>
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="' '" [label]="'L_DPST_DT'"
+                                            [required]="true"></cmm-label><!-- 입금일 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-textinput [name]="' '" formControlName="roadNoAddr"></cmm-textinput>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row no-margin">
+                                <div class="form-group">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="' '" [label]="'L_RCPNT'"
+                                            [required]="true"></cmm-label><!-- 접수자 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-textinput [name]="' '" formControlName="lotNoAddr"></cmm-textinput>
+                                    </div>
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="' '" [label]="'L_WRKR'"
+                                            [required]="true"></cmm-label><!-- 작업자 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-textinput [name]="' '" formControlName="roadNoAddr"></cmm-textinput>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row no-margin">
+                                <div class="form-group">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="''" [label]="'L_MEMO'"
+                                            [required]="true"></cmm-label><!-- 메모 -->
+                                    </div>
+                                    <div class="col-sm-10 input-group">
+                                        <cmm-textarea [name]="''" formControlName="widrwRsn"></cmm-textarea>
+                                        Google
+                                        reduction grade
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </tab>
+
+                    <tab heading="{{ 'L_PART_INOUT' | translate }}">
+                        <div class="box">
+                            <div class="box-header">
+                                <h4 class="subtitle"><span>{{ 'L_PART_INOUT' | translate}}</span></h4>
+                            </div>
+                            <div class="box form-horizontal no-padding">
+                            </div>
+
+                            <div class="row no-margin">
+                                <div class="form-group">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="' '" [label]="'L_DLVRY_DT'"
+                                            [required]="true"></cmm-label><!-- 출고일자 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-textinput [name]="' '" formControlName="lotNoAddr"></cmm-textinput>
+                                    </div>
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="''" [label]="'L_EXPRT_TM'"
+                                            [required]="true"></cmm-label><!-- 출고시간 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-textinput [name]="' '" formControlName="lotNoAddr"></cmm-textinput>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="row no-margin">
+                                <div class="form-group">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="''" [label]="'L_EXPRT_MEMO'"
+                                            [required]="true"></cmm-label><!-- 출고메모 -->
+                                    </div>
+                                    <div class="col-sm-10 input-group">
+                                        <cmm-textarea [name]="''" formControlName="widrwRsn"></cmm-textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row no-margin">
+                                <div class="form-group">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="' '" [label]="'L_PART_PURCHS_DT'"
+                                            [required]="true"></cmm-label><!-- 입고일자 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-textinput [name]="' '" formControlName="lotNoAddr"></cmm-textinput>
+                                    </div>
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="''" [label]="'L_RCPT_TM'"
+                                            [required]="true"></cmm-label><!-- 입고시간 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-textinput [name]="' '" formControlName="lotNoAddr"></cmm-textinput>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row no-margin">
+                                <div class="form-group">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="' '" [label]="'L_RCPT_STS'"
+                                            [required]="true"></cmm-label><!-- 입고상태 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-textinput [name]="' '" formControlName="lotNoAddr"></cmm-textinput>
+                                    </div>
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="''" [label]="'L_RSN_ABNRL_RCPT'"
+                                            [required]="true"></cmm-label><!-- 비정상입고사유 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-textinput [name]="' '" formControlName="lotNoAddr"></cmm-textinput>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row no-margin">
+                                <div class="form-group">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="''" [label]="'L_RCPT_MEOMO'"
+                                            [required]="true"></cmm-label><!-- 입고메모 -->
+                                    </div>
+                                    <div class="col-sm-10 input-group">
+                                        <cmm-textarea [name]="''" formControlName="widrwRsn"></cmm-textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </tab>
+
+                </tabset>
+
+            </div>
+        </form>
+
+        <div class="btn-groups">
+            <cmm-button [type]="'LIST'" [label]="'B_LST'" (click)="_click_List()"></cmm-button>
+            <div>
+                <div *ngIf="isRegist">
+                    <cmm-button [type]="'RGSR'" [label]="'B_RGSR'" (click)="click_Regist()"></cmm-button>
+                </div>
+                <div *ngIf="!isRegist">
+                    <cmm-button [type]="'ATR'" [label]="'B_ATR'" (click)="click_Update()"></cmm-button>
+                </div>
+                <!-- 관리자 영역은 삭제 기능 없고 탈퇴 처리하는 방향으로 설정함.
+                <div  *ngIf="!isRegist">
+                    <cmm-button [type]="'DEL'" [label]="'B_DEL'" (click)="click_Delete()"></cmm-button>
+                </div>
+                -->
+            </div>
+        </div>
+
+    </div>
+
+</section>

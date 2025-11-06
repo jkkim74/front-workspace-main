@@ -1,0 +1,79 @@
+<div ng2FileDrop class="no-padding no-margin" [ngClass]="{'nv-file-over': hasBaseDropZoneOver}"
+  (fileOver)="fileOverBase($event)" [uploader]="uploader">
+
+  <!-- signle_file -->
+  <div class="col-sm single_file no-padding no-margin">
+    <!-- file_label -->
+    <label class="btn btn-default btn-sm file_label" *ngIf="readOnly===false">
+      <span class="fa fa-file"></span> {{ 'L_BRWS' | translate }}
+      <input #inputFile type="file" ng2FileSelect [uploader]="uploader" style="display: none;">
+    </label>
+
+    <!-- inner_resul -->
+    <div *ngIf="downloader.length>0" class="inner_resul">
+      <!-- resul_row -->
+      <div *ngFor="let downItem of downloader" class="resul_row">
+        <!-- form_cont -->
+        <label for="resul_row" style="display: none;"></label>
+        <div class="form_cont">
+          <input id = "resul_row" type="text" class="form-control" [ngStyle]="{'width': width===''? '135px':width}" disabled value="{{downItem.srbkFileNm}}">
+          <div *ngIf="uploader.options.isHTML5" class="progress_area">
+            <div class="progress no-margin">
+              <div class="progress-bar" role="progressbar" [ngStyle]="{ 'width': downItem.procRate + '%' }"></div>
+            </div>
+          </div>
+        </div>
+        <!-- //form_cont -->
+
+        <!-- form_cont -->
+        <div class="form_cont">
+          <button type="button" class="btn btn-success btn-sm" (click)="itemDownload(downItem)">
+            <span class="fa fa-download"></span>
+          </button>
+
+          <button type="button" *ngIf="readOnly===false" class="btn btn-warning btn-sm"
+            (click)="[deleteDownItem(downItem), delTest()]">
+            <span class="fa fa-trash"></span>
+          </button>
+
+          <button type="button" *ngIf="addButton!==''" class="btn btn-default btn-sm"
+            (click)="click_addButton()">{{addButton | translate}}
+          </button>
+          <span>&nbsp;최대 10MB</span>
+        </div>
+        <!-- //form_cont -->
+      </div>
+    </div>
+    <!-- //inner_resul -->
+
+    <!-- inner_resul -->
+    <div *ngIf="downloader.length==0" class="inner_resul">
+      <!-- form_cont -->
+      <label for="inner_resul" style="display: none;"></label>
+      <div class="form_cont">
+        <input id = "inner_resul" type="text" class="form-control" [ngStyle]="{'width': width}" disabled value="{{ uploader.queue[0]?.file?.name }}">
+        <div *ngIf="uploader.options.isHTML5" class="progress_area">
+          <div class="progress no-margin" [ngStyle]="{ 'display': uploader.queue[0]?'block':'none' }">
+            <div class="progress-bar" role="progressbar" [ngStyle]="{ 'width': uploader.queue[0]?.progress + '%' }">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- form_cont -->
+      <div class="form_cont">
+        <button *ngIf="readOnly===false" type="button" class="btn btn-warning btn-sm"
+          (click)="[uploader.queue[0]?.remove(), delTest()]">
+          <span class="fa fa-trash"></span>
+        </button>
+
+        <button type="button" *ngIf="addButton!==''" class="btn btn-default btn-sm"
+          (click)="click_addButton()">{{addButton | translate}}
+        </button>
+        <span>&nbsp;최대 10MB</span>
+      </div>
+    </div>
+    <!-- //inner_resul -->
+  </div>
+  <!-- //signle_file -->
+</div>

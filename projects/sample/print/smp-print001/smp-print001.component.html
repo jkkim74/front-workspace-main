@@ -1,0 +1,80 @@
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+
+  <div class="box box-info">
+    <div class="box-header">
+      <h3 class="box-title"><span>HTML Report</span></h3>
+    </div>
+    
+    <!-- Contents -->
+    <div>
+      Published No: {{ loadPblsNo }}
+    </div>
+
+    <div class="box-footer">
+        <cmm-print-btn #printSad
+          [label]="'SAD신고서'"
+          [title]="'SAD Declaration'"
+          [printComponent]="rtClre0101001s01Component"
+          [pblsYn]="'Y'"
+          [dclrReffNo]="'CMDLP2017C000001'"
+          [printParam]="printParam"
+          [compClick]="false"
+          [enabled]="true"
+          [autoClose]="true"
+          [publishAtPrint]="true"
+          (click)="click_printPopup(printSad)"
+          (published)="event_published($event)"></cmm-print-btn>
+        <!-- 발행대상 인쇄물
+          label : 버튼 Label
+          title : 인쇄팝업 Title
+          printComponent : 인쇄물 Component
+          pblsYn : 발행여부. 발행 인쇄물이 아닌 경우 기재 안함. default : N
+          dclrReffNo : 신고번호. 신고번호 키값이 2개 이상인 경우 별도 협의
+          printParam : 인쇄물 Component에 전달할 파라미터
+          published : 인쇄물 발행 처리후 이벤트
+        -->
+        <cmm-print-btn
+          [label]="'간이신고서'"
+          [title]="'간이신고서'"
+          [pblsYn]="'N'"
+          [autoClose]="true"
+          [publishAtPrint]="true"
+          (published)="event_published($event)"
+          [printComponent]="rtClri0103013s01Component"></cmm-print-btn>
+        <!-- 발행비대상 인쇄물 -->
+        <cmm-print-btn
+          [label]="'적입신청서'"
+          [title]="'적입신청서'"
+          [printComponent]="rtPoti0401004q01"></cmm-print-btn>
+        <cmm-print-btn
+          [label]="'적입보고서'"
+          [title]="'적입보고서'"
+          [printComponent]="rtPotg0201004s01"></cmm-print-btn>
+        <cmm-print-btn
+          [label]="'Load:'+loadPblsNo"
+          [title]="'Load Print'"
+          [printComponent]="rtClre0101001s01Component"
+          [pblsNo]="loadPblsNo" ></cmm-print-btn>
+        <!-- 기발행 인쇄물 로드
+          pblsNo : 발행번호
+        -->
+        <cmm-print-btn 
+          [label]="'가로형보고서'" 
+          [title]="'가로형보고서'" 
+          [printComponent]="rtHtml0101Component" 
+          [direction]="'horizontal'">
+        </cmm-print-btn>
+    </div>
+  </div>
+</section>
+
+<!-- 인쇄물 -->
+<!--<sample-pdf-0101 #pdfReport></sample-pdf-0101>-->
+<smp-rt-pdf0101 #pdfReport1></smp-rt-pdf0101>
+<smp-rt-pdf0102 #pdfReport2></smp-rt-pdf0102>
+
+

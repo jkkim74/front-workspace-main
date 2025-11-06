@@ -1,0 +1,82 @@
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+
+    <div class="box">
+        <form class="form-horizontal" [formGroup]="searchForm">
+            <div class="box-body no-padding form-2">
+                <div class="row no-margin">
+                    <div class="form-group form-group-sm">
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'form_mchnCd'" [label]="'폐기 농기계 포함여부'"></cmm-label>
+                        </div>
+                        <div class="col-sm-10 input-group">
+                            <cmm-selectbox [name]="'form_mchnCd'" formControlName="mchnCd"
+                                [codeId]="'COM_0016'" [(ngModel)]="searchVo.mchnCd"></cmm-selectbox>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="box-footer btn-groups">
+            <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+            <div class="pull-right">
+                <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+            </div>
+        </div>
+
+        <div class="box-header btn-groups">
+            <cmm-button [type]="'XLS'" [size]="'SM'" [label]="'B_XLS_DWNL'"
+                (click)="exportExcel(flexGrid, '농기계현황(단기임대)')"></cmm-button>
+            <cmm-button [type]="'PDF'" [size]="'SM'" [label]="'B_PDF_DWNL'"
+                (click)="exportPdf(flexGrid, '농기계현황(단기임대)')"></cmm-button>
+        </div>
+
+        <!-- GridList Start -->
+        <div class="box-body no-padding">
+            <cmm-wj-flex-grid #flexGrid [itemsSource]="gridList" [isReadOnly]="true" [allowSorting]="'MultiColumn'"
+                [allowDragging]="true" [headersVisibility]="'All'" [displayRowCnts]="15"
+                (initialized)="event_initGrid(flexGrid)" [refreshOnEdit]="false" (click)="event_clickGrid($event)">
+            </cmm-wj-flex-grid>
+            <!-- 
+(keydown.enter)="click_Search()"
+-->
+            <div style="display:none">
+                <wj-list-box #columnPicker class="column-picker" (click)="onSaveStateClick()"
+                    (dragstart)="handleDragStart($event)" (dragover)="handleDragOver($event)"
+                    (drop)="handleDrop($event)" (dragend)="handleDragEnd($event)">
+                </wj-list-box>
+            </div>
+            <cmm-paging2 #paging></cmm-paging2>
+            <cmm-excel-export #group_excelExport></cmm-excel-export>
+        </div>
+    </div>
+    <div class="form-group" [ngStyle]="{'display' : display}">
+        <cmm-button [type]="'NEW'" [label]="'그래프 다운로드'" (click)="export('png')"></cmm-button>
+        <cmm-button [type]="'INFO'" [label]="'최근항목 삭제'" (click)="ondeleteGraphData()"></cmm-button>
+        <cmm-button [type]="'INFO'" [label]="'그래프 초기화'" (click)="onResetGraphData()"></cmm-button>
+        <div style="width: 20%; align-self: end; padding-right: 1rem; padding-top: 0.5rem; margin-top: 10px;">
+            <form class="form-horizontal" [formGroup]="searchForm">
+                <cmm-selectbox [name]="'searchForm_graphSelect'" formControlName="graphSelect" [codeId]="'COM_0114'"
+                    (changed)="changed_getData($event)" [(ngModel)]="searchVo.graphSelect">
+                </cmm-selectbox>
+            </form>
+        </div>
+        <wj-flex-chart #theChart [chartType]="'Column'" [header]="chartHeader" [itemsSource]="dataList"
+            [bindingX]="'numNm'" [tooltipContent]="tooltipContent"
+            style="width: -webkit-fill-available; padding-right: 1rem !important; padding-left: 1rem !important">
+            <wj-flex-chart-legend [position]="'Bottom'"></wj-flex-chart-legend>
+            <wj-flex-chart-axis [wjProperty]="'axisX'"></wj-flex-chart-axis>
+            <wj-flex-chart-data-label [content]="'{y}'"></wj-flex-chart-data-label>
+            <wj-flex-chart-series [name]="seriesName" [binding]="'sumVal'">
+                <wj-flex-chart-axis #axisY wjProperty="axisY" position="Left" [title]="axisTitle" [min]="0"
+                    [axisLine]="true">
+                </wj-flex-chart-axis>
+            </wj-flex-chart-series>
+            <!-- <wj-flex-chart-animation #animation [easing]="easing" [duration]="duration"></wj-flex-chart-animation> -->
+        </wj-flex-chart>
+    </div>
+</section>
+<!-- /.content -->
+<div id="grid" style="visibility:hidden"></div>

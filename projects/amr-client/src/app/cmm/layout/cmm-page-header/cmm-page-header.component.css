@@ -1,0 +1,10 @@
+.pg_impvopin {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  vertical-align: middle;
+  cursor: pointer;
+  margin-left: 3px;
+  transition: all .25s ease;
+  line-height:25px;
+}

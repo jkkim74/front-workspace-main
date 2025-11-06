@@ -1,0 +1,106 @@
+<div class="modal-info">
+  <div class=""> <!-- Size : modal-lg, modal-md, modal-sm -->
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title pull-left">{{ 'T_APRL_ATR' | translate }}</h4>  <!-- 결재선변경 -->
+        &nbsp;&nbsp;<small></small>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="bsModalRef.hide()">
+          <i class="fa fa-close"></i>
+        </button>
+      </div>
+      <div class="box-body">
+        <div class="box">
+          <!-- Input Form Start -->
+          <form class="form-horizontal" [formGroup]="aprlForm">
+            <div class="box-body top-border bottom-border no-padding form-2">
+              <div class="row no-margin">
+                <div class="form-group form-group-sm">
+                  <div class="col-sm-2 control-label2 label2_tit">
+                    <cmm-label [for]="'aprlForm_aprlNm'" [label]="'L_APRV_LN_NM'"></cmm-label> <!-- 결재선명 -->
+                  </div>
+                  <div class="input-group col-sm-10">
+                    <cmm-textinput [name]="'aprlForm_aprlNm'" formControlName="aprlNm" [(ngModel)]="aprlVo.aprlNm" [readOnly]="true"></cmm-textinput>
+                  </div>
+                </div>
+              </div>
+              <div class="row no-margin">
+                <div class="form-group form-group-sm">
+                  <div class="col-sm-2 control-label2 label2_tit">
+                    <cmm-label [for]="'aprlForm_aprlDesc'" [label]="'L_APRV_LN_DESC'"></cmm-label>  <!-- 결재선설명 -->
+                  </div>
+                  <div class="input-group col-sm-10">
+                    <cmm-textarea [name]="'aprlForm_aprlDesc'" formControlName="aprlDesc" [(ngModel)]="aprlVo.aprlDesc" [rows]="2" [readOnly]="true"></cmm-textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="box">
+          <div class="box-header">
+            <h4 class="subtitle text-light-blue"> <span> {{'T_APPN_LST'|translate}}</span></h4>  <!-- 결재자목록 -->
+            <div class="box-tools pull-right">
+              <button type="button" class="btn btn-sm btn-grid" (click)="click_insertItemGrid(flexGrid)">{{'B_NEW'|translate}}</button> <!-- 항목신규 -->
+              <button type="button" class="btn btn-sm btn-grid" (click)="click_updateItemGrid(flexGrid)">{{'B_SAVE'|translate}}</button> <!-- 항목저장 -->
+              <button type="button" class="btn btn-sm btn-grid" (click)="click_deleteItemGrid(flexGrid)">{{'B_DEL'|translate}}</button> <!-- 항목삭제 -->
+              <button type="button" class="btn btn-sm btn-grid" (click)="click_GridPosChg('up')"><i class="fa fa-arrow-circle-up"></i></button> <!-- UP -->
+              <button type="button" class="btn btn-sm btn-grid" (click)="click_GridPosChg('down')"><i class="fa fa-arrow-circle-down"></i></button> <!-- DOWN -->
+            </div>
+          </div>
+
+          <!-- GridList Start -->
+          <div class="box-body no-padding">
+            <cmm-wj-flex-grid #flexGrid
+              [itemsSource]="aprlEmpList"
+              (initialized)="event_initGrid(flexGrid)"
+              (selectionChanged)="event_onSelectAprlEmpGrid($event)">
+            </cmm-wj-flex-grid>
+          </div>
+        </div>
+        <div class="box">
+          <form class="form-horizontal" [formGroup]="itemForm">
+            <div class="box-body top-border bottom-border no-padding form-2">
+
+              <div class="row no-margin">
+                <div class="form-group form-group-sm">
+                  <div class="col-sm-2 control-label2 label2_tit">
+                    <cmm-label [for]="'itemForm_aprvEmpUserId'" [label]="'L_APRV_APPN'"></cmm-label>  <!-- 결재자 -->
+                  </div>
+                  <div class="input-group col-sm-4">
+                    <cmm-modal-select #aprvEmpUserId [name]="'itemForm_aprvEmpUserId'" formControlName="aprvEmpUserId"
+                    [(ngModel)]="itemVo.aprvEmpUserId" (popup)="click_popupIttUser(aprvEmpUserId)" (valueChange)="event_changeUserId(aprvEmpUserId)"></cmm-modal-select>
+                  </div>
+                  <div class="col-sm-2 control-label2 label2_tit">
+                    <cmm-label [for]="'itemForm_aprvIttNm'" [label]="'L_ITT'"></cmm-label>  <!-- 기관 -->
+                  </div>
+                  <div class="input-group col-sm-4">
+                    <cmm-textinput [name]="'itemForm_aprvIttNm'" formControlName="aprvIttNm" [(ngModel)]="itemVo.aprvIttNm" [readOnly]="true"></cmm-textinput>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row no-margin">
+                <div class="form-group form-group-sm">
+                  <div class="col-sm-2 control-label2 label2_tit">
+                    <cmm-label [for]="'itemForm_aprvOrgnNm'" [label]="'L_ORGN'"></cmm-label>  <!-- 조직 -->
+                  </div>
+                  <div class="input-group col-sm-10">
+                    <cmm-textinput [name]="'itemForm_aprvOrgnNm'" formControlName="aprvOrgnNm" [(ngModel)]="itemVo.aprvOrgnNm" [readOnly]="true"></cmm-textinput>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="pull-right">
+          <button type="button" (click)="click_Regist()" class="btn btn-outline">{{ 'B_ATR' | translate }}</button>  <!-- 수정 -->
+          <button type="button" class="btn btn-outline" (click)="click_Close($event)">{{ 'B_CLS' | translate }}</button>  <!-- 닫기 -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

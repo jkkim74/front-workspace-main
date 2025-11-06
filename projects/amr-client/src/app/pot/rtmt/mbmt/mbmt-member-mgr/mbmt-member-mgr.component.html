@@ -1,0 +1,151 @@
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+    <!-- Search Form Start -->
+    <div class="box box-info">
+        <form class="form-horizontal" [formGroup]="searchForm">
+            <div class="box-body no-padding form-2">
+
+                <div class="row no-margin">
+                    <div class="form-group form-group-sm">
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_userNm'" [label]="'L_USER_NM'"></cmm-label><!-- 이름 -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-textinput 
+                                [name]="'searchForm_userNm'" 
+                                formControlName="userNm" 
+                                (keydown.enter)="click_Search()"
+                                [(ngModel)]="searchVo.userNm"></cmm-textinput>
+                        </div>
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_userSttsCd'"
+                                [label]="'L_APRE_YN'"></cmm-label><!-- 승인여부 -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-selectbox 
+                                [name]="'searchForm_userSttsCd'" 
+                                [addItem]="'all'" 
+                                formControlName="userSttsCd" 
+                                [(ngModel)]="searchVo.userSttsCd"
+                                [codeId]="'COM_0082'"></cmm-selectbox>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row no-margin">
+                    <div class="form-group form-group-sm">
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_phoneMobileNumber'"
+                                [label]="'L_TLPH_MOBL'"></cmm-label><!-- 전화번호/휴대전화번호 -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-textinput 
+                                [name]="'searchForm_phoneMobileNumber'"
+                                formControlName="phoneMobileNumber" 
+                                [placeholder]="'(끝자리 4자리)'"
+                                cmmValid 
+                                [maxLength]="4" 
+                                (keydown.enter)="click_Search()"
+                                [(ngModel)]="searchVo.phoneMobileNumber"></cmm-textinput>
+                        </div>
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_brthYmd'" [label]="'L_YR_BRTH'"></cmm-label><!-- 생년월일 -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-textinput [name]="'searchForm_brthYmd'" formControlName="brthYmd"
+                                [(ngModel)]="searchVo.brthYmd"></cmm-textinput>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row no-margin">
+                    <div class="form-group form-group-sm">
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_gndrCd'" [label]="'L_GNDR'"></cmm-label><!-- 성별 -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-selectbox 
+                                [name]="'searchForm_gndrCd'" 
+                                formControlName="gndrCd" 
+                                (keydown.enter)="click_Search()"
+                                [(ngModel)]="searchVo.gndrCd" 
+                                [addItem]="'all'" 
+                                [codeId]="'COM_0027'"></cmm-selectbox>
+                        </div>
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_widrwYn'" (dblclick)="onDoubleClick()" [label]="'L_LEAV_YN'"></cmm-label><!-- 탈퇴여부 -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-selectbox 
+                                [name]="'searchForm_widrwYn'" 
+                                [addItem]="'all'" 
+                                formControlName="widrwYn" 
+                                [(ngModel)]="searchVo.widrwYn"
+                                [codeId]="'COM_0016'"></cmm-selectbox>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </form>
+        <div class="box-footer btn-groups">
+            <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+            <div class="pull-right">
+                <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+            </div>
+        </div>
+    </div>
+    <!-- Search Form End -->
+
+    <div class="box">
+        <div class="box-header btn-groups">
+            <cmm-button [type]="'XLS'" [size]="'SM'" [label]="'B_XLS_DWNL'"
+            (click)="exportExcel(flexGrid, '회원 현황', 'Y')"></cmm-button>
+            <cmm-button [type]="'PDF'" [size]="'SM'" [label]="'B_PDF_DWNL'" 
+            (click)="exportPdf(flexGrid, '회원 현황', 'Y')"></cmm-button>
+            <div class="pull-right">
+                <cmm-button [type]="'NEW'" [label]="'신규 회원'" (click)="click_New()"></cmm-button>
+            </div>
+        </div>
+
+        <!-- GridList Start -->
+        <div class="box-body no-padding">
+            <cmm-wj-flex-grid
+                #flexGrid [itemsSource]="gridList"
+                [isReadOnly]="true"
+                [allowSorting]="'MultiColumn'"
+                [allowDragging]="true"
+                [headersVisibility]="'All'"
+                [displayRowCnts] = "15"
+                (click) = "onSaveStateClick()" 
+                (dragend)="onSaveStateClick()"
+                (initialized)="event_initGrid(flexGrid)"
+                [refreshOnEdit] = "false"
+                (dblclick)="event_clickGrid($event)">
+            </cmm-wj-flex-grid>
+<!-- 
+(keydown.enter)="click_Search()"
+-->
+            <div style="display:none">
+                <wj-list-box #columnPicker class="column-picker"
+                    (click)="onSaveStateClick()"
+                    (dragstart)="handleDragStart($event)"
+                    (dragover)="handleDragOver($event)"
+                    (drop)="handleDrop($event)"
+                    (dragend)="handleDragEnd($event)">
+                </wj-list-box>
+            </div>
+            <cmm-paging2 #paging></cmm-paging2>
+            <cmm-excel-export #group_excelExport></cmm-excel-export>
+        </div>
+        <cmm-button [type]="'NEW'" [label]="'B_SAVE_RESET'" (click)="onResetStateClick()"></cmm-button>
+        <cmm-button [type]="'NEW'" *ngIf="pwReset" [label]="'회원PW 재적용'" (click)="click_resetPw()"></cmm-button>
+        <!-- GridList End -->
+        <!-- <cmm-button [type]="'NEW'" [label]="'B_SAVE_GRID'" (click)="onSaveStateClick()"></cmm-button> -->
+    </div>
+
+</section>
+<!-- /.content -->
+	<div id="grid" style="visibility:hidden"></div>

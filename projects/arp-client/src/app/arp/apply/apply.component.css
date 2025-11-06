@@ -1,0 +1,11 @@
+.select2-container--default .select2-selection--single {
+    background-color: #fff;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    height: 40px !important;
+}
+
+.apply-wrap .apply-reserve .input-wrap {
+    width: auto !important;
+}
+

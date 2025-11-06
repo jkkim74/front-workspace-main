@@ -1,0 +1,12 @@
+<div class="input-group">
+  <div class="input-group-addon" [ngClass]="{noApply: readOnly}" (click)="click_showDropdowns()">
+    <i class="fa fa-calendar" style="margin-left: -7px;"></i>
+  </div>
+  <input #inputBox type="text" class="form-control pull-right" autocomplete='off'
+    name="{{name}}" id="{{name}}" (change)="dateChange()"
+    [placeholder]="placeholder" [ngStyle]="{height: inputHeight}"
+    [readOnly]="readOnly" [disabled]="readOnly" style="font-size: 14px;">
+  <span class="form-control-clear fa fa-remove form-control-feedback"
+  [ngClass]="{'direction-rtl': direction === 'rtl'}"  
+  aria-hidden="true" *ngIf="value !== '' && !readOnly && !inGrid" (click)="click_clear()"></span>
+</div>

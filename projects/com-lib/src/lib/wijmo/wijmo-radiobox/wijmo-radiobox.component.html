@@ -1,0 +1,12 @@
+<div class="com-wijmo-radio">
+  <cmm-radiobox
+  [name]="cell?.col.binding + cell?.row.index"
+  [inGrid]="true"
+  [readOnly]="readOnly"
+  [addItem]="addItem"
+  [(ngModel)]="cell?.item[cell?.col.binding]"
+  [codeId]="codeId" [itemSource]="itemSource"
+  [labelType]="labelType" [removeItem]="removeItem"
+  (changed)="event_changed($event)"></cmm-radiobox>
+</div>
+

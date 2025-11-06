@@ -1,0 +1,104 @@
+<cmm-loading-spinner></cmm-loading-spinner>
+<div class="modal-info" cmmRtl>
+  
+  <div class="modal-header">
+    <h4 class="modal-title pull-left">{{title|translate}}</h4>
+    &nbsp;&nbsp;<small>{{scrnId}}</small>
+    <button type="button" class="close pull-right" aria-label="Close" (click)="click_Close($event)">
+      <i class="fa fa-close"></i>
+    </button>
+  </div>
+  <div class="box-body">
+
+    <!-- Input Form Start -->
+    <form class="form-horizontal">
+      <div class="box box-info">
+        <!-- Detail Form -->
+        <form class="form-horizontal" [formGroup]="comCoDetlForm">
+          <div class="box-body no-padding form-2">
+
+            <div class="row no-margin">
+              <div class="form-group form-group-sm">
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [for]="'tin'" [label]="'L_TIN'"></cmm-label><!-- N° de RCCM  !== 사업자등록번호 ==! -->
+                </div>
+                <div class="input-group col-sm-4">
+                  <span>{{ comCoDetlVo.tin }}</span>
+                </div>
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [for]="'tinTpNm'" [label]="'L_TP_CD'"></cmm-label><!-- Catégorie  !== 구분 ==! -->
+                </div>
+                <div class="input-group col-sm-4">
+                  <span>{{ comCoDetlVo.tinTpNm }}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="row no-margin">
+              <div class="form-group form-group-sm">
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [for]="'coNm'" [label]="'L_CO_NM_1'"></cmm-label><!-- Nom de l'entreprise  !== 업체명 ==! -->
+                </div>
+                <div class="input-group col-sm-10">
+                  <span>{{ comCoDetlVo.coNm }}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="row no-margin">
+              <div class="form-group form-group-sm">
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [for]="'coAddr'" [label]="'L_ADDR'"></cmm-label><!-- Adresse  !== 주소 ==! -->
+                </div>
+                <div class="input-group col-sm-10">
+                  <span>{{ comCoDetlVo.coAddr }}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="row no-margin">
+              <div class="form-group form-group-sm">
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [for]="'rprsTlphNo'" [label]="'L_RPRS_TLPH_NO'"></cmm-label><!-- N˚ de téléphone principal  !== 대표전화번호 ==! -->
+                </div>
+                <div class="input-group col-sm-4">
+                  <span>{{ comCoDetlVo.rprsTlphNo }}</span>
+                </div>
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [for]="'rprsFaxNo'" [label]="'L_RPRS_FAX_NO'"></cmm-label><!-- N˚ de fax principal  !== 대표FAX번호 ==! -->
+                </div>
+                <div class="input-group col-sm-4">
+                  <span>{{ comCoDetlVo.rprsFaxNo }}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="row no-margin">
+              <div class="form-group form-group-sm">
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [for]="'rprsEml'" [label]="'L_RPRS_EML'"></cmm-label><!-- Email principal  !== 대표e-Mail ==! -->
+                </div>
+                <div class="input-group col-sm-4">
+                  <span>{{ comCoDetlVo.rprsEml }}</span>
+                </div>
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [for]="'tinSttsNm'" [label]="'L_STTS'"></cmm-label><!-- Statut  !== 상태 ==! -->
+                </div>
+                <div class="input-group col-sm-4">
+                  <span>{{ comCoDetlVo.tinSttsNm }}</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </form>
+      </div>
+    </form>
+
+  </div>
+  <div class="modal-footer">
+    <cmm-button [type]="'OUTLINE'" [label]="'B_CLS'" (click)="click_Close($event)"></cmm-button>
+  </div>
+    
+</div>
+

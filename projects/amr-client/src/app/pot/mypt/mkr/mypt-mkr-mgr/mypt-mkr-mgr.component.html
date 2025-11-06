@@ -1,0 +1,55 @@
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+    <!-- Search Form Start -->
+    <div class="box box-info">
+        <form class="form-horizontal" [formGroup]="searchForm">
+            <div class="box-body no-padding form-2">
+
+                <div class="row no-margin">
+                    <div class="form-group form-group-sm">
+                        <div class="col-sm-2 control-label2 label2_tit">  
+                            <cmm-label [for]="'searchForm_mkrNm'" [label]="'L_MKR_NM'"></cmm-label><!-- 제목 --> 
+                        </div>
+                        <div class="col-sm-10 input-group">
+                            <cmm-textinput [name]="'searchForm_mkrNm'" formControlName="mkrNm"
+                                [(ngModel)]="searchVo.mkrNm"></cmm-textinput>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </form>
+        <div class="box-footer btn-groups">
+            <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+            <div class="pull-right">
+                <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+            </div>
+        </div>
+    </div>
+    <!-- Search Form End -->
+
+    <div class="box">
+        <div class="box-header btn-groups">
+            <div class="pull-right">
+                <cmm-button [type]="'NEW'" [label]="'B_NEW'" (click)="click_New()"></cmm-button>
+            </div>
+        </div>
+
+        <!-- GridList Start -->
+        <div class="box-body no-padding">
+            <cmm-wj-flex-grid #flexGrid [itemsSource]="gridList" [isReadOnly]="true"
+                [allowSorting]="'MultiColumn'"
+                [displayRowCnts] = "15"
+                (click)="event_clickGrid($event)"
+                (initialized)="event_initGrid(flexGrid)" >
+            </cmm-wj-flex-grid>
+            <cmm-paging #paging (onChangePagingInfo)="event_changedPagingInfo($event)"></cmm-paging>
+        </div>
+        <!-- GridList End -->
+
+    </div>
+
+</section>
+<!-- /.content -->

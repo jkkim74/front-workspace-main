@@ -1,0 +1,469 @@
+<div class="print" style="page-break-after:always;">
+  <div style="font-family:'arial', 'HY신명조', 'HY견명조'; color:#000; margin-top:5px; margin-bottom: 5px;"></div>
+  <table cellspacing="0px" cellpadding="0px" width="700px" height="16px" style="border: hidden; margin-top: 100px;">
+    <tr>
+      <td width="25%" style="text-align: left; font-size: 15px; border: hidden;">
+        &lt;붙임2&gt;
+      </td>
+      <td colspan="2" width="50%" style="text-align: left; font-size: 14px; font-weight: bold; border: hidden;">
+      </td>
+    </tr>
+    <tr>
+      <td colspan="4" style="font-size: 26px; text-align: center; font-weight: bold; border: none;">
+        <div>농기계은행사업등 임대농기계 및 임대작업 확인서</div>
+      </td>
+  </table>
+  <div style="width:100%; height:20; margin: 0 auto 5px auto;">
+    <table cellspacing="0" cellpadding="0;" height="5px"
+      style="font-weight: bold; border: dotted; text-align: center; width: 100%; white-space: nowrap; font-family: 굴림;">
+      <tr>
+        <td style="width: 100%; font-size: 19px;">
+          □조합직영&emsp;&emsp;&emsp;□책임운영자&emsp;&emsp;&emsp;□재임대자&emsp;&emsp;&emsp;■행정기관임차농업인&emsp;&emsp;&emsp;□민간임작업자</td>
+      </tr>
+    </table>
+  </div>
+  <div>
+    <table cellspacing="0px" cellpadding="0px;" style="border: hidden;">
+      <tr height="16" style="border: none;">
+        <td colspan="2" style="font-family:'HY신명조'; font-weight: bold; font-size: 20px; border: none;">1.임대자 현황 [빌려주는기관 (책임운영자, 재임대자 포함)]</td>
+      </tr>
+      <tr style="font-family: 굴림; font-size: 17px; border: none;">
+        <td style="border: none; width: 14%;">&emsp;○기관명:</td>
+        <td style="border: none; width: 86%;">{{this.printParam.printParam.rentloffname}} (농기계임대 농기계담당 ☎ {{this.printParam.printParam.rentloffphone}}&nbsp;)</td>
+      </tr>
+      <tr style="font-family: 굴림; font-size: 17px; border: none;">
+        <td style="border: none; width: 14%;">&emsp;○주&nbsp;&nbsp;소:</td>
+        <td style="border: none; width: 86%;">{{this.printParam.printParam.rentloffjuso}}</td>
+      </tr>
+      <tr style="border: none;">
+        <td colspan="2" style="font-family:'HY신명조'; font-weight: bold; font-size: 20px; border: none;">2. 임차인 현황 [빌려쓰는 농업인] 또는 위탁농가 현황</td>
+      </tr>
+      <tr style="font-family: 굴림; font-size: 17px; border: none;">
+        <td style="border: none; width: 14%;">&emsp;○이&nbsp;&nbsp;름:</td>
+        <td style="border: none; width: 86%;">{{this.printParam.printParam.mbrNm}}&emsp;주민등록번호 : </td>
+      </tr>
+      <tr style="font-family: 굴림; font-size: 17px; border: none;">
+        <td style="border: none; width: 14%;">&emsp;○전&nbsp;&nbsp;화:</td>
+        <td style="border: none; width: 86%;">☎(전화{{this.printParam.printParam.phoneNumber}}/휴대폰({{this.printParam.printParam.mobileNumber}})&nbsp;)</td>
+      </tr>
+      <tr style="font-family: 굴림; font-size: 17px; border: none;">
+        <td style="border: none; width: 14%;">&emsp;○주&nbsp;&nbsp;소:</td>
+        <td style="border: none; width: 86%;">{{this.printParam.printParam.roadNoAddr}}</td>
+      </tr>
+      <tr style="font-family: 굴림; font-size: 17px; border: none;">
+        <td colspan="2" style="border: none;">&emsp;※ 직영조합, 책임운영자(대리작업분), 재임대자(대리작업분)는 "위탁농가"를 기재</td>
+      </tr>
+      <tr style="border: none;">
+        <td colspan="2" style="font-family:'HY신명조'; font-weight: bold; font-size: 20px; border: none;">3. 임대차 농업기계(영농시 사용농기계)</td>
+      </tr>
+    </table>
+    <table>
+      <tr height="50" style="width: auto; background-color: rgb(223, 221, 221);">
+        <td style="text-align: center; width: 13%;">농기계명</td>
+        <td style="text-align: center; width: 13%;">기대번호<br>(관리번호)</td>
+        <td style="text-align: center; width: 15%;">유종</td>
+        <td style="text-align: center; width: 13%;">규격<br>(마력)</td>
+        <td style="text-align: center; width: 26%;">임대차기간</td>
+        <td style="text-align: center; width: 10%;">임대차<br>일수</td>
+        <td style="text-align: center; width: 10%;">비고</td>
+      </tr>
+      <tr height="100" style="width: auto; font-size: 17px;">
+        <td style="text-align: center; width: 13%;">{{this.detlVo.workNm}}</td>
+        <td style="text-align: center; width: 13%;">{{this.detlVo.mchnIdntNo}}</td>
+        <td style="text-align: center; width: 15%;">{{this.printParam.printParam.dutyFreeFuel}}</td>
+        <td style="text-align: center; width: 13%;"></td>
+        <td style="text-align: center; width: 26%;">{{this.detlVo.rentBgnYmd}}<br> ~ {{this.detlVo.rentEndYmd}}</td>
+        <td style="text-align: center; width: 10%;">{{this.detlVo.rentlPerd}}일</td>
+        <td style="text-align: center; width: 10%;"></td>
+      </tr>
+    </table>
+    <table cellspacing="0px" cellpadding="0px;" style="font-family: 굴림; border: hidden;">
+      <div style="font-family:'HY신명조'; font-weight: bold; font-size: 20px;">4. 임대작업(대리작업분) 현황</div>
+      <tr style="font-size: 17px;">&emsp;□조합직영, 책임운영자, 재임대자: 전산출력자료와 같음</tr>
+      <tr style="font-size: 17px;">&emsp;□행정기관임차농업인, 민간임작업자: 작목별 영농면적 내역서(붙임2)<br>&nbsp;&nbsp;&nbsp;&nbsp;[농작업 대리작업] 확인서(붙임3)과 같음</tr>
+    </table>
+    <br>
+    <table style="border: hidden; margin-left: auto; margin-right: auto; margin-top: 0px;">
+      <tr style="font-size: 22px; font-weight: bold; text-align: center;">위와 같은 내용으로 농기계에 대한 임대차 계약을 확인(신고) 합니다.</tr>
+    </table>
+    <br>
+    <br>
+    <br>
+    <br>
+    <table style="border: hidden; margin-left: auto; margin-right: auto;">
+      <tr style="font-size: 22px; text-align: center;">{{this.ymd}}</tr>
+    </table>
+  </div>
+  <table cellspacing="0px" cellpadding="0px;"
+    style="border: hidden; text-align: right;  margin: 0; width: 100%; margin-top: 50px; font-size: 16px;">
+    <tr>
+      <td width="14%" height="20" style="border: hidden; text-align: right; ">확인자(임대자) : </td>
+      <td width="50%" height="20" style="border: hidden; text-align: left;">
+        <span style="float:left; width:70%; font-size: 20px;">&nbsp;{{this.printParam.printParam.rentloffname}} 농기계임대 담당자</span>
+        <span style="width:30%; text-align: right;">(서명 또는 날인)</span>
+      </td>
+    </tr>
+  </table>
+
+  <table cellspacing="0px" cellpadding="0px;" style="border: hidden; text-align: right;  margin: 0; width: 100%; margin-top: 20px; font-size: 16px;">
+    <tr>
+      <td width="14%" height="20" style="text-align: center; border: hidden; text-align: right;">신고자(임차자) : </td>
+      <td width="50%" height="20" style="border: hidden; text-align: left;">
+        <span
+          style="float:left; width:70%; font-size: 20px;">&nbsp;{{this.printParam.printParam.mbrNm}}</span>
+        <span style="width:30%; text-align: right;">(서명 또는 날인)</span>
+      </td>
+    </tr>
+  </table>
+  <br>
+  <table style="border: hidden;">
+    <tr>
+      <td colspan="4" height="40" style="border-right: none; border: hidden; margin-bottom: 0px;">
+        <p style="font-size: 30px; font-weight: bold; float: right; ">&nbsp;농업협동조합장 귀하 &nbsp;&nbsp;</p>
+      </td>
+    </tr>
+  </table>
+  <div style="height: 0px; text-align: right;" id="img5" class="img5 userSginImg"></div>
+</div>
+<div class="print" style="page-break-after:always;">
+  <br/><br/><br/><br/><br/>
+  <div style="font-family:'arial', 'HY신명조', 'HY견명조'; color:#000; margin-top:5px; margin-bottom: 5px;"></div>
+  <table cellspacing="0px" cellpadding="0px" width="700px" height="16px" style="border: hidden;">
+    <br />
+    <tr>
+      <td colspan="1" style="font-size: 15px; text-align: left; border: none;">
+        <div>&lt;붙임3&gt;</div>
+      </td>
+      <td colspan="3" style="font-size: 26px; text-align: left; font-weight: bold; border: none;">
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;농기계 임대사업
+          면세유 신청서</div>
+      </td>
+    </tr>
+  </table>
+  <br />
+  <div>
+    <table cellspacing="0px" cellpadding="0px;" style="font-family: 굴림; font-weight: 400; font-size: 14px;">
+      <tr height="35">
+        <td rowspan="2" width="10%" style="text-align: center;">임대자</td>
+        <td width="15%" style="text-align: center;">기관명</td>
+        <td width="30%" style="text-align: center;">{{this.printParam.printParam.rentloffname}}</td>
+        <td rowspan="2" width="15%" style="text-align: center;">주소</td>
+        <td rowspan="2" width="30%" style="text-align: center;">{{this.printParam.printParam.rentloffjuso}}</td>
+      </tr>
+      <tr height="35">
+        <td width="15%" style="text-align: center;">전화번호</td>
+        <td width="30%" style="text-align: center;">{{this.printParam.printParam.rentloffphone}}</td>
+      </tr>
+      <tr height="35">
+        <td rowspan="3" width="10%" style="text-align: center;">임차자</td>
+        <td width="15%" style="text-align: center;">성명</td>
+        <td width="30%" style="text-align: center;"> {{this.printParam.printParam.mbrNm}}</td>
+        <td rowspan="3" width="15%" style="text-align: center;">주소</td>
+        <td rowspan="3" width="30%" style="text-align: center;">{{this.printParam.printParam.roadNoAddr}}</td>
+      </tr>
+      <tr height="35">
+        <td width="15%" style="text-align: center;">전화번호</td>
+        <td width="30%" style="text-align: center;">{{this.printParam.printParam.mobileNumber}}</td>
+      </tr>
+      <tr height="35">
+        <td width="15%" style="text-align: center;">주민등록번호</td>
+        <td width="30%" style="text-align: center; font-weight: 100;"><span style="color: pink;">본인이 직접 기입</span></td>
+      </tr>
+      <tr height="35">
+        <td rowspan="3" width="10%" style="text-align: center;">임대<br />농업기계</td>
+        <td width="15%" style="text-align: center;">농기계명</td>
+        <td width="30%" style="text-align: center;">{{this.detlVo.workNm}}</td>
+        <td width="15%" style="text-align: center;">유종</td>
+        <td width="30%" style="text-align: center;">{{this.printParam.printParam.dutyFreeFuel}}</td>
+      </tr>
+      <tr height="35">
+        <td width="15%" style="text-align: center;">형식명</td>
+        <td width="30%" style="text-align: center;">{{this.printParam.printParam.formNm}}</td>
+        <td width="15%" style="text-align: center;">마력</td>
+        <td width="30%" style="text-align: center;"></td>
+      </tr>
+      <tr height="35">
+        <td width="15%" style="text-align: center;">기대번호<br>관리번호</td>
+        <td width="30%" style="text-align: center;">
+          {{this.printParam.printParam.mchnIdntNo}}<br>({{this.printParam.printParam.mchnId}})</td>
+        <td width="15%" style="text-align: center;">비고</td>
+        <td width="30%" style="text-align: center;"></td>
+      </tr>
+      <tr height="35">
+        <td width="10%" style="text-align: center;">임대현황</td>
+        <td width="15%" style="text-align: center;">임대기간</td>
+        <td width="30%" style="text-align: center;">
+          {{this.printParam.printParam.rentBgnYmd}}<br>~{{this.printParam.printParam.rentEndYmd}}</td>
+        <td width="15%" style="text-align: center;">임대일수</td>
+        <td width="30%" style="text-align: center;">{{this.printParam.printParam.rentlPerd}}&nbsp;일</td>
+      </tr>
+      <tr height="35">
+        <td rowspan="4" width="10%" style="text-align: center;">작업현황</td>
+        <td width="15%" style="text-align: center;">영농구분</td>
+        <td width="30%" style="text-align: center;">{{this.printParam.printParam.usgTpCd}}</td>
+        <td rowspan="3" width="15%" style="text-align: center;">작업장위치</td>
+        <td rowspan="3" width="30%" style="text-align: center;">{{this.printParam.printParam.frmLndAddr}}</td>
+      </tr>
+      <tr height="35">
+        <td width="15%" style="text-align: center;">작업내용</td>
+        <td width="30%" style="text-align: center;">{{this.printParam.printParam.wkType}}</td>
+      </tr>
+      <tr height="35">
+        <td width="15%" style="text-align: center;">총영농면적</td>
+        <td width="30%" style="text-align: center;">
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{this.workArea}}</td>
+      </tr>
+      <tr height="35">
+        <td width="15%" style="text-align: center;">금회작업면적</td>
+        <td width="30%" style="text-align: center;">
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{this.workArea}}</td>
+        <td width="15%" style="text-align: center;">작업시간</td>
+        <td width="30%" style="text-align: right;">{{this.printParam.printParam.rentlTime}}&nbsp;시간&nbsp;&nbsp;</td>
+      </tr>
+      <tr height="35">
+        <td width="10%" style="text-align: center;">추가배정</td>
+        <td width="15%" style="text-align: center;">요청량</td>
+        <td width="30%" style="text-align: center;"></td>
+        <td width="15%" style="text-align: center;">사유</td>
+        <td width="30%" style="text-align: left;">농기계 단기임대로 인한 면세유 배정요청</td>
+      </tr>
+      <tr height="35">
+        <td colspan="5" width="100%" style="text-align: left;">&nbsp;&lt;작성방법&gt;<br>&nbsp;&nbsp;▶&nbsp;영농구분 : 수도, 밭작물,
+          과수, 시설채소, 화훼, 축산, 기타><br>&nbsp;&nbsp;▶&nbsp;작업명 : 경운, 정지, 이앙, 제초, 수확, 난방 등</td>
+      </tr>
+    </table>
+  </div>
+  <div>
+    <table cellspacing="0px" cellpadding="0px" width="700px" height="16px" style="border: hidden; font-family: 굴림;">
+      <tr>
+        <td colspan="4" style="font-size: 19px; text-align: left; font-weight: bold; border: none;">
+          <div>&nbsp;&nbsp;위와 같은 내용으로 농기계에 대한 임대차 계약을 확인(신고)합니다.<br />&nbsp;&nbsp;위의 기재사항은 사실과 틀림없으며, 만약 허위로 판명될 시에는
+            어떠한 법적 조치도 감수할 것을 서약합니다.
+          </div>
+        </td>
+      </tr>
+    </table>
+  </div>
+  <div>
+    <table cellspacing="0px" cellpadding="0px" width="700px" height="16px" style="border: hidden;">
+      <tr>
+        <td colspan="4" style="font-size: 19px; text-align: center; font-weight: bold; border: none;">
+          <div>{{this.ymd}}</div>
+        </td>
+      </tr>
+    </table>
+  </div>
+  <br /><br />
+  <div>
+    <table cellspacing="0px" cellpadding="0px" width="700px" style="border: hidden; font-family: 굴림;">
+      <tr height="16px">
+        <td width="30%" style="font-size: 19px; text-align: right;  border: none; ">임대자 :</td>
+        <td width="50%" style="font-size: 19px; text-align: left; border: none; ">
+          &nbsp;{{this.printParam.printParam.rentloffname}} 농기계임대 담당자</td>
+        <td width="20%" style="font-size: 19px; text-align: right;  border: none; ">(서명 또는 날인)</td>
+      </tr>
+      <br />
+      <br />
+      <tr height="16px">
+        <td width="30%" style="font-size: 19px; text-align: right;  border: none; ">임차자 :</td>
+        <td width="50%" style="font-size: 19px; text-align: left;  border: none; ">
+          &nbsp;{{this.printParam.printParam.mbrNm}}</td>
+        <td width="20%" style="font-size: 19px; text-align: right;  border: none; ">(서명 또는 날인)</td>
+      </tr>
+    </table>
+  </div>
+  <div style="height: 0px; text-align: right;" id="img" class="img userSginImg"></div>
+  <br />
+  <div style="vertical-align: bottom;">
+    <table style="border: hidden; margin-left: auto; margin-right: auto; margin-top: 0px;">
+      <tr style="font-size: 24px; font-weight: bold; text-align: right;">농업협동조합장 귀하
+      </tr>
+    </table>
+  </div>
+  <div>
+    <table cellspacing="0px" cellpadding="0px" width="700px" height="16px" style="border: hidden;">
+      <tr>
+        <td colspan="4" style="font-size: 14px; text-align: left; border: none;">
+          <div>* 주말 및 공휴일 임대의 경우 관리 농협 여건 등으로 임대농기계에 대한 면세유 배정이 어려울 수 있으며, 배정기준 및 유보량 등으로 '추가 배정 요청량'과 '실 추가 배정량'은 차이가
+            있을 수 있음
+          </div>
+        </td>
+      </tr>
+    </table>
+  </div>
+  <br />
+  <br />
+  <br />
+  <br />
+</div>
+
+<div class="print landscape" style="page-break-after:always;">
+  <div style="font-family:'arial', 'HY신명조', 'HY견명조'; color:#000; margin-top:5px; margin-bottom: 5px;"></div>
+  <table cellspacing="0px" cellpadding="0px" width="700px" height="16px" style="border: hidden;">
+    <br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br />
+    <tr>
+      <td colspan="1" style="font-size: 15px; text-align: left; border: none;">
+        <div>&lt;붙임1&gt;</div>
+      </td>
+      <td colspan="3" style="font-size: 26px; text-align: left; font-weight: bold; border: none;">
+        <div>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;농업용
+          면세유류 추가배정 신청서</div>
+      </td>
+    </tr>
+  </table>
+  <br />
+  <div>
+    <table cellspacing="0px" cellpadding="0px;" style="font-family: 굴림; font-weight: 400; font-size: 14px;">
+      <tr height="40">
+        <td rowspan="2" width="4%" style="text-align: center;">영농<br />구분</td>
+        <td rowspan="2" width="15%" style="text-align: center;">작업내용</td>
+        <td rowspan="2" width="15%" style="text-align: center;">농기계명</td>
+        <td rowspan="2" width="4.5%" style="text-align: center;">임대<br />유형</td>
+        <td rowspan="2" width="15%" style="text-align: center;">작업장위치<br />(경작지)</td>
+        <td rowspan="2" width="4.5%" style="text-align: center;">기<br>배정량</td>
+        <td colspan="3" width="6%" style="text-align: center;">기관명</td>
+        <td colspan="2" width="4.5%" style="text-align: center;">기관명</td>
+        <td rowspan="2" width="15%" style="text-align: center;">세부내용</td>
+      </tr>
+      <tr height="40">
+        <td width="6%" style="text-align: center;">본인분</td>
+        <td width="9%" style="text-align: center;">대리작업분</td>
+        <td width="6%" style="text-align: center;">계</td>
+        <td width="4.5%" style="text-align: center;">유종</td>
+        <td width="4.5%" style="text-align: center;">요청량</td>
+      </tr>
+      <tr height="40">
+        <td rowspan="3" width="4%" style="text-align: center;">{{this.printParam.printParam.usgTpCd}}</td>
+        <td width="15%" style="text-align: center;">{{this.printParam.printParam.wkType}}</td>
+        <td width="15%" style="text-align: center;">{{this.detlVo.workNm}}</td>
+        <td width="4.5%" style="text-align: center;"></td>
+        <td width="15%" style="text-align: center;">{{this.printParam.printParam.frmLndAddr}}</td>
+        <td width="4.5%" style="text-align: center;"></td>
+        <td width="6%" style="text-align: center;"></td>
+        <td width="9%" style="text-align: center;"></td>
+        <td width="6%" style="text-align: center;"></td>
+        <td width="4.5%" style="text-align: center;"></td>
+        <td width="4.5%" style="text-align: center;"></td>
+        <td width="15%" style="text-align: center;"></td>
+      </tr>
+      <tr height="40">
+        <td width="15%" style="text-align: center;"></td>
+        <td width="15%" style="text-align: center;"></td>
+        <td width="4.5%" style="text-align: center;"></td>
+        <td width="15%" style="text-align: center;"></td>
+        <td width="4.5%" style="text-align: center;"></td>
+        <td width="6%" style="text-align: center;"></td>
+        <td width="9%" style="text-align: center;"></td>
+        <td width="6%" style="text-align: center;"></td>
+        <td width="4.5%" style="text-align: center;"></td>
+        <td width="4.5%" style="text-align: center;"></td>
+        <td width="16%" style="text-align: center;"></td>
+      </tr>
+      <tr height="40">
+        <td width="15%" style="text-align: center;"></td>
+        <td width="15%" style="text-align: center;"></td>
+        <td width="4.5%" style="text-align: center;"></td>
+        <td width="15%" style="text-align: center;"></td>
+        <td width="4.5%" style="text-align: center;"></td>
+        <td width="6%" style="text-align: center;"></td>
+        <td width="9%" style="text-align: center;"></td>
+        <td width="6%" style="text-align: center;"></td>
+        <td width="4.5%" style="text-align: center;"></td>
+        <td width="4.5%" style="text-align: center;"></td>
+        <td width="15%" style="text-align: center;"></td>
+      </tr>
+      <tr height="40">
+        <td rowspan="3" width="4%" style="text-align: center;"></td>
+        <td width="15%" style="text-align: center;"></td>
+        <td width="15%" style="text-align: center;"></td>
+        <td width="4.5%" style="text-align: center;"></td>
+        <td width="15%" style="text-align: center;"></td>
+        <td width="4.5%" style="text-align: center;"></td>
+        <td width="6%" style="text-align: center;"></td>
+        <td width="9%" style="text-align: center;"></td>
+        <td width="6%" style="text-align: center;"></td>
+        <td width="4.5%" style="text-align: center;"></td>
+        <td width="4.5%" style="text-align: center;"></td>
+        <td width="15%" style="text-align: center;"></td>
+      </tr>
+      <tr height="40">
+        <td width="15%" style="text-align: center;"></td>
+        <td width="15%" style="text-align: center;"></td>
+        <td width="4.5%" style="text-align: center;"></td>
+        <td width="15%" style="text-align: center;"></td>
+        <td width="4.5%" style="text-align: center;"></td>
+        <td width="6%" style="text-align: center;"></td>
+        <td width="9%" style="text-align: center;"></td>
+        <td width="6%" style="text-align: center;"></td>
+        <td width="4.5%" style="text-align: center;"></td>
+        <td width="4.5%" style="text-align: center;"></td>
+        <td width="15%" style="text-align: center;"></td>
+      </tr>
+      <tr height="40">
+        <td width="15%" style="text-align: center;"></td>
+        <td width="15%" style="text-align: center;"></td>
+        <td width="4.5%" style="text-align: center;"></td>
+        <td width="15%" style="text-align: center;"></td>
+        <td width="4.5%" style="text-align: center;"></td>
+        <td width="6%" style="text-align: center;"></td>
+        <td width="9%" style="text-align: center;"></td>
+        <td width="6%" style="text-align: center;"></td>
+        <td width="4.5%" style="text-align: center;"></td>
+        <td width="4.5%" style="text-align: center;"></td>
+        <td width="15%" style="text-align: center;"></td>
+      </tr>
+      <tr height="60">
+        <td colspan="12" width="100%" style="text-align: left;">&nbsp;&lt;작성방법&gt;<br>&nbsp;&nbsp;◆&nbsp;영농구분 : 수도, 밭작물,
+          과수, 시설채소, 화훼, 축산, 기타><br>&nbsp;&nbsp;◆&nbsp;작업명 : 경운, 정지, 이앙, 제초, 수확, 난방
+          등<br>&nbsp;&nbsp;◆&nbsp;세부내용<br>&nbsp;&nbsp;&nbsp;&nbsp;-대리작업분 증가, 외기 기온저하에 따른 가온시간 연장, 사육두수 증가 등 세부적인 내용</td>
+      </tr>
+    </table>
+  </div>
+  <br>
+  <div>
+    <table cellspacing="0px" cellpadding="0px" width="700px" height="16px" style="border: hidden; font-family: 굴림;">
+      <tr>
+        <td colspan="4" style="font-size: 18px; text-align: left; font-weight: bold; border: none;">
+          <div>&nbsp;&nbsp;위의 기재사항은 사실과 틀림없으며, 만약 허위로 판명될 시에는 어떠한 법적조치도 감수할 것을 서약합니다..
+          </div>
+        </td>
+      </tr>
+    </table>
+  </div>
+  <br>
+  <div>
+    <table cellspacing="0px" cellpadding="0px" width="700px" height="16px" style="border: hidden;">
+      <tr>
+        <td colspan="4" style="font-size: 19px; text-align: center; font-weight: bold; border: none;">
+          <div>{{this.ymd}}</div>
+        </td>
+      </tr>
+    </table>
+  </div>
+  <br /><br />
+  <div>
+    <table cellspacing="0px" cellpadding="0px" width="700px" style="border: hidden; font-family: 굴림;">
+      <tr height="16px">
+        <td width="30%" style="font-size: 19px; text-align: right;  border: none; ">신고인 :
+          {{this.printParam.printParam.mbrNm}}</td>
+        <td width="30%" style="font-size: 12px; text-align: right;  border: none; ">(서명 또는 날인)</td>
+        <td width="40%" style="font-size: 19px; text-align: center;  border: none; ">면세유류관리대장 번호 :</td>
+      </tr>
+    </table>
+    <div style="height: 0px; text-align: right;" id="img3" class="img3 userSginImg"></div>
+  </div>
+  <br />
+  <div>
+    <table cellspacing="0px" cellpadding="0px" width="700px" height="16px" style="border: hidden;">
+      <tr>
+        <td colspan="4" style="font-size: 14px; text-align: left; border: none;">
+          <div>&nbsp;&nbsp;&nbsp;주소 및 전화번호 : {{this.printParam.printParam.roadNoAddr}}
+            {{this.printParam.printParam.dtlAddr}} (전화({{this.printParam.printParam.phoneNumber}}) /
+            휴대폰({{this.printParam.printParam.mobileNumber}}))
+          </div>
+        </td>
+      </tr>
+    </table>
+  </div>
+</div>

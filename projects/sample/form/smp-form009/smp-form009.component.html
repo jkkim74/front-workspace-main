@@ -1,0 +1,65 @@
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+  <div class="box box-info">
+    <form class="form-horizontal">
+      <div class="box-body">
+        <p>
+          HTML Rich Editor<br>
+          - height: 에디터 높이<br>
+          - readOnly: 에디팅 여부<br>
+          - maxByte: 최대 byte(Default 10MB)<br>
+          - placeholder: 안내글<br>
+          - 기능: redo/undo, textStyle, align, 들여쓰기/내어쓰기<br>
+          - 기능: 목록표시, 순번표시, 표준폰트, 폰트설정, 글자색, 배경색<br>
+          - 기능: 링크, 이미지, 문단나누기, HTML소스보기<br>
+          - table: Excel에서 테이블 복사 및 붙여넣기 후 HTML소스보기에서 border 설정
+        </p>
+      </div>
+      <div class="box-footer">
+        <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+        <div class="pull-right">
+          <cmm-button [label]="'Check Valid'" (click)="click_checkValid()"></cmm-button>
+          <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="box">
+    <form class="form-horizontal" [formGroup]="detlForm">
+      <div class="box-body no-padding form-2 top-border bottom-border">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_htmlEdit'" [label]="'cmm-html-editor'" [addLabel]="' (' + contentByte + ')'"></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-html-editor [name]="'detlForm_htmlEdit'" formControlName="htmlEdit" cmmValid 
+                [placeholder]="'Enter text here... (최대 5000자)(400 byte limited)'"
+                [height]="150" [maxByte]="400" [(ngModel)]="detlVo.htmlEdit"
+                (blured)="event_htmlBlured($event)"></cmm-html-editor>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_readOnly'" [label]="'readOnly'"></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-html-editor [name]="'detlForm_readOnly'" formControlName="readOnly" [readOnly]="true" 
+                [(ngModel)]="detlVo.readOnly"></cmm-html-editor>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+  </div>
+
+</section>

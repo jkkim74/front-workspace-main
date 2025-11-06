@@ -1,0 +1,541 @@
+<!-- <header id="pblsNo" class="print-header">{{printParam?.pblsNo}}</header>헤더가 있는 경우 헤더높이만큼 padding-top세팅 -->
+<div class="print" style="page-break-after:always; padding-top: 15px;"><!-- 인쇄용 CSS적용 -->
+  <div class="watermark">
+    <img class="watermark-img" cmmImgBase64="/assets/img/bg_index.png"/>
+  </div>
+  <table cellspacing="0" class="table table-bordered no-margin">
+    <tr>
+      <td colspan="3" class="text-left">{{printParam?.pblsNo}}</td>
+      <td colspan="3" class="text-right">CUSTOMS DECLRARATION FORM</td><!-- 우측정렬 : text-right -->
+    </tr>
+    <tr>
+      <td>2.Exportateur</td>
+      <td style="width: 30px">NIU:</td>
+      <td>1.Modele de declaration</td>
+      <td>Decteur de declaration</td>
+      <td class="right-no">No de DAU</td><!-- border를 없애는 경우 양쪽을 모두 지워야 함. right-no, left-no -->
+      <td class="left-no">Date</td>
+    </tr>
+    <tr>
+      <td colspan="2" rowspan="5">
+        <qrcode [qrdata]="qrText" [width]="100" [elementType]="'svg'"></qrcode>
+      </td>
+      <td class="text-center">IM4</td><!-- 중앙정렬 : text-center -->
+      <td class="text-center">Littoral1</td>
+      <td class="text-center">CMDLP2017C0000001</td>
+      <td class="text-center">{{printData.currentTime}}</td>
+    </tr>
+    <tr>
+      <td>3.Plan de dedouanement</td>
+      <td>Bureau de declaration</td>
+      <td class="right-no">No de reference</td>
+      <td class="left-no">Date</td>
+    </tr>
+    <tr>
+      <td class="text-center">PMD</td>
+      <td class="text-center">DOUAL PORT I</td>
+      <td class="text-center">1234567P10000001</td>
+      <td class="text-center">01/01/2018</td>
+    </tr>
+    <tr>
+      <td>4.Nombre d'articles</td>
+      <td>5.Nombre de coils</td>
+      <td colspan="2">Conteneour O/N</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td> </td>
+      <td colspan="2"> </td>
+    </tr>
+    <!-- -->
+    <tr>
+      <td>7.Importateur</td>
+      <td style="width: 30px">NIU:</td>
+      <td colspan="2">8. Responsable financier</td>
+      <td colspan="2">NIU:</td>
+    </tr>
+    <tr>
+      <td colspan="2" rowspan="3"></td>
+      <td colspan="4" style="height:45px;"></td><!-- 15(행높이)*3 -->
+    </tr>
+    <tr>
+      <td>9.Pays dern.</td>
+      <td>10.Pays exportateur</td>
+      <td>11.Pays de transaction</td>
+      <td>12.Pays destintaire</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <!-- -->
+    <tr>
+      <td>13.Declarant</td>
+      <td style="width: 30px">NIU:</td>
+      <td colspan="2">14.Conditions de livraision<span style="width: 20px"> </span>Lieu</td>
+      <td colspan="2">15.No de facture<span width="20px"> </span>Date</td>
+    </tr>
+    <tr>
+      <td colspan="2" rowspan="3"></td>
+      <td colspan="2"> </td>
+      <td colspan="2"> </td>
+    </tr>
+    <tr>
+      <td colspan="4" class="no-padding"><!-- 셀 안에 table 삽입하는 경우 : no-padding -->
+        <table class="table table-inborder no-margin"><!-- 내부 테이블은 내부border만 그림. table-inborder -->
+          <tr>
+            <td>16.Devise</td>
+            <td>17.Valeur totale de la facture</td>
+            <td>18.France CFA/Taux change</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="4" class="no-padding">
+        <table class="table table-inborder no-margin">
+          <tr>
+            <td>19.Mode de paiement</td>
+            <td>20.Banque de paiement</td>
+            <td>21.Code agence bancaire</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table><!-- table에 table을 붙이는 경우. 연속해서 붙는 테이블은 top-border 제거 -->
+  <table class="table table-top-no-border no-margin"><!-- table-top-no-border -->
+    <tr>
+      <td>22.Valuation Note</td>
+      <td>Fret</td>
+      <td>Devise</td>
+      <td>Assurance</td>
+      <td>Devise</td>
+      <td>23.No de domiciliation</td>
+    </tr>
+    <tr>
+      <td rowspan="3"></td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>D'autres frais</td>
+      <td>Devise</td>
+      <td>Deductions</td>
+      <td>Devise</td>
+      <td>24.Valeur statistique totale</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+  </table>
+  <table class="table table-top-no-border no-margin">
+    <tr>
+      <td>25.Mode de transport</td>
+      <td>26.Identitie & Nationalite du moyen de transport</td>
+      <td>27.Nom du navire</td>
+      <td>28.Date d'arrivee</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+  </table>
+  <table class="table table-top-no-border no-margin">
+    <tr>
+      <td>29.CRN</td>
+      <td>30.No de BL</td>
+      <td>31.BL partiel</td>
+      <td>32.Nombre de conteneurs</td>
+      <td>33.Lieu de chargement</td>
+      <td>34.Lieu de dechargement</td>
+      <td>Date</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+  </table>
+  <table class="table table-top-no-border no-margin">
+    <tr>
+      <td>35.Bureau d'entree/de sortie</td>
+      <td>36.Location des marchandises</td>
+      <td>37.Entrepot</td>
+      <td>38.Entrepot precedent</td>
+      <td>Delai(jours)</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+  </table>
+  <table class="table table-top-no-border no-margin">
+    <tr>
+      <td>39.No d'article</td>
+      <td>40.Code SH</td>
+      <td>41.Pays d'origine</td>
+      <td>42.Code des procedures douanieres</td>
+      <td>43.Code preferentiel</td>
+      <td>44.Methode d'evaluation</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+  </table>
+  <table class="table table-top-no-border no-margin">
+    <tr>
+      <td style="width:300px">45.Designation des marchandises</td>
+      <td colspan="2">46.No DAU precedent</td>
+      <td colspan="2">47. No d'article du DAU precedent</td>
+    </tr>
+    <tr>
+      <td rowspan="3"> </td>
+      <td colspan="2"> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td colspan="4">48.Nom de marque</td>
+    </tr>
+    <tr>
+      <td colspan="4"> </td>
+    </tr>
+    <tr>
+      <td>49.Marque et Numeros</td>
+      <td colspan="4">50.Numero de l'autorisation d'exoneration</td>
+    </tr>
+    <tr>
+      <td rowspan="5"></td>
+      <td colspan="4"></td>
+    </tr>
+    <tr>
+      <td colspan="4">51.Lettre d'autorisation pour l'abettement du montant de caution</td>
+    </tr>
+    <tr>
+      <td colspan="4"></td>
+    </tr>
+    <tr>
+      <td>52.Quantite</td>
+      <td>53.Unite complementaire</td>
+      <td>54.Poids brut</td>
+      <td>55.Poids net</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+  </table>
+  <table class="table table-top-no-border no-margin">
+    <tr>
+      <td>56.Documents joints</td>
+      <td>57.Donnee Comptables</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td> </td>
+    </tr>
+  </table>
+  <table class="table table-top-no-border no-margin">
+    <tr>
+      <td>58.Base douaniere</td>
+      <td>59.Valeur en douane (USD)</td>
+      <td>60.Valeur en douane (XAF)</td>
+      <td>61.Total Quantite</td>
+      <td>62.Valeur en douane totale</td>
+      <td>63.Mode de paiement</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+  </table>
+  <table class="table table-top-no-border no-margin">
+    <tr>
+      <td colspan="10">64.Calcul des droits et taxes</td>
+    </tr>
+    <tr>
+      <td class="text-center">Code taxe</td>
+      <td class="text-center">Base taxable</td>
+      <td class="text-center">taux(Quotite)</td>
+      <td class="text-center">Montant</td>
+      <td class="text-center">MOP</td>
+      <td class="text-center">Code taxe</td>
+      <td class="text-center">Base taxable</td>
+      <td class="text-center">Taux(Quotite)</td>
+      <td class="text-center">Montant</td>
+      <td class="text-center">MOP</td>
+    </tr>
+    <tr>
+      <td>{{printParam?.txtParam}}</td>
+      <td>{{printParam?.numParam | cmmLocaleNumber}}</td>
+      <td>{{printParam?.numParam | cmmLocaleNumber:'1.0'}}</td>
+      <td>{{printParam?.numParam | cmmLocaleNumber:'1.0':'en-US'}}</td>
+      <td>{{printParam?.numParam | cmmLocaleNumber:'1.0':'fr-FR':'%'}}</td>
+      <td>{{printParam?.numParam | cmmLocaleNumber:'1.0':'fr-FR':'USD'}}</td>
+      <td>{{printParam?.numParam | cmmLocaleNumber:'1.0':'fr-FR':'Kg'}}</td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>{{printParam?.sadRefNo | textformat:'sadRefNo'}}</td>
+      <td>{{printParam?.numParam2 | cmmLocaleNumber}}</td>
+      <td>{{printParam?.numParam2 | cmmLocaleNumber:'1.0-2'}}</td>
+      <td>{{printParam?.numParam2 | cmmLocaleNumber:'1.0-2':'en-US'}}</td>
+      <td>{{printParam?.numParam2 | cmmLocaleNumber:'1.0-2':'fr-FR':'%'}}</td>
+      <td>{{printParam?.numParam2 | cmmLocaleNumber:'1.0-2':'fr-FR':'USD'}}</td>
+      <td>{{printParam?.numParam2 | cmmLocaleNumber:'1.0-2':'fr-FR':'Kg'}}</td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>{{printParam?.dateParam | cmmDate}}</td>
+      <td [ngStyle]="dateStyle">{{printParam?.dateParam | cmmDate}}</td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td colspan="5">Taxes globales :</td>
+      <td colspan="5">Taxe totale pour Article 1:</td>
+    </tr>
+  </table>
+  <table class="table table-top-no-border no-margin">
+    <tr>
+      <td>65.Droits et taxes totals</td>
+      <td>66.Taxes globales</td>
+      <td>67.Total de la declaration</td>
+      <td>68.Garantie</td>
+      <td>69.Garantie non valable</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+  </table>
+  <table class="table table-top-no-border no-margin">
+    <tr>
+      <td class="text-center right-no bottom-no" style="width:290px;">Cachet et signature</td>
+      <td rowspan="6" class="left-no" style="width:130px;">
+        <!-- <img src="{{cmmSrc}}/assets/img/logo_mini.png"/>image 처리 -->
+        <img cmmImgBase64="/assets/img/logo_mini.png"/>
+      </td>
+      <td class="bottom-no">Cachet et signature du bureau de dedouanement</td>
+    </tr>
+    <tr>
+      <td rowspan="4" class="right-no top-bottom-no"></td>
+      <td class="text-center top-bottom-no">Date</td>
+    </tr>
+    <tr>
+      <td class="top-bottom-no"> </td>
+    </tr>
+    <tr>
+      <td class="top-bottom-no">Chechet et signature du Declarant</td>
+    </tr>
+    <tr>
+      <td rowspan="2"></td>
+    </tr>
+    <tr>
+      <td class="right-no">Lieu et date</td>
+    </tr>
+    <tr>
+      <td colspan="3" class="text-right">Printed: DD/MM/CCYY HH:MM</td>
+    </tr>
+  </table>
+</div>
+<!-- 란사항 -->
+<div class="print" style="page-break-after:always; padding-top: 15px;" *ngFor="let item of lnList; let idx=index"><!-- 반복구분을 페이지별로 나눌때 -->
+  <div class="no-print">[ {{item.lnNo}}란 ]</div><!-- 인쇄 비대상 항목 -->
+  <table class="table table-bordered no-margin">
+    <tr>
+      <td>41.No d'article</td>
+      <td>42.Code SH</td>
+      <td>43.Pays d'origine</td>
+      <td colspan="2">44.Code des procedures douanieres</td>
+      <td>45.Code preferentiel</td>
+      <td>46.Methode d'evaluation</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td>EPC</td>
+      <td>APC</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+  </table>
+  <table class="table table-top-no-border no-margin">
+    <tr>
+      <td style="width:300px">47.Designation des marchandises</td>
+      <td colspan="2">48.No DAU precedent</td>
+      <td colspan="2">49.No d'article du DAU precedent</td>
+    </tr>
+    <tr>
+      <td rowspan="3"></td>
+      <td colspan="2"></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td colspan="4">50.Nom de marque</td>
+    </tr>
+    <tr>
+      <td colspan="4"></td>
+    </tr>
+    <tr>
+      <td>51.Marque et Numeros</td>
+      <td colspan="4">51.Numero de I'autorisation d'exoneration</td>
+    </tr>
+    <tr>
+      <td rowspan="5"></td>
+      <td colspan="4"></td>
+    </tr>
+    <tr>
+      <td colspan="4">52.Lettre d'autorisation pour I'abattement du montant de caution</td>
+    </tr>
+    <tr>
+      <td colspan="4"></td>
+    </tr>
+    <tr>
+      <td>52.Quantite</td>
+      <td>53.Unite complementaire</td>
+      <td>54.Poids brut</td>
+      <td>55.Poids net</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+  </table>
+</div>
+
+<div class="no-print">[ 기타사항 ]</div>
+<div class="print" style="page-break-inside:avoid; padding-top: 15px;"><!-- 반복구문을 페이지 나누지 않고 붙일때 -->
+  <table class="table table-bordered">
+    <tr>
+      <td>41.No d'article</td>
+      <td>42.Code SH</td>
+      <td>43.Pays d'origine</td>
+      <td colspan="2">44.Code des procedures douanieres</td>
+      <td>45.Code preferentiel</td>
+      <td>46.Methode d'evaluation</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td>EPC</td>
+      <td>APC</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+  </table>
+</div>
+<div class="print" style="page-break-inside:avoid; padding-top: 15px;">
+  <table class="table table-bordered">
+    <tr>
+      <td>41.No d'article</td>
+      <td>42.Code SH</td>
+      <td>43.Pays d'origine</td>
+      <td colspan="2">44.Code des procedures douanieres</td>
+      <td>45.Code preferentiel</td>
+      <td>46.Methode d'evaluation</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td>EPC</td>
+      <td>APC</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+  </table>
+</div>

@@ -1,0 +1,207 @@
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+  
+  <div class="box">
+    <form class="form-horizontal">
+      <div class="box-body no-padding form-2 top-border">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'translate: L_MLTP_YN'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group txt-one">
+              <span>{{ 'L_MLTP_YN' | translate }}</span>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'messageformat: msg.00033'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group txt-one">
+              <span>{{ 'msg.00033' | messageformat }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'messageformat: msg.00046, [10]'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group txt-one">
+              <span>{{ 'msg.00046' | messageformat: ['10'] }}</span>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'messageformat: msg.00036, [TEST, 20]'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group txt-one">
+              <span>{{ 'msg.00036' | messageformat: ['TEST', '20'] }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'number: 123456789.12'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group txt-one">
+              <span>{{ 123456789.12 | number }}</span>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'number:1.3-3'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group txt-one">
+              <span>{{ 123456789.12 | number:'1.3-3' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'cmmCurrency: CFA'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group txt-one">
+              <span>기능 삭제</span>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'cmmCurrency:$'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group txt-one">
+              <span>기능 삭제</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'cmmLocaleNumber: fr-FR'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group txt-one">
+              <span>언어 부재로 기능 삭제</span>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'cmmLocaleNumber:en-US'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group txt-one">
+              <span>{{ 123456789.12 | cmmLocaleNumber:'1.0-2':'en-US' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'cmmPercent: 1234567.12'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group txt-one">
+              <span>{{ 1234567.12 | cmmPercent }}</span>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'cmmPercent:1.0-0'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group txt-one">
+              <span>{{ 123456789.12 | cmmPercent:'1.0-0' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'code'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group txt-one">
+              <span>{{ '02' | code:'COM_0040' }}</span>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'code:CodeLabel'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group txt-one">
+              <span>{{ '02' | code:'COM_0040':'CodeLabel' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'codelist'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group txt-one">
+              <span>{{ '02' | codelist:com0040 }}</span>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'codelist:CodeLabel'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group txt-one">
+              <span>{{ '02' | codelist:com0040:'CodeLabel' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'code:CNTY_CD'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group txt-one">
+              <span>{{ 'FR' | code:'CNTY_CD' }}</span>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'code:CURR_CD'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group txt-one">
+              <span>{{ 'USD' | code:'CURR_CD' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'cmmDate'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group txt-one">
+              <span>{{ '20220215' | cmmDate }}</span>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'cmmDate:YYYY/MM/DD'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group txt-one">
+              <span>{{ '20220215' | cmmDate:'YYYY/MM/DD' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'textformat: clr002'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group txt-one">
+              <span>{{ 'SDLT12018IMA000001I' | textformat:'clr002' }}</span>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'textformat: hsCd'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group txt-one">
+              <span>{{ '010121000000' | textformat:'hsCd' }}</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="box-footer">
+        <cmm-button [label]="'translate'" (click)="translatePipe()"></cmm-button>
+        <cmm-button [label]="'messageformat'" (click)="messageformatPipe()"></cmm-button>
+      </div>
+    </form>
+  </div>
+
+</section>
+<!-- /.content -->

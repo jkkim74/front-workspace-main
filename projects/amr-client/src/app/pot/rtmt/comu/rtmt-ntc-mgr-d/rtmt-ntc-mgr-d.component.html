@@ -1,0 +1,117 @@
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+<!-- Main content -->
+<section class="content">
+    <div class="box ">
+        <div class="box-header"><!-- SubTitle-->
+            <h4 class="subtitle"><span>{{ 'T_DTL_CN' | translate }}</span></h4>
+            <div class="box-tools pull-right">
+                <cmm-button [type]="'HIST'" (click)="click_History()"></cmm-button>
+            </div>
+        </div>
+
+        <!-- Input Form Start -->
+        <fieldset [disabled]="!detlEdit">
+            <form class="form-horizontal" [formGroup]="detlForm">
+                <div class="box-body no-padding form-2">
+
+                    <div class="row no-margin">
+                        <div class="form-group form-group-sm">
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_ntcTtle'" [label]="'L_TTLE'"
+                                    [required]="true"></cmm-label><!-- 제목 -->
+                            </div>
+                            <div class="col-sm-10 input-group">
+                                <cmm-textinput [name]="'detlForm_ntcTtle'" formControlName="ntcTtle"
+                                    [(ngModel)]="detlVo.ntcTtle" cmmValid></cmm-textinput>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row no-margin">
+                        <div class="form-group form-group-sm">
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_ntcCn'" [label]="'L_CN'"
+                                    [required]="true"></cmm-label><!-- Détail 내용 -->
+                            </div>
+                            <div class="col-sm-10 input-group">
+                                <!-- <cmm-textarea [name]="'detlForm_ntcCn'" formControlName="ntcCn"
+                                    [(ngModel)]="detlVo.ntcCn" [rows]="10" cmmValid></cmm-textarea> -->
+                                <cmm-html-editor [name]="'detlForm_ntcCn'" formControlName="ntcCn" cmmValid [placeholder]="'Enter text here... (최대 5000자)'"
+                                    [height]="350" [(ngModel)]="detlVo.ntcCn"></cmm-html-editor>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row no-margin">
+                        <div class="form-group form-group-sm">
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_ppupBltnYn'" [label]="'L_PPUPZONE_BLTN_YN'"
+                                    [required]="true"></cmm-label><!-- 팝업존게시여부 -->
+                            </div>
+                            <div class="col-sm-4 input-group">
+                                <cmm-radiobox [name]="'detlForm_ppupBltnYn'" formControlName="ppupBltnYn"
+                                    [(ngModel)]="detlVo.ppupBltnYn" [codeId]="'COM_0016'"></cmm-radiobox>
+                            </div>
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlVo_ppupEndDate'" [label]="'L_PPUPZONE_END_DATE'"
+                                            [required]="true"></cmm-label><!-- 팝업존게시일자 -->
+                                    </div>
+                            <div class="col-sm-4 input-group">
+                                <cmm-dateinput [name]="'detlVo_ppupEndDate'" formControlName="bltnEndYmd"
+                                    [readOnly]="isBlt" [(ngModel)]="detlVo.bltnEndYmd"></cmm-dateinput>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row no-margin">
+                        <div class="form-group form-group-sm">
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_makeDttm'" [label]="'L_MAKE_DTTM'"></cmm-label><!-- 작성일자 -->
+                            </div>
+                            <div class="col-sm-4 input-group txt-one">
+                                <span>{{detlVo.makeDttm | cmmTimestamp}}</span>
+                            </div>
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_mdpnId'" [label]="'L_MDPN'"></cmm-label><!-- 작성자 -->
+                            </div>
+                            <div class="col-sm-4 input-group txt-one">
+                                <cmm-textinput [name]="'detlForm_mdpnId'" formControlName="mdpnId"
+                                    [(ngModel)]="detlVo.mdpnId" cmmValid></cmm-textinput>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row no-margin">
+                        <div class="form-group form-group-sm">
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [label]="'L_ATCH'"></cmm-label>
+                            </div>
+                            <div class="col-sm-10 input-group">
+                                <cmm-file-multiupload #fileUploader [bsopClsfCd]="'POT'" [readOnly]="!detlEdit"
+                                    [oppbYn]="'Y'"></cmm-file-multiupload>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </form>
+        </fieldset>
+
+        <div class="btn-groups">
+            <cmm-button *ngIf="locationActive && !first" [type]="'LEFT'" [label]="'이전'" (click)="_click_Before()"></cmm-button>
+            <cmm-button [type]="'LIST'" [label]="'B_LST'" (click)="click_List()"></cmm-button>
+            <cmm-button *ngIf="locationActive && !end" [type]="'RIGHT'" [label]="'다음'" (click)="_click_After()"></cmm-button>
+            <div>
+                <div *ngIf="isRegist" >
+                    <cmm-button [type]="'RGSR'" [label]="'B_RGSR'" (click)="click_Regist()"></cmm-button>
+                </div>
+                <div *ngIf="!isRegist" >
+                    <cmm-button [type]="'ATR'" [label]="'B_ATR'" (click)="click_Update()"></cmm-button>
+                </div>
+                <div  *ngIf="!isRegist">
+                    <cmm-button [type]="'DEL'" [label]="'B_DEL'" (click)="click_Delete()"></cmm-button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

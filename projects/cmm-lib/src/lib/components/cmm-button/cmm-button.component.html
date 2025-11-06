@@ -1,0 +1,46 @@
+<button type="button" cmmBlur  [class]="'btn ' + customClass" [disabled]="disabled" [tooltip]="tip | translate" [placement]="tipPlace"
+[ngStyle]="{'width': width}"
+[ngClass]="{
+  'btn-default' : checkType('DEFAULT', 'INT', 'HIST', 'MAP', 'LIST', 'LEFT', 'RIGHT'),
+  'btn-primary' : checkType('PRIMARY', 'RGSR', 'SAVE'),
+  'btn-info': checkType('INFO', 'ATR', 'ANSW_EDIT'),
+  'btn-success': checkType('SUCCESS', 'XLS', 'AI'),
+  'btn-warning': checkType('WARN', 'DEL', 'ANSW_DEL'),
+  'btn-danger': checkType('DANGER', 'PDF'),
+  'btn-grid': checkType('GRID', 'ROW_ADD', 'ROW_DEL', 'ARROW_RIGHT', 'ARROW_LEFT', 'ARROW_UP', 'ARROW_DOWN'),
+  'btn-result': checkType('NEW', 'INQT', 'THUMB_UP', 'THUMB_DOWN'),
+  'btn-link': checkType('LINK'),
+  'btn-popup': checkType('POPUP', 'VIEW'),
+  'btn-outline': checkType('OUTLINE'),
+  'btn-map-icon-pick': checkType('MAP'),
+  'btn-answ-editable': checkType('ANSW_EDITABLE'),
+
+  'btn-sm': size === 'SM',
+  'btn-xs': size === 'XS'
+}">
+<i *ngIf="type === 'LIST'" class="fa fa-list" aria-hidden="true"></i>
+<i *ngIf="type === 'INT'" class="fa fa-rotate-left" aria-hidden="true"></i>
+<i *ngIf="type === 'INQT'" class="fa fa-search" aria-hidden="true"></i>
+<i *ngIf="type === 'ROW_ADD'" class="fa fa-plus-circle" aria-hidden="true"></i>
+<i *ngIf="type === 'ROW_DEL'" class="fa fa-minus-circle" aria-hidden="true"></i>
+<i *ngIf="type === 'XLS'" class="fa fa-file-excel-o" aria-hidden="true"></i>
+<i *ngIf="type === 'PDF'" class="fa fa-file-pdf-o" aria-hidden="true"></i>
+<i *ngIf="type === 'HIST'" class="fa fa-history" aria-hidden="true"></i>
+<i *ngIf="type === 'VIEW'" class="fa fa-th-large" aria-hidden="true"></i>
+<i *ngIf="type === 'THUMB_UP'" class="fa fa-thumbs-up" aria-hidden="true"></i>
+<i *ngIf="type === 'THUMB_DOWN'" class="fa fa-thumbs-down" aria-hidden="true"></i>
+<i *ngIf="type === 'MAP'" class="fa fa-map-marker" aria-hidden="true"></i>
+
+<i *ngIf="type === 'ARROW_RIGHT'" class="fa fa-arrow-right" aria-hidden="true"></i>
+<i *ngIf="type === 'RIGHT'" class="fa fa-arrow-right" aria-hidden="true"></i>
+<i *ngIf="type === 'ARROW_LEFT'" class="fa fa-arrow-left" aria-hidden="true"></i>
+<i *ngIf="type === 'LEFT'" class="fa fa-arrow-left" aria-hidden="true"></i>
+<i *ngIf="type === 'ARROW_UP'" class="fa fa-arrow-up" aria-hidden="true"></i>
+<i *ngIf="type === 'ARROW_DOWN'" class="fa fa-arrow-down" aria-hidden="true"></i>
+
+<i *ngIf="type === 'ANSW_EDITABLE'" class="fa fa-edit" aria-hidden="true"></i>
+<i *ngIf="type === 'ANSW_EDIT'" class="fa fa-check" aria-hidden="true"></i>
+<i *ngIf="type === 'ANSW_DEL'" class="fa fa-trash" aria-hidden="true"></i>
+
+<i *ngIf="type === 'AI'" class="fa fa-info-circle" aria-hidden="true"></i>
+{{label | translate}}</button>

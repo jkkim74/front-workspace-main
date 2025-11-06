@@ -1,0 +1,106 @@
+:root {
+  --main-header-background: #023668;
+  --main-sidebar-toggle: #012a52;
+
+  --menu-header-background: #515b75;
+  --menu-tree1-background: #dadada;
+  --menu-tree1-active-background: #023668;
+  --menu-tree2-background: #012a52;
+
+  --nav-tab: #018de7;
+
+  --wijmo-selected: #018de7;
+  --wijmo-multi-selected: #023668;
+}
+
+/* ========== Blue Theme ========== */
+/* ========== Top Area ========== */
+.main-header .logo{ background-color:var(--main-header-background) }
+.main-header .logo:hover{background-color:var(--main-header-background)}
+.main-header .navbar{ background-color:var(--main-header-background) }
+.main-header .navbar .sidebar-toggle{ border-right:1px solid var(--main-sidebar-toggle) }
+.main-header .navbar .sidebar-toggle:before{ color:#fff; }
+.main-header .navbar .sidebar-toggle:hover{background-color:var(--main-sidebar-toggle)}
+/* moreMenu */
+.moremenubar li a:hover, .moremenubar li a:focus {background:#e6786a;}
+.collapse, .collapsing {background:var(--main-sidebar-toggle)}
+@media screen and (max-width: 767px) {
+	.main-header .logo{border-bottom:1px solid #012a52}
+}
+
+/* ========== Left Area ========== */
+.main-sidebar{background-color:#f2f2f2}
+.main-sidebar:before, .left-side:before{ background:#dadada; }
+/* login_action: 비로그인시 로그인 영역 */
+.login_action{background: var(--main-sidebar-toggle)}
+.login_action li .act_btn{color:#fff;}
+.login_action li .act_btn.login{background: var(--main-header-background)}
+.login_action li .act_btn.regist{background:#515b75}
+.login_action li .sup_btn{color:#a3c0dd;}
+/* user panel: 사용자정보 */
+.user-panel{background: var(--main-sidebar-toggle)}
+.user-panel .user_name{color:#fff;}
+.user-panel .user_name span{background:rgba(0,0,0,.5);color:#b6b9c2;}
+.user-panel .user_depart{color:#a4abb6;}
+/* sidebar-menu */
+.sidebar-menu{background:#fff;}
+/* sidebar header */
+.sidebar-menu li.header{background:var(--menu-header-background); color:#b6b9c2; border-bottom:1px solid #002142;}
+.sidebar-menu li.header.mymenu_point + li .treeview-menu a{color:#fff}
+
+/* sidebar treeview: 1depth */
+.sidebar-menu .treeview > a{color:#202020;}
+.sidebar-menu .treeview > a:before{background:var(--menu-tree1-background);}
+.sidebar-menu .treeview > a > .fa {color:#515b75}
+.sidebar-menu .treeview > a > .pull-right-container i{color:#202020;}
+.sidebar-menu .treeview:hover > a .pull-right-container i{color:#fff}
+.sidebar-menu .treeview.active > a .pull-right-container i{color:#fff;}
+.sidebar-menu .treeview:hover > a,
+.sidebar-menu .treeview.active > a{color:#fff; background:var(--menu-tree1-active-background);}
+.sidebar-menu .treeview:hover > a:before,
+.sidebar-menu .treeview.active > a:before{background:var(--menu-tree1-active-background);}
+
+/* treeview: 2depth, 3depth */
+.sidebar-menu .treeview-menu{background:var(--menu-tree2-background);}
+.sidebar-menu .treeview-menu > li > a{color:#b8bece;}
+.sidebar-menu .treeview-menu > li > a:focus{color:#fff;}
+.sidebar-menu .treeview-menu > li:hover a,
+.sidebar-menu .treeview-menu > li.active a{color:#fff}
+
+.sidebar-menu .treeview-menu > li > .treeview-menu > li a{color:#a3c0dd}
+.sidebar-menu .treeview-menu > li > .treeview-menu > li:hover a,
+.sidebar-menu .treeview-menu > li > .treeview-menu > li.active a{color:#fff}
+
+.sidebar-menu .treeview-menu > li:hover a .fa,
+.sidebar-menu .treeview-menu > li:hover a .glyphicon,
+.sidebar-menu .treeview-menu > li:hover a .ion{color:#fff}
+.sidebar-menu .treeview-menu > li > a .pull-right-container i{color:#fff;}
+
+
+/* ========== main-footer ========== */
+.main-footer{background:#727b92; color:#fff;}
+.main-footer a{color:#fff}
+.main-footer a:before{background:#fff}
+
+/* ========== tabset ========== */
+.nav-tabs {
+  border-bottom: 2px solid var(--nav-tab);
+}
+.nav-tabs .nav-item > a{
+  color: var(--nav-tab);
+}
+.nav-tabs .nav-link {
+  border: 2px solid transparent;
+}
+.nav-tabs .nav-item.show .nav-link, .nav-tabs .nav-link.active {
+  border-color: var(--nav-tab) var(--nav-tab) transparent;
+}
+
+/* Tooltip */
+.tooltip.top .tooltip-arrow:before, .tooltip.top .tooltip-arrow {
+  border-top-color: var(--nav-tab);
+}
+.tooltip-inner{
+  background-color: var(--nav-tab); 
+}
+

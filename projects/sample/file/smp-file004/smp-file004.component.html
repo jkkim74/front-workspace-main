@@ -1,0 +1,53 @@
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+	<!-- Search Form Start -->
+  <div class="box box-info">
+    <form class="form-horizontal">
+      <div class="box-body">
+        <p>
+          OCR Test<br>
+          - text 포함된 이미지 탐색<br>
+          - Popup Parameter: subTitle, atchFileId<br>
+          - 이미지 로딩 후 OCR 디코드<br>
+          - 텍스트의 이미지사이즈에 따라 인식율의 차이가 발생<br>
+          - 두개이상의 언어 혼재시에 인식 어려움<br>
+        </p>            
+      </div>
+    </form>
+    <!-- Search Form Button -->
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button><!-- Initialiser  !== 초기화 ==! -->
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button><!-- Voir  !== 조회 ==! -->
+      </div>
+  	</div>
+  </div>
+  <!-- Search Form End -->
+  
+  <form class="form-horizontal">
+    <div class="box-body no-padding form-2 top-border bottom-border">
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'IMAGE'" ></cmm-label>
+          </div>
+          <div class="input-group col-sm-10">
+            <cmm-file-singleupload #fileUploader [bsopClsfCd]="'PDF'"
+              [addButton]="'OCR Popup'" (addClick)="click_ocrPopup($event)"></cmm-file-singleupload>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </form>
+
+  <div class="box">
+    
+  </div>
+
+</section>
+<!-- /.content -->

@@ -1,0 +1,396 @@
+:root {
+  --white01: #ffffff;
+
+  --black01: #191919;
+
+  --gray01: #f5f7fa;
+  --gray02: #f2f2f2;
+  --gray03: #707070;
+  --gray04: #d9d9d9;
+  --gray05: #a9a9a9;
+  --gray06: #cccccc;
+
+  --green01: #4da435;
+
+  --blue01: #0d5b9e;
+
+  --red01: #ea5019;
+
+  --nanum: "Nanum Gothic", sans-serif;
+}
+/*common*/
+.wrap {
+  min-height: calc(100vh - 360px);
+  position: relative;
+}
+.inner {
+  width: calc(100% - 300px);
+  min-width: 1200px;
+  margin: auto;
+  position: relative;
+}
+.inner2 {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+  position: relative;
+}
+.pc {
+  display: block;
+}
+.mob {
+  display: none;
+}
+.popup {
+  width: 100%;
+  height: 100vh;
+  background: rgba(25, 25, 25, 0.4);
+  position: fixed;
+  left: 0;
+  top: 0;
+  display: none;
+  z-index: 99;
+}
+.popup .pop-con {
+  min-width: 526px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--white01);
+  box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.1);
+}
+.popup .pop-con1 {
+  padding: 70px 0 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 26px;
+}
+.popup .pop-con1 h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.popup .pop-con1 .btn-wrap {
+  margin-top: 0;
+}
+.popup .pop-con1 .btn-wrap button {
+  padding: 0 2rem;
+  font-size: 1rem;
+  line-height: 2;
+}
+.popup .pop-con1 .btn-wrap button.green {
+  padding: 0 2rem;
+}
+.popup .attach-pop {
+  padding: 2rem 3.5rem;
+  text-align: center;
+}
+.popup .attach-pop h3 {
+  display: inline-flex;
+  padding: 6px 90px;
+  border-radius: 6px;
+  background: var(--green01);
+  color: var(--white01);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.5;
+  margin-bottom: 2rem;
+}
+.popup .attach-pop > div {
+  text-align: left;
+}
+.popup .attach-pop > div h5 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+.popup .attach-pop .doc-type {
+  margin-bottom: 2rem;
+}
+.popup .attach-pop .btn-wrap {
+  margin-top: 3.5rem;
+}
+.attach-pop .btn-wrap button {
+  padding: 0 33px;
+  font-size: 1rem;
+  line-height: 2;
+}
+.popup .attach-pop .btn-wrap button.green {
+  padding: 0 33px;
+  font-size: 1rem;
+  line-height: 2;
+}
+.radio-wrap {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+.radio-wrap label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  line-height: 2;
+}
+.radio-wrap input {
+  display: none;
+}
+.radio-wrap .cir {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--gray06);
+  box-sizing: border-box;
+  transition: all 0.4s;
+  position: relative;
+  cursor: pointer;
+}
+.radio-wrap .cir::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green01);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: all 0.4s;
+}
+.radio-wrap input:checked + .cir {
+  border: 1px solid var(--green01);
+}
+.radio-wrap input:checked + .cir::before {
+  opacity: 1;
+}
+.filebox {
+  background: var(--gray01);
+  padding: 1rem 1.125rem;
+  gap: 24px;
+  display: flex;
+  align-items: center;
+}
+.filebox .upload-name {
+  color: #000;
+  font-weight: 500;
+  line-height: 2;
+  width: calc(100% - 178px);
+}
+.filebox label {
+  padding: 10px 2rem;
+  border: 1px solid var(--gray06);
+  background: var(--white01);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.filebox input[type="file"] {
+  position: absolute;
+  width: 0;
+  height: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+}
+.popup .attach-pop2 .filebox {
+  padding: 0.5rem 1.125rem;
+}
+.popup .attach-pop2 .filebox label {
+  padding: 5px 1rem;
+}
+.popup .attach-pop2 .doc-eddit .eddit-item {
+  border-bottom: 1px solid var(--gray04);
+  padding: 0.5rem 26px;
+  display: flex;
+  align-items: center;
+  gap: 46px;
+}
+.popup .attach-pop2 .doc-eddit .eddit-item label {
+  width: 18px;
+}
+.popup .attach-pop2 .doc-eddit .eddit-item p {
+  width: calc(100% - 64px);
+  line-height: 2;
+}
+.popup .pop-find {
+  padding: 30px;
+  text-align: center;
+}
+.popup .pop-find h3 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--green01);
+  border-radius: 6px;
+  color: var(--white01);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 4px 132px;
+}
+.popup .pop-find h6 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 70px 0 30px;
+}
+.popup .pop-find p {
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.popup .pop-find .btn-wrap {
+  margin-top: 72px;
+}
+.popup .pop-find .btn-wrap button.green {
+  padding: 4px 2rem;
+  font-size: 1rem;
+}
+/*반응형*/
+@media screen and (max-width: 1300px) {
+  .inner {
+    width: 90%;
+    min-width: auto;
+  }
+}
+@media screen and (max-width: 1024px) {
+  .inner {
+    width: calc(100% - 2rem);
+  }
+  .inner2 {
+    width: calc(100% - 2rem);
+  }
+}
+@media screen and (max-width: 700px) {
+  .wrap {
+    min-height: calc(100vh - 226px);
+  }
+  .pc {
+    display: none;
+  }
+  .mob {
+    display: block;
+  }
+  .popup .pop-con {
+    min-width: auto;
+    width: calc(100% - 3.5rem);
+    padding: 40px 0 30px;
+    gap: 28px;
+  }
+  .popup .pop-con h3 {
+    font-size: 13px;
+  }
+  .popup .btn-wrap button.green {
+    padding: 2px 20px;
+    font-size: 14px;
+  }
+  .popup .attach-pop {
+    padding: 28px 20px 30px 20px;
+    box-sizing: border-box;
+  }
+  .popup .attach-pop h3 {
+    font-size: 14px;
+    padding: 4px 60px;
+    border-radius: 2px;
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+  .popup .attach-pop .doc-type {
+    margin-bottom: 24px;
+  }
+  .popup .attach-pop > div h5 {
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+  .radio-wrap {
+    gap: 22px;
+  }
+  .radio-wrap label {
+    gap: 5px;
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 400;
+  }
+  .radio-wrap .cir {
+    width: 14px;
+    height: 14px;
+  }
+  .radio-wrap .cir::before {
+    width: 6px;
+    height: 6px;
+  }
+  .filebox {
+    padding: 5px 12px;
+    gap: 12px;
+  }
+  .filebox label {
+    padding: 4px 12px;
+    font-size: 14px;
+  }
+  .filebox .upload-name {
+    font-size: 14px;
+    font-weight: 400;
+    width: calc(100% - 90px);
+    text-align: center;
+  }
+  .popup .attach-pop .btn-wrap {
+    margin-top: 36px;
+    gap: 14px;
+  }
+  .popup .attach-pop .btn-wrap button {
+    padding: 1px 20px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .popup .attach-pop .btn-wrap button.green {
+    padding: 1px 20px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .popup .attach-pop2 .filebox {
+    padding: 5px 12px;
+  }
+  .popup .attach-pop2 .filebox label {
+    padding: 4px 12px;
+    font-size: 14px;
+  }
+  .popup .attach-pop2 .doc-eddit .eddit-item {
+    padding: 0.5rem 1rem;
+    gap: 1rem;
+  }
+  .popup .attach-pop2 .doc-eddit .eddit-item label {
+    width: 12px;
+  }
+  .popup .attach-pop2 .doc-eddit .eddit-item p {
+    width: calc(100% - 18px);
+    font-size: 14px;
+  }
+  .popup .pop-find {
+    padding: 24px 16px;
+  }
+  .popup .pop-find h3 {
+    padding: 4px 100px;
+  }
+  .popup .pop-find h6 {
+    font-size: 13px;
+    margin: 24px 0;
+  }
+  .popup .pop-find p {
+    font-size: 13px;
+    word-break: keep-all;
+  }
+  .popup .pop-find .btn-wrap {
+    margin-top: 24px;
+  }
+  .popup .pop-find .btn-wrap button.green {
+    font-size: 14px;
+    padding: 0 20px;
+  }
+}
+
+

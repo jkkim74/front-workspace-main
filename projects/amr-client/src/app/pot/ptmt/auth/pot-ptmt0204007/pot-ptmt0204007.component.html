@@ -1,0 +1,296 @@
+
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+	<!-- Search Form Start -->
+  <div class="box box-info">
+    <form class="form-horizontal" [formGroup]="searchForm">
+      <div class="box-body no-padding form-2">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_acctLckedDtFrom'" [label]="'L_LCKED_DT'"></cmm-label><!-- !== 잠김일자 ==! -->
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-daterange [name]="'searchForm_acctLckedDtFrom'" [(daterange)]="searchRange" (changed)="event_changedRange($event)"></cmm-daterange>
+            </div>
+            <div class="input-group col-sm-6"></div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+      </div>
+    </div>
+  </div>
+  <!-- Search Form End -->
+
+  <tabset #tabSet>
+    <tab heading="{{ 'L_IPT' | translate}}" (selectTab)="event_selectTab(0, $event)"><!-- IPT !==내부포탈==! -->
+      <div class="box">
+        <div class="box-body no-padding">
+          <cmm-wj-flex-grid #cstmUserGrid
+            [itemsSource]="cstmUserList"
+            [isReadOnly]="true"
+            (initialized)="event_cstm_initGrid(cstmUserGrid)"
+            (selectionChanged)="event_selectGrid($event, 0)">
+          </cmm-wj-flex-grid>
+          <cmm-paging #cstmUserPaging (onChangePagingInfo)="event_changedPagingInfo($event)"></cmm-paging>
+        </div>
+
+        <div class="box-header">
+          <h4 class="subtitle"><span>{{ 'T_DTL_CN' | translate }}</span></h4><!-- Détails  !== 상세내역 ==! -->
+        </div>
+        <div class="box-body no-padding form-2">
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [label]="'L_PBSR_NO'"></cmm-label><!-- !==공무원번호==! -->
+              </div>
+              <div class="col-sm-10 input-group txt-one">
+                <span>{{ cstmUserVo.pbsrNo }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [label]="'L_USER_NM'"></cmm-label><!-- Nom !==이름==! -->
+              </div>
+              <div class="col-sm-10 input-group txt-one">
+                <span>{{ cstmUserVo.empNm }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [label]="'L_CSTM'"></cmm-label><!-- Bureau !==세관==! -->
+              </div>
+              <div class="col-sm-10 input-group txt-one">
+                <span>{{ cstmUserVo.orgnNm }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [label]="'L_TLPH_NO'"></cmm-label><!-- N° telephone !==전화번호==! -->
+              </div>
+              <div class="col-sm-4 input-group txt-one">
+                <span>{{ cstmUserVo.tlphNo }}</span>
+              </div>
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [label]="'L_EML'"></cmm-label><!-- E-mail !==이메일==! -->
+              </div>
+              <div class="col-sm-4 input-group txt-one">
+                <span>{{ cstmUserVo.eml }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [label]="'L_LCKED_DT'"></cmm-label><!--  !==잠김일자==! -->
+              </div>
+              <div class="col-sm-10 input-group txt-one">
+                <span>{{ cstmUserVo.acctLckedDt }}</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div class="box-footer">
+          <div class="pull-right">
+            <cmm-button [type]="'WARN'" [label]="'B_RELE'" (click)="click_Rele(0)" [disabled]="!isRegist"></cmm-button><!-- Regrouper  !== 해제 ==! -->
+          </div>
+        </div>
+      </div>
+    </tab>
+    
+    <tab heading="{{ 'L_EPT' | translate}}" (selectTab)="event_selectTab(1, $event)"><!-- EPT !==외부포탈==! -->
+      <div class="box">
+        <div class="box-body no-padding">
+          <cmm-wj-flex-grid #coUserGrid
+            [itemsSource]="coUserList"
+            [isReadOnly]="true"
+            (initialized)="event_co_initGrid(coUserGrid)"
+            (selectionChanged)="event_selectGrid($event, 1)">
+          </cmm-wj-flex-grid>
+          <cmm-paging #coUserPaging (onChangePagingInfo)="event_changedPagingInfo($event)"></cmm-paging>
+        </div>
+
+        <div class="box-header">
+          <h4 class="subtitle"><span>{{ 'T_DTL_CN' | translate }}</span></h4><!-- Détails  !== 상세내역 ==! -->
+        </div>
+        <div class="box-body no-padding form-2">
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [label]="'L_USER_ID'"></cmm-label><!-- !==사용자ID==! -->
+              </div>
+              <div class="col-sm-10 input-group txt-one">
+                <span>{{ coUserVo.userId }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [label]="'L_USER_NM'"></cmm-label><!-- Nom !==이름==! -->
+              </div>
+              <div class="col-sm-10 input-group txt-one">
+                <span>{{ coUserVo.userNm }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [label]="'L_CO_NM'"></cmm-label><!-- !==업체명==! -->
+              </div>
+              <div class="col-sm-10 input-group txt-one">
+                <span>{{ coUserVo.coNm }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [label]="'L_TLPH_NO'"></cmm-label><!-- N° telephone !==전화번호==! -->
+              </div>
+              <div class="col-sm-4 input-group txt-one">
+                <span>{{ coUserVo.tlphNo }}</span>
+              </div>
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [label]="'L_EML'"></cmm-label><!-- E-mail !==이메일==! -->
+              </div>
+              <div class="col-sm-4 input-group txt-one">
+                <span>{{ coUserVo.eml }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [label]="'L_LCKED_DT'"></cmm-label><!--  !==잠김일자==! -->
+              </div>
+              <div class="col-sm-10 input-group txt-one">
+                <span>{{ coUserVo.acctLckedDt }}</span>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+        <div class="box-footer">
+          <div class="pull-right">
+            <cmm-button [type]="'WARN'" [label]="'B_RELE'" (click)="click_Rele(1)" [disabled]="!isRegist"></cmm-button><!-- Regrouper  !== 해제 ==! -->
+          </div>
+        </div>
+      </div>
+    </tab>
+
+    <tab heading="{{ 'L_ECG' | translate}}" (selectTab)="event_selectTab(2, $event)"><!-- EPT !==유관기관포탈==! -->
+      <div class="box">
+        <div class="box-body no-padding">
+          <cmm-wj-flex-grid #ittUserGrid
+            [itemsSource]="ittUserList"
+            [isReadOnly]="true"
+            (initialized)="event_itt_initGrid(ittUserGrid)"
+            (selectionChanged)="event_selectGrid($event, 2)">
+          </cmm-wj-flex-grid>
+          <cmm-paging #ittUserPaging (onChangePagingInfo)="event_changedPagingInfo($event)"></cmm-paging>
+        </div>
+
+        <div class="box-header">
+          <h4 class="subtitle"><span>{{ 'T_DTL_CN' | translate }}</span></h4><!-- Détails  !== 상세내역 ==! -->
+        </div>
+        <div class="box-body no-padding form-2">
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [label]="'L_USER_ID'"></cmm-label><!-- !==사용자ID==! -->
+              </div>
+              <div class="col-sm-10 input-group txt-one">
+                <span>{{ ittUserVo.userId }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [label]="'L_USER_NM'"></cmm-label><!-- Nom !==이름==! -->
+              </div>
+              <div class="col-sm-10 input-group txt-one">
+                <span>{{ ittUserVo.userNm }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [label]="'L_ITT_NM'"></cmm-label><!-- !==기관명==! -->
+              </div>
+              <div class="col-sm-10 input-group txt-one">
+                <span>{{ ittUserVo.ittNm }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [label]="'L_TLPH_NO'"></cmm-label><!-- N° telephone !==전화번호==! -->
+              </div>
+              <div class="col-sm-4 input-group txt-one">
+                <span>{{ ittUserVo.tlphNo }}</span>
+              </div>
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [label]="'L_EML'"></cmm-label><!-- E-mail !==이메일==! -->
+              </div>
+              <div class="col-sm-4 input-group txt-one">
+                <span>{{ ittUserVo.eml }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [label]="'L_LCKED_DT'"></cmm-label><!--  !==잠김일자==! -->
+              </div>
+              <div class="col-sm-10 input-group txt-one">
+                <span>{{ ittUserVo.acctLckedDt }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="box-footer">
+          <div class="pull-right">
+            <cmm-button [type]="'WARN'" [label]="'B_RELE'" (click)="click_Rele(2)" [disabled]="!isRegist"></cmm-button><!-- Regrouper  !== 해제 ==! -->
+          </div>
+        </div>
+      </div>
+    </tab>
+  </tabset>
+</section>
+<!-- /.content -->

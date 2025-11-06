@@ -1,0 +1,8 @@
+<label for="{{for}}" class="form-label"
+  [style.height.px]="labelHeight" [ngStyle]="{'color':color}">
+<span>
+  <span class="required2" [ngClass]="{'hide': !required}">*</span>
+  <span>{{ label | translate }}</span>
+  <span>{{addLabel}}</span>
+</span>
+</label>

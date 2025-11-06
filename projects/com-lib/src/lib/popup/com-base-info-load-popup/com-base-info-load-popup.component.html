@@ -1,0 +1,132 @@
+<cmm-loading-spinner></cmm-loading-spinner>
+<div class="modal-info" cmmRtl>
+  
+  <div class="modal-header">
+    <h4 class="modal-title pull-left">{{title | translate }}</h4> &nbsp;&nbsp;<small>{{scrnId}}</small>
+    <button type="button" class="close pull-right" aria-label="Close" (click)="bsModalRef.hide()">
+      <i class="fa fa-close"></i>
+    </button>
+  </div>
+  <div class="box-body">
+
+    <form class="form-horizontal" [formGroup]="detlForm">
+      <div class="box box-info">
+        <div class="box-body no-padding form-2">
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'detlForm_eml'" [label]="'L_EML'" [required]="true"></cmm-label><!-- !== 이메일 ==! -->
+              </div>
+              <div class="input-group col-sm-6">
+                <cmm-textinput [name]="'detlForm_eml'" formControlName="eml" [(ngModel)]="baseInfoExcelVo.eml"></cmm-textinput>
+              </div>
+              <div class="input-group col-sm-4">
+                <button type="button" (click)="click_CrtfNoRqst()" cmmBlur class="btn btn-info pull-left">{{ 'B_CRTF_NO_RQST' | translate }}</button><!-- !== 인증번호요청 ==! -->
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'detlForm_crtfNo'" [label]="'L_CRTF_NO'" [required]="true"></cmm-label><!-- !== 인증번호 ==! -->
+              </div>
+              <div class="input-group col-sm-4">
+                <cmm-textinput [name]="'detlForm_crtfNo'" formControlName="crtfNo" [(ngModel)]="baseInfoExcelVo.crtfNo"></cmm-textinput>
+              </div>
+              <div class="input-group col-sm-6">
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    
+      <div class="pull-left" style="margin-right: 5px;">
+        <button type="button" (click)="click_excelTemplate()" cmmBlur class="btn btn-sm btn-success"> {{ 'B_XLS_TMPL_DWNL' | translate }}</button>
+      </div>
+      <cmm-excel-import #excelMultiImport [multiLayout]="multiLayout" [headerRows]="3" (itemSourceChanged)="click_uploadBaseInfoXls($event)" (loadError)="event_xlsLoadError($event)"></cmm-excel-import>
+      
+      <div class="row no-margin" style="padding-top: 2px !important;">
+        <div class="well well-sm" style="margin-bottom: 5px !important;">
+            <span class="fa fa-info-circle"></span> <span style="color: red;"> {{ 'msg.03555' | messageformat }} </span><br/> <!-- 귀하의 이메일을 입력 후 "인증번호요청" 버튼을 클릭하여 인증번호를 발급받습니다. -->
+            <span class="fa fa-info-circle"></span> <span style="color: red;"> {{ 'msg.03554' | messageformat }} </span><br/> <!-- 엑셀템플릿을 다운받아 해당 국가에 맞게 기초정보를 수정한 후 발급받은 인증번호와 함께 업로드 합니다. -->
+            <span class="fa fa-info-circle"></span> <span style="color: red;"> {{ 'msg.03556' | messageformat }} </span><br/> <!-- 엑셀에 기재한 ID 및 비밀번호로 해당 포털에 로그인하여 테스트를 수행합니다. -->
+            &nbsp;&nbsp;&nbsp; <span style="color: red;"> {{ 'msg.03559' | messageformat }} </span><br/> <!-- - 외부포털(외부사용자): http://www.cupia-cis.kor.kr/ept -->
+            &nbsp;&nbsp;&nbsp; <span style="color: red;"> {{ 'msg.03560' | messageformat }} </span><br/> <!-- - 내부포털(세관직원) : http://www.cupia-cis.kor.kr/ipt -->
+            <span class="fa fa-info-circle"></span> <span style="color: red;"> {{ 'msg.03557' | messageformat }} </span><br/> <!-- 엑셀 업로드시 테스트 자료는 모두 삭제됩니다. -->
+            <span class="fa fa-info-circle"></span> <span style="color: red;"> {{ 'msg.03558' | messageformat }} </span> <!-- 모든 테스트를 완료한 후 '전체 초기화' 버튼을 클릭하여 테스트 자료를 모두 삭제 합니다. -->
+        </div>
+      </div>
+
+      <div class="box-footer">
+          <button type="button" (click)="click_resetData()" cmmBlur class="btn btn-info pull-right">{{ 'B_AL_INTZ' | translate }}</button><!-- !== 전체 초기화 ==! -->
+      </div>
+
+      <div style="display:none">
+          <cmm-label for="detlForm_cntyCd2digit" [label]="'L_CNTY_CD'" [addLabel]="'(2digit)'"></cmm-label> <!-- 국가코드(2자리) -->
+          <cmm-label for="detlForm_cntyCd3digit" [label]="'L_CNTY_CD'" [addLabel]="'(3digit)'"></cmm-label> <!-- 국가코드(3자리) -->
+          <cmm-label for="detlForm_cntyNm" [label]="'L_CNTY_NM'" ></cmm-label> <!-- 국가명 -->
+          <cmm-label for="detlForm_currUtCd" [label]="'L_CURR_UT'" ></cmm-label> <!-- 통화단위코드 -->
+          <cmm-label for="detlForm_dtFrmt" [label]="'L_VLDT_DT'" ></cmm-label> <!-- 날자포멧 -->
+
+          <cmm-label for="detlForm_ovrsBucnCd" [label]="'L_OVBC'" ></cmm-label> <!-- 해외거래처코드 -->
+
+          <cmm-label for="detlForm_tin" [label]="'T_TIN'" ></cmm-label> <!-- 사업자등록번호 -->
+          <cmm-label for="detlForm_coTpCd" [label]="'L_CO_TP'" ></cmm-label> <!-- 업체구분코드 -->
+          <cmm-label for="detlForm_coNm" [label]="'L_CO_NM'" ></cmm-label> <!-- 업체명 -->
+          <cmm-label for="detlForm_coAddr" [label]="'L_ADDR'" ></cmm-label> <!-- 업체주소 -->
+
+          <cmm-label for="detlForm_userId" [label]="'L_USER_ID'" ></cmm-label> <!-- 사용자ID -->
+          <cmm-label for="detlForm_pwd" [label]="'L_PWD'" ></cmm-label> <!-- 비밀번호 -->
+          <cmm-label for="detlForm_eml" [label]="'L_EML'" ></cmm-label> <!-- 이메일 -->
+          <cmm-label for="detlForm_userNm" [label]="'L_USER_NM'" ></cmm-label> <!-- 사용자명 -->
+          <cmm-label for="detlForm_emlRcpnYn" [label]="'L_EML_RCPN_YN'" ></cmm-label> <!-- 이메일수신여부 -->
+
+          <cmm-label for="detlForm_coDclrTpCd" [label]="'L_CO_DCLR_TP_CD'" ></cmm-label> <!-- 업체신고유형코드 -->
+          <cmm-label for="detlForm_coDclrCd" [label]="'L_CO_DCLR_CD'" ></cmm-label> <!-- 업체신고코드 -->
+
+          <cmm-label for="detlForm_uprOrgnCd" [label]="'L_UPR_ORGN'" ></cmm-label> <!-- 상위기관코드 -->
+          <cmm-label for="detlForm_uprOrgnNm" [label]="'L_ORGN_NM'" ></cmm-label> <!-- 상위기관명 -->
+          <cmm-label for="detlForm_orgnCd" [label]="'L_ORGN_CD'" ></cmm-label> <!-- 조직코드 -->
+          <cmm-label for="detlForm_orgnNm" [label]="'L_ORGN_NM'" ></cmm-label> <!-- 조직명 -->
+          <cmm-label for="detlForm_seaYn" [label]="'L_SEA'" ></cmm-label> <!-- 해상화물취급여부 -->
+          <cmm-label for="detlForm_airYn" [label]="'L_AIR'" ></cmm-label> <!-- 항공화물취급여부 -->
+          <cmm-label for="detlForm_roadYn" [label]="'L_LND'" ></cmm-label> <!-- 육상화물취급여부 -->
+
+          <cmm-label for="detlForm_pbsrNo" [label]="'L_CSTM_EMP_NO'" ></cmm-label> <!-- 세관직원ID -->
+          <cmm-label for="detlForm_empNm" [label]="'L_USER_NM'" ></cmm-label> <!-- 세관직원명 -->
+          <cmm-label for="detlForm_mngrYn" [label]="'L_MNGR_YN'" ></cmm-label> <!-- 관리자여부 -->
+          <cmm-label for="detlForm_csclRespYn" [label]="'L_CSCL'" ></cmm-label> <!-- 통관담당여부 -->
+          <cmm-label for="detlForm_cagRespYn" [label]="'T_CAG'" ></cmm-label> <!-- 화물담당여부 -->
+          <cmm-label for="detlForm_rskRespYn" [label]="'RSM'" ></cmm-label> <!-- 위험관리담당여부 -->
+
+          <cmm-label for="detlForm_wrhsNm" [label]="'L_WRHS_NM'" ></cmm-label> <!-- 창고명 -->
+          <cmm-label for="detlForm_ldunPsblYn" [label]="'L_LDUN_PSBL_YN'" ></cmm-label> <!-- 하역가능여부 -->
+          <cmm-label for="detlForm_wrhsTpCd" [label]="'L_WRHS_TP_CD'" ></cmm-label> <!-- 창고구분코드 -->
+          <cmm-label for="detlForm_jrsdOrgnCd" [label]="'L_JRSD_ORGN'" ></cmm-label> <!-- 관할조직코드 -->
+          <cmm-label for="detlForm_jrsdPbsrNo" [label]="'L_CHPN_EMP'" ></cmm-label> <!-- 관할세관직원ID -->
+
+          <cmm-label for="detlForm_trnpInryMgmtNo" [label]="'L_INRY_NO'" ></cmm-label> <!-- 운송여정관리번호 -->
+          <cmm-label for="detlForm_trnpInryNm" [label]="'T_LNRY'" ></cmm-label> <!-- 운송여정명 -->
+          <cmm-label for="detlForm_dprp" [label]="'L_DPRP'" ></cmm-label> <!-- 출발지 -->
+          <cmm-label for="detlForm_vlct1" [label]="'T_CKPT'" [addLabel]="'1'"></cmm-label> <!-- 경유지1 -->
+          <cmm-label for="detlForm_vlct2" [label]="'T_CKPT'" [addLabel]="'2'"></cmm-label> <!-- 경유지2 -->
+          <cmm-label for="detlForm_vlct3" [label]="'T_CKPT'" [addLabel]="'3'"></cmm-label> <!-- 경유지3 -->
+          <cmm-label for="detlForm_vlct4" [label]="'T_CKPT'" [addLabel]="'4'"></cmm-label> <!-- 경유지4 -->
+          <cmm-label for="detlForm_vlct5" [label]="'T_CKPT'" [addLabel]="'5'"></cmm-label> <!-- 경유지5 -->
+          <cmm-label for="detlForm_arlc" [label]="'T_ARLC'" ></cmm-label> <!-- 도착지 -->
+          <cmm-label for="detlForm_brdrPsgYn" [label]="'L_BRDR_PSG_YN'" ></cmm-label> <!-- 국경통과여부 -->
+          <cmm-label for="detlForm_inryValdPrid" [label]="'L_DT_TRAN'" ></cmm-label> <!-- 운송기한 -->
+        </div>
+
+    </form>
+  </div>
+
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline" (click)="bsModalRef.hide()">{{ 'B_CLS' | translate }}</button> <!-- Close  !==닫기==! -->
+  </div>
+    
+</div>

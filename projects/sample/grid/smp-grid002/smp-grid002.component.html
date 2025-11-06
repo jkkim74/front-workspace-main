@@ -1,0 +1,123 @@
+<cmm-page-header [pageHeader]="pageHeader" [ngClass]="{collapse:!headerVisible}"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+
+  <!-- Search Form Start -->
+  <div class="box box-info">
+    <form class="form-horizontal" [formGroup]="searchForm">
+      <div class="box-body no-padding form-2">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_searchKeywordFrom'" [label]="'L_RGSR_DT'" [required]="true"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-daterange [name]="'searchForm_searchKeywordFrom'" [(daterange)]="searchRange" (changed)="event_changedRange($event)"></cmm-daterange>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_comnCd'" [label]="'L_COMN_CD_ID'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'searchForm_comnCd'" formControlName="comnCd" [(ngModel)]="searchVo.comnCd" cmmValid></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_comnCdNm'" [label]="'L_COMN_CD_NM'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'searchForm_comnCdNm'" formControlName="comnCdNm" [(ngModel)]="searchVo.comnCdNm" cmmValid></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_useYn'" [label]="'L_USE_YN'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-radiobox [name]="'searchForm_useYn'" formControlName="useYn" [(ngModel)]="searchVo.useYn" [codeId]="'COM_0016'"></cmm-radiobox>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button><!-- Initialiser  !== 초기화 ==! -->
+      <div class="pull-right">
+        <cmm-button *ngIf="isPopup" [type]="'DEFAULT'" [label]="'Popup Close'" (click)="click_Close()"></cmm-button>
+        <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button><!-- Voir  !== 조회 ==! -->
+      </div>
+    </div>
+  </div>
+  <!-- Search Form End -->
+
+  <div class="box">
+    <!-- GridList -->
+    <div class="box-body no-padding">
+      <cmm-wj-flex-grid #flexGrid
+        [itemsSource]="gridList"
+        [selectionMode]="'None'"
+        [isReadOnly]="true"
+        (initialized)="event_initGrid(flexGrid)"
+        (click)="click_gridCell($event)">
+      </cmm-wj-flex-grid>
+      <cmm-paging #paging (onChangePagingInfo)="event_changedPagingInfo($event)"></cmm-paging>
+    </div>
+    <!-- Detail Area -->
+    <div class="box-body no-padding form-2 top-border mgt05">
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'L_COMN_CD_ID'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group txt-one">
+            <span>{{ detlVo.comnCd }}</span>
+          </div>
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'L_COMN_CD_NM'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group txt-one">
+            <span>{{ detlVo.comnCdNm }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'L_COMN_CD_DESC'"></cmm-label>
+          </div>
+          <div class="col-sm-10 input-group txt-one">
+            <span>{{ detlVo.cdDesc }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'L_BSOP_CLSF_CD'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group txt-one">
+            <span>{{ detlVo.bsopClsfCd | code:'COM_0022':'CodeLabel' }}</span>
+          </div>
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'L_USE_YN'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group txt-one">
+            <span>{{ detlVo.useYn | code:'COM_0016' }}</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="box-footer">
+
+    </div>
+  </div>
+</section>
+

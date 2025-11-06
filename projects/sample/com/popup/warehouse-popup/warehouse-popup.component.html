@@ -1,0 +1,53 @@
+<div class="modal-info">
+  <div class="modal-dialog modal-md"> <!-- Size : modal-lg, modal-md, modal-sm -->
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title pull-left">{{title}}</h4>
+        &nbsp;&nbsp;<small>{{scrnId}}</small>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="bsModalRef.hide()">
+          <i class="fa fa-close"></i>
+        </button>
+      </div>
+      <div class="box-body">
+
+        <!-- Search Form Start -->
+        <form class="form-horizontal">
+          <div class="box-body no-padding">
+            <div class="row no-margin">
+              <div class="col-sm-12">
+                <div class="form-group form-group-sm">
+                  <label for="warehouseNm" class="control-label col-sm-4">{{ 'Warehouse Name' | translate }}</label>
+                  <div class="input-group col-sm-8">
+                    <cmm-textinput [name]="'warehouseNm'" [(ngModel)]="warehouseNm"></cmm-textinput>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="box-footer">
+            <button (click)="click_Reset()" class="btn btn-sm btn-default">{{ 'Reset' | translate }}</button>
+            <button (click)="click_Search()" class="btn btn-sm btn-info pull-right">{{ 'Search' | translate }}</button>
+          </div>
+        </form>
+        <!-- Search Form End -->
+
+        <div class="box">
+          <wj-flex-grid #grid
+            [itemsSource]="gridList"
+            [selectionMode]="'Row'"
+            [headersVisibility]="'Column'"
+            [style.height.px]="26*11+2"
+            [isReadOnly]="true"
+            (initialized)="event_initGrid(grid)"
+            (selectionChanged)="event_selectGrid($event)">
+          </wj-flex-grid>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" (click)="click_Confirm($event)">Confirm</button>
+        <button type="button" class="btn btn-outline" (click)="click_Close($event)">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

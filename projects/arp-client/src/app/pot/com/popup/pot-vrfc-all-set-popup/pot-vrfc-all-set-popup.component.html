@@ -1,0 +1,41 @@
+<cmm-loading-spinner></cmm-loading-spinner>
+<div class="modal-info">
+  
+  <div class="modal-header">
+    <h4 class="modal-title pull-left">{{title | translate}}</h4>
+    &nbsp;&nbsp;<small>{{scrnId}}</small>
+    <button type="button" class="close pull-right" aria-label="Close" (click)="click_Close($event)">
+      <i class="fa fa-close"></i>
+    </button>
+  </div>
+  <div class="box">
+    <div class="box-body">
+      <button type="button" (click)="click_ExportGridExcel(excelGridExport)" class="btn btn-success"><i class="fa fa-file-excel-o"></i>{{ 'B_XLS_TMPL_DWNL' | translate }}</button>
+      <div class="pull-right">
+          <label class="btn btn-default btn-sm" >
+            <span class="fa fa-file"></span> {{ 'L_BRWS' | translate }}
+            <input #importFile type="file" id="importFile" (change)="onChangeFile($event)" style="display: none;" accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel.sheet.macroEnabled.12" />
+          </label>
+          <input type="text" style="width:200px; height:30px; top:2px; vertical-align:middle;" disabled value="{{importFile.value}}">
+          <button type="button" class="btn btn-sm btn-success" (click)="importExcel(gridExcel)">{{ 'B_EXCLIMP' | translate }}</button>
+      </div>
+    </div>
+    <div class="box-body no-padding">
+      <cmm-wj-flex-grid #gridExcel
+        [itemsSource]="gridExcelList"
+        [displayRowCnts]="20"
+        [isReadOnly]="true"
+        (initialized)="event_initGrid(gridExcel)">
+      </cmm-wj-flex-grid>
+      <wj-flex-grid #excelGridExport style="display:none;"
+        [itemsSource]="gridExportExcelList"
+        (initialized)="event_initExcelGrid(excelGridExport)">
+      </wj-flex-grid>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <cmm-button [type]="'OUTLINE'" [label]="'B_ALL_RGSR'" (click)="click_Confirm($event)"></cmm-button>
+    <cmm-button [type]="'OUTLINE'" [label]="'B_CLS'" (click)="click_Close($event)"></cmm-button>
+  </div>
+    
+</div>

@@ -1,0 +1,685 @@
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+<!-- Main content -->
+<section class="content">
+    <div class="box ">
+        <form class="form-horizontal" [formGroup]="detlForm">
+            <div class="box-header"><!-- SubTitle-->
+                <h4 class="subtitle"><span>{{ 'L_MBMT_INFO' | translate }}</span></h4>
+                <div class="box-tools pull-right">
+                    <cmm-button [type]="'HIST'" (click)="click_History()"></cmm-button>
+                </div>
+            </div>
+
+            <div class="box-body no-padding form-2">
+                <fieldset [disabled]="!detlEdit">
+                    <div class="row no-margin">
+                        <div class="form-group form-group-sm">
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_searchKeywordFrom'"
+                                    [label]="'L_USER_ID'"></cmm-label><!-- 사용자ID -->
+                            </div>
+                            <div class="col-sm-4 input-group">
+                                <cmm-textinput [name]="'detlForm_userId'" formControlName="userId" [readOnly]="true"
+                                    [(ngModel)]="detlVo.userId"></cmm-textinput>
+                            </div>
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_userNm'" [label]="'L_USER_NM'"></cmm-label><!-- 이름 -->
+                            </div>
+                            <div class="col-sm-4 input-group">
+                                <cmm-textinput [name]="'detlForm_userNm'" formControlName="userNm" [readOnly]="true"
+                                    [(ngModel)]="detlVo.userNm"></cmm-textinput>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row no-margin">
+                        <div class="form-group form-group-sm">
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_brthYmd'" [label]="'L_YR_BRTH'"></cmm-label><!-- 생년월일 -->
+                            </div>
+                            <div class="col-sm-4 input-group">
+                                <cmm-textinput [name]="'detlForm_brthYmd'" formControlName="brthYmd" [readOnly]="true"
+                                    [(ngModel)]="detlVo.brthYmd"></cmm-textinput>
+                            </div>
+                            <div class="col-sm-1 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_phoneNumber'"
+                                    [label]="'L_BUP_PNUM'"></cmm-label><!-- 전화번호 -->
+                            </div>
+                            <div class="col-sm-2 input-group">
+                                <cmm-textinput [name]="'detlForm_phoneNumber'" formControlName="phoneNumber"
+                                    [readOnly]="true" cmmValid [maxLength]="4"
+                                    [(ngModel)]="detlVo.phoneNumber"></cmm-textinput>
+                            </div>
+                            <div class="col-sm-1 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_mobileNumber'"
+                                    [label]="'L_MOBL_NO'"></cmm-label><!-- 휴대전화번호 -->
+                            </div>
+                            <div class="col-sm-2 input-group">
+                                <cmm-textinput [name]="'detlForm_mobileNumber'" formControlName="mobileNumber"
+                                    [readOnly]="true" cmmValid [maxLength]="4"
+                                    [(ngModel)]="detlVo.mobileNumber"></cmm-textinput>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row no-margin">
+                        <div class="form-group form-group-sm">
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_gndrCd'" [label]="'L_GNDR'"></cmm-label><!-- 성별 -->
+                            </div>
+                            <div class="col-sm-4 input-group">
+                                <cmm-selectbox [name]="'detlForm_gndrCd'" formControlName="gndrCd"
+                                    [(ngModel)]="detlVo.gndrCd" [readOnly]="true" [codeId]="'COM_0027'"></cmm-selectbox>
+                            </div>
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_rentlOffCdArp'"
+                                    [label]="'L_RTL_OFFC'"></cmm-label><!-- 임대사업소 -->
+                            </div>
+                            <div class="col-sm-4 input-group">
+                                <cmm-selectbox [name]="'detlForm_rentlOffCdArp'" formControlName="rentlOffCdArp"
+                                    [(ngModel)]="detlVo.rentlOffCdArp" [readOnly]="true"
+                                    [codeId]="'POT_0070'"></cmm-selectbox>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row no-margin">
+                        <div class="form-group">
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_zipCode'" [label]="'L_POST_NO'"></cmm-label><!-- 우편번호 -->
+                            </div>
+                            <div class="col-sm-10 input-group">
+                                <cmm-textinput [name]="'detlForm_zipCode'" formControlName="zipCode"
+                                    [(ngModel)]="detlVo.zipCode"></cmm-textinput>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row no-margin">
+                        <div class="form-group">
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_zipCode'" [label]="'L_LOT_ADDR'"></cmm-label><!-- 지번주소 -->
+                            </div>
+                            <div class="col-sm-4 input-group">
+                                <cmm-textinput [name]="'detlForm_lotNoAddr'" formControlName="lotNoAddr"
+                                    [readOnly]="true" [(ngModel)]="detlVo.lotNoAddr"></cmm-textinput>
+                            </div>
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_roadNoAddr'"
+                                    [label]="'L_STRS_ADDR'"></cmm-label><!-- 도로명주소 -->
+                            </div>
+                            <div class="col-sm-4 input-group">
+                                <cmm-textinput [name]="'detlForm_roadNoAddr'" formControlName="roadNoAddr"
+                                    [readOnly]="true" [(ngModel)]="detlVo.roadNoAddr"></cmm-textinput>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row no-margin">
+                        <div class="form-group">
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_dtlAddr'" [label]="'L_DTL_ADDR'"></cmm-label><!-- 상세주소 -->
+                            </div>
+                            <div class="col-sm-10 input-group">
+                                <cmm-textinput [name]="'detlForm_dtlAddr'" formControlName="dtlAddr" [readOnly]="true"
+                                    [(ngModel)]="detlVo.dtlAddr"></cmm-textinput>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row no-margin">
+                        <div class="form-group">
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_mbrLvlCd'" [label]="'L_MBSP_GD'"></cmm-label><!-- 회원등급 -->
+                            </div>
+                            <div class="col-sm-4 input-group">
+                                <cmm-selectbox [name]="'detlForm_mbrLvlCd'" formControlName="mbrLvlCd"
+                                    [(ngModel)]="detlVo.mbrLvlCd" [codeId]="'POT_0065'"></cmm-selectbox>
+                            </div>
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_dlvryCount'" [label]="'운송횟수'"></cmm-label><!-- 운송횟수 -->
+                            </div>
+                            <div class="col-sm-4 input-group">
+                                <cmm-numberinput [name]="'detlForm_dlvryCount'" formControlName="dlvryCount"
+                                            [(ngModel)]="detlVo.dlvryCount" [readOnly]="true"></cmm-numberinput>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row no-margin">
+                        <div class="form-group">
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_userDesc'" [label]="'L_MEMO'"></cmm-label><!-- 메모 -->
+                            </div>
+                            <div class="col-sm-10 input-group">
+                                <cmm-textarea [name]="'detlForm_userDesc'" formControlName="userDesc"
+                                    [(ngModel)]="detlVo.userDesc" [rows]="2"></cmm-textarea>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+
+            <div class="box-header"><!-- SubTitle-->
+                <h4 class="subtitle"><span>{{ 'T_MCHN_INF' | translate }}</span></h4>
+            </div>
+
+            <div class="box-body no-padding form-2">
+
+                <fieldset [disabled]="!detlEdit">
+                    <div class="row no-margin">
+                        <div class="form-group">
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_mchnCd '" [label]="'L_MCHN_CD'"></cmm-label><!-- 농기계코드 -->
+                            </div>
+                            <div class="col-sm-4 input-group">
+                                <cmm-textinput [name]="' detlForm_mchnCd'" formControlName="mchnCd" [readOnly]="true"
+                                    [(ngModel)]="detlVo.mchnCd"></cmm-textinput>
+                            </div>
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_amdNm '" [label]="'L_MCHN_NM'"></cmm-label><!-- 동력기 -->
+                            </div>
+                            <div class="col-sm-4 input-group">
+                                <cmm-textinput [name]="' detlForm_amdNm'" formControlName="amdNm" [readOnly]="true"
+                                    [(ngModel)]="detlVo.amdNm"></cmm-textinput>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="row no-margin">
+                        <div class="form-group">
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_workNm'" [label]="'L_MCHN_JOB'"></cmm-label><!-- 작업기 -->
+                            </div>
+                            <div class="col-sm-4 input-group">
+                                <cmm-textinput [name]="'detlForm_workNm '" formControlName="workNm" [readOnly]="true"
+                                    [(ngModel)]="detlVo.workNm"></cmm-textinput>
+                            </div>
+                            <div class="col-sm-6 input-group no-padding">
+                                <div class="col-sm-2 control-label2 label2_tit">
+                                    <cmm-label [for]="'detlForm_formNm'" [label]="'L_FRM'"></cmm-label><!-- 형식 -->
+                                </div>
+                                <div class="col-sm-4 input-group">
+                                    <cmm-textinput [name]="'detlForm_formNm'" formControlName="formNm" [readOnly]="true"
+                                        [(ngModel)]="detlVo.formNm"></cmm-textinput>
+                                </div>
+                                <div class="col-sm-2 control-label2 label2_tit">
+                                    <cmm-label [for]="'detlForm_amdType'" [label]="'L_MDL_STSZ'"></cmm-label><!-- 규격 -->
+                                </div>
+                                <div class="col-sm-4 input-group" style="float:none;">
+                                    <cmm-textinput [name]="'detlForm_amdType'" formControlName="amdType"
+                                        [readOnly]="true" [(ngModel)]="detlVo.amdType"></cmm-textinput>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row no-margin">
+                        <div class="form-group">
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_companyNm'" [label]="'L_MNUR'"></cmm-label><!-- 제조사 -->
+                            </div>
+                            <div class="col-sm-4 input-group">
+                                <cmm-textinput [name]="'detlForm_companyNm'" formControlName="companyNm"
+                                    [readOnly]="true" [(ngModel)]="detlVo.companyNm"></cmm-textinput>
+                            </div>
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_mchnGrpNm'"
+                                    [label]="'L_MCHN_GRP'"></cmm-label><!-- 농기계그룹 -->
+                            </div>
+                            <div class="col-sm-4 input-group">
+                                <cmm-textinput [name]="'detlForm_mchnGrpNm'" formControlName="mchnGrpNm"
+                                    [(ngModel)]="detlVo.mchnGrpNm"></cmm-textinput>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row no-margin">
+                        <div class="form-group">
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_mchnDtlNm '"
+                                    [label]="'L_MCHN_DTL'"></cmm-label><!-- 상세기종 -->
+                            </div>
+                            <div class="col-sm-4 input-group">
+                                <cmm-textinput [name]="'detlForm_mchnDtlNm '" formControlName="mchnDtlNm"
+                                    [readOnly]="true" [(ngModel)]="detlVo.mchnDtlNm"></cmm-textinput>
+                            </div>
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_mchnIdntNo '"
+                                    [label]="'L_EXPTN_NO'"></cmm-label><!-- 기대번호 -->
+                            </div>
+                            <div class="col-sm-4 input-group">
+                                <cmm-textinput [name]="'detlForm_mchnIdntNo '" formControlName="mchnIdntNo"
+                                    [readOnly]="true" [(ngModel)]="detlVo.mchnIdntNo"></cmm-textinput>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row no-margin">
+                        <div class="form-group">
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_rentlOffCdMc'"
+                                    [label]="'L_RTL_OFFC'"></cmm-label><!-- 임대사업소 -->
+                            </div>
+                            <div class="col-sm-10 input-group">
+                                <cmm-selectbox [name]="'detlForm_rentlOffCdMc'" formControlName="rentlOffCdMc"
+                                    [(ngModel)]="detlVo.rentlOffCdMc" [readOnly]="true"
+                                    [codeId]="'POT_0070'"></cmm-selectbox>
+                            </div>
+                        </div>
+                    </div>
+
+                </fieldset>
+
+                <tabset #tabSet>
+                    <tab heading="{{ 'T_PYMT_INFO' | translate }}">
+                        <div class="box">
+                            <div class="box-header">
+                                <h4 class="subtitle"><span>{{ 'T_RSRV_INFO' | translate}}</span></h4>
+                            </div>
+                            <div class="box form-horizontal no-padding">
+                            </div>
+
+                            <div class="row no-margin">
+                                <div class="form-group">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_rentBgnYmd'"
+                                            [label]="'L_RSRV_DT'"></cmm-label><!-- 예약일자 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-textinput [name]="'rentBgnYmd'" formControlName="rentBgnYmd"
+                                            [(ngModel)]="detlVo.rentBgnYmd" [readOnly]="true"></cmm-textinput>
+                                    </div>
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_rentEndYmd'"
+                                            [label]="'L_XPIR_DT_01'"></cmm-label><!-- 만료일자 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-textinput [name]="'detlForm_rentEndYmd'" formControlName="rentEndYmd"
+                                            [(ngModel)]="detlVo.rentEndYmd" [readOnly]="true"></cmm-textinput>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row no-margin">
+                                <div class="form-group">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_wkType'"
+                                            [label]="'L_WRK_TYPE'"></cmm-label><!-- 작업종류 -->
+                                    </div>
+                                    <div class="col-sm-10 input-group">
+                                        <cmm-textinput [name]="'detlForm_wkType'" formControlName="wkType"
+                                            [(ngModel)]="detlVo.wkType" [readOnly]="true"></cmm-textinput>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row no-margin">
+                                <div class="form-group">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_wkLoad'"
+                                            [label]="'L_WRKLD'"></cmm-label><!-- 작업량 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-numberinput [name]="'detlForm_wkLoad'" formControlName="wkLoad"
+                                            [(ngModel)]="detlVo.wkLoad" [readOnly]="true"></cmm-numberinput>
+                                    </div>
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_wkLoadUnitCd'"
+                                            [label]="'L_WRKLD_UNIT'"></cmm-label><!-- 작업량 단위 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-selectbox [name]="'detlForm_wkLoadUnitCd'" formControlName="wkLoadUnitCd"
+                                            [(ngModel)]="detlVo.wkLoadUnitCd" [codeId]="'POT_0081'"
+                                            [readOnly]="true"></cmm-selectbox>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row no-margin">
+                                <div class="form-group">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_dlvryType'"
+                                            [label]="'L_DLVRY_TYPE'"></cmm-label><!-- 운송유형 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-selectbox [name]="'detlForm_dlvryType'" formControlName="dlvryType"
+                                            [(ngModel)]="detlVo.dlvryType" [codeId]="'RTM_0002'"
+                                            [readOnly]="true"></cmm-selectbox>
+                                    </div>
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_waiverTypeCd'"
+                                            [label]="'임대료면제사업'"></cmm-label><!-- 면제유형 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-selectbox [name]="'detlForm_waiverTypeCd'" formControlName="waiverTypeCd"
+                                            [(ngModel)]="detlVo.waiverTypeCd" [codeId]="'RTM_0004'"
+                                            [readOnly]="true"></cmm-selectbox>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row no-margin" *ngIf="isDlvry">
+                                <div class="form-group">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_dlvryPlace'"
+                                            [label]="'운송주소지'"></cmm-label><!-- 배달주소지 -->
+                                    </div>
+                                    <div class="col-sm-10 input-group">
+                                        <cmm-textinput [name]="'detlForm_dlvryPlace'" formControlName="dlvryPlace"
+                                            [(ngModel)]="detlVo.dlvryPlace" [readOnly]="true"></cmm-textinput>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row no-margin" *ngIf="isDlvry">
+                                <div class="col-sm-2 control-label2 label2_tit">
+                                    <cmm-label [for]="'detlForm_dlvryDate'" [label]="'운송일시'"></cmm-label><!-- 운송일시 -->
+                                </div>
+                                <div class="col-sm-4 input-group">
+                                    <cmm-textinput [name]="'detlForm_dlvryDate'" formControlName="dlvryDate"
+                                        [(ngModel)]="detlVo.dlvryDate" [readOnly]="true"></cmm-textinput>
+                                </div>
+                                <div class="col-sm-2 control-label2 label2_tit">
+                                    <cmm-label [for]="'detlForm_dlvryAgent'" [label]="'운송업체'"></cmm-label><!-- 운송업체 -->
+                                </div>
+                                <div class="col-sm-4 input-group">
+                                    <!-- <cmm-textinput [name]="'detlForm_dlvryAgent'" formControlName="dlvryAgent"
+                                                                    [(ngModel)]="detlVo.dlvryAgent" [readOnly]="false"></cmm-textinput> -->
+                                    <cmm-selectbox [name]="'detlForm_dlvryAgent'" formControlName="dlvryAgent"
+                                        [(ngModel)]="detlVo.dlvryAgent" [itemSource]="itemSource2"
+                                        [readOnly]="true"></cmm-selectbox>
+                                </div>
+                            </div>
+                            <div class="row no-margin" *ngIf="isDlvry">
+
+                                <div class="form-group">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_dlvryAgentMm'"
+                                            [label]="'운송메모'"></cmm-label><!-- 운송메모 -->
+                                    </div>
+                                    <div class="col-sm-10 input-group">
+                                        <cmm-textinput [name]="'detlForm_dlvryAgentMm'" formControlName="dlvryAgentMm"
+                                            [(ngModel)]="detlVo.dlvryAgentMm" [readOnly]="true"></cmm-textinput>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row no-margin" *ngIf="isDlvry">
+                                <div class="form-group">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_rentlAmt'" [label]="'임대료'"></cmm-label><!-- 임대료 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-numberinput [name]="'detlForm_rentlAmt'" formControlName="rentlAmt"
+                                            [(ngModel)]="detlVo.rentlAmt" [readOnly]="true"></cmm-numberinput>
+                                    </div>
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_dlvryAmt'" [label]="'운송료'"></cmm-label><!-- 운송료 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-numberinput [name]="'detlForm_dlvryAmt'" formControlName="dlvryAmt"
+                                            [(ngModel)]="detlVo.dlvryAmt" [readOnly]="true"></cmm-numberinput>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row no-margin" *ngIf="!isDlvry">
+                                <div class="form-group">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_rentlAmt'" [label]="'임대료'"></cmm-label><!-- 임대료 -->
+                                    </div>
+                                    <div class="col-sm-10 input-group">
+                                        <cmm-numberinput [name]="'detlForm_rentlAmt'" formControlName="rentlAmt"
+                                            [(ngModel)]="detlVo.rentlAmt" [readOnly]="true"></cmm-numberinput>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row no-margin">
+                                <div class="form-group">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_rentlAmtTotal'"
+                                            [label]="'총임대료'"></cmm-label><!-- 총임대료 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-numberinput [name]="'detlForm_rentlAmtTotal'"
+                                            formControlName="rentlAmtTotal" [(ngModel)]="detlVo.rentlAmtTotal"
+                                            [readOnly]="true"></cmm-numberinput>
+                                    </div>
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_payAmt'"
+                                            [label]="'L_PAY_FEE'"></cmm-label><!-- 납입료 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-numberinput [name]="'detlForm_payAmt'" formControlName="payAmt"
+                                            [(ngModel)]="detlVo.payAmt" [readOnly]="true"></cmm-numberinput>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row no-margin">
+                                <div class="form-group">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_depoYmd'"
+                                            [label]="'L_DPST_DT'"></cmm-label><!-- 입금일 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-textinput [name]="'detlForm_depoYmd'" formControlName="depoYmd"
+                                            [(ngModel)]="detlVo.depoYmd" [readOnly]="true"></cmm-textinput>
+                                    </div>
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_depoNm'"
+                                            [label]="'L_DPSTR_NM'"></cmm-label><!-- 입금자명 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-textinput [name]="'detlForm_depoNm'" formControlName="depoNm"
+                                            [(ngModel)]="detlVo.depoNm" [readOnly]="true"></cmm-textinput>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row no-margin">
+                                <div class="form-group">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_payMethCd'"
+                                            [label]="'L_PAY_METH'"></cmm-label><!-- 결제방법 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-selectbox [name]="'detlForm_payMethCd'" formControlName="payMethCd"
+                                            [readOnly]="true" [(ngModel)]="detlVo.payMethCd"
+                                            [codeId]="'POT_0071'"></cmm-selectbox>
+                                    </div>
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_reductionRate'"
+                                            [label]="'L_DSCT_RT'"></cmm-label><!-- 감면율 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-numberinput [name]="'detlForm_reductionRate'"
+                                            formControlName="reductionRate" [(ngModel)]="detlVo.reductionRate"
+                                            [readOnly]="true"></cmm-numberinput>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- 
+                            <div class="row no-margin">
+                                <div class="form-group">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_rentWorkVolCd'"[label]="'L_DPSTR_NM'"
+                                            ></cmm-label>입금자명
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-textinput [name]="'detlForm_rentWorkVolCd'" formControlName="lotNoAddr" [readOnly]="true"></cmm-textinput>
+                                    </div>
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_rentWorkVolCd'"[label]="'L_DPST_DT'"
+                                            ></cmm-label>입금일
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-textinput [name]="'detlForm_rentWorkVolCd'" formControlName="roadNoAddr" [readOnly]="true"></cmm-textinput>
+                                    </div>
+                                </div>
+                            </div> -->
+
+                            <div class="row no-margin">
+                                <div class="form-group">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_rcptUsrId'"
+                                            [label]="'L_RCPNT'"></cmm-label><!-- 접수자 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-textinput [name]="'detlForm_rcptUsrId'" formControlName="rcptUsrId"
+                                            [(ngModel)]="detlVo.rcptUsrId" [readOnly]="true"></cmm-textinput>
+                                    </div>
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_workerNm'"
+                                            [label]="'L_WRKR'"></cmm-label><!-- 작업자 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-textinput [name]="'detlForm_workerNm'" formControlName="workerNm"
+                                            [(ngModel)]="detlVo.workerNm" [readOnly]="true"></cmm-textinput>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row no-margin">
+                                <div class="form-group">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_rcptMm'" [label]="'L_MEMO'"></cmm-label><!-- 메모 -->
+                                    </div>
+                                    <div class="col-sm-10 input-group">
+                                        <cmm-textarea [name]="'detlForm_rcptMm'" formControlName="rcptMm"
+                                            [(ngModel)]="detlVo.rcptMm" [readOnly]="true"></cmm-textarea>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </tab>
+
+                    <tab heading="{{ 'L_PART_INOUT' | translate }}">
+                        <div class="box">
+                            <div class="box-header">
+                                <h4 class="subtitle"><span>{{ 'L_PART_INOUT' | translate}}</span></h4>
+                            </div>
+                            <div class="box form-horizontal no-padding">
+                            </div>
+
+                            <div class="row no-margin">
+                                <div class="form-group">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_dlvryDt'"
+                                            [label]="'L_DLVRY_DT'"></cmm-label><!-- 출고일시 -->
+                                    </div>
+                                    <div class="col-sm-10 input-group">
+                                        <cmm-textinput [name]="'detlForm_dlvryDt'" formControlName="dlvryDt"
+                                            [(ngModel)]="detlVo.dlvryDt" [readOnly]="true"></cmm-textinput>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <!-- <div class="row no-margin">
+                                <div class="form-group">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_dlvryMm'" [label]="'L_EXPRT_MEMO'"
+                                            ></cmm-label>출고메모
+                                    </div>
+                                    <div class="col-sm-10 input-group">
+                                        <cmm-textarea [name]="'detlForm_dlvryMm'" formControlName="dlvryMm" [(ngModel)]="detlVo.dlvryMm" [readOnly]="true"></cmm-textarea>
+                                    </div>
+                                </div>
+                            </div> -->
+
+                            <div class="row no-margin">
+                                <div class="form-group">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_storDt'"
+                                            [label]="'L_PART_PURCHS_DT'"></cmm-label><!-- 입고일시 -->
+                                    </div>
+                                    <div class="col-sm-10 input-group">
+                                        <cmm-textinput [name]="'detlForm_storDt'" formControlName="storDt"
+                                            [(ngModel)]="detlVo.storDt" [readOnly]="true"></cmm-textinput>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row no-margin">
+                                <div class="form-group">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <!-- TODO:  -->
+                                        <cmm-label [for]="'detlForm_odrStsCd_d'"
+                                            [label]="'L_RENT_STAT'"></cmm-label><!-- 임대상태 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-selectbox [name]="'detlForm_odrStsCd_d'" formControlName="odrStsCd"
+                                            [readOnly]="true" [(ngModel)]="detlVo.odrStsCd"
+                                            [codeId]="'POT_0078'"></cmm-selectbox>
+                                    </div>
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_dlayRsnCd'"
+                                            [label]="'L_RSN_ABNRL_RCPT'"></cmm-label><!-- 비정상입고사유 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-selectbox [name]="'detlForm_dlayRsnCd'" formControlName="dlayRsnCd"
+                                            [readOnly]="true" [(ngModel)]="detlVo.dlayRsnCd"
+                                            [codeId]="'COM_0090'"></cmm-selectbox>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- <div class="row no-margin">
+                                <div class="form-group">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_storMm'" [label]="'L_RCPT_MEOMO'"
+                                            ></cmm-label>입고메모
+                                    </div>
+                                    <div class="col-sm-10 input-group">
+                                        <cmm-textarea [name]="'detlForm_storMm'" formControlName="storMm" [(ngModel)]="detlVo.storMm" [readOnly]="true"></cmm-textarea>
+                                    </div>
+                                </div>
+                            </div> -->
+
+                        </div>
+                    </tab>
+
+                </tabset>
+
+            </div>
+        </form>
+
+        <div class="btn-groups">
+            <cmm-button *ngIf="locationActive && !first" [type]="'LEFT'" [label]="'이전'" (click)="_click_Before()"></cmm-button>
+            <cmm-button [type]="'LIST'" [label]="'B_LST'" (click)="click_List()"></cmm-button>
+            <cmm-button *ngIf="locationActive && !end" [type]="'RIGHT'" [label]="'다음'" (click)="_click_After()"></cmm-button>
+            <div>
+                <!-- <div *ngIf="!isRegist">
+                    <cmm-button [type]="'RGSR'" [label]="'L_CHANGE_HIS'"></cmm-button>
+                </div> -->
+                <!-- <div *ngIf="isIn">
+                    <cmm-button [type]="'ATR'" [label]="'B_T1_OTPT'"></cmm-button>
+                </div> -->
+                <cmm-button *ngIf="isContractPrint && coContractPrint" [label]="'일괄출력'" (click)="click_printAllPopup()"></cmm-button>
+                <cmm-button *ngIf="isContractPrint && coContractPrint" [label]="'단일출력'" (click)="click_printOnePopup()"></cmm-button>
+                <cmm-button *ngIf="isContractPrint && coContractPrint" [label]="'임대차계약서'"
+                    (click)="click_printPopup()" ></cmm-button>
+                <cmm-button *ngIf="isCheckPrint && coCheckPrint" [label]="'체크리스트'"
+                    (click)="click_printCheckPopup()"></cmm-button>
+                <cmm-button *ngIf="isOilPrint && coOilPrint" [label]="'면세유신청서'"
+                    (click)="click_printOilPopup()"></cmm-button>
+                <cmm-button *ngIf="isTranPrint && coTranPrint" [label]="'운송서비스신청서'" 
+                    (click)="click_printTransPopup()"></cmm-button>
+                <div *ngIf="isIn">
+                    <cmm-button [type]="'DEL'" [label]="'L_RCPT_CANCEL'" (click)="click_Cancel()"></cmm-button>
+                </div>
+
+                <!-- 관리자 영역은 삭제 기능 없고 탈퇴 처리하는 방향으로 설정함.
+                <div  *ngIf="!isRegist">
+                    <cmm-button [type]="'DEL'" [label]="'B_DEL'" (click)="click_Delete()"></cmm-button>
+                </div>
+                -->
+            </div>
+        </div>
+
+    </div>
+
+</section>

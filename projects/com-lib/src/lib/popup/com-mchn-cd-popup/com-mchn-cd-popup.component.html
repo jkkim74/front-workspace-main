@@ -1,0 +1,123 @@
+<cmm-loading-spinner></cmm-loading-spinner>
+<div class="modal-info" cmmRtl>
+
+  <div class="modal-header">
+    <h4 class="modal-title pull-left">{{title|translate}}</h4>
+    &nbsp;&nbsp;<small>{{scrnId}}</small>
+    <button type="button" class="close pull-right" aria-label="Close" (click)="click_Close($event)">
+      <i class="fa fa-close"></i>
+    </button>
+  </div>
+  <div class="box-body">
+
+    <!-- Search Form Start -->
+    <form class="form-horizontal" [formGroup]="searchForm">
+      <div class="box box-info">
+        <div class="box-body no-padding form-2">
+
+                <div class="row no-margin">
+                  <div class="form-group form-group-sm">
+                    <div class="col-sm-2 control-label2 label2_tit">
+                      <cmm-label [for]="'searchForm_amdNm'" [label]="'L_MCHN_NM'"></cmm-label>
+                    </div>
+                    <div class="col-sm-4 input-group">
+                      <cmm-textinput [name]="'searchForm_amdNm'" formControlName="amdNm" 
+                      (keydown.enter)="click_Search()" [(ngModel)]="searchVo.amdNm"></cmm-textinput>
+                    </div>
+                    <div class="col-sm-2 control-label2 label2_tit">
+                      <cmm-label [for]="'searchForm_workNm'" [label]="'L_MCHN_JOB'"></cmm-label>
+                    </div>
+                    <div class="col-sm-4 input-group">
+                      <cmm-textinput [name]="'searchForm_workNm'" formControlName="workNm"
+                      (keydown.enter)="click_Search()"
+                        [(ngModel)]="searchVo.workNm"></cmm-textinput>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="row no-margin">
+                  <div class="form-group form-group-sm">
+                    <div class="col-sm-2 control-label2 label2_tit">
+                      <cmm-label [for]="'searchForm_formNm'" [label]="'L_FRM'"></cmm-label>
+                    </div>
+                    <div class="col-sm-4 input-group">
+                      <cmm-textinput [name]="'searchForm_formNm'" formControlName="formNm"
+                      (keydown.enter)="click_Search()"
+                        [(ngModel)]="searchVo.formNm"></cmm-textinput>
+                    </div>
+                    <div class="col-sm-2 control-label2 label2_tit">
+                      <cmm-label [for]="'searchForm_amdType'" [label]="'L_STSZ'"></cmm-label>
+                    </div>
+                    <div class="col-sm-4 input-group">
+                      <cmm-textinput [name]="'searchForm_amdType'" formControlName="amdType"
+                      (keydown.enter)="click_Search()"
+                        [(ngModel)]="searchVo.amdType"></cmm-textinput>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="row no-margin">
+                  <div class="form-group form-group-sm">
+                    <div class="col-sm-2 control-label2 label2_tit">
+                      <cmm-label [for]="'searchForm_companyNm'" [label]="'L_MKR_NM'"></cmm-label>
+                    </div>
+                    <div class="col-sm-4 input-group">
+                      <cmm-textinput [name]="'searchForm_companyNm'" formControlName="companyNm"
+                      (keydown.enter)="click_Search()"
+                        [(ngModel)]="searchVo.companyNm"></cmm-textinput>
+                    </div>
+                    <div class="col-sm-2 control-label2 label2_tit">
+                      <cmm-label [for]="'searchForm_amdType'" [label]="'L_MCHN_CD'"></cmm-label>
+                    </div>
+                    <div class="col-sm-4 input-group">
+                      <cmm-textinput [name]="'searchForm_amdType'" formControlName="amdNo"
+                      (keydown.enter)="click_Search()"
+                        [(ngModel)]="searchVo.amdNo"></cmm-textinput>
+                    </div>
+                  </div>
+                </div>
+
+          <!-- <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'spptBizDtl'" [label]="'L_MCHN_GRP'"></cmm-label>
+              </div>
+              <div class="input-group col-sm-10">
+                <cmm-textinput [name]="'spptBizDtl'" formControlName="spptBizDtl"
+                  [(ngModel)]="searchVo.spptBizDtl"></cmm-textinput>
+              </div>
+            </div>
+          </div> -->
+
+        </div>
+        <div class="box-footer">
+          <cmm-button [type]="'INT'" [label]="'B_INT'"
+            (click)="click_Reset()"></cmm-button><!-- Initialiser  !== 초기화 ==! -->
+          <div class="pull-right">
+            <cmm-button [type]="'INQT'" [label]="'B_INQT'"
+              (click)="click_Search()"></cmm-button><!-- Voir  !== 조회 ==! -->
+          </div>
+        </div>
+      </div>
+    </form>
+    <!-- Search Form End -->
+
+    <div class="box">
+      <cmm-wj-flex-grid 
+        #grid 
+        [itemsSource]="codeDetlList" 
+        [isReadOnly]="true" 
+        [displayRowCnts] = "15"
+        (initialized)="event_initGrid(grid)"
+        (dblclick)="click_selectGrid($event)" (selectionChanged)="event_selectGrid($event)">
+      </cmm-wj-flex-grid>
+      <cmm-paging2 #paging ></cmm-paging2>
+    </div>
+
+  </div>
+  <div class="modal-footer">
+    <cmm-button [type]="'OUTLINE'" [label]="'B_APLY'" (click)="click_Confirm($event)"></cmm-button>
+    <cmm-button [type]="'OUTLINE'" [label]="'B_CLS'" (click)="click_Close($event)"></cmm-button>
+  </div>
+
+</div>

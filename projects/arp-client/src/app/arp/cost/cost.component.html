@@ -1,0 +1,75 @@
+<!--content-->
+<div class="wrap mypage-wrap">
+    <!--subtop-->
+    <div class="sub-top">
+        <div class="inner">
+            <a class="back-btn" href="javascript:window.history.back();">
+                <img src="assets/img/icon/ico-back.svg" alt="뒤로가기 버튼" />
+            </a>
+            <h2 class="tit-style05">임대사용료</h2>
+            <ul class="sub-nav">
+                <li>
+                    <img src="assets/img/icon/ico-home.svg" alt="홈 아이콘" />
+                </li>
+                <li class="txt-style05">HOME > 임대사용료</li>
+            </ul>
+        </div>
+    </div>
+    <section class="apply-wrap padding">
+        <div class="inner">
+            <!-- <form [formGroup]="detlForm"> -->
+                <div class="box form-horizontal no-padding">
+                    <div class="apply-reserve">
+                        <!-- <h3 class="sub-tit">임대신청 예약하기</h3> -->
+                        <div>
+                            <form class="form-horizontal" [formGroup]="detlForm">
+                                <div class="input-wrap">
+                                    <div class="input-box">
+                                        <cmm-label [for]="'detlForm_mchnDtlNm'" [label]="''" style="display: none;"></cmm-label>
+                                        <cmm-textinput class="apply" [name]="'detlForm_mchnDtlNm'" formControlName="mchnDtlNm" [(ngModel)]="detlVo.mchnDtlNm"
+                                            [placeholder]="'임대장비입력'" (keydown.enter)="click_search()"></cmm-textinput>
+                                    </div>
+                                </div>
+                                <button class="apply-wrap" (click)="click_search()" (keydown.enter)="click_search()">검색</button>
+                            </form>
+                        </div>
+                    </div>
+                    <cmm-wj-flex-grid 
+                        #flexGrid4 
+                        id="arpGridTallRows" 
+                        cssClass = "arpGridTallRows"
+                        [itemsSource]="hisList" 
+                        [isReadOnly]="true"
+                        [allowSorting]="false"
+                        [maxRowCnts] = "99999999"
+                        [displayRowDefaultSize]="48" 
+                        [flexRowCnts] = "true"
+                        [selectionMode]="'None'"
+                        (initialized)="event_initGrid4(flexGrid4)">
+                    </cmm-wj-flex-grid>
+                    <!-- <cmm-paging2 #paging></cmm-paging2> -->
+                </div>
+            <!-- </form> -->
+        </div>
+    </section>
+</div>
+<!--home-indicator-->
+<div class="home-indicator">
+    <ul class="indicator-btn">
+        <li>
+            <a href="javascript:window.scrollTo(0,0);">
+                <img src="assets/img/icon/ico-tasks.svg" alt="작업아이콘" />
+            </a>
+        </li>
+        <li>
+            <a href="index.html">
+                <img src="assets/img/icon/ico-home2.svg" alt="홈아이콘" />
+            </a>
+        </li>
+        <li>
+            <a href="javascript:window.history.back();">
+                <img src="assets/img/icon/ico-back2.svg" alt="뒤로가기 아이콘" />
+            </a>
+        </li>
+    </ul>
+</div>

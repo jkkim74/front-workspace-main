@@ -1,0 +1,57 @@
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+  <!-- Search Form Start -->
+  <div class="box box-info">
+    <form class="form-horizontal" [formGroup]="searchForm">
+      <div class="box-body no-padding form-2">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_makeDt'" [label]="'L_RSRV_DT'"></cmm-label><!-- 임대시작일 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-daterange [name]="'searchForm_makeDt'" [daterange]="searchRange"
+                (changed)="event_changedRange($event)"></cmm-daterange>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_printTypeCd'" [label]="'출력물 종류'"></cmm-label><!-- 임대사업소 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'searchForm_printTypeCd'" formControlName="printTypeCd" [addItem]="'all'"
+                [codeId]="'POT_0082'" [(ngModel)]="searchVo.printTypeCd"></cmm-selectbox>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+    <div class="box-footer btn-groups">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+      </div>
+    </div>
+  </div>
+  <!-- Search Form End -->
+
+  <div class="box">
+    <div class="box-header btn-groups">
+      <cmm-button [type]="'XLS'" [size]="'SM'" [label]="'B_XLS_DWNL'"
+        (click)="exportExcel(flexGrid, '출력물 이력 관리')"></cmm-button>
+      <cmm-button [type]="'PDF'" [size]="'SM'" [label]="'B_PDF_DWNL'"
+        (click)="exportPdf(flexGrid, '출력물 이력 관리')"></cmm-button>
+    </div>
+    <!-- GridList Start -->
+    <!-- <div class="box-body no-padding" *ngIf="isIn"> -->
+    <cmm-wj-flex-grid #flexGrid [itemsSource]="gridList" [isReadOnly]="true" [allowSorting]="'MultiColumn'"
+      [allowDragging]="true" [headersVisibility]="'All'" [refreshOnEdit]="false" [displayRowCnts]="15"
+      (initialized)="event_initGrid(flexGrid)">
+    </cmm-wj-flex-grid>
+
+
+  </div>
+
+</section>

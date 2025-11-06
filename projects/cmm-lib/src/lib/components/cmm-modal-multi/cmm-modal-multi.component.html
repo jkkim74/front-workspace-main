@@ -1,0 +1,18 @@
+<div class="input-group">
+  <span class="input-group-addon btn btn-block" [ngClass]="{'pointer-none': readOnly}" style="border: 1px solid #ddd;"
+    (click)="click_popup()"><i class="fa fa-search"></i></span>
+  <div style="padding-left: 5px;">
+    <div *ngFor="let item of displayLabels">
+      <span [ngClass]="item.valueColor">[{{item.value}}]</span>
+      <span [ngClass]="item.labelColor">{{item.label}}</span>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+

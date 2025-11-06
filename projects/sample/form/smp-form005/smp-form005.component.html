@@ -1,0 +1,170 @@
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<section class="content">
+
+  <div class="box">
+    <form class="form-horizontal" [formGroup]="checkForm">
+      <div class="box-body no-padding form-2 top-border">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_checkbox'" [label]="'cmm-checkbox'" ></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-checkbox [name]="'form_checkbox'" formControlName="checkbox" [codeId]="'COM_0040'" [(ngModel)]="checkVo.checkbox"></cmm-checkbox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_readOnly'" [label]="'readOnly'" ></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-checkbox [name]="'form_readOnly'" formControlName="readOnly" [codeId]="'COM_0040'" [(ngModel)]="checkVo.readOnly" [readOnly]="true"></cmm-checkbox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_typeCode'" [label]="'labelType: Code'" ></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-checkbox [name]="'form_typeCode'" formControlName="typeCode" [codeId]="'COM_0040'" [(ngModel)]="checkVo.typeCode" [labelType]="'Code'"></cmm-checkbox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_typeCodeLabel'" [label]="'labelType: CodeLabel'" ></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-checkbox [name]="'form_typeCodeLabel'" formControlName="typeCodeLabel" [codeId]="'COM_0040'" [(ngModel)]="checkVo.typeCodeLabel" [labelType]="'CodeLabel'"></cmm-checkbox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_addItem'" [label]="'addItem: all'" ></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-checkbox [name]="'form_addItem'" formControlName="addItem" [codeId]="'COM_0040'" [(ngModel)]="checkVo.addItem" [addItem]="'all'"></cmm-checkbox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_removeItem'" [label]="'removeItem: 002,003'" ></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-checkbox [name]="'form_removeItem'" formControlName="removeItem" [codeId]="'COM_0040'" [(ngModel)]="checkVo.removeItem" [removeItem]="'002,003'"></cmm-checkbox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_color'" [label]="'color: red'" ></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-checkbox [name]="'form_color'" formControlName="color" [codeId]="'COM_0040'" [(ngModel)]="checkVo.color" [color]="'red'"></cmm-checkbox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_checkColor'" [label]="'checkColor: primary'" ></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-checkbox [name]="'form_checkColor'" formControlName="checkColor" [codeId]="'COM_0040'" [(ngModel)]="checkVo.checkColor" [checkColor]="'primary'"></cmm-checkbox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_checkColor2'" [label]="'checkColor: accent'" ></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-checkbox [name]="'form_checkColor2'" formControlName="checkColor" [codeId]="'COM_0040'" [(ngModel)]="checkVo.checkColor" [checkColor]="'accent'"></cmm-checkbox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_checkColor3'" [label]="'checkColor: warn'" ></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-checkbox [name]="'form_checkColor3'" formControlName="checkColor" [codeId]="'COM_0040'" [(ngModel)]="checkVo.checkColor" [checkColor]="'warn'"></cmm-checkbox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_itemSource'" [label]="'itemSource'" ></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-checkbox [name]="'form_itemSource'" formControlName="itemSource" [itemSource]="itemSource" [(ngModel)]="checkVo.itemSource"></cmm-checkbox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_colWidth'" [label]="'colWidth'" ></cmm-label>
+            </div><!-- colWidth는 12의 값을 나눈값으로 단락이 나뉨. 3/12은 4단 정렬 -->
+            <div class="col-sm-10 input-group">
+              <cmm-checkbox [name]="'form_colWidth'" formControlName="colWidth" [codeId]="'COM_0018'" [(ngModel)]="checkVo.colWidth" [colWidth]="3"></cmm-checkbox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_checkyn1'" [label]="'cmm-checkyn'" ></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-checkyn [name]="'form_checkyn1'" formControlName="checkyn1" [(ngModel)]="checkVo.checkyn1" [checkLabel]="'L_USE_YN'"></cmm-checkyn>
+              <cmm-checkyn [name]="'form_checkyn2'" formControlName="checkyn2" [(ngModel)]="checkVo.checkyn2" [checkLabel]="'I did a search on the forum but did not'"></cmm-checkyn>
+              <cmm-checkyn [name]="'form_checkyn3'" formControlName="checkyn3" [(ngModel)]="checkVo.checkyn3" [checkLabel]="'Was able to find the solution. Since the date...'"></cmm-checkyn>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [label]="'Check Valid'" (click)="click_checkValid()"></cmm-button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="box box-info">
+    <span>{{'02' | code : 'COM_0040'}}</span>
+  </div>
+</section>
+<!-- /.content -->

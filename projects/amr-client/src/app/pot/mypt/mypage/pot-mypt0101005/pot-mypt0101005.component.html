@@ -1,0 +1,128 @@
+<cmm-page-header [pageHeader]="pageHeader" [ngClass]="{collapse:!headerVisible}"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+
+  <!-- Search Form Start -->
+  <div class="box box-info" [ngClass]="{collapse:!headerVisible}">
+    <form class="form-horizontal" [formGroup]="searchForm">
+      <div class="box-body no-padding form-2">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_searchKeywordFrom'" [label]="'L_RCPN_DT'" [required]="true"></cmm-label> <!-- Date de réception !==수신일자==! -->
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-daterange [name]="'searchForm_searchKeywordFrom'" [(daterange)]="searchRange" (changed)="event_changedRange($event)"></cmm-daterange>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_searchKeyword'" [label]="'L_TTLE'"></cmm-label>  <!-- Titre !==제목==! -->
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-textinput [name]="'searchForm_searchKeyword'" formControlName="searchKeyword" [(ngModel)]="searchVo.searchKeyword" cmmValid></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+      </div>
+    </div>
+  </div>
+  <!-- Search Form End -->
+
+  <div class="box">
+    <!-- GridList Start -->
+   	<div class="box-body no-padding" [ngClass]="{collapse:!headerVisible}">
+			<cmm-wj-flex-grid #flexGrid
+        [itemsSource]="gridList"
+        [isReadOnly]="true"
+        (initialized)="event_initGrid(flexGrid)"
+        (selectionChanged)="event_selectGrid($event)">
+			</cmm-wj-flex-grid>
+      <cmm-paging #paging (onChangePagingInfo)="event_changedPagingInfo($event)"></cmm-paging>
+    </div>
+    <!-- GridList End -->
+    <div class="box-header" [ngClass]="{collapse:!headerVisible}"><!-- SubTitle-->
+      <h4 class="subtitle"><span>{{ 'T_DTL_CN' | translate }}</span></h4>
+      <div class="box-tools pull-right">
+        <cmm-button [type]="'HIST'" (click)="click_History()"></cmm-button>
+      </div>
+    </div>
+    <div class="box-body bottom-border no-padding form-2">
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'L_TTLE'"></cmm-label> <!-- Titre !==제목==! -->
+          </div>
+          <div class="input-group txt-multi col-sm-10">
+            <span>{{detlVo.ntceTtle}}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'L_CN'"></cmm-label>  <!-- Détail !==내용==! -->
+          </div>
+          <div class="col-sm-10 input-group txt-multi">
+            <span>{{detlVo.ntceCn}}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'L_NTCE_METH'"></cmm-label> <!--  !==알림수단==! -->
+          </div>
+          <div class="col-sm-4 input-group txt-one">
+            <span>{{detlVo.ntceMethCd | code: 'COM_0014'}}</span>
+          </div>
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'L_RCPN_DTTM'"></cmm-label> <!-- Date de réception !==수신일시==! -->
+          </div>
+          <div class="input-group txt-one col-sm-4">
+            <span>{{detlVo.ntceDttm | cmmTimestamp}}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'L_SNDR_NM'"></cmm-label>  <!-- Envoyé(e) par !==발송자==! -->
+          </div>
+          <div class="input-group txt-one col-sm-10">
+            <span>{{detlVo.sndrNm}}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'L_SNDR_EML'"></cmm-label>  <!--  !==발송자 메일==! -->
+          </div>
+          <div class="input-group txt-one col-sm-4">
+            <span>{{detlVo.sndrEml}}</span>
+          </div>
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'L_SNDR_TLPH'"></cmm-label> <!--  !==발송자 전화==! -->
+          </div>
+          <div class="input-group txt-one col-sm-4">
+            <span>{{detlVo.sndrTlphNo}}</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

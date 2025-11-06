@@ -1,0 +1,63 @@
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+<!-- Main content -->
+<section class="content">
+  <div class="box ">
+    <div class="box">
+      <form class="form-horizontal" [formGroup]="searchForm">
+        <div class="box-body no-padding form-2">
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'form_searchY'" [label]="'연도'"></cmm-label>
+              </div>
+              <div class="col-sm-10 input-group">
+                <cmm-yearinput [name]="'form_searchY'" formControlName="searchY"
+                  [(ngModel)]="searchVo.searchY"></cmm-yearinput>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+      <div class="box-footer btn-groups">
+        <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+        <div class="pull-right">
+          <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+        </div>
+      </div>
+      <div class="box-header">
+        <h4 class="subtitle"><span>공휴일 목록</span></h4>
+        <div class="box-tools pull-right">
+          <cmm-button [type]="'GRID'" [label]="'공휴일 저장'" (click)="click_applyAll(holydayList)"></cmm-button>
+          <cmm-button [type]="'ROW_ADD'" [label]="'공휴일 추가'" (click)="click_insertEditRow(holydayList)"></cmm-button>
+          <cmm-button [type]="'ROW_DEL'" [label]="'공휴일 삭제'" (click)="click_deleteEditRow(holydayList)"></cmm-button>
+          <!-- <cmm-button [type]="'HIST'" (click)="click_History()"></cmm-button> -->
+        </div>
+      </div>
+      <div class="form-horizontal no-padding">
+        <cmm-wj-flex-grid #flexGrid1 [itemsSource]="holydayList" [selectionMode]="'Cell'"
+          (initialized)="event_initGrid(flexGrid1)" (cellEditEnded)="onCellEditEnded(flexGrid1,$event)">
+          <wj-flex-grid-column [header]="''" [binding]="'chkSel'" [width]="40"></wj-flex-grid-column>
+          <wj-flex-grid-column [header]="'일자'" [binding]="'holiYmd'" [width]="150"
+            [cssClass]="'cmm-cell-edit'" [isReadOnly]="true">
+            <ng-template wjFlexGridCellTemplate [cellType]="'Cell'" let-cell="cell">
+              <wj-component-loader [component]="wijmoDateinputCustomComponent"
+                [properties]="{cell: cell, criteria: 1, change: 3, type: 1}"></wj-component-loader>
+            </ng-template>
+          </wj-flex-grid-column>
+          <wj-flex-grid-column [header]="'공휴일명'" [binding]="'holiNm'" [width]="'*'" [cssClass]="'cmm-cell-edit'"
+            [align]="'center'"></wj-flex-grid-column>
+            <wj-flex-grid-column [header]="'요일'" [binding]="'holiDay'" [dataMap]="com0037DataMap" 
+            [width]="'*'" [cssClass]="'cmm-cell-edit'" [align]="'center'"
+            [isReadOnly]="true">
+          </wj-flex-grid-column>        
+          <wj-flex-grid-column [header]="'공휴일종류'" [binding]="'holiTypeCd'" [dataMap]="pot0008DataMap" [width]="'*'"
+            [cssClass]="'cmm-cell-edit'" [align]="'center'"></wj-flex-grid-column>
+          <wj-flex-grid-column [header]="'메모'" [binding]="'holiCmmt'" [width]="'3*'"
+            [cssClass]="'cmm-cell-edit'"></wj-flex-grid-column>
+        </cmm-wj-flex-grid>
+      </div>
+    </div>
+
+  </div>
+
+</section>

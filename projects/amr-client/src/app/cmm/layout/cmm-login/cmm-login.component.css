@@ -1,0 +1,146 @@
+/* ------------------ oga login ------------------ */
+.amr_login_wrap{position:fixed; top:0; left:0; background:#fff; width:100%; height:100%; z-index:8}
+
+.amr_login{position:absolute; top:50%; left:50%; width:700px; height:580px; margin-left:-350px; margin-top:-290px}
+.amr_login .login_inner{margin-bottom:20px;}
+.amr_login .login_inner:after{content:''; display:block; clear:both}
+
+.amr_login .login_top{position:relative; margin-bottom:0; padding-bottom:15px; border-bottom:3px solid #202020; font-size:0; letter-spacing:0; word-spacing:0}
+.amr_login .login_top .logo{display:inline-block; padding:0; margin:0}
+.amr_login .login_top .logo strong{display:block; width:171px; height:45px; background:url(../../../../assets/img/amr/amr_login_logo.png) 50% 50% no-repeat; background-size:171px 45px}
+
+.logo{display:inline-block; padding:0; margin:0}
+.logo strong{display:block; width:278px; height:85px; background:url(../../../../assets/img/amr/amr_login_logo.png) 50% 50% no-repeat; background-size:278px 85px}
+.amr_login_wrap{
+	background:url(../../../../assets/img/amr/main_background.png);
+	background-size: cover;
+}
+
+
+.amr_login .login_top .nav{position:absolute; right:0; top:21px; padding:0; margin:0; z-index:9}
+.amr_login .login_top .navbar-nav{margin:0; float:none}
+.amr_login .login_top .navbar-nav > li{float:none;}
+.amr_login .login_top .navbar-nav > li > a{height:27px; text-align:right; padding:0; font-size:13px; letter-spacing:normal; line-height:22px; color:#505050; background:none !important;}
+.amr_login .login_top .navbar-nav > li > a > i{text-align:center; color:#505050; line-height:22px; font-size:20px; vertical-align:middle}
+.amr_login .login_top .dropdown-menu{left:auto; right:0; background:#fff}
+.amr_login .login_top .custommm_ty2{width:80px; border: 1px solid rgba(0, 0, 0, .15) !important}
+
+    
+.amr_login .login_box{position:relative; float:left; width:50%; box-sizing:border-box}
+.amr_login .login_box.certi_box,
+.amr_login .login_box.form_box
+{
+	position:relative;
+	height:476px; 
+	padding:35px 25px;
+	background-color:#fffe;
+}
+
+.amr_login .login_box.certi_box .info_txt{text-align:center; border-top:1px solid #ebebeb; padding-top:25px}
+
+
+.amr_login .form_tit{position:relative; margin-bottom:35px; padding-top:72px; text-align:center;}
+.amr_login .form_tit strong{display:inline-block; font-size:14px; font-weight:600; line-height:125%; letter-spacing:-0.2px; color:#202020}
+.amr_login .form_tit.form01{background:url(../../../../assets/img/amr/amr_login_form02.png) 50% top no-repeat; background-size:51px 55px;}
+.amr_login .form_tit.form02{background:url(../../../../assets/img/amr/amr_login_form01.png) 50% top no-repeat; background-size:51px 56px;}
+
+.amr_login .info_txt{font-size:14px; line-height:150%; color:#505050; letter-spacing:normal; margin-bottom:12px}
+.amr_login .form_real{position:relative; overflow:hidden;}
+.amr_login .form_real.form_ty1{margin-bottom:5px;}
+.amr_login .form_real.form_ty2{margin-bottom:15px;}
+.amr_login .form_real .form-control
+{
+	display:block; width:100%; height:50px;
+	line-height:50px; padding:0 10px 0 50px; background:#FFF;
+	font-size:14px; color:#202020; border:2px solid #CCCCCC; text-align:left; border-radius:4px; box-sizing:border-box; font-weight:600;
+}
+.amr_login .form_real .form-control:focus{border:3px solid #CCCCCC; background:#fff}
+.amr_login .form_real .form-control::-webkit-input-placeholder{color:#a4a4a4; font-weight:normal}
+.amr_login .form_real .form-control::-moz-placeholder{color:#a4a4a4; font-weight:normal}
+.amr_login .form_real .form-control:-ms-input-placeholder{color:#a4a4a4; font-weight:normal}
+
+.amr_login .form_real .form_ico{display:block; position:absolute; top:50%; left:0; width:45px; height:50px; margin-top:-25px; line-height:50px; text-align:center; color:#909090; font-size:18px}
+.amr_login .form_opt{position:relative}
+.amr_login .form_opt .opt_util{position:relative; margin-bottom:40px}
+.amr_login .form_opt .opt_btn{margin-bottom:5px}
+.amr_login .form_opt .opt_btn .confirm_login
+{
+	display:block; width:100%; height:50px; line-height:150%; background:#018de7;
+	font-size:14px; font-weight:600; color:#fff; text-align:center; letter-spacing:normal; border-radius:4px; text-transform:uppercase;
+	cursor:pointer; box-sizing:border-box; transition:all .25s ease; border:none;
+}
+.amr_login .form_opt .opt_btn .confirm_login:hover{background:#34a4ec}
+.amr_login .form_opt .opt_btn .confirm_login i{margin-top:-2px; font-size:18px; vertical-align:middle}
+
+.amr_login .support_btn{margin:0; padding:0; margin-bottom:30px}
+.amr_login .support_btn .find-pass
+{
+	display:block; width:100%; height:50px; line-height:150%; background:#515b75;
+	font-size:14px; font-weight:600; color:#fff; text-align:center; letter-spacing:normal; border-radius:4px; text-transform:uppercase;
+	cursor:pointer; box-sizing:border-box; transition:all .25s ease; border:none;
+}
+.amr_login .support_btn .find-pass:hover{background:#747c91}
+
+.amr_login .carousel-img{position:relative; height:430px; background-size:cover; background-repeat:no-repeat; background-position:50% 50%;}
+.amr_login .carousel-img:after{content:""; position:absolute; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,.3);}
+.amr_login .carousel-cont{position:absolute; top:180px; right:15%; left:15%; color:#fff; text-align:center; font-weight:600; z-index:6;}
+.amr_login .carousel-cont .cont_txt{display:block; line-height:120%; font-size:16px; letter-spacing:-0.5px;}
+.amr_login .carousel-cont .cont_num{display:inline-block; line-height:120%; font-size:16px; border-top:2px solid #fff; padding:5px 30px; margin-top:35px;}
+.amr_login_foot{text-align:center; font-size:14px; line-height:150%; color:#808080; font-weight:400}
+
+.amr_login_wrap.admin{background:#fff;}
+.amr_login_wrap.admin .amr_login .login_inner{margin-bottom:0}
+.amr_login_wrap.admin .amr_login .login_top{margin-bottom:0; padding-bottom:15px}
+.amr_login_wrap.admin .amr_login .login_box .visual_admin{background:url(../../../../assets/img/amr/amr_login_bg.png) no-repeat 0 63px; height:430px}
+.amr_login_wrap.admin .amr_login .login_box.form_box{padding:35px 0 35px 25px}
+.amr_login_wrap.admin .amr_login_foot{padding-top:15px; border-top:1px solid #dadada}
+
+.amr_login_wrap .amr_login .login_box .visual_admin{background:url(../../../../assets/img/amr/amr_login_bg.png) no-repeat 0 63px; height:430px}
+
+@media all and (max-width:1000px)
+{
+	.amr_login_wrap{position:relative; top:auto; left:auto; background:none; width:auto; height:auto;}
+	.amr_login{position:relative; left:auto; top:auto; width:100%; height:auto; margin:0; padding-bottom:20px;} 
+
+	.amr_login .login_top{padding-top:30px; padding-left:20px}
+	.amr_login .login_top .nav{top:52px; right:20px}
+
+	.amr_login .login_box{position:relative; float:none; width:100%}
+	.amr_login .login_box.visual_box{height:250px}
+	.amr_login .login_box.certi_box,
+	.amr_login .login_box.form_box{height:auto; min-height:100px; padding:30px 20px}
+	.amr_login .carousel-img{height:250px}
+	.amr_login_wrap .amr_login .login_box.visual_box{height:auto; padding:30px 0 20px}
+	.amr_login_wrap .amr_login .login_box .visual_admin{background:url(../../../../assets/img/amr/amr_login_bg.png) no-repeat 50% 50%}
+	.amr_login_wrap .amr_login .login_box.visual_box .visual_admin{height:294px}
+
+	.amr_login .carousel-cont{top:120px}
+	.amr_login .carousel-cont .cont_txt{font-size:20px}
+
+	.amr_login_wrap.admin{padding:0 20px}
+	.amr_login_wrap.admin .amr_login .login_top{padding-left:0}
+	.amr_login_wrap.admin .amr_login .login_top .nav{right:0}
+	.amr_login_wrap.admin .amr_login .login_inner{margin-bottom:20px}
+	.amr_login_wrap.admin .amr_login .login_box.form_box{padding:0; padding-bottom:30px}
+	.amr_login_wrap.admin .amr_login .login_box.visual_box{height:auto; padding:30px 0 20px}
+	.amr_login_wrap.admin .amr_login .login_box .visual_admin{background:url(../../../../assets/img/amr/amr_login_bg.png) no-repeat 50% 50%}
+	.amr_login_wrap.admin .amr_login .login_box.visual_box .visual_admin{height:294px}
+	.amr_login_wrap.admin .amr_login_foot{padding-top:0; border-top:none}
+}
+
+@media all and (max-width:400px)
+{
+	.amr_login .form_opt .opt_util{margin-bottom:30px}
+	.amr_login .login_box.visual_box{height:200px}
+	.amr_login .carousel-img{height:200px}
+
+	.amr_login .carousel-cont{top:80px}
+	.amr_login .carousel-cont .cont_txt{font-size:16px}
+	.amr_login .carousel-cont .cont_num{display:none}
+}
+
+@media all and (max-height:760px)
+{
+  .amr_login_wrap{overflow-y:scroll}
+}
+/* ------------------ //oga login ------------------ */

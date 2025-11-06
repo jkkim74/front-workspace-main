@@ -1,0 +1,28 @@
+<div class="modal-danger">
+    <div class="">
+  
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4 class="modal-title pull-left">{{title | translate}}</h4>
+          <button type="button" class="close pull-right" aria-label="Close" (click)="click_Close($event)">
+            <i class="fa fa-close"></i>
+          </button>
+        </div>
+  
+        <div class="modal-body">
+          <div class="msg_detail">
+            <p>{{ message }}</p>
+            <p [innerHTML]="stackTraces"></p>
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" (click)="click_Close($event)">{{ 'B_CLS' | translate }}</button>
+          <button *ngIf="allClose" type="button" class="btn btn-outline" (click)="click_AllClose($event)">{{ 'L_AL' | translate }} {{ 'B_CLS' | translate }}</button>
+        </div>
+      </div>
+  
+    </div>
+  </div>
+  

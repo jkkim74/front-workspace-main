@@ -1,0 +1,4 @@
+/* component.scss */
+::ng-deep cmm-textinput.readonly-red input[readonly] {
+  color: red !important;
+}

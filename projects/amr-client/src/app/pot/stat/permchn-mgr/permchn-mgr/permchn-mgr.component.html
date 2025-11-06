@@ -1,0 +1,102 @@
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+  <div class="box ">
+    <div class="box box-info">
+      <form class="form-horizontal" [formGroup]="searchForm">
+        <div class="box-body no-padding form-2">
+          <div class="row no-margin">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_makeDt'" [label]="'L_RSRV_DT'"></cmm-label><!-- 임대시작일 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-daterange [name]="'searchForm_makeDt'" [daterange]="searchRange"
+                (changed)="event_changedRange($event)"></cmm-daterange>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_rentlOffCd'" [label]="'L_RTL_OFFC'"></cmm-label><!-- 임대사업소 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'searchForm_rentlOffCd'" formControlName="rentlOffCd" [addItem]="'all'"
+                [codeId]="'POT_0070'" [(ngModel)]="searchVo.rentlOffCd"></cmm-selectbox>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'searchForm_useYn'" [label]="'폐기포함여부'"></cmm-label> <!-- 폐기포함여부 -->
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-selectbox [name]="'searchForm_useYn'" formControlName="useYn" [(ngModel)]="searchVo.useYn"
+                  [codeId]="'COM_0016'"></cmm-selectbox>
+              </div>
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'searchForm_delYn'" [label]="'삭제포함여부'"></cmm-label> <!-- 삭제포함여부 -->
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-selectbox [name]="'searchForm_delYn'" formControlName="delYn" [(ngModel)]="searchVo.delYn"
+                  [codeId]="'COM_0016'"></cmm-selectbox>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </form>
+      <div class="box-footer btn-groups">
+        <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+        <div class="pull-right">
+          <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+        </div>
+      </div>
+    </div>
+    <div class="box-header btn-groups" *ngIf="!isAll">
+      <cmm-button [type]="'XLS'" [size]="'SM'" [label]="'B_XLS_DWNL'"
+        (click)="exportExcel(flexGrid, '농업기계별 임대실적')"></cmm-button>
+      <cmm-button [type]="'PDF'" [size]="'SM'" [label]="'B_PDF_DWNL'"
+        (click)="exportPdf(flexGrid, '농업기계별 임대실적')"></cmm-button>
+    </div>
+    <div class="box-header btn-groups" *ngIf="isAll">
+      <cmm-button [type]="'XLS'" [size]="'SM'" [label]="'B_XLS_DWNL'"
+        (click)="exportExcel(flexGrid1, '농업기계별 임대실적')"></cmm-button>
+      <cmm-button [type]="'PDF'" [size]="'SM'" [label]="'B_PDF_DWNL'"
+        (click)="exportPdf(flexGrid1, '농업기계별 임대실적')"></cmm-button>
+    </div>
+
+
+    <div class="box-body no-padding" *ngIf="!isAll">
+      <cmm-wj-flex-grid #flexGrid [itemsSource]="gridList" [isReadOnly]="true" [allowSorting]="'MultiColumn'"
+        [allowDragging]="true" [headersVisibility]="'All'" [displayRowCnts]="15"
+        (initialized)="event_initGrid(flexGrid)" [refreshOnEdit]="false">
+      </cmm-wj-flex-grid>
+      <div style="display:none">
+        <wj-list-box #columnPicker class="column-picker" (click)="onSaveStateClick()"
+          (dragstart)="handleDragStart($event)" (dragover)="handleDragOver($event)" (drop)="handleDrop($event)"
+          (dragend)="handleDragEnd($event)">
+        </wj-list-box>
+      </div>
+      <cmm-paging2 #paging></cmm-paging2>
+      <cmm-excel-export #group_excelExport></cmm-excel-export>
+    </div>
+
+
+    <div class="box-body no-padding" *ngIf="isAll">
+      <cmm-wj-flex-grid #flexGrid1 [itemsSource]="gridList" [isReadOnly]="true" [allowSorting]="'MultiColumn'"
+        [allowDragging]="true" [headersVisibility]="'All'" [displayRowCnts]="15"
+        (initialized)="event_initGrid1(flexGrid1)" [refreshOnEdit]="false">
+      </cmm-wj-flex-grid>
+      <div style="display:none">
+        <wj-list-box #columnPicker class="column-picker" (click)="onSaveStateClick()"
+          (dragstart)="handleDragStart($event)" (dragover)="handleDragOver($event)" (drop)="handleDrop($event)"
+          (dragend)="handleDragEnd($event)">
+        </wj-list-box>
+      </div>
+      <cmm-paging2 #paging></cmm-paging2>
+      <cmm-excel-export #group_excelExport></cmm-excel-export>
+    </div>
+  </div>
+
+</section>
+<!-- /.content -->
+<div id="grid" style="visibility:hidden"></div>

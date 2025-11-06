@@ -1,0 +1,59 @@
+﻿<ng-container #tileRadialGauge>
+	<!-- caption -->
+	<div class="tile-container">
+		<div class="tile-header" style="font-size: 15px;">임대농기계 현황</div>
+			<!-- <form class="form-horizontal" [formGroup]="searchForm">
+            <div class="box-body no-padding form-2"><div class="pull-right">
+				<div class="form-group form-group-sm" style="width: 50%;">
+
+					<cmm-selectbox 
+						[name]="'searchForm_rentlOffCd'" 
+						formControlName="rentlOffCd" 
+						[addItem]="'all'" 
+						[codeId]="'POT_0070'"
+						[(ngModel)]="searchVo.rentlOffCd">
+					</cmm-selectbox>
+				</div>
+				</div>
+			</div>
+			</form> -->
+		<cmm-label [for]="'searchForm_rentlOffCd1'" [label]="''"></cmm-label>
+		<div style="width: 50%;">
+			<form class="form-horizontal" [formGroup]="searchForm">
+				<cmm-selectbox 
+					#mchnRentlOffCd 
+					[name]="'searchForm_rentlOffCd1'" 
+					formControlName="rentlOffCd" 
+					[addItem]="'all'" 
+					[codeId]="'POT_0070'"
+					(changed) = "changed_mchnRentlOffCd($event)"
+					[(ngModel)]="searchVo.rentlOffCd">
+				</cmm-selectbox>
+			</form>
+		</div>
+	</div>
+	<!-- content -->
+	<div class="tile-content">
+        <!-- <wj-radial-gauge [value]="data.items[data.items.length - 1].profit" [min]="0" [max]="1000" [format]="'c0'"></wj-radial-gauge>
+        <h3>Profit for {{ data.items[data.items.length - 1].date | date: 'MMMM yyyy' }}</h3> -->
+		<div class="rad-graph">
+			{{this.totalCount}}
+		</div>
+		<div class="rad-graph1">
+			<!-- 본소: {{this.totalCountMain}}<br>
+			안계: {{this.totalCountSub1}}<br>
+			금성: {{this.totalCountSub2}}<br>
+			점곡: {{this.totalCountSub3}}<br>
+			다인: {{this.totalCountSub4}}<br> -->
+		</div>
+		<wj-flex-pie
+			#flexPie
+            [itemsSource]="dataList"
+            [binding]="'value'"
+            [bindingName]="'name'"
+            [innerRadius]="0.5">
+			<wj-flex-chart-legend [position]="'Bottom'"></wj-flex-chart-legend>
+			<wj-flex-pie-data-label [content]="getLabelContent"></wj-flex-pie-data-label>
+		</wj-flex-pie>
+    </div>
+</ng-container>

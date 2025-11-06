@@ -1,0 +1,6 @@
+.page_count {
+  font-size: 14px;
+  padding-top: 7px;
+}
+.page_count .control-label{font-weight:normal; letter-spacing:normal; color:#555; text-transform:uppercase;}
+.page_count .tc_num{color:#018de7; font-weight:600;}

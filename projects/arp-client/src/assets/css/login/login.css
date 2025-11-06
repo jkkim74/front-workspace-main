@@ -1,0 +1,632 @@
+.login-wrap .login-box {
+  padding: 5rem 0 6rem;
+}
+.login-wrap .login-box .inner {
+  background: var(--gray01);
+  border-radius: 10px;
+  padding: 7rem 6rem;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 90%;
+  max-width: 1200px;
+}
+.login-wrap .login-box .login-area {
+  width: calc(100% - 23rem);
+  padding-right: 3.75rem;
+  box-sizing: border-box;
+}
+.login-wrap .login-box .input-wrap {
+  display: flex;
+  gap: 1.25rem;
+}
+.login-wrap .login-box .input-wrap .input-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: calc(100% - 13rem);
+}
+.login-wrap .login-box .input-wrap .input-box {
+  position: relative;
+}
+.login-wrap .login-box .input-wrap .input-box img {
+  width: 1.5rem;
+  position: absolute;
+  left: 1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.login-wrap .login-box .input-wrap input {
+  width: 100%;
+  height: 80px;
+  box-sizing: border-box;
+  padding: 0 1.25rem 0 3.375rem;
+  border-radius: 6px;
+  border: 1px solid var(--gray04);
+  background: var(--white01);
+  color: var(--gray03);
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+.login-wrap .login-box .input-wrap input:focus {
+  border: 1px solid var(--green01);
+}
+.login-wrap .login-box .input-wrap button {
+  width: 11.5rem;
+  border-radius: 6px;
+  background: var(--green01);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--white01);
+}
+.login-wrap .login-box .keep-login {
+  margin-top: 1.25rem;
+  padding-left: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+.login-wrap .login-box .keep-login input {
+  display: none;
+}
+.login-wrap .login-box .keep-login .check-icon {
+  width: 1.25rem;
+  display: flex;
+}
+.login-wrap .login-box .keep-login .check-icon svg {
+  width: 100%;
+}
+.login-wrap .login-box .keep-login input:checked + .check-icon svg circle,
+.login-wrap .login-box .keep-login input:checked + .check-icon svg line {
+  stroke: var(--green01);
+}
+.login-wrap .login-box .link-area {
+  width: 23rem;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  box-sizing: border-box;
+  padding-left: 3.75rem;
+  border-left: 1px solid var(--gray05);
+}
+.login-wrap .login-box .link-area .link-list {
+  display: flex;
+  flex-direction: column;
+}
+.login-wrap .login-box .link-area .link-list .txt {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+.login-wrap .login-box .link-area .link-list a {
+  width: 100%;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--white01);
+  border: 1px solid var(--gray06);
+  border-radius: 6px;
+  font-size: 1.2rem;
+  font-weight: 500;
+  box-sizing: border-box;
+}
+.login-wrap .login-box .link-area .link-list .mar {
+  margin-bottom: 14px;
+}
+.login-wrap .login-box .link-area .link-list2 a {
+  height: 60px;
+  border: 1px solid var(--green01);
+  transition: all 0.4s;
+}
+.login-wrap .login-box .link-area .link-list2 a:hover {
+  background: var(--green01);
+  color: var(--white01);
+}
+/*아이디찾기*/
+.find-wrap .find-con {
+  padding: 5rem 0 6rem;
+}
+.find-wrap .find-con .inner {
+  width: 90%;
+  max-width: 1200px;
+}
+.find-wrap .find-con .find-info {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+  text-align: center;
+  word-break: keep-all;
+}
+.find-wrap .find-con .find-box {
+  box-sizing: border-box;
+  background: var(--gray01);
+  border-radius: 10px;
+  padding: 5.5rem 6.3rem 5.5rem 6.3rem;
+}
+.find-wrap .find-tit {
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+.find-wrap .select-way {
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  margin-bottom: 1.25rem;
+}
+.find-wrap .select-way .radio-wrap {
+  gap: 1rem;
+}
+.find-wrap .select-way .radio-wrap label {
+  gap: 5px;
+  color: var(--gray03);
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+.find-wrap .select-way .radio-wrap .cir {
+  width: 20px;
+  height: 20px;
+}
+.find-wrap .select-way .radio-wrap .cir::before {
+  width: 10px;
+  height: 10px;
+}
+.find-wrap .way-box {
+  display: none;
+}
+.find-wrap .way-box .way-input {
+  display: flex;
+  margin-bottom: 1.25rem;
+}
+.find-wrap .way-box .way-input:last-child {
+  margin-bottom: 0;
+}
+.find-wrap .way-box .find-tit {
+  width: 100px;
+  padding-top: 17px;
+}
+.find-wrap .way-box .input-wrap {
+  display: flex;
+  gap: 10px;
+}
+.find-wrap .way-box .input-wrap input,
+.find-wrap .way-box .input-wrap select {
+  width: 285px;
+  height: 60px;
+  padding: 1rem 1.25rem;
+  box-sizing: border-box;
+  border-radius: 6px;
+  border: 1px solid var(--gray06);
+  background: var(--white01);
+  color: var(--gray03);
+  font-size: 1.25rem;
+}
+.find-wrap .way-box .input-wrap .select-wrap {
+  background: var(--white01);
+  border-radius: 6px;
+}
+.find-wrap .way-box .input-wrap select {
+  background: url("../../img/icon/ico-select.svg") calc(100% - 10px) center
+    no-repeat;
+  background-size: 16px;
+  padding: 1rem 2rem 1rem 1.25rem;
+}
+.find-wrap .way-box .input-wrap button {
+  height: 60px;
+  width: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--green01);
+  color: var(--white01);
+  border-radius: 6px;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+.find-wrap .way-box .input-wrap .tel-input {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.find-wrap .way-box .input-wrap .tel-input p {
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+.find-wrap .way-box .input-wrap .tel-input input,
+.find-wrap .way-box .input-wrap .tel-input select {
+  width: 102px;
+}
+.find-wrap .way-box .input-wrap .email-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.find-wrap .way-box .input-wrap .email-wrap p {
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+.find-wrap .way-mail .input-wrap .select-wrap {
+  width: calc(100% - 700px);
+}
+.find-wrap .way-mail .input-wrap .select-wrap select {
+  width: 100%;
+}
+.find-wrap .way-mail .input-wrap {
+  gap: 1rem;
+}
+.find-wrap .way-box .input-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.find-wrap .way-box .input-wrap button.gray {
+  background: var(--gray04);
+  color: var(--gray03);
+}
+.find-wrap .way-box .certifi-wrap {
+  flex-wrap: wrap;
+  gap: 0 10px;
+}
+.find-wrap .way-box .certifi-wrap input {
+  width: 343.5px;
+}
+.find-wrap .way-box .input-wrap .input-alert {
+  width: 100%;
+  color: var(--red01);
+  font-size: 1rem;
+  line-height: 2;
+  display: none;
+}
+.find-wrap .way-box .input-wrap.input-error .input-alert {
+  display: block;
+}
+.find-wrap .way-box .input-wrap.input-error input {
+  border: 1px solid var(--red01);
+}
+.find-wrap .find-con .find-result {
+  padding: 66px 0 45px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.find-wrap .find-con .find-result img {
+  width: 80px;
+}
+.find-wrap .find-con .find-result p {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  margin: 20px 0 48px;
+}
+.find-wrap .find-con .find-result p .bold {
+  font-weight: 700;
+}
+.find-wrap .find-con .find-result p .green {
+  color: var(--green01);
+}
+.find-wrap .find-con .find-result .link-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.find-wrap .find-con .find-result .link-list > li > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 285px;
+  height: 50px;
+  border-radius: 6px;
+  border: 1px solid var(--gray06);
+  background: var(--white01);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.find-wrap .find-con .find-result .link-list > li:nth-child(1) > a {
+  background: var(--green01);
+  border: 1px solid var(--green01);
+  color: var(--white01);
+  height: 60px;
+}
+.find-wrap .pw-setting {
+  display: block;
+}
+.find-wrap .pw-setting .find-tit {
+  width: 170px;
+}
+.find-wrap .pw-setting.way-box .way-input {
+  margin-bottom: 50px;
+}
+.find-wrap .pw-setting.way-box .way-input:last-child {
+  margin-bottom: 0;
+}
+.find-wrap .pw-setting .input-wrap {
+  flex-wrap: wrap;
+}
+.find-wrap .pw-setting .input-wrap input {
+  width: 420px;
+}
+.find-wrap .pw-setting .input-wrap .input-alert2 {
+  display: block;
+  color: var(--gray03);
+  padding-left: 1.25rem;
+}
+@media screen and (max-width: 1300px) {
+  .login-wrap .login-box .inner {
+    padding: 7rem 4rem;
+  }
+  .find-wrap .find-con .find-box {
+    padding: 5rem 3rem;
+  }
+  .find-wrap .way-box .input-wrap .email-wrap {
+    gap: 0.5rem;
+  }
+  .find-wrap .way-box .input-wrap input,
+  .find-wrap .way-box .input-wrap select {
+    width: 210px;
+    font-size: 1rem;
+  }
+  .find-wrap .way-mail .input-wrap .select-wrap {
+    width: calc(100% - 534px);
+  }
+  .find-wrap .pw-setting .input-wrap input {
+    width: 340px;
+  }
+}
+@media screen and (max-width: 1200px) {
+  .login-wrap .login-box .inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: 4rem;
+  }
+  .login-wrap .login-box .login-area {
+    width: 100%;
+    padding-right: 0;
+  }
+  .login-wrap .login-box .link-area {
+    width: 100%;
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--gray05);
+    padding-top: 1.25rem;
+  }
+  .login-wrap .login-box .link-area .link-list > ul {
+    display: flex;
+    gap: 1rem;
+  }
+  .login-wrap .login-box .link-area .link-list > ul > li {
+    width: 50%;
+  }
+  .login-wrap .login-box .link-area .link-list2 > ul > li {
+    width: 100%;
+  }
+  .login-wrap .login-box .link-area .link-list .mar {
+    margin-bottom: 0;
+  }
+}
+@media screen and (max-width: 1024px) {
+  .find-wrap .way-box .input-wrap {
+    width: 100%;
+  }
+  .find-wrap .way-box .input-wrap input,
+  .find-wrap .way-box .input-wrap select {
+    width: 100%;
+  }
+  .find-wrap .way-box .input-wrap {
+    flex-wrap: wrap;
+  }
+  .find-wrap .way-box .input-wrap .tel-input {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .find-wrap .way-box .input-wrap button {
+    width: 100%;
+  }
+  .find-wrap .way-box .input-wrap .select-wrap {
+    width: 32%;
+  }
+  .find-wrap .way-box .input-wrap .tel-input input {
+    width: 32%;
+  }
+  .find-wrap .way-box .input-wrap .tel-input select {
+    width: 100%;
+  }
+  .find-wrap .way-box .input-wrap .email-wrap {
+    width: calc(100% - 166px);
+  }
+  .find-wrap .way-mail .input-wrap .select-wrap {
+    width: 150px;
+  }
+  .find-wrap .way-box .certifi-wrap .certifi-input {
+    width: calc(100% - 90px);
+  }
+  .find-wrap .way-box .input-wrap button.gray {
+    width: 80px;
+  }
+  .find-wrap .pw-setting .input-wrap {
+    width: calc(100% - 170px);
+  }
+}
+@media screen and (max-width: 700px) {
+  .login-wrap .login-box {
+    padding: 1.5rem 0 6rem;
+  }
+  .login-wrap .login-box .inner {
+    padding: 1.5rem 1rem;
+  }
+  .login-wrap .login-box .input-wrap {
+    gap: 0.5rem;
+  }
+  .login-wrap .login-box .input-wrap button {
+    width: 4.5rem;
+    border-radius: 3px;
+    font-size: 1.125rem;
+    font-weight: 500;
+  }
+  .login-wrap .login-box .input-wrap .input-list {
+    width: calc(100% - 5rem);
+    gap: 0.5rem;
+  }
+  .login-wrap .login-box .input-wrap input {
+    height: 40px;
+    padding: 0 1rem 0 3.125rem;
+    font-size: 1rem;
+    font-weight: 400;
+  }
+  .login-wrap .login-box .input-wrap .input-box img {
+    width: 1.25rem;
+  }
+  .login-wrap .login-box .keep-login {
+    margin-top: 10px;
+    padding-left: 1rem;
+    gap: 14px;
+    font-size: 14px;
+  }
+  .login-wrap .login-box .keep-login .check-icon {
+    width: 1rem;
+  }
+  .login-wrap .login-box .link-area {
+    gap: 1rem;
+  }
+  .login-wrap .login-box .link-area .link-list .txt {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  .login-wrap .login-box .link-area .link-list > ul {
+    gap: 0.5rem;
+  }
+  .login-wrap .login-box .link-area .link-list a {
+    height: 40px;
+    border-radius: 3px;
+    font-size: 1rem;
+  }
+  .login-wrap .login-box .link-area .link-list2 a {
+    height: 48px;
+  }
+  .find-wrap .find-con {
+    padding: 1.5rem 0;
+  }
+  .find-wrap .find-con .find-info {
+    margin-bottom: 0.5rem;
+    font-size: 10px;
+    font-weight: 300;
+  }
+  .find-wrap .find-con .find-box {
+    padding: 18px 24px 1rem 24px;
+    border-radius: 5px;
+  }
+  .find-wrap .find-tit {
+    font-size: 14px;
+  }
+  .find-wrap .select-way {
+    gap: 1.25rem;
+    margin-bottom: 12px;
+  }
+  .find-wrap .select-way .radio-wrap label {
+    font-size: 14px;
+  }
+  .find-wrap .select-way .radio-wrap .cir {
+    width: 14px;
+    height: 14px;
+  }
+  .find-wrap .select-way .radio-wrap .cir::before {
+    width: 8px;
+    height: 8px;
+  }
+  .find-wrap .way-box .find-tit {
+    width: 50px;
+    padding-top: 9px;
+  }
+  .find-wrap .way-box .input-wrap {
+    width: calc(100% - 50px);
+    gap: 0.5rem;
+  }
+  .find-wrap .way-box .input-wrap input,
+  .find-wrap .way-box .input-wrap select {
+    height: 32px;
+    font-size: 14px;
+    padding: 5px 0.5rem;
+  }
+  .find-wrap .way-box .way-input {
+    margin-bottom: 0.5rem;
+  }
+  .find-wrap .way-box .input-wrap .tel-input p {
+    font-size: 14px;
+  }
+  .find-wrap .way-box .input-wrap select {
+    background: url(../../img/icon/ico-select.svg) calc(100% - 8px) center
+      no-repeat;
+    background-size: 10px;
+    padding: 5px 20px 5px 8px;
+  }
+  .find-wrap .way-box .input-wrap button {
+    height: 32px;
+    border-radius: 3px;
+    font-size: 14px;
+  }
+  .find-wrap .way-mail .input-wrap .select-wrap {
+    width: 76px;
+  }
+  .find-wrap .way-box .input-wrap .email-wrap {
+    width: calc(100% - 84px);
+    gap: 2px;
+  }
+  .find-wrap .way-mail .input-wrap .select-wrap select {
+    padding: 5px 20px 5px 5px;
+  }
+  .find-wrap .way-box .input-wrap .email-wrap p {
+    font-size: 14px;
+  }
+  .find-wrap .find-con .find-result {
+    padding: 24px 0;
+  }
+  .find-wrap .find-con .find-result img {
+    display: none;
+  }
+  .find-wrap .find-con .find-result p {
+    font-size: 1rem;
+    margin: 0 0 1rem;
+  }
+  .find-wrap .find-con .find-result .link-list > li > a {
+    width: 136px;
+    height: 24px;
+    border-radius: 3px;
+    font-size: 14px;
+  }
+  .find-wrap .find-con .find-result .link-list > li:nth-child(1) > a {
+    height: 32px;
+  }
+  .find-wrap .way-box .input-col {
+    width: calc(100% - 50px);
+  }
+  .find-wrap .way-box .input-col .input-wrap {
+    width: 100%;
+  }
+  .find-wrap .way-box .certifi-wrap .certifi-input {
+    width: calc(100% - 60px);
+  }
+  .find-wrap .way-box .input-wrap button.gray {
+    width: 52px;
+  }
+  .find-wrap .way-box .input-wrap .input-alert {
+    font-size: 10px;
+    line-height: 1;
+  }
+  .find-wrap .pw-setting .find-tit {
+    width: 90px;
+  }
+  .find-wrap .way-box .input-wrap {
+    width: calc(100% - 90px);
+  }
+  .find-wrap .pw-setting .input-wrap .input-alert2 {
+    font-size: 8px;
+    padding-left: 6px;
+  }
+  .find-wrap .pw-setting.way-box .way-input {
+    margin-bottom: 10px;
+  }
+}

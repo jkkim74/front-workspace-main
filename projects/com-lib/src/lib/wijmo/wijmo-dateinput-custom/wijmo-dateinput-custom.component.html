@@ -1,0 +1,6 @@
+<cmm-dateinput
+  [name]="name"
+  [inGrid]="true"
+  [readOnly]="readOnly"
+  [(ngModel)]="cell?.item[cell?.col.binding]"
+  (changed)="event_changed($event)"></cmm-dateinput>

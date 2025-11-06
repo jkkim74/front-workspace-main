@@ -1,0 +1,116 @@
+<!--
+<header class="main-header" *ngIf="direction === 'ltr'">
+  <a (click)="click_home();" class="logo" style="cursor: pointer;">
+    <span class="logo-mini"><strong class="logo_symbol"><span class="blind">{{dmscCntyNm}} USC</span></strong></span>
+    <span class="logo-lg"><strong class="logo_real"><span class="blind">USC</span></strong></span>
+  </a>
+  <nav class="navbar navbar-static-top">
+    <div style="float:left;">
+      <cmm-top-menu></cmm-top-menu>
+    </div>
+    <a href="#" id="m_sidebar-toggle" class="m_sidebar-toggle" data-toggle="offcanvas" role="button">
+        <span class="sr-only">Toggle navigation2</span>
+    </a>
+
+    <cmm-navbar></cmm-navbar>
+  </nav>
+</header>
+-->
+
+<header>
+  <div class="inner">
+    <div class="login-area">
+      <!--로그인 전 display:flex-->
+      <ng-template [ngIf]="!this.cmmLoginService.isLogin">
+      <ul class="login-btn login-before">
+          <li><a routerLink="/login" (keydown.enter)="enter('/login')">로그인</a></li>
+          <li class="green"><a routerLink="/arp/req-member-reg" (keydown.enter)="enter('/arp/req-member-reg')">회원가입</a></li>
+        </ul>
+      </ng-template>
+      <ng-template [ngIf]="this.cmmLoginService.isLogin">
+        <!--로그인 후 display:none-->
+        <ul class="login-btn login-after">
+          <ng-template [ngIf]="!this.isDlvry">
+            <li><a routerLink="/arp/mypage">마이페이지</a></li>
+          </ng-template>
+          <li style="cursor: pointer;"><a (click)="logoutAction()" (keydown.enter)="logoutAction()" tabindex="0">로그아웃</a></li>
+        </ul>
+      </ng-template>
+    </div>
+    <div class="nav-area">
+      <a routerLink="/main" class="logo" (keydown.enter)="enter('/main')">
+        <img src="assets/img/global/logo.png" alt="의성군 농기계 임대사업" />
+      </a>
+      <ul class="main-nav">
+        <ng-template [ngIf]="!this.isDlvry">
+          <li>
+            <a routerLink="/arp/about" (keydown.enter)="enter('/arp/about')">임대사업소개</a>
+          </li>
+        </ng-template>
+        <ng-template [ngIf]="!this.isDlvry">
+          <li>
+            <a routerLink="/arp/step" (keydown.enter)="enter('/arp/step')">임대절차</a>
+          </li> 
+        </ng-template>
+        <ng-template [ngIf]="!this.isDlvry">
+          <li>
+            <a routerLink="/arp/cost" (keydown.enter)="enter('/arp/cost')">임대사용료</a>
+          </li>
+        </ng-template>
+        <ng-template [ngIf]="!this.isDlvry">
+          <li>
+            <a routerLink="/arp/apply/_new" (keydown.enter)="enter('/arp/apply/_new')">임대신청</a>
+          </li>
+        </ng-template>
+        <ng-template [ngIf]="!this.isDlvry">
+          <li>
+            <a routerLink="/arp/education" (keydown.enter)="enter('/arp/education')">교육신청</a>
+          </li>
+        </ng-template>
+        <ng-template [ngIf]="!this.isDlvry">
+          <li>
+            <a href="https://www.elis.go.kr/allalr/selectAlrBdtOne?alrNo=47730116000006&histNo=009&menuNm=allalr&srchKwd=%EC%9D%98%EC%84%B1%EA%B5%B0+%EB%86%8D%EA%B8%B0%EA%B3%84+%EC%9E%84%EB%8C%80">조례 <i class="fa fa-external-link" aria-hidden="true"></i></a>
+          </li>
+        </ng-template>
+        <ng-template [ngIf]="!this.isDlvry">
+          <li>
+            <a routerLink="/arp/sitemap" (keydown.enter)="enter('/arp/sitemap')">사이트맵</a>
+          </li>
+        </ng-template>
+        <ng-template [ngIf]="this.isDlvry">
+          <li>
+            <a routerLink="/arp/dlvry-out">출고운송 목록</a>
+          </li>
+        </ng-template>
+        <ng-template [ngIf]="this.isDlvry">
+          <li>
+            <a routerLink="/arp/dlvry-in">입고운송 목록</a>
+          </li>
+        </ng-template>
+        <ng-template [ngIf]="this.isDlvry">
+          <li>
+            <a></a>
+          </li>
+        </ng-template>
+        <ng-template [ngIf]="this.isDlvry">
+          <li>
+            <a></a>
+          </li>
+        </ng-template>
+        <ng-template [ngIf]="this.isDlvry">
+          <li>
+            <a></a>
+          </li>
+        </ng-template>
+        <ng-template [ngIf]="this.isDlvry">
+          <li>
+            <a></a>
+          </li>
+        </ng-template>
+      </ul>
+      <div class="menu-open">
+        <img src="assets/img/icon/ico-menu.svg" alt="메뉴아이콘" />
+      </div>
+    </div>
+  </div>
+</header>

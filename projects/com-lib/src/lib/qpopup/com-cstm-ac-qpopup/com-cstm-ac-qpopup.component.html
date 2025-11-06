@@ -1,0 +1,73 @@
+<cmm-loading-spinner></cmm-loading-spinner>
+<div class="qpopup modal-primary" cmmDraggable="popup">
+  
+  <div class="modal-header">
+    <h4 class="modal-title pull-left">{{title|translate}}</h4>
+    &nbsp;&nbsp;<!-- <small>[{{scrnId}}]</small> -->
+    <div class="pull-right">
+      <button type="button" class="close" aria-label="Close" (click)="click_Close($event)">
+        <i class="fa fa-close"></i>
+      </button>
+      <button *ngIf="bodyState === 'down'" type="button" class="close drop" aria-label="Up" (click)="click_changeBody('up');">
+        <i class="fa fa-angle-up"></i>
+      </button>
+      <button *ngIf="bodyState === 'up'"type="button" class="close drop" aria-label="Down" (click)="click_changeBody('down');">
+        <i class="fa fa-angle-down"></i>
+      </button>
+    </div>
+
+  </div>
+  <div *ngIf="bodyState === 'down'" class="box-body">
+
+    <!-- Search Form Start style="height:445px; overflow-y:hidden;" -->
+    <form class="form-horizontal" [formGroup]="searchForm">
+      <div class="box box-info">
+        <div class="box-body no-padding form-2">
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'searOrgnMgmtCd'" [label]="'L_ORGN_CD'"></cmm-label><!-- 번역필요 !==조직코드==! -->
+              </div>
+              <div class="input-group col-sm-4">
+                <cmm-modal-select #searOrgnMgmtCd [name]="'searOrgnMgmtCd'" formControlName="orgnMgmtCd" [(ngModel)]="searchVo.orgnMgmtCd" 
+                  [inputType]="'UPPER'" [maxLength]="5"
+                  (popup)="click_popupComOrgn(searOrgnMgmtCd)" (valueChange)="event_changeComOrgn(searOrgnMgmtCd)">
+                </cmm-modal-select>
+              </div>
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'searAcNo'" [label]="'L_CSTM_AC_NO'"></cmm-label><!-- Compte du Trésor !==세관계좌번호==! -->
+              </div>
+              <div class="input-group col-sm-4">
+                <cmm-textinput [name]="'searAcNo'" formControlName="acNo" [(ngModel)]="searchVo.acNo"></cmm-textinput>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div class="box-footer">
+          <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button><!-- Initialiser  !== 초기화 ==! -->
+          <div class="pull-right">
+            <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button><!-- Voir  !== 조회 ==! -->
+          </div>
+        </div>
+      </div>
+    </form>
+    <!-- Search Form End -->
+
+    <div class="box no-margin">
+      <div class="box-body no-padding mgb05">
+        <cmm-wj-flex-grid #flexGrid
+          [itemsSource]="gridList"
+          [isReadOnly]="true">
+        </cmm-wj-flex-grid>
+        <cmm-paging #paging (onChangePagingInfo)="event_changedPagingInfo($event)"></cmm-paging>
+      </div>
+    </div>
+
+  </div>
+  <div *ngIf="bodyState === 'down'" class="modal-footer">
+    <cmm-button [type]="'OUTLINE'" [label]="'B_CLS'" (click)="click_Close($event)"></cmm-button>
+  </div>
+    
+</div>

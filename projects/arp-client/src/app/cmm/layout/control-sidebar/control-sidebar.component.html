@@ -1,0 +1,83 @@
+<div class="side-menu">
+  <div class="menu-wrap">
+    <div class="menu-tit">
+      <p>전체메뉴</p>
+      <img class="menu-close" src="assets/img/icon/ico-close.svg" alt="닫기 아이콘">
+    </div>
+    <ul class="mob-nav">
+        <ng-template [ngIf]="!this.isDlvry">
+          <li>
+            <a routerLink="/arp/about" (click)="closSide()">임대사업소개</a>
+          </li>
+        </ng-template>
+        <ng-template [ngIf]="!this.isDlvry">
+          <li>
+          <a routerLink="/arp/step" (click)="closSide()">임대절차</a>
+          </li>
+        </ng-template>
+        <ng-template [ngIf]="!this.isDlvry">
+          <li>
+          <a routerLink="/arp/cost" (click)="closSide()">임대사용료</a>
+          </li>
+        </ng-template>
+        <ng-template [ngIf]="!this.isDlvry">
+          <li>
+          <a routerLink="/arp/apply/_new" (click)="closSide()">임대신청</a>
+          </li>
+        </ng-template>
+        <ng-template [ngIf]="!this.isDlvry">
+          <li>
+          <a routerLink="/arp/education" (click)="closSide()">교육신청</a>
+          </li>
+        </ng-template>
+        <ng-template [ngIf]="!this.isDlvry">
+          <li>
+          <a href="https://www.elis.go.kr/allalr/selectAlrBdtOne?alrNo=47730116000006&histNo=009&menuNm=allalr&srchKwd=%EC%9D%98%EC%84%B1%EA%B5%B0+%EB%86%8D%EA%B8%B0%EA%B3%84+%EC%9E%84%EB%8C%80" (click)="closSide()">조례&nbsp;<i class="fa fa-external-link" aria-hidden="true"></i></a>
+          </li>
+        </ng-template>
+        <ng-template [ngIf]="!this.isDlvry">
+          <li>
+            <a routerLink="/arp/sitemap" (click)="closSide()">사이트맵</a>
+          </li>
+        </ng-template>
+        <ng-template [ngIf]="this.isDlvry">
+          <li>
+            <a routerLink="/arp/dlvry-out" (click)="closSide()">출고운송 목록</a>
+          </li>
+        </ng-template>
+        <ng-template [ngIf]="this.isDlvry">
+          <li>
+            <a routerLink="/arp/dlvry-in" (click)="closSide()">입고운송 목록</a>
+          </li>
+        </ng-template>
+    </ul>
+    <div class="login-area">
+      <!--로그인 전 display:flex-->
+      <ng-template [ngIf]="!this.cmmLoginService.isLogin">
+        <ul class="login-btn login-before">
+          <li><a routerLink="/login" (click)="closSide()">>로그인</a></li>
+          <li class="green"><a routerLink="/arp/req-member-reg" (click)="closSide()">>회원가입</a></li>
+        </ul>
+      </ng-template>
+      <ng-template [ngIf]="this.cmmLoginService.isLogin">
+        <!--로그인 후 display:none-->
+        <ul class="login-btn login-before">
+          <ng-template [ngIf]="!this.isDlvry">
+            <li><a routerLink="/arp/mypage" (click)="closSide()">마이페이지</a></li>
+          </ng-template>
+          <li style="cursor: pointer;"><a (click)="logoutAction()">로그아웃</a></li>
+        </ul>
+      </ng-template>
+    </div>
+    <!-- <div class="login-area">
+      <ul class="login-btn login-before">
+        <li><a routerLink="/login" (click)="closSide()">로그인</a></li>
+        <li class="green"><a routerLink="/arp/req-member-reg" (click)="closSide()">회원가입</a></li>
+      </ul>
+      <ul class="login-btn login-after">
+        <li><a routerLink="/arp/mypage" (click)="closSide()">마이페이지</a></li>
+        <li><a (click)="logoutAction()">로그아웃</a></li>
+      </ul>
+    </div> -->
+  </div>
+</div>

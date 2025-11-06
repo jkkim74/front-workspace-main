@@ -1,0 +1,124 @@
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+<!-- Main content -->
+<section class="content">
+<div class="box box-info">
+    <div class="row no-margin" style="display: grid;">
+        <div class="form-group form-group-sm" >
+            <div class="col-sm-3 control-label2 label2_tit">
+                <div class="box">
+                    <div class="box-header">
+                        <h4 class="subtitle"><span>{{ 'L_MCHN_NM' | translate}}</span></h4>
+                        <div class="box-tools pull-right">
+                            <cmm-button [type]="'GRID'" [label]="'B_BNDL_APLY'" (click)="click_applyAmd(insrList1)"></cmm-button>
+                            <cmm-button [type]="'ROW_ADD'" [label]="'B_ROW_ADD'" (click)="click_insertEditRow(insrList1)"></cmm-button>
+                            <cmm-button [type]="'ROW_DEL'" [label]="'B_ROW_DEL'" (click)="click_deleteEditRow(insrList1)" [disabled]="false"></cmm-button>
+                        </div>
+                    </div>
+                    <div class="form-horizontal no-padding">
+                        <cmm-wj-flex-grid #flexGrid1 [itemsSource]="insrList1" [selectionMode]="'Row'"
+                            (initialized)="event_initGrid1(flexGrid1)"  (cellEditEnded)="event_cellEditEnded(flexGrid1, $event)">
+                            <!-- <wj-flex-grid-column [header]="''" [binding]="'chkSel'" [width]="40"  ></wj-flex-grid-column>
+                            <wj-flex-grid-column [header]="'L_CD'" [binding]="'amdCd'" [width]="'*'" [align]="'center'" [format]="'d3'"
+                                [cssClass]="'wijmo-cell-edit'"></wj-flex-grid-column>
+                
+                            <wj-flex-grid-column [header]="'L_MCHN_NM_CD'" [binding]="'amdNm'" [width]="'2*'" [align]="'center'"
+                                [cssClass]="'wijmo-cell-edit'"></wj-flex-grid-column> -->
+                        </cmm-wj-flex-grid>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-3 control-label2 label2_tit">
+                <div class="box">
+                    <div class="box-header">
+                        <h4 class="subtitle"><span>{{ 'L_MCHN_JOB' | translate}}</span></h4>
+                        <div class="box-tools pull-right">
+                            <cmm-button [type]="'GRID'" [label]="'B_BNDL_APLY'" (click)="click_applyWork(insrList2)"></cmm-button>
+                            <cmm-button [type]="'ROW_ADD'" [label]="'B_ROW_ADD'" (click)="click_insertEditRow(insrList2)"></cmm-button>
+                            <cmm-button [type]="'ROW_DEL'" [label]="'B_ROW_DEL'" (click)="click_deleteEditRow(insrList2)" [disabled]="false"></cmm-button>
+                        </div>
+                    </div>
+                    <div class="form-horizontal no-padding">
+                        <cmm-wj-flex-grid #flexGrid2 [itemsSource]="insrList2" [selectionMode]="'Row'" class="all-scrollbars"
+                            (initialized)="event_initGrid2(flexGrid2)" (cellEditEnded)="event_cellEditEnded(flexGrid1, $event)">
+                            <!-- <wj-flex-grid-column [header]="''" [binding]="'chkSel'" [width]="40"></wj-flex-grid-column>
+                            <wj-flex-grid-column [header]="'L_CD'" [binding]="'workCd'" [width]="'*'" [isReadOnly]="true" [align]="'center'" [format]="'d2'"
+                                [cssClass]="'wijmo-cell-edit'"></wj-flex-grid-column>
+                            
+                            <wj-flex-grid-column [header]="'L_MCHN_JOB'" [binding]="'workNm'" [width]="'2*'" [isReadOnly]="false" [align]="'center'"
+                                [cssClass]="'wijmo-cell-edit'"></wj-flex-grid-column> -->
+                        </cmm-wj-flex-grid>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-5 control-label2 label2_tit">
+                <div class="box">
+                    <div class="box-header">
+                        <h4 class="subtitle"><span>{{ 'L_FRM' | translate}} / {{ 'L_STSZ' | translate}}</span></h4>
+                        <div class="box-tools pull-right">
+                            <cmm-button [type]="'GRID'" [label]="'B_BNDL_APLY'" (click)="click_applyForm(insrList3)"></cmm-button>
+                            <cmm-button [type]="'ROW_ADD'" [label]="'B_ROW_ADD'" (click)="click_insertEditRow(insrList3)"></cmm-button>
+                            <cmm-button [type]="'ROW_DEL'" [label]="'B_ROW_DEL'" (click)="click_deleteEditRow(insrList3)" [disabled]="false"></cmm-button>
+                        </div>
+                    </div>
+                    <div class="form-horizontal no-padding">
+                        <cmm-wj-flex-grid #flexGrid3 [itemsSource]="insrList3" [selectionMode]="'Row'" class="all-scrollbars"
+                            (initialized)="event_initGrid3(flexGrid3)" (cellEditEnded)="event_cellEditEnded(flexGrid1, $event)">
+                            <!-- <wj-flex-grid-column [header]="''" [binding]="'chkSel'" [width]="40"></wj-flex-grid-column>
+                            <wj-flex-grid-column [header]="'L_CD'" [binding]="'formCd'" [width]="'*'" [isReadOnly]="true" [align]="'center'" [format]="'d4'"
+                                [cssClass]="'wijmo-cell-edit'"></wj-flex-grid-column>
+                            
+                            <wj-flex-grid-column [header]="'L_FRM'" [binding]="'formNm'" [width]="'2*'" [isReadOnly]="false" [align]="'center'"
+                                [cssClass]="'wijmo-cell-edit'"></wj-flex-grid-column>
+
+                            <wj-flex-grid-column [header]="'L_STSZ'" [binding]="'amdType'" [width]="'2*'" [isReadOnly]="false" [align]="'center'"
+                                [cssClass]="'wijmo-cell-edit'"></wj-flex-grid-column> -->
+                        </cmm-wj-flex-grid>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="box box-default">
+                <div class="box-header">
+                    <h4 class="subtitle"><span>{{ 'L_MNUR' | translate}}</span></h4>
+                    <div class="box-tools pull-right">
+                        <cmm-button [type]="'GRID'" [label]="'B_BNDL_APLY'" (click)="click_applyCompany(insrList4)"></cmm-button>
+                        <cmm-button [type]="'ROW_ADD'" [label]="'B_ROW_ADD'" (click)="click_popupCodeDetlPopup(insrList4)"></cmm-button>
+                        <cmm-button [type]="'ROW_DEL'" [label]="'B_ROW_DEL'" (click)="click_deleteEditRow(insrList4)" [disabled]="false"></cmm-button>
+                    </div>
+                </div>
+                <div class="form-horizontal no-padding">
+                    <cmm-wj-flex-grid #flexGrid4 [itemsSource]="insrList4" [selectionMode]="'Row'" 
+                        (initialized)="event_initGrid4(flexGrid4)" (cellEditEnded)="event_cellEditEnded(flexGrid1, $event)">
+                        <wj-flex-grid-column [header]="''" [binding]="'chkSel'" [width]="40"></wj-flex-grid-column>
+                        <!-- <wj-flex-grid-column [header]="'L_MCHN_CD'" [binding]="'amdNo'" [width]="'*'" [isReadOnly]="true" [align]="'center'"
+                            [cssClass]="'wijmo-cell-edit'"></wj-flex-grid-column>
+                        <wj-flex-grid-column [header]="'L_MKR_CD'" [binding]="'companyCd'" [width]="'*'" [isReadOnly]="false" [align]="'center'"
+                            [cssClass]="'wijmo-cell-edit'"></wj-flex-grid-column>
+                        <wj-flex-grid-column [header]="'L_MKR_NM'" [binding]="'companyNm'" [width]="'*'" [isReadOnly]="false" [align]="'center'"
+                            [cssClass]="'wijmo-cell-edit'"></wj-flex-grid-column> -->
+                    </cmm-wj-flex-grid>
+                </div>
+</div>
+
+        <div class="btn-groups">
+            <cmm-button [type]="'LIST'" [label]="'B_LST'" (click)="_click_List()"></cmm-button>
+            <!-- <div>
+                        <div>
+                            <cmm-button [type]="'ATR'" [label]="'B_SELECT_LAST'" (click)="click_Last()"></cmm-button>
+                        </div>
+                        <div *ngIf="isRegist">
+                            <cmm-button [type]="'RGSR'" [label]="'B_RGSR'" (click)="click_Regist()"></cmm-button>
+                        </div>
+                        <div *ngIf="!isRegist">
+                            <cmm-button [type]="'ATR'" [label]="'B_ATR'" (click)="click_Update()"></cmm-button>
+                        </div>
+                        <div *ngIf="!isRegist">
+                            <cmm-button [type]="'DEL'" [label]="'B_DEL'" (click)="click_Delete()"></cmm-button>
+                        </div>
+                    </div> -->
+        </div>
+
+</section>

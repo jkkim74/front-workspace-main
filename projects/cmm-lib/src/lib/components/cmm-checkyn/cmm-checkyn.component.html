@@ -1,0 +1,7 @@
+<div class="input-group-sm" class="cmm-checkbox-group">
+  <mat-checkbox class="cmm-checkbox-button" [disabled]="readOnly"
+  	[color]="checkColor"  
+		id="{{name}}" name="{{name}}" [(ngModel)]="checked" (change)="checkValue($event)">
+    <span [ngStyle]="{'color': color}">{{checkLabel | translate}}</span>
+  </mat-checkbox>
+</div>

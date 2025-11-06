@@ -1,0 +1,123 @@
+/* 평가판 wijmo 표시 처리 */
+a[href^="https://www.grapecity."] {
+	display: none;
+}
+
+/* 셀고정시 고정 헤더컬럼의 z-index가 1로 설정되어 비고정 컬럼이 고정컬럼을 덮어버림 3->0 */
+/* style/wijmo/wijmo.css가 추가되면서 헤더의 font가 bold가 되어버려 normal로 수정함 */
+.wj-cell.wj-header {
+	display: flex;
+	vertical-align: middle;
+	text-align: center;
+	white-space: normal;
+	text-overflow: clip;
+	align-items: center;
+	justify-content: center;
+	font-weight: normal;
+	background: #e5e5e5;
+	z-index:0;
+	padding: 0;
+}
+
+/* grid footer: align */
+.wj-colfooters .wj-cell.wj-align-right {
+	display: block;
+	text-align: right !important;
+	padding: 4px 6px 3px 6px;
+}
+.wj-colfooters .wj-cell.wj-align-left {
+	display: block;
+	text-align: left !important;
+	padding: 4px 6px 3px 6px;
+}
+
+
+/* -- wijmo.theme.light Paging menu -- */
+.wj-input-group div[wj-part='header'] {padding:4px 5px;}
+.wj-content .wj-input-group-btn > .wj-btn, .wj-content .wj-btn-group > .wj-btn {background-color: #f4f4f4; color:#444; height:24px;}
+.wj-content .wj-input-group .wj-form-control {padding:4px 5px;}
+
+/* Edit Grid */
+.wj-cell .label_tit {white-space: normal;}
+.wj-state-selected .label_tit {color: #333;}
+.wj-cell.cmm-cell-edit {padding: 1px;line-height: 27px;}
+.wj-cell.wijmo-cell-edit:before {content: "";position: absolute;left: 1px;top: 1px;bottom: 1px;right: 1px;border: 1px solid #ddd;box-sizing: border-box;z-index: 0;}
+.wj-cell.wijmo-cell-edit.wj-state-selected:before {border: 1px solid #fff;}
+.wj-cell.wijmo-cell-edit input {position: relative;background: none;}
+
+.multirow_add .box-header {border-top: 1px solid #ddd;}
+.multirow_add>div:first-child>.box-header {border-top: none;}
+
+/* wigimo.css */
+.wj-content .wj-input-group-btn > .wj-btn:hover,.wj-content .wj-btn-group > .wj-btn:hover {background: #e9e9e9;}
+.wj-content .wj-input-group-btn > .wj-btn:focus,.wj-content .wj-btn-group > .wj-btn:focus {background: #e9e9e9;}
+.wj-content:not(.wj-dropdown-panel):not(.wj-listbox):not(.wj-flexgrid):not(.wj-calendar-outer):not(.wj-multi-autocomplete){border:1px solid #ddd;}
+
+.wj-multirow .wj-cell.wj-record-end:not(.wj-header){border-bottom-color:#b2b2b2;}
+.wj-multirow .wj-cell.wj-group-end{border-right-color:#b2b2b2 !important;}
+.wj-tooltip {max-width: 600px;}
+
+/* wigmo.theme.light.css */
+.wj-content, .wj-input-group, .wj-btn-group, .wj-btn-group-vertical, .wj-tooltip, .customEdit {border-radius: 0;}
+.wj-input-btn-visible {border-radius: 3px;}
+
+div[wj-part='rhcells'] .wj-header {background: #f4f4f4;}
+.wj-cell {border-right: 1px solid rgba(0, 0, 0, 0.1);border-bottom: 1px solid rgba(0, 0, 0, 0.1);font-size: 14px;}
+.wj-cells .wj-cell.wj-state-multi-selected {background: #dcdee3; color: #505050;}
+.wj-cells .wj-cell.wj-state-selected .input-group{background:#a8adba;color:#222;}
+.wj-content .wj-input-group-btn > .wj-btn, .wj-content .wj-btn-group > .wj-btn{background:#f8f8f8; height:24px;}
+
+.wj-cells .form-control{height:26px;line-height:18px;font-size:14px;padding:5px;}
+.wj-cells .select2-container--default .select2-selection--single, .select2-selection .select2-selection--single{padding:0 5px; height:23px !important; font-size:13px !important;}
+.wj-cells .select2-selection__arrow{height:16px !important;}
+
+/* wijmo checkbox의 경우 정가운데 위치 */
+.wj-flexgrid .wj-row > .wj-cell:first-child label input[type=checkbox] {
+	margin: 0;
+}
+
+/* Cellmaker.makeImage */
+.wj-cell-maker {
+	width: unset !important;
+	height: unset !important;
+}
+button.wj-cell-maker {
+	position: relative !important;
+	left: unset !important;
+	top: unset !important;
+	color: #fff !important;
+}
+
+/* TREE GRID */
+.wj-cell.wj-group {
+	background: white;
+	color: #666666;
+}
+.wj-cell.wj-group.wj-alt:not(.wj-state-selected):not(.wj-state-multi-selected) {
+	background: #f4f4f4;
+	color: #666666;
+}
+
+/* TREE VIEW */
+.wj-treeview .wj-node .wj-node-text {
+	overflow-x: clip;
+	width: calc(100% - 20px);
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+/* Grid Link */
+.grid-link {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  cursor: pointer;
+  color: #7229d0;
+  text-decoration:underline;
+}
+.grid-normal {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  cursor: default;
+}

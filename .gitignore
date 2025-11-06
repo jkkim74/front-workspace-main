@@ -1,0 +1,16 @@
+node_modules
+.angular
+dist
+angular.json
+# projects/amr-client/src/app/cmm/services/menu-list.service.ts
+# projects/amr-client/src/favicon.ico
+# projects/amr-client/src/assets/img/logo_amr.png
+# projects/amr-client/src/assets/img/logo_mini.png
+# projects/cmm-lib/assets/img/ycg_logo3.png
+# projects/cmm-lib/src/lib/components/cmm-loading-spinner/cmm-loading-spinner.component.html
+# projects/cmm-lib/src/lib/components/cmm-loading-spinner/cmm-loading-spinner.component.css
+# projects/cmm-lib/assets/img/ycg_logo4.png
+# projects/assets/img/ycg_logo3.png
+# projects/assets/img/bg_index.png
+# projects/amr-client/src/assets/img/amr/amr_login_logo.png
+# projects/amr-client/src/assets/img/amr/main_background.png

@@ -1,0 +1,33 @@
+<div class="modal-info modal-md">
+  
+  <div class="modal-header">
+    <h4 class="modal-title pull-left">{{ 'T_PWD_CFRM' | translate }}</h4> <!-- Confirmer le mot de passe !==비밀번호확인==! -->
+    &nbsp;&nbsp;<small></small>
+    <button type="button" class="close pull-right" aria-label="Close" (click)="click_Close($event)">
+      <i class="fa fa-close"></i>
+    </button>
+  </div>
+
+  <div class="box-body">
+    <form class="form-horizontal" [formGroup]="pwdCfrmForm">
+      <div class="box-body top-border bottom-border no-padding form-2">
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-4 control-label2 label2_tit">
+              <cmm-label [for]="'pwdCfrmForm_pwd'" [label]="'L_PWD'" [required]="true"></cmm-label> <!-- mot de passe !==비밀번호==! -->
+            </div>
+            <div class="input-group col-sm-8">
+              <cmm-textinput [name]="'pwdCfrmForm_pwd'" formControlName="pwd"  [(ngModel)]="pwdCfrmVo.pwd" [displayType]="'password'" ></cmm-textinput>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="modal-footer">
+    <cmm-button [type]="'OUTLINE'" [label]="'L_CFRM'" (click)="click_Confirm($event)"></cmm-button>
+    <cmm-button [type]="'OUTLINE'" [label]="'B_CLS'" (click)="click_Close($event)"></cmm-button>
+  </div>
+    
+</div>

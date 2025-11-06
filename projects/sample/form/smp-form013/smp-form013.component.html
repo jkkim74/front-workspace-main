@@ -1,0 +1,134 @@
+
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+
+  <div class="box">
+    <form class="form-horizontal">
+      <div class="box-body no-padding form-2 top-border">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_tin'" [label]="'TIN'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'searchForm_tin'"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'userTp'" [label]="'사용자구분'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-radiobox [name]="'userTp'" [itemSource]="userTp"></cmm-radiobox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_name'" [label]="'이름'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'searchForm_name'"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_no'" [label]="'주민번호'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'searchForm_no'"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_sex'" [label]="'성별'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-radiobox [name]="'searchForm_sex'" [itemSource]="sexTp"></cmm-radiobox>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_year'" [label]="'생년월일'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-dateinput [name]="'searchForm_year'"></cmm-dateinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_tel1'" [label]="'전화번호 #1'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'searchForm_tel1'"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_tel2'" [label]="'전화번호 #2'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'searchForm_tel2'"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_email1'" [label]="'e-Mail'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'searchForm_email1'"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_email2'" [label]="'확인 e-Mail'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'searchForm_email2'"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_addr'" [label]="'주소'" ></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-textinput [name]="'searchForm_addr'"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_recaptcha'" [label]="'보안문자'"></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-recaptcha #reCaptcha (resolved)="event_resolved($event)"></cmm-recaptcha>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      
+    </form>
+
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'RGSR'" [label]="'B_RGSR'" (click)="click_Regist()" [disabled]="! isRegist"></cmm-button>
+        <cmm-button [type]="'ATR'" [label]="'B_ATR'" (click)="click_Update()" [disabled]="isRegist"></cmm-button>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+<!-- /.content -->

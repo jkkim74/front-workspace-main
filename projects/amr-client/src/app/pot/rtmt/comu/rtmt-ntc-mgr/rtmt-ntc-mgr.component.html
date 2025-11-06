@@ -1,0 +1,102 @@
+
+<!-- Main content -->
+ <div class="page-container">
+          
+        <!-- ## $App Screen Content ## -->
+        <main class="main">
+            <div class="container-fluid">
+              <cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+                <!-- form start -->
+                <form [formGroup]="searchForm">
+                  <div id="collapseSearchbox">
+                    <div class="row g-3 am-searchbox">
+                            <div class="col-md-6">
+                                <cmm-label [for]="'searchForm_makeDt'" [label]="'L_MAKE_DTTM'" ></cmm-label><!-- 등록일자 -->
+                                <cmm-daterange [name]="'searchForm_makeDt'" [daterange]="searchRange" (changed)="event_changedRange($event)"></cmm-daterange>
+                            </div>
+                            <div class="col-md-6">
+                                <cmm-label [for]="'ntcTtle'" [label]="'L_TTLE'"></cmm-label><!-- 제목 -->
+                                <cmm-textinput [name]="'ntcTtle'" (keydown.enter)="click_Search()" formControlName="ntcTtle" [(ngModel)]="searchVo.ntcTtle" [placeholder]="'제목을 입력하세요.(네글자 이상)'"></cmm-textinput>
+                               
+                            </div>
+                            <div class="col-12 am-btn-group">
+                                <div class="am-group-left">
+                                    <!-- <button class="btn am-btn" type="button" id="btnReset"><i class="ri-reset-left-line"></i> 조건 초기화</button> -->
+                                    <i class="ri-reset-left-line"></i><cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"  [customClass]="'am-btn'"></cmm-button>
+                                </div>
+                                <div class="am-group-right">
+                                    <!-- <button class="btn am-btn-primary" type="button" id="btnSearch">조회</button> -->
+                                     <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"  [customClass]="'am-btn-primary'"></cmm-button>
+                                </div>
+                            </div>
+                    </div>
+
+                  </div>
+                </form>
+                <!-- <div class="box-footer">
+                  <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"  [customClass]="'am-btn-primary'"></cmm-button>
+                  <div class="pull-right">
+                    <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"  [customClass]="'am-btn-primary'"></cmm-button>
+                  </div>
+                </div> -->
+            
+              <!-- Search Form End -->
+
+                <div class="am-collapse-btn-holder">
+                    <button class="btn am-collapse-btn" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSearchbox" aria-expanded="false" aria-controls="collapseSearchbox">
+                        조회조건 <i class="ri-arrow-up-s-line"></i>
+                    </button>
+                </div>
+                 
+                 <!-- table -->
+                <div class="am-table-area">
+                    <!-- <div class="am-area-util">
+                        <div class="am-label-item">
+                            <span class="am-label">조회 개수 :</span><span id="gridTotalCount">0</span>
+                        </div>
+                    </div> -->
+                    <!-- <div class="am-table-wrapper" id="grid" style="min-height: 600px ;"></div>-->
+                    <div class="am-area-footer">                        
+                        <div class="am-btn-group">
+                            <div class="am-group-right">
+                                <cmm-button [type]="'NEW'" [label]="'B_NEW'" (click)="click_New()" [customClass]="'am-btn-primary'"></cmm-button>
+                            </div>
+                        </div>
+                    </div>
+                      <div class="box">
+                      <!-- <div class="box-header btn-groups">
+                          <div class="pull-right">
+                            <cmm-button [type]="'NEW'" [label]="'B_NEW'" (click)="click_New()"></cmm-button>
+                          </div>
+                        </div> -->
+          
+                          <!-- GridList Start -->
+                        <div class="box-body no-padding">
+                            <cmm-wj-flex-grid #flexGrid
+                            [itemsSource]="gridList"
+                            [isReadOnly]="true"
+                            [displayRowCnts] = "15"
+                            (dblclick)="event_clickGrid($event)"
+                            (initialized)="event_initGrid(flexGrid)">
+                            </cmm-wj-flex-grid>
+                            <!-- 
+                            (selectionChanged)="event_selectGrid($event)"
+                            -->
+                            <cmm-paging2 #paging></cmm-paging2>
+                        </div>
+                        <!-- GridList End -->
+                      </div>
+           
+   
+                </div>
+            </div>
+        </main>
+    </div>
+<footer>
+    <div class="footer-left">
+        Copyright 2025.INPLAB INC. Allrights reserved.
+    </div>
+    <div class="footer-right">
+        <span>Design, Implementation of INPLAB</span>
+    </div>
+</footer>

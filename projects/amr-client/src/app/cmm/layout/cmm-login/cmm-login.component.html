@@ -1,0 +1,87 @@
+<section class="amr_login_wrap" style="background-color: #F5F7FA;">
+  <div class="amr_login" [ngClass]="{'collapse': loginMode !== 'LOGIN'}">
+    <!-- login_inner -->
+    <div class="login_inner">
+      <!-- login_top -->
+      <!-- <div class="login_top"> -->
+        <!-- <h1 class="logo">
+          <strong><span class="blind">USC</span></strong>
+        </h1> -->
+        <!-- <ul _ngcontent-c9="" class="nav navbar-nav"> -->
+          <!-- <li class="dropdown messages-menu"> -->
+            <!-- <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+              <span class="">{{currentLangNm}}</span>
+              <i class="fa fa-globe"></i>
+            </a> -->
+            <!-- <ul class="dropdown-menu custommm_ty2">
+              <li>
+                <ul class="menu">
+                  <li *ngFor="let langItem of langList;">
+                    <a (click)="click_changeLanguage(langItem.langCd)">
+                      <div class="inner">
+                        <div class="inner_cont">
+                          <span class="cont_list">{{langItem.langNm}}</span>
+                        </div>
+                      </div>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+            </ul> -->
+          <!-- </li> -->
+        <!-- </ul> -->
+      <!-- </div> -->
+      <!-- login_box form_box -->
+      <div class="login_box form_box" 
+          style="width: -webkit-fill-available;
+                text-align: -webkit-center;
+                height: auto;
+                border-radius: 14px;
+                border-style: solid;
+                border-color: #F5F5F5;">
+        <!-- <div class="form_tit form02">
+          <strong>{{ 'L_ID_LGN' | translate }}</strong> Connexion par identifiant !==ID로 로그인==!
+        </div> -->
+                <h1 class="logo">
+                  <strong><span class="blind">USC</span></strong>
+                </h1>
+        <label for="id"style="display: none;"></label><label for="password"style="display: none;"></label>
+        <form [formGroup]="loginForm" style="width: 50%; margin-top: 75px;">
+          <div class="form_real form_ty1">
+            <input type="text" class="form-control" placeholder="{{'L_ID'|translate}}" id="id"  formControlName="id" [(ngModel)]="loginVo.id"> <!--Identifiant !==ID==!-->
+            <span class="form_ico">
+              <i class="xi-user-o"></i>
+            </span>
+          </div>
+          <div class="form_real form_ty2">
+            <input type="password" class="form-control" placeholder="{{'L_PWD'|translate}}" id="password" formControlName="password" [(ngModel)]="loginVo.password">  <!--Mot de passe !==비밀번호==!-->
+            <span class="form_ico">
+              <i class="xi-unlock-o"></i>
+            </span>
+          </div>
+          <div class="form_opt">
+            <div class="opt_util">
+              <div class="login_chk">
+                <cmm-checkyn [name]="'saveYn'" formControlName="isSaved" [checkLabel]="'L_ID_SAVE'|translate" (changed)="change_checkVal()" [(ngModel)]="loginVo.isSaved"></cmm-checkyn> <!--Se souvenir de moi !==ID저장==!-->
+              </div>
+            </div>
+            <div class="opt_btn">
+              <button class="confirm_login" (click)="loginAction()"><i class="xi-power-off"></i> {{'B_LOGIN'|translate}}</button>  <!--Se connecter !==Login==!-->
+            </div>
+          </div>
+        </form>
+        <div class="support_btn" style="width: 50%;">
+            <button class="find-pass" (click)="click_changeLoginMode('FIND')">{{'B_ID_PWD_INQT'|translate}}</button><!--Identifiant ou mot de passe oublié ?  !==ID/비밀번호 찾기==!-->
+        </div>
+      </div>
+    </div>
+    <!-- <cmm-bottom-area cmmRtl></cmm-bottom-area> -->
+    <!-- //login_inner -->
+
+    <!-- amr_login_foot -->
+    <div class="amr_login_foot" style="font-size: medium ;font-weight: bold; color: black; text-shadow: -2px 0px white, 0px 2px white, 2px 0px white, 0px -2px white;">Copyright 2025. INPLAB INC. All rights reserved.</div>
+  </div>
+  <!-- //ipt_login -->
+  <cmm-find-password (changeLoginMode)="click_changeLoginMode($event)" [ngClass]="{'collapse': loginMode !== 'FIND'}"></cmm-find-password>
+
+</section>

@@ -1,0 +1,192 @@
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+
+  <!-- Search Form Start -->
+  <div class="box box-info">
+    <form class="form-horizontal">
+      <div class="box-body no-padding form-2">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_searchKeywordFrom'" [label]="'L_RGSR_DT'" [required]="true"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-daterange [name]="'searchForm_searchKeywordFrom'"></cmm-daterange>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_comnCd'" [label]="'L_COMN_CD_ID'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-textinput [name]="'searchForm_comnCd'"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+      </div>
+    </div>
+  </div>
+  <!-- Search Form End -->
+
+  <div class="box">
+    <!-- GridList Start -->
+   	<div class="box-body no-padding">
+      <div class="pull-right" style="display: flex">
+        <cmm-button [label]="'B_XLS_TMPL'" [size]="'SM'" (click)="click_downloadTemplate('DSheet')"></cmm-button>
+        <cmm-excel-import #excelImport [layout]="importLayout_DS" [headerRows]="2" (itemSourceChanged)="event_excelImported($event)"></cmm-excel-import>
+      </div>
+		  <cmm-wj-flex-grid #flexGrid
+        [itemsSource]="gridList"
+        [isReadOnly]="true"
+        [displayRowCnts]="6"
+        (initialized)="event_initGrid(flexGrid)">
+      </cmm-wj-flex-grid>
+      <cmm-excel-export #excelExport></cmm-excel-export><!-- excel 출력 -->
+    </div>
+    <!-- GridList End -->
+    <div class="box-footer">
+      <cmm-button [type]="'XLS'" [label]="'Export Grid to Excel'" (click)="click_exportGridExcel(flexGrid)"></cmm-button>
+      <cmm-button [type]="'XLS'" [label]="'Export List to Excel'" (click)="click_exportListExcel(excelExport)"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'RGSR'" [label]="'B_RGSR'"></cmm-button>
+      </div>
+    </div>
+  </div>
+  <cmm-divider></cmm-divider>
+
+
+
+
+
+
+
+  <div class="box">
+    <div class="box-header no-border">
+      <h4 class="subtitle" style="display: inline-block;"><span>HeaderGroup Excel Import</span></h4>
+      <div class="pull-right">
+        <cmm-button [type]="'INT'" [size]="'SM'" [label]="'B_INT'" (click)="click_groupReset()"></cmm-button>
+        <cmm-button [type]="'INQT'" [size]="'SM'" [label]="'B_INQT'" (click)="click_groupSearch()"></cmm-button>
+      </div>
+    </div>
+    <div class="box-body no-padding">
+      <div class="pull-left" style="display: flex">
+        <cmm-button [label]="'B_XLS_TMPL'" [size]="'SM'" (click)="click_downloadTemplate('CSheet')"></cmm-button>
+        <cmm-excel-import #group_excelImport [layout]="importLayout_CS" [headerRows]="2" (itemSourceChanged)="event_group_excelImported($event)"></cmm-excel-import>
+      </div>
+      <div class="pull-right">
+        <cmm-button [type]="'XLS'" [size]="'SM'" [label]="'B_XLS_DWNL'" (click)="click_exportListGroupExcel(group_excelExport)"></cmm-button>
+      </div>
+      <cmm-wj-flex-grid #groupGrid
+        [itemsSource]="groupList"
+        [isReadOnly]="false"
+        (initialized)="event_initGroupGrid(groupGrid)">
+      </cmm-wj-flex-grid>
+      <cmm-excel-export #group_excelExport></cmm-excel-export>
+    </div>
+    <div class="box-footer">
+      <cmm-button [type]="'XLS'" [label]="'Export Group to Excel'" (click)="click_exportGroupExcel(group_excelExport)"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'RGSR'" [label]="'B_RGSR'"></cmm-button>
+      </div>
+    </div>
+  </div>
+  <cmm-divider></cmm-divider>
+
+
+
+
+
+
+  <div class="box">
+    <div class="box-header no-border">
+      <h4 class="subtitle" style="display: inline-block;"><span>MultiSheet Excel Import</span></h4>
+      <div class="pull-right">
+        <cmm-button [type]="'INT'" [size]="'SM'" [label]="'B_INT'" (click)="click_multiReset()"></cmm-button>
+      </div>
+    </div>
+    <div class="box-body no-padding">
+      <div class="pull-left" style="display: flex">
+        <cmm-button [label]="'B_XLS_TMPL'" [size]="'SM'" (click)="click_downloadTemplate('MultiSheet')"></cmm-button>
+        <cmm-excel-import #multi_excelImport [multiLayout]="multiLayout" [headerRows]="2" (itemSourceChanged)="event_multiSheetImported($event)" (loadError)="event_loadError($event)"></cmm-excel-import>
+      </div>
+      <div class="pull-right">
+        <cmm-button [type]="'XLS'" [size]="'SM'" [label]="'B_XLS_DWNL'" (click)="click_multiSheetExport(multiSheetExport)"></cmm-button>
+      </div>
+      <cmm-wj-flex-grid #multiSheetGrid
+        [itemsSource]="multiGroupList"
+        [isReadOnly]="false"
+        (initialized)="event_initGroupGrid(multiSheetGrid)">
+      </cmm-wj-flex-grid>
+      <cmm-excel-export #multiSheetExport></cmm-excel-export>
+      <cmm-wj-flex-grid #multiDetailGrid
+        [itemsSource]="multiDetailList"
+        [isReadOnly]="true"
+        [displayRowCnts]="6"
+        (initialized)="event_initGrid(multiDetailGrid)">
+      </cmm-wj-flex-grid>
+    </div>
+  </div>
+  <cmm-divider></cmm-divider>
+
+
+
+
+
+  <div class="box">
+    <div class="box-header no-border">
+      <h4 class="subtitle"><span>MutiRow Grid</span></h4>
+    </div>
+    <!-- GridList Start  class="multirow-css centered-cell" -->
+    <div class="box-body no-padding">
+      <cmm-wj-multi-row #multiRowGrid
+        [itemsSource]="gridList"
+        [isReadOnly]="true"
+        [displayRowCnts]="6"
+        (initialized)="event_initMultiGrid(multiRowGrid)">
+      </cmm-wj-multi-row>
+      <cmm-excel-export #excelMultiExport [multiGridYn]="true"></cmm-excel-export>
+    </div>
+    <!-- GridList End -->
+    <div class="box-footer">
+      <cmm-button [type]="'XLS'" [label]="'B_XLS_DWNL'" (click)="click_exportMultiExcel(excelMultiExport)"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+      </div>
+    </div>
+  </div>
+  <cmm-divider></cmm-divider>
+
+
+
+  <div class="box">
+    <div class="box-header no-border">
+      <h4 class="subtitle"><span>MassData Import/Export</span></h4>
+      <div class="pull-left">
+        <cmm-excel-import #massImport [layout]="importLayout_MS" [headerRows]="2" (itemSourceChanged)="event_massImport($event)"></cmm-excel-import>
+      </div>
+      <div class="pull-right">
+        <cmm-button [type]="'XLS'" [size]="'SM'" [label]="'MassData Export'" (click)="click_massExport(massExport)"></cmm-button>
+      </div>
+      <cmm-excel-export #massExport></cmm-excel-export>
+    </div>
+    <div class="box-body no-padding">
+      <div class="col-sm-12 no-padding">
+        <h5 class="detailtitle"><span>Send Fail List: {{massList.items.length}}</span></h5>
+      </div>
+      <cmm-wj-flex-grid #massGrid
+        [itemsSource]="massList"
+        [isReadOnly]="true"
+        (initialized)="event_initMassGrid(massGrid)">
+    </cmm-wj-flex-grid>
+    </div>
+  </div>
+
+</section>

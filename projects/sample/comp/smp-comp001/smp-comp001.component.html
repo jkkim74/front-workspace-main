@@ -1,0 +1,83 @@
+<!-- HTML주석은 라벨ID만 프랑스어 !==한글==! 병기합니다. -->
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader" [ngClass]="{collapse:!headerVisible}"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+
+  <!-- Search Form Start -->
+  <div class="box box-info">
+    <form class="form-horizontal" [formGroup]="searchForm"><!-- formGroup 지정 -->
+      <div class="box-body no-padding form-2">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit"><!-- label:for 구문은 validation시 라벨명으로 활용. formName_fieldName -->
+              <cmm-label [for]="'searchForm_searchKeywordFrom'" [label]="'L_RGSR_DT'" [required]="true"></cmm-label><!-- 필수항목 처리: required -->
+            </div>
+            <div class="input-group col-sm-4"><!-- daterange는 ngModel을 쓰지 않음. 이벤트에 의한 별도처리 -->
+              <cmm-daterange [name]="'searchForm_searchKeywordFrom'" [(daterange)]="searchRange" (changed)="event_changedRange($event)"></cmm-daterange>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_comnCd'" [label]="'L_COMN_CD_ID'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-textinput [name]="'searchForm_comnCd'" formControlName="comnCd" cmmValid [(ngModel)]="searchVo.comnCd"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit"><!-- 라벨ID는 프랑스어, 한글 병기 (번역의뢰 없음) -->
+              <cmm-label [for]="'searchForm_comnCdNm'" [label]="'L_COMN_CD_NM'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-textinput [name]="'searchForm_comnCdNm'" formControlName="comnCdNm" cmmValid [(ngModel)]="searchVo.comnCdNm"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_useYn'" [label]="'L_USE_YN'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-radiobox [name]="'searchForm_useYn'" formControlName="useYn" [codeId]="'COM_0016'" [(ngModel)]="searchVo.useYn"></cmm-radiobox>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button><!-- Initialiser  !== 초기화 ==! -->
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button><!-- Voir  !== 조회 ==! -->
+      </div>
+    </div>
+  </div>
+  <!-- Search Form End -->
+
+  <div class="box">
+    <!-- Grid Component -->
+    <smp-export-grid #gridComp [searchVo]="searchVo" 
+      (selectList)="event_selectList($event)"
+      (selectGrid)="event_selectGrid($event)">
+    </smp-export-grid>
+
+    <!-- Detail Component -->
+    <smp-export-detl #detlComp [detlVo]="detlVo" [detlEdit]="detlEdit"
+      (outputEvent)="event_detlOutput($event)">
+    </smp-export-detl>
+
+    <div class="box-footer">
+      <cmm-button [type]="'NEW'" [label]="'B_NEW'" (click)="click_New()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'RGSR'" [label]="'B_RGSR'" (click)="click_Regist()" [disabled]="! isRegist"></cmm-button>
+        <cmm-button [type]="'ATR'" [label]="'B_ATR'" (click)="click_Update()" [disabled]="isRegist"></cmm-button>
+        <cmm-button [type]="'DEL'" [label]="'B_DEL'" (click)="click_Delete()" [disabled]="isRegist"></cmm-button>
+      </div>
+    </div>
+
+    <!-- Input Form End -->
+  </div>
+
+</section>
+

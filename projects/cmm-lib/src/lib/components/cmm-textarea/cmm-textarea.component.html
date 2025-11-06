@@ -1,0 +1,12 @@
+<textarea id="{{name}}" name="{{name}}" class="form-control"
+[rows]="rows" [maxLength]="maxLength"
+[ngModel]="value" (ngModelChange)= "emitValue($event)"
+[ngClass]="{'border-warning': !isValid, 'writeArea': !readArea, 'readArea': readArea}"
+(blur)="event_blur($event)"
+[readOnly]="readOnly || readArea"
+[placeholder]="placeholder"
+[tooltip]="tooltip"
+[mention]="mentionItems"
+[mentionConfig]="{mentionSelect: mentionSelect}"
+[spellcheck]="spellcheck"
+(keydown)="event_keyDown($event)" style="font-size: 14px;"></textarea>

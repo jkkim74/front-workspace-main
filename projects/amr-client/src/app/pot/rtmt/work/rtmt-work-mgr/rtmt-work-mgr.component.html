@@ -1,0 +1,279 @@
+<cmm-page-header [pageHeader]="pageHeader" [headerVisible]="true"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content" style="padding-top: 0px !important">
+  <div class="box">
+    <div class="row no-margin infoHeader dashboardHeader">
+      <div class="col-sm-6 no-padding">
+        <div class="col-sm-3 control-label2 label2_tit">
+          <div class="infoHeaderList header_totalPeople" id="state" style="background-color: #fff2cc" #focusableDiv1
+            tabindex="0" (click)="click_selectRcec(1)">
+            <!-- <div class="chart_area">
+                                <div class="cchart circle totalPeople notVal">
+                                    <div class="cicon game chart_bg"><img src="img/main_total_icon.png" alt=""></div>
+                                </div>
+                            </div> -->
+            <div class="infoArea">
+              <em class="title">예약중</em>
+              <span class="valList"><span class="countVal" style="color: #bf9000">{{
+                  PotRtmtReceAllVo.selectRcecList
+                  }}</span></span>
+              <!-- <span class="valList"><span class="countVal">152</span><span class="unit">명</span></span> -->
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-3 control-label2 label2_tit">
+          <div class="infoHeaderList header_totalPeople" id="state" style="background-color: #ffe699" #focusableDiv2
+            tabindex="0" (click)="click_selectRcec(2)">
+            <div class="infoArea">
+              <em class="title">오늘 출고예정</em>
+              <span class="valList"><span class="countVal" style="color: #7f6000">{{
+                  PotRtmtReceAllVo.selectRcecListTodayOut
+                  }}</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-3 control-label2 label2_tit">
+          <div class="infoHeaderList header_totalPeople" id="state" style="background-color: #bdd7ee" #focusableDiv3
+            tabindex="0" (click)="click_selectRcec(3)">
+            <div class="infoArea">
+              <em class="title">내일 출고예정</em>
+              <span class="valList"><span class="countVal" style="color: #2e75b6">{{
+                  PotRtmtReceAllVo.selectRcecListTomorrowOut
+                  }}</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-3 control-label2 label2_tit">
+          <div class="infoHeaderList header_totalPeople" id="state" style="background-color: #9dc3e6" #focusableDiv4
+            tabindex="0" (click)="click_selectRcec(4)">
+            <div class="infoArea">
+              <em class="title">모레 출고예정</em>
+              <span class="valList"><span class="countVal" style="color: #1f4e79">{{
+                  PotRtmtReceAllVo.selectRcecListAfterTomorrowOut
+                  }}</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 no-padding">
+        <div class="col-sm-3 control-label2 label2_tit">
+          <div class="infoHeaderList header_totalPeople" id="state" style="background-color: #c5e0b4" #focusableDiv5
+            tabindex="0" (click)="click_selectRcec(5)">
+            <div class="infoArea">
+              <em class="title">출고중</em>
+              <span class="valList"><span class="countVal" style="color: #548235">{{
+                  PotRtmtReceAllVo.selectRcecListShipping
+                  }}</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-3 control-label2 label2_tit">
+          <div class="infoHeaderList header_totalPeople" id="state" style="background-color: #a9d18e" #focusableDiv6
+            tabindex="0" (click)="click_selectRcec(6)">
+            <div class="infoArea">
+              <em class="title">오늘 입고예정</em>
+              <span class="valList"><span class="countVal" style="color: #385723">{{
+                  PotRtmtReceAllVo.selectRcecListTodayIn
+                  }}</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-3 control-label2 label2_tit">
+          <div class="infoHeaderList header_totalPeople" id="state" style="background-color: #fce6d9" #focusableDiv7
+            tabindex="0" (click)="click_selectRcec(7)">
+            <div class="infoArea">
+              <em class="title">전체 미출고</em>
+              <span class="valList"><span class="countVal" style="color: #ac2f39">{{
+                  PotRtmtReceAllVo.selectRcecListYesterdayNonOut
+                  }}</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-3 control-label2 label2_tit">
+          <div class="infoHeaderList header_totalPeople" id="state" style="background-color: #f9c6b3" #focusableDiv8
+            tabindex="0" (click)="click_selectRcec(8)">
+            <div class="infoArea">
+              <em class="title">전체 미입고</em>
+              <span class="valList"><span class="countVal" style="color: #731b31">{{
+                  PotRtmtReceAllVo.selectRcecListYesterdayNonIn
+                  }}</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Search Form Start -->
+  <div class="box box-info">
+    <form class="form-horizontal" [formGroup]="searchForm">
+      <div class="box-body no-padding form-2">
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-1 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_mbrNm'" [label]="'이름/전화번호'"></cmm-label><!-- 신청자 -->
+            </div>
+            <div class="col-sm-2 input-group">
+              <cmm-textinput [name]="'searchForm_mbrNm'" formControlName="mbrNm" (keydown.enter)="click_Search(0)"
+                [(ngModel)]="searchVo.mbrNm"></cmm-textinput>
+            </div>
+            <div class="col-sm-1 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_makeDt'" [label]="'L_RSRV_DT'"></cmm-label><!-- 임대시작일 -->
+            </div>
+            <div class="col-sm-2 input-group">
+              <cmm-daterange [name]="'searchForm_makeDt'" [daterange]="searchRange"
+                (changed)="event_changedRange($event)"></cmm-daterange>
+            </div>
+            <div class="col-sm-1 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_rentlOffCd'" [label]="'L_RTL_OFFC'"></cmm-label><!-- 임대사업소 -->
+            </div>
+            <div class="col-sm-2 input-group">
+              <cmm-selectbox [name]="'searchForm_rentlOffCd'" formControlName="rentlOffCd"
+                (keydown.enter)="click_Search(0)" [addItem]="'all'" [codeId]="'POT_0070'"
+                [(ngModel)]="searchVo.rentlOffCd"></cmm-selectbox>
+            </div>
+            <div class="col-sm-1 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_odrStsCd'" [label]="'L_PRCS_STTS'"></cmm-label><!-- 임대상태 -->
+            </div>
+            <div class="col-sm-2 input-group">
+              <cmm-selectbox [name]="'searchForm_odrStsCd'" formControlName="odrStsCd" [addItem]="'all'"
+                (keydown.enter)="click_Search(0)" 
+                [removeItem]="'ODR002,ODR004,ODR005'" [codeId]="'POT_0078'" [(ngModel)]="searchVo.odrStsCd"></cmm-selectbox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-1 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_amdNm'" [label]="'L_MCHN_NM'"></cmm-label> <!-- 동력기 -->
+            </div>
+            <div class="col-sm-2 input-group">
+              <cmm-textinput [name]="'searchForm_amdNm'" formControlName="amdNm" (keydown.enter)="click_Search(0)"
+                [(ngModel)]="searchVo.amdNm"></cmm-textinput>
+            </div>
+            <div class="col-sm-1 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_workNm'" [label]="'L_MCHN_JOB'"></cmm-label> <!-- 작업기 -->
+            </div>
+            <div class="col-sm-2 input-group">
+              <cmm-textinput [name]="'searchForm_workNm'" formControlName="workNm" (keydown.enter)="click_Search(0)"
+                [(ngModel)]="searchVo.workNm"></cmm-textinput>
+            </div>
+            <div class="col-sm-1 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_mchnGrpNm'" [label]="'L_MCHN_GRP'"></cmm-label> <!-- 농기계그룹 -->
+            </div>
+            <div class="col-sm-2 input-group">
+              <cmm-textinput [name]="'searchForm_mchnGrpNm'" formControlName="mchnGrpNm"
+                (keydown.enter)="click_Search(0)" [(ngModel)]="searchVo.mchnGrpNm"></cmm-textinput>
+            </div>
+            <div class="col-sm-1 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_mchnDtlNm'" [label]="'L_MCHN_DTL'"></cmm-label> <!-- 상세기종 -->
+            </div>
+            <div class="col-sm-2 input-group">
+              <cmm-textinput [name]="'searchForm_mchnDtlNm'" formControlName="mchnDtlNm"
+                (keydown.enter)="click_Search(0)" [(ngModel)]="searchVo.mchnDtlNm"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+    <div class="box-footer btn-groups">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search(0)"></cmm-button>
+      </div>
+    </div>
+  </div>
+  <!-- Search Form End -->
+
+  <div class="box no-margin">
+    <div class="box-header btn-groups">
+      <cmm-button [type]="'XLS'" [size]="'SM'" [label]="'B_XLS_DWNL'"
+        (click)="exportExcel(flexGrid, '임대신청현황', 'Y')"></cmm-button>
+      <cmm-button [type]="'PDF'" [size]="'SM'" [label]="'B_PDF_DWNL'"
+        (click)="exportPdf(flexGrid, '임대신청현황', 'Y')"></cmm-button>
+      <cmm-button [type]="'DEFAULT'" [size]="'SM'" [label]="'프린트출력'" (click)="printDoc()">
+      </cmm-button>
+      <span
+        style="color: red; display: flex; justify-content: center; align-items: center; font-size: 15px; margin-left: 500ㅔ;">
+        &nbsp;※ 정렬지정 해제 "Ctrl + 좌클릭"
+      </span>
+
+      <div class="pull-right">
+        <cmm-button [type]="'INFO'" *ngIf="isMod" [label]="'임대연장'" (click)="click_extension()"></cmm-button>
+        <cmm-button [type]="'INFO'" *ngIf="isUser" [label]="'회원수정'" (click)="click_member()"></cmm-button>
+        <cmm-button [type]="'INFO'" *ngIf="isMod" [label]="'임대수정'" (click)="click_mod()"></cmm-button>
+        <cmm-button [type]="'INFO'" *ngIf="isReceCan" [label]="'B_RECE_CAN'" (click)="click_cancelPopup()"></cmm-button>
+        <cmm-button [type]="'INFO'" *ngIf="isPay" [disabled]="isPaydisabled" [label]="'B_PAY'"
+          (click)="click_payPopup()"></cmm-button>
+        <!-- <cmm-button [type]="'INFO'" *ngIf="isPayCan" [label]="'B_PAY_CAN'" (click)="click_payCalcelPopup()"></cmm-button> -->
+        <cmm-button [type]="'INFO'" *ngIf="isReceOut && !isTransport" [label]="'B_RECE_OUT'"
+          (click)="click_outPopup()"></cmm-button>
+        <cmm-button [type]="'INFO'" *ngIf="isReceOut && isTransport" [label]="'운송출고'"
+          (click)="click_outDelPopup()"></cmm-button>
+        <cmm-button [type]="'INFO'" *ngIf="isReceOutCan" [label]="'B_RECE_OUT_CAN'"
+          (click)="click_outCalcelPopup()"></cmm-button>
+        <cmm-button [type]="'INFO'" *ngIf="isReceIn && !isTransport" [label]="'B_RECE_IN'"
+          (click)="click_inPopup()"></cmm-button>
+        <cmm-button [type]="'INFO'" *ngIf="isReceIn && isTransport" [label]="'운송입고'"
+          (click)="click_inDelPopup()"></cmm-button>
+        <cmm-button [type]="'INFO'" *ngIf="isReceInCan" [label]="'B_RECE_IN_CAN'"
+          (click)="click_inCalcelPopup()"></cmm-button>
+        <cmm-button [type]="'INFO'" *ngIf="isGps" [disabled]="isGpsdisabled" [label]="'GPS'"
+          (click)="click_gpsPopup()"></cmm-button>
+        <cmm-button [type]="'NEW'" [label]="'보류 관리'" (click)="click_maint()"></cmm-button>
+        <cmm-button [type]="'NEW'" [label]="'신규 임대'" (click)="click_New()"></cmm-button>
+      </div>
+    </div>
+
+    <!-- GridList Start -->
+    <div class="box-body no-padding">
+      <cmm-wj-flex-grid #flexGrid [itemsSource]="gridList" [isReadOnly]="true" [allowSorting]="'MultiColumn'"
+        [allowDragging]="true" [headersVisibility]="'All'" [displayRowCnts]="17" (click)="onSaveStateClick()"
+        (dragend)="onSaveStateClick()" (dblclick)="event_clickGrid($event)" (initialized)="event_initGrid(flexGrid)"
+        [allowSorting]="'MultiColumn'" [refreshOnEdit]="false">
+      </cmm-wj-flex-grid>
+
+      <div style="display: none">
+        <wj-list-box #columnPicker class="column-picker" (dragstart)="handleDragStart($event)"
+          (click)="onSaveStateClick()" (dragover)="handleDragOver($event)" (drop)="handleDrop($event)"
+          (dragend)="handleDragEnd($event)">
+        </wj-list-box>
+      </div>
+      <cmm-paging2 #paging></cmm-paging2>
+      <cmm-excel-export #group_excelExport></cmm-excel-export>
+    </div>
+    <!-- GridList End -->
+
+    <cmm-button [type]="'NEW'" [label]="'B_SAVE_RESET'" (click)="onResetStateClick()"></cmm-button>
+    <cmm-button *ngIf="isAgrPrint && coAGRPrint" 
+    [label]="'농작업대행 계약서'" 
+    (click)="click_agencyapplication()" 
+    ></cmm-button>
+    <cmm-button *ngIf="isSafePrint && coSafePrint"
+     [label]="'안전처리지원 계약서'" 
+     (click)="click_printSafePopup()"
+     ></cmm-button>
+
+    <!-- <cmm-button [type]="'NEW'" [label]="'B_LOAD'" (click)="onRestoreClick()"></cmm-button> -->
+    <!-- <cmm-button [type]="'LIST'" [label]="'B_LST'" (click)="_click_List()"></cmm-button>
+            <div>
+                <div *ngIf="isRegist">
+                    <cmm-button [type]="'RGSR'" [label]="'B_RGSR'" (click)="click_Regist()"></cmm-button>
+                </div>
+                <div *ngIf="!isRegist">
+                    <cmm-button [type]="'ATR'" [label]="'B_ATR'" (click)="click_Update()"></cmm-button>
+                </div> -->
+    <!-- 관리자 영역은 삭제 기능 없고 탈퇴 처리하는 방향으로 설정함.
+                        <div  *ngIf="!isRegist">
+                            <cmm-button [type]="'DEL'" [label]="'B_DEL'" (click)="click_Delete()"></cmm-button>
+                        </div>
+                        -->
+  </div>
+  <!-- <div #map class="map" name="map" id="map" style="width:100%;height:350px;"></div> -->
+  <!-- <script ng-app ng-csp type="text/javascript"
+        src="http://dapi.kakao.com/v2/maps/sdk.js?appkey=578c38789242ad91376da827200cdd24&autoload=false"></script> -->
+</section>
+<!-- /.content -->
+<div id="grid" style="visibility: hidden"></div>

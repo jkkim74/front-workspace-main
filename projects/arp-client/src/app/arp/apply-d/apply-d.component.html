@@ -1,0 +1,294 @@
+<!--content-->
+<div class="wrap sub-wrap">
+    <!--subtop-->
+    <div class="sub-top">
+        <div class="inner">
+            <a class="back-btn" href="javascript:window.history.back();">
+                <img src="assets/img/icon/ico-back.svg" alt="뒤로가기 버튼" />
+            </a>
+            <h2 class="tit-style05">임대신청</h2>
+            <ul class="sub-nav">
+                <li>
+                    <img src="assets/img/icon/ico-home.svg" alt="홈 아이콘" />
+                </li>
+                <li class="txt-style05">HOME > 임대신청 > 임대신청서작성</li>
+            </ul>
+        </div>
+    </div>
+    <!--임대신청 장비선택-->
+    <section class="apply-form padding">
+        <div class="inner">
+            <form class="form-horizontal" [formGroup]="detlForm">
+                <h3 class="sub-tit">{{detlVo.mchnDtlNm}} 임대신청</h3>
+                <div class="form-wrap">
+                    <dl>
+                        <dt>임대기종</dt>
+                        <dd>
+                            <div class="input-box gray" style="width: auto;">
+                                <label for="mchnDtlNm" style="display: none;"style="display: none;"></label>
+                                <input id="mchnDtlNm" type="text" formControlName="mchnDtlNm" readonly
+                                    [(ngModel)]="detlVo.mchnDtlNm" />
+                            </div>
+                        </dd>
+                    </dl>
+                    <dl>
+                        <dt>임대일</dt>
+                        <dd class="date">
+                            <div class="input-wrap">
+                                <div class="date-select">
+                                    <div class="input-box">
+                                        <label for="select"style="display: none;"></label>
+                                        <select id="select" (change)="onChange($event)">
+                                            <!-- <option selected>1</option>
+                                            <option>2</option> -->
+                                        </select>
+                                    </div>
+                                    <p>일</p>
+                                    <p>
+                                        <!-- (최대 임대 일수 : 2일) 1=하루, 2=이틀, ... -->
+                                    </p>
+                                </div>
+                                <div class="date-select2">
+                                    <div class="input-box gray">
+                                        <label for="rentBgnYmd"style="display: none;"></label>
+                                        <input id="rentBgnYmd" type="text" [name]="'detlVo_rentBgnYmd'" formControlName="rentBgnYmd"
+                                            [(ngModel)]="detlVo.rentBgnYmd" data-placeholder="" readonly
+                                            aria-required="true" />
+                                    </div>
+                                    <p>~</p>
+                                    <div class="input-box gray">
+                                        <label for="rentEndYmd"style="display: none;"></label>
+                                        <input id="rentEndYmd" type="text" [name]="'detlVo_rentEndYmd'" formControlName="rentEndYmd"
+                                            [(ngModel)]="detlVo.rentEndYmd" data-placeholder="" readonly
+                                            aria-required="true" />
+                                    </div>
+                                </div>
+                                <div class="input-box gray">
+                                    <label for="rentlOffNm"style="display: none;"></label>
+                                    <input id="rentlOffNm" type="text" readonly value="{{this.rentlOffNm}}" />
+                                </div>
+                            </div>
+                            <div id="datepicker-container">
+                                <div id="calendar" class= "calendar"></div>
+                                <ul class="maker">
+                                    <li>
+                                        <span class="color"></span>
+                                        예약가능
+                                    </li>
+                                    <li>
+                                        <span class="color"></span>
+                                        예약불가능
+                                    </li>
+                                </ul>
+                            </div>
+                        </dd>
+                    </dl>
+                    <dl>
+                        <dt>임대료</dt>
+                        <dd>
+                            <div class="input-box gray red">
+                                <label for="rentlAmtTotalString"style="display: none;"></label>
+                                <input id="rentlAmtTotalString" type="text" readonly value="{{this.rentlAmtTotalString}}" />
+                            </div>
+                            <p class="price-calculate">{{this.rentlAmtString}}</p>
+                        </dd>
+                    </dl>
+                    <dl>
+                        <dt>결제방식</dt>
+                        <dd>
+                            <div class="input-box">
+                                <label for="payMethCd"style="display: none;"></label>
+                                <select id="payMethCd" [name]="'detlForm_payMethCd'" formControlName="payMethCd"
+                                    [(ngModel)]="detlVo.payMethCd">
+                                </select>
+                            </div>
+                        </dd>
+                    </dl>
+                    <dl>
+                        <dt>운송방식</dt>
+                        <dd>
+                            <div class="input-box">
+                                <label for="dlvryType"style="display: none;"></label>
+                                <select id="dlvryType" [name]="'detlForm_dlvryType'" formControlName="dlvryType"
+                                    [(ngModel)]="detlVo.dlvryType">
+                                </select>
+                            </div>
+                        </dd>
+                    </dl>
+                    <dl>
+                        <dt>작업종류</dt>
+                        <dd>
+                            <div class="input-row">
+                                <div class="input-box">
+                                    <label for="wkType"style="display: none;"></label>
+                                    <!-- <cmm-selectbox [name]="'detlForm_usgTpCd'" formControlName="usgTpCd" [(ngModel)]="detlVo.usgTpCd" [readOnly]="false"
+                                            [codeId]="'COM_0102'"></cmm-selectbox> -->
+                                    <select id="wkType" [name]="'detlForm_wkType'" formControlName="wkType"
+                                        [(ngModel)]="detlVo.wkType">
+                                        <!-- <option selected>1</option>
+                                                                                    <option>2</option> -->
+                                    </select>
+                                </div>
+                            </div>
+                        </dd>
+                    </dl>
+                    <dl>
+                        <!-- TODO: 작업량, 작업량 단위 수정 필요 -->
+                        <dt>작업량</dt>
+                        <dd class="amount">
+                            <div class="input-box">
+                                <label for="wkLoad"style="display: none;"></label>
+                                <input id="wkLoad" [name]="'detlForm_wkLoad'" formControlName="wkLoad" [readOnly]="false"
+                                    [(ngModel)]="detlVo.wkLoad" type="number" />
+                            </div>
+                            <div class="input-box">
+                                <label for="wkLoadUnitCd"style="display: none;"></label>
+                                <!-- <cmm-selectbox [name]="'detlForm_wkLoadUnitCd'" formControlName="wkLoadUnitCd" [readOnly]="false"
+                                    [(ngModel)]="detlVo.wkLoadUnitCd" [codeId]="'POT_0081'"></cmm-selectbox> -->
+                                <select id="wkLoadUnitCd" [name]="'detlForm_wkLoadUnitCd'"
+                                    formControlName="wkLoadUnitCd" [(ngModel)]="detlVo.wkLoadUnitCd">
+                                </select>
+                            </div>
+                        </dd>
+                    </dl>
+                    <dl>
+                        <dt>
+                            사용조건 및 <br />
+                            준수사항
+                        </dt>
+                        <dd class="term">
+                            <div class="tit">
+                                <p>사용조건 및 준수사항</p>
+                                <label class="checkbox">
+                                    <input type="checkbox" id="checkbox" (change)="onCheckboxChange($event)" />
+                                    <span class="check-icon">
+                                        <img src="assets/img/icon/ico-check.svg" alt="체크아이콘" />
+                                    </span>
+                                    <span class="check-txt"> 동의합니다. </span>
+                                </label>
+                            </div>
+                            <ul class="term-list">
+                                <li>임차인은 농기계를 내 것처럼 아껴서 사용한다.</li>
+                                <li>
+                                    사용 후 보관시는 깨끗이 세척한 후 안전한 창고 내에
+                                    보관한다.(1일 이상 사용할 때)
+                                </li>
+                                <li>임차 후 발생한 고장수리비는 임차인이 부담한다.</li>
+                                <li>
+                                    운전미숙, 부주의 등 임차인 과실로 발생한 고장은 임차인이
+                                    책임 수리한다.
+                                </li>
+                                <li>임대기간 중 소모되는 연료비는 임차인이 부담한다.</li>
+                                <li>
+                                    임차인이 농기계의 운반 및 사용 중 발생한 사고에 대해서는 민
+                                    • 형사상의 모든 책임을 진다.
+                                </li>
+                                <li>
+                                    사용 중 농기계를 분실 또는 파손하였을 때에는 임차인이
+                                    보상한다.
+                                </li>
+                                <li>임대기간 만료시에는 깨끗이 세척 후 지체없이 반납한다.</li>
+                                <li>
+                                    임대기간 중 농기계의 유지, 보수 및 기본운영에 필요한
+                                    소요경비(수입)비, 연료비, 농작업상해공제 등)는 임차인이
+                                    부담한다.
+                                </li>
+                                <li>
+                                    안전사고에 대비하여 임차인은 임대농기계를 대상으로
+                                    농기계종합공제에 의무적으로 가입하여야한다.<br />
+                                    (별도안전사고부당각서제출)
+                                </li>
+                            </ul>
+                        </dd>
+                    </dl>
+                    <dl>
+                        <dt>작업자</dt>
+                        <dd class="add">
+                            <div class="input-wrap2 input-wrap3">
+                                <div class="input-box">
+                                    <label for="workerNm"style="display: none;"></label>
+                                    <input id="workerNm" type="text" formControlName="workerNm" [(ngModel)]="detlVo.workerNm" />
+                                </div>
+                            </div>
+                        </dd>
+                    </dl>
+
+                    <!-- <dl>
+                        <dt>
+                            경작지 또는 <br />
+                            운송지
+                        </dt>
+                        <dd class="add2">
+                            <div class="input-box">
+                                <input type="text" placeholder="경작지 또는 배송지" />
+                            </div>
+                            <button>주소검색</button>
+                        </dd>
+                    </dl> -->
+                    <!-- <dl>
+                        <dt>추가정보</dt>
+                        <dd>
+                            <textarea></textarea>
+                        </dd>
+                    </dl> -->
+                </div>
+                <div class="btn-wrap">
+                    <button onclick="history.back();" onkeydown="if(event.key === 'Enter') history.back();">취소</button>
+                    <button class="green" (click)="click_Regist()" (keydown.enter)="click_Regist()">
+                        임대신청
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+</div>
+<!--임대신청 popup-->
+<div class="popup modal9">
+    <div class="pop-con apply-pop">
+        <h2>임대신청</h2>
+        <p class="tit1">
+            <span>[농산물줄기절단기]</span> 임대 신청을 완료하시겠습니까?
+        </p>
+        <ul class="check-list">
+            <li>
+                <dl>
+                    <dt>임대기종</dt>
+                    <dd>농산물줄기 절단기 2013-01</dd>
+                </dl>
+            </li>
+            <li>
+                <dl>
+                    <dt>임대일</dt>
+                    <dd>2023-12-28 ~ 2023-12-29 (2일)</dd>
+                </dl>
+            </li>
+            <li>
+                <dl>
+                    <dt>임대료</dt>
+                    <dd>40,000원</dd>
+                </dl>
+            </li>
+            <li>
+                <dl>
+                    <dt>결제정보</dt>
+                    <dd>지로</dd>
+                </dl>
+            </li>
+        </ul>
+        <div class="btn-wrap">
+            <button class="close">취소</button>
+            <button class="green close">확인</button>
+        </div>
+    </div>
+</div>
+<!--임대신청 popup-->
+<div class="popup modal10">
+    <div class="pop-con apply-pop">
+        <h2>임대신청</h2>
+        <p class="tit2">임대 신청서 내용을 다 작성하지 않으셨습니다.</p>
+        <div class="btn-wrap">
+            <button class="close">취소</button>
+            <button class="green close">확인</button>
+        </div>
+    </div>
+</div>

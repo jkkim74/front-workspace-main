@@ -1,0 +1,19 @@
+<cmm-page-header [pageHeader]="pageHeader" [headerVisible]="true"></cmm-page-header>
+
+<section class="content" style="padding-top: 0px !important">
+
+  <div class="box box-info">
+    <div class="box-body no-padding">
+      <wj-tree-view #treeView
+        [itemsSource]="treeSource"
+        [displayMemberPath]="'menuNm'"
+        [childItemsPath]="'children'"
+        [showCheckboxes]="false"
+        [autoCollapse]="false"
+        (loadedItems)="treeLoadedItems($event)"
+        (itemClicked)="navTo()"
+        [style.height.px]="516">
+      </wj-tree-view>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,89 @@
+<cmm-page-header [pageHeader]="pageHeader" [ngClass]="{collapse:!headerVisible}"></cmm-page-header>
+
+<section class="content">
+
+  <!-- Search Form Start -->
+  <div class="box box-info">
+    <form class="form-horizontal" [formGroup]="searchForm">
+      <div class="box-body no-padding form-2">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_searchCondition'" [label]="'입력구분'" [required]="true"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-radiobox [name]="'searchForm_searchCondition'" formControlName="searchCondition" [(ngModel)]="searchVo.searchCondition" [itemSource]="searchTp"></cmm-radiobox>
+            </div>
+            <div class="col-sm-6 input-group"></div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'레이아웃 조회'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'데이터 조회'" (click)="click_Search()"></cmm-button>
+      </div>
+    </div>
+  </div>
+  <!-- Search Form End -->
+
+  <div class="box">
+    <div class="box-header">
+      <h4 class="subtitle"><span>Basic Edit</span></h4>
+      <div class="box-tools pull-right">
+        <cmm-button [type]="'ROW_ADD'" [label]="'B_ROW_ADD'" (click)="click_insertEditRow(editList)"></cmm-button>
+        <cmm-button [type]="'ROW_DEL'" [label]="'B_ROW_DEL'" (click)="click_deleteEditRow(editList)"></cmm-button>
+        <span> | </span>
+        <cmm-button [type]="'ARROW_UP'" (click)="click_changePosition('up')"></cmm-button>
+        <cmm-button [type]="'ARROW_DOWN'" (click)="click_changePosition('down')"></cmm-button>
+      </div>
+    </div>
+    <div class="box-body no-padding">
+      <cmm-wj-flex-grid #editGrid
+        [itemsSource]="editList"
+        [selectionMode]="'Cell'"
+        [flexRowCnts]="true"
+        (initialized)="event_initEditGrid(editGrid)"
+        (cellEditEnded)="event_cellEditEnded(editGrid, $event)">
+      </cmm-wj-flex-grid>
+    </div>
+
+    <div class="box-header">
+      <h4 class="subtitle"><span>Sub Title</span></h4>
+      <div class="box-tools pull-right">
+        <cmm-button [type]="'DEFAULT'" [size]="'SM'" [label]="'Apply Layout'" (click)="click_applyLayout()"></cmm-button>
+      </div>
+    </div>
+    <!-- Input Form Start -->
+    
+    <div class="form-horizontal box-body no-padding form-2">
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'L_COMN_CD_ID'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group txt-one">
+            {{ detlVo.comnCd }}
+          </div>
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'L_COMN_CD_NM'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group txt-one">
+            {{ detlVo.comnCdNm }}
+          </div>
+        </div>
+      </div>
+
+    </div>
+    
+    <com-dynamic-view [layout]="dynamicLayout" [itemSource]="detlVo.dynamicData"></com-dynamic-view>
+
+    <!-- Input Form End -->
+  </div>
+
+</section>
+

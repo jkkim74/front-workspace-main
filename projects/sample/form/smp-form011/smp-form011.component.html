@@ -1,0 +1,304 @@
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+
+  <!-- Search Form Start -->
+  <div class="box">
+    <form class="form-horizontal" [formGroup]="detlForm">
+      <div class="box-body no-padding form-2 top-border">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_required'" [label]="'required'" [required]="true"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'form_required'" formControlName="required" cmmValid [(ngModel)]="detlVo.required"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_changeValid'" [label]="'changeValid'" [required]="checkRequired('changeValid')"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'form_changeValid'" formControlName="changeValid" cmmValid [(ngModel)]="detlVo.changeValid"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="box-footer">
+        <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+        <div class="pull-right">
+          <cmm-button [label]="'Change Validate'" (click)="click_changeValid()"></cmm-button>
+          <cmm-button [label]="'Check Valid'" (click)="click_checkValid()"></cmm-button>
+        </div>
+      </div>
+      
+      <div class="box-body no-padding form-2 top-border">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_minLength'" [label]="'minLength: 3'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'form_minLength'" formControlName="minLength" cmmValid [(ngModel)]="detlVo.minLength"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_maxLength'" [label]="'maxLength: 3'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'form_maxLength'" formControlName="maxLength" cmmValid [(ngModel)]="detlVo.maxLength"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_byteMin'" [label]="'byteMin: 2'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'form_byteMin'" formControlName="byteMin" cmmValid [(ngModel)]="detlVo.byteMin"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_byteMax'" [label]="'byteMax: 6'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'form_byteMax'" formControlName="byteMax" cmmValid [(ngModel)]="detlVo.byteMax"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_lessThan'" [label]="'lessThan: 100'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-numberinput [name]="'form_lessThan'" formControlName="lessThan" cmmValid [(ngModel)]="detlVo.lessThan"></cmm-numberinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_greaterThan'" [label]="'greaterThan: 10'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-numberinput [name]="'form_greaterThan'" formControlName="greaterThan" cmmValid [(ngModel)]="detlVo.greaterThan"></cmm-numberinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit"><!-- 숫자와 소수점만으로 구성 -->
+              <cmm-label [for]="'form_isDecimal'" [label]="'isDecimal'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-numberinput [name]="'form_isDecimal'" formControlName="isDecimal" cmmValid [(ngModel)]="detlVo.isDecimal"></cmm-numberinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit"><!-- 최대 16자리 숫자중 소수점 3자리 허용 -->
+              <cmm-label [for]="'form_patternNumber'" [label]="'patternNumber: 16,3'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-numberinput [name]="'form_patternNumber'" formControlName="patternNumber" cmmValid [(ngModel)]="detlVo.patternNumber"></cmm-numberinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_email'" [label]="'email'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'form_email'" formControlName="email" cmmValid [(ngModel)]="detlVo.email"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_telNumber'" [label]="'telNumber'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'form_telNumber'" formControlName="telNumber" cmmValid [(ngModel)]="detlVo.telNumber"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_isNumber'" [label]="'isNumber'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'form_isNumber'" formControlName="isNumber" cmmValid [(ngModel)]="detlVo.isNumber"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_isAlphabet'" [label]="'isAlphabet'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'form_isAlphabet'" formControlName="isAlphabet" cmmValid [(ngModel)]="detlVo.isAlphabet"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_isUpperNum'" [label]="'isUpperNum'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'form_isUpperNum'" formControlName="isUpperNum" cmmValid [(ngModel)]="detlVo.isUpperNum"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_isUpperNum2'" [label]="'isUpperNum2'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'form_isUpperNum2'" formControlName="isUpperNum2" cmmValid [(ngModel)]="detlVo.isUpperNum2"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_cntrNo'" [label]="'cntrNo'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'form_cntrNo'" formControlName="cntrNo" cmmValid [(ngModel)]="detlVo.cntrNo"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_hsCd'" [label]="'hsCd'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'form_hsCd'" formControlName="hsCd" cmmValid [(ngModel)]="detlVo.hsCd" [patternType]="'hsCd12'"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_isTime'" [label]="'isTime'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-timeinput [name]="'form_isTime'" formControlName="isTime" cmmValid [(ngModel)]="detlVo.isTime" [meridian]="true"></cmm-timeinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_is24Time'" [label]="'is24Time'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-timeinput [name]="'form_is24Time'" formControlName="is24Time" cmmValid [(ngModel)]="detlVo.is24Time"></cmm-timeinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_isDateTime'" [label]="'isDateTime'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-datetime [name]="'form_isDateTime'" formControlName="isDateTime" cmmValid [(ngModel)]="detlVo.isDateTime"></cmm-datetime>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_isDate'" [label]="'isDate'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-dateinput [name]="'form_isDate'" formControlName="isDate" cmmValid [(ngModel)]="detlVo.isDate"></cmm-dateinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_nonSpecial'" [label]="'nonSpecial'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'form_nonSpecial'" formControlName="nonSpecial" cmmValid [(ngModel)]="detlVo.nonSpecial"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_badChar'" [label]="'badChar: %,&'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'form_badChar'" formControlName="badChar" cmmValid [(ngModel)]="detlVo.badChar"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_equalLength'" [label]="'equalLength: 3'" [required]="true"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'form_equalLength'" formControlName="equalLength" cmmValid [(ngModel)]="detlVo.equalLength"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_equalString'" [label]="'equalString: A1,B2,C3'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'form_equalString'" formControlName="equalString" cmmValid [(ngModel)]="detlVo.equalString"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_patternType_clr001'" [label]="'patternType: clr001'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'form_patternType_clr001'" formControlName="patternType_clr001" cmmValid [(ngModel)]="detlVo.patternType_clr001" [patternType]="'clr001'"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_patternType_clr002'" [label]="'patternType: clr002'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'form_patternType_clr002'" formControlName="patternType_clr002" cmmValid [(ngModel)]="detlVo.patternType_clr002" [patternType]="'clr002'"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="box-header">
+        <h4 class="subtitle"><span>개별 검증</span></h4>
+      </div>
+
+      <div class="box-body no-padding form-2">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_noValid_required'" [label]="'no Valid required'" [required]="true"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'form_noValid_required'" formControlName="noValid_required" cmmValid [(ngModel)]="detlVo.noValid_required"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_noValid_equalLength'" [label]="'no Valid equalLength'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'form_noValid_equalLength'" formControlName="noValid_equalLength" cmmValid [(ngModel)]="detlVo.noValid_equalLength"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+
+    <div class="box-footer">
+      <cmm-button [label]="'required 개별검증'" (click)="click_manualValid('noValid_required')"></cmm-button>
+      <cmm-button [label]="'equalLength 개별검증'" (click)="click_manualValid('noValid_equalLength')"></cmm-button>
+      <div class="pull-right">
+        
+      </div>
+    </div>
+    
+  </div>
+  
+
+
+</section>
+<!-- /.content -->
+

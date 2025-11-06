@@ -1,0 +1,88 @@
+	<!-- multi_file -->
+	<div class="multi_file no-padding no-margin" ng2FileDrop
+		[ngClass]="{'nv-file-over': hasBaseDropZoneOver}"
+		(fileOver)="fileOverBase($event)"
+		[uploader]="uploader">
+		<!-- file_head -->
+		<div class="file_head" *ngIf="readOnly===false">
+			<div class="pull-left">
+                <label class="btn btn-sm btn-search">
+    				<span class="fa fa-file"></span>
+            {{ 'L_BRWS' | translate }}
+                        <input type="file" *ngIf="isSingle === false" ng2FileSelect [uploader]="uploader" style="display: none;" multiple>
+                        <input type="file" *ngIf="isSingle === true" ng2FileSelect [uploader]="uploader" style="display: none;">
+				</label>
+                <button type="button" class="btn btn-sm btn-warning"
+                        (click)="uploader.clearQueue()" [disabled]="!uploader.queue.length">
+                    <span class="fa fa-trash"></span> {{'B_DELA' | translate}}
+                </button>
+								<span>&nbsp;최대 10MB</span>
+			</div>
+		</div>
+		<!-- //file_head -->
+
+		<!-- file_list -->
+		<ul class="file_list">
+			<li *ngFor="let downItem of downloader">
+				<!-- inner_box -->
+				<div class="inner_box">
+					<div class="subject">
+						<strong>{{ downItem.srbkFileNm }}</strong>
+					</div>
+					<!-- opt_view -->
+					<ul class="opt_view">
+						<li class="view_vol">{{ downItem.fileSize/1024/1024 | number:'.2' }} MB</li>
+						<li class="view_pro">
+							<div class="progress">
+								<div class="progress-bar" [ngStyle]="{ 'width': downItem.procRate + '%' }"></div>
+							</div>
+						</li>
+						<li class="view_sta"><i class="fa fa-check" style="display:none;"></i></li>
+						<li class="view_btn">
+							<button class="btn btn-sm btn-primary" type="button" (click)="itemDownload(downItem)">
+								<span class="fa fa-download"></span>
+                            </button>
+							<button *ngIf="readOnly===false" class="btn btn-sm btn-warning" type="button" (click)="deleteDownItem(downItem)">
+								<span class="fa fa-trash"></span>
+							</button>
+						</li>
+					</ul>
+					<!-- //opt_view -->
+				</div>
+				<!-- //inner_box -->
+			</li>
+			<li *ngFor="let item of uploader?.queue">
+				<!-- inner_box -->
+				<div class="inner_box">
+					<div class="subject">
+						<strong>{{ item?.file?.name }}</strong>
+					</div>
+					<!-- opt_view -->
+					<ul class="opt_view">
+						<li class="view_vol">{{ item?.file?.size/1024/1024 | number:'.2' }} MB</li>
+						<li class="view_pro">
+							<div class="progress">
+								<div class="progress-bar" [ngStyle]="{ 'width': item.progress + '%' }"></div>
+							</div>
+						</li>
+						<li class="view_sta"><i class="fa fa-check"></i></li>
+						<li class="view_btn">
+							<!--
+							<button class="btn btn-primary btn-sm" type="button" (click)="itemDownload(downItem)">
+								<span class="fa fa-download"></span>
+							</button>
+							-->
+							<button *ngIf="readOnly===false" class="btn btn-sm btn-warning" type="button" (click)="item.remove();">
+								<span class="fa fa-trash"></span>
+							</button>
+						</li>
+					</ul>
+					<!-- //opt_view -->
+				</div>
+				<!-- //inner_box -->
+			</li>
+
+		</ul>
+		<!-- //file_list -->
+	</div>
+	<!-- //multi_file -->

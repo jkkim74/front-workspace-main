@@ -1,0 +1,17 @@
+<input #textInput id="{{name}}" name="{{name}}" [type]="displayType" class="form-control" [dir]="direction"
+  [ngModel]="formatValue(value)" (ngModelChange)= "emitValue($event, textInput)"
+  [ngClass]="{'border-warning': !isValid}" [ngStyle]="{height: inputHeight}"
+  (blur)="event_blur($event)"
+  [readOnly]="readOnly" [maxLength]="maxLength"
+  [placeholder]="placeholder" [tooltip]="tooltip"
+  matInput [formControl]="myControl" [matAutocomplete]="auto">
+<span [dir]="direction" [ngClass]="{'del-icon-padding8': !groupInput}"
+  class="form-control-clear fa fa-remove form-control-feedback"
+  aria-hidden="true" *ngIf="value !== null && value !== '' && !readOnly && !inGrid" (click)="click_clear()">
+</span>
+<mat-autocomplete #auto="matAutocomplete" (optionSelected)="event_selected($event)">
+  <mat-option *ngFor="let option of filteredOptions | async" [value]="option">
+    {{option}}
+  </mat-option>
+</mat-autocomplete>
+

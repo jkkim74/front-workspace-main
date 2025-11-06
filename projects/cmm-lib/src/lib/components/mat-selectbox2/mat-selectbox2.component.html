@@ -1,0 +1,14 @@
+<div class="input-group" style="width:100%; display: flex">
+  <mat-select #inputBox id="{{name}}" name="{{name}}" class="form-control" [disabled]="readOnly"
+    [(ngModel)]="value" style="width:30%;"
+    (selectionChange)="selectionChanged($event)">
+    <mat-option *ngFor="let item of dataSource" [value]="item.item">
+      {{item.itemLabel! | translate}}
+    </mat-option>
+  </mat-select>
+  <input type="text" class="form-control pull-right" style="width:70%; border-left: 0px;" [value]="valueNm"
+    [readOnly]="true" [disabled]="true"/>
+</div>
+
+
+

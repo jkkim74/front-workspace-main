@@ -1,0 +1,22 @@
+<div [ngClass]="{
+  'modal-primary' : modalStatus === 'primary',
+  'modal-info' : modalStatus === 'info',
+  'modal-warning' : modalStatus === 'warning',
+  'modal-success' : modalStatus === 'success',
+  'modal-danger' : modalStatus === 'danger',
+}"
+style="height: 50vh;">
+  <div class="modal-header">
+    <h4 class="modal-title pull-left">{{title}}</h4>
+    <button type="button" class="close pull-right" aria-label="Close" (click)="click_Close($event)">
+      <i class="fa fa-close"></i>
+    </button>
+  </div>
+  <div class="modal-body" [innerHTML]="message">
+    <!-- <p>{{message}}</p> -->
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline" [ngClass]="{collapse: !confirmYn}" (click)="click_Confirm($event)">{{ 'L_CFRM' | translate }}</button>
+    <button type="button" class="btn btn-outline" (click)="click_Close($event)">{{ 'B_CLS' | translate }}</button>
+  </div>
+</div>

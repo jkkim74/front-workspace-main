@@ -1,0 +1,14 @@
+<mat-radio-group class="cmm-radio-group" [disabled]="readOnly"
+  [name]="name" [(ngModel)]="value" (change)="checkValue($event)">
+  <mat-radio-button class="cmm-radio-button" 
+  [ngClass]="{
+    'cmm-radio-margin' : colWidth !== 0, 
+    'col-sm-12' : colWidth === 12, 
+    'col-sm-6' : colWidth === 6, 
+    'col-sm-4' : colWidth === 4,
+    'col-sm-3': colWidth === 3
+  }"  
+  [color]="checkColor" [ngStyle]="{'margin-top': marginTop}" *ngFor="let item of dataSource" [value]="item.item">
+    <span [ngStyle]="{'color': color}">{{item.itemLabel! | translate}}</span>
+  </mat-radio-button>
+</mat-radio-group>

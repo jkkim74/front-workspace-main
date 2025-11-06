@@ -1,0 +1,58 @@
+<cmm-loading-spinner></cmm-loading-spinner>
+<div class="modal-info" cmmRtl>
+  
+  <div class="modal-header">
+    <h4 class="modal-title pull-left">{{title|translate}}</h4>
+    &nbsp;&nbsp;<small>{{scrnId}}</small>
+    <button type="button" class="close pull-right" aria-label="Close" (click)="click_Close($event)">
+      <i class="fa fa-close"></i>
+    </button>
+  </div>
+  <div class="box-body">
+
+    <!-- Search Form Start -->
+    <form class="form-horizontal" [formGroup]="searchForm">
+      <div class="box box-info">
+        <div class="box-body no-padding form-2">
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-4 control-label2 label2_tit">
+                <cmm-label [for]="'agncyNm'" [label]="'L_BUP_NAME'"></cmm-label><!-- Code de detail  !== 부품명 ==! -->
+              </div>
+              <div class="input-group col-sm-10">
+                <cmm-textinput [name]="'agncyNm'" (keydown.enter)="click_Search()" formControlName="agncyNm" [(ngModel)]="searchVo.agncyNm"></cmm-textinput>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div class="box-footer">
+          <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button><!-- Initialiser  !== 초기화 ==! -->
+          <div class="pull-right">
+            <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button><!-- Voir  !== 조회 ==! -->
+          </div>
+        </div>
+      </div>
+    </form>
+    <!-- Search Form End -->
+
+    <div class="box">
+      <cmm-wj-flex-grid #grid
+        [itemsSource]="codeDetlList"
+        [isReadOnly]="true"
+        [displayRowCnts] = "15"
+        (initialized)="event_initGrid(grid)"
+        (dblclick)="click_selectGrid($event)"
+        (selectionChanged)="event_selectGrid($event)">
+      </cmm-wj-flex-grid>
+      <cmm-paging2 #paging></cmm-paging2>
+    </div>
+
+  </div>
+  <div class="modal-footer">
+    <cmm-button [type]="'OUTLINE'" [label]="'B_APLY'" (click)="click_Confirm($event)"></cmm-button>
+    <cmm-button [type]="'OUTLINE'" [label]="'B_CLS'" (click)="click_Close($event)"></cmm-button>
+  </div>
+    
+</div>

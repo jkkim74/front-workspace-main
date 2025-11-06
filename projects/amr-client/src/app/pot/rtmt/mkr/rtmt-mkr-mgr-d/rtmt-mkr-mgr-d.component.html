@@ -1,0 +1,210 @@
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+<!-- Main content -->
+<section class="content">
+    <div class="box ">
+        <div class="box-header"><!-- SubTitle-->
+            <h4 class="subtitle"><span>{{ 'T_DTL_CN' | translate }}</span></h4>
+            <div class="box-tools pull-right">
+                <cmm-button [type]="'HIST'" (click)="click_History()"></cmm-button>
+            </div>
+        </div>
+
+        <form class="form-horizontal" [formGroup]="detlForm">
+            <div class="box-body no-padding form-2">
+
+                <fieldset [disabled]="!detlEdit">
+                    <div class="row no-margin">
+                        <div class="form-group form-group-sm">
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_mkrNm'" [label]="'L_MKR_NAME'"
+                                    [required]="true"></cmm-label><!-- 거래처명 -->
+                            </div>
+                            <!-- <div class="col-sm-4 input-group">
+                                <cmm-textinput [name]="'detlForm_agncyNm'" formControlName="agncyNm"
+                                    [(ngModel)]="detlVo.agncyNm" cmmValid></cmm-textinput>
+                            </div> -->
+
+                            <div class="col-sm-2 input-group">
+                                <cmm-textinput [name]="'detlForm_mkrNm'" formControlName="mkrNm"
+                                    [readOnly]="userIdReadOnly || checkedDup"  [(ngModel)]="detlVo.mkrNm" cmmValid></cmm-textinput>
+                            </div>
+                            <div class="col-sm-2 input-group">
+                                    <div class="pull-left">
+                                        <!-- <cmm-button *ngIf="!isRegist" [size]="'SM'" [label]="'B_USER_NM_CHANGE'"
+                                            (click)="click_updateNm()"></cmm-button> -->
+
+                                        <cmm-button *ngIf="!userIdReadOnly && !checkedDup" [size]="'SM'"
+                                            [label]="'B_CFRM'" [type]="'INQT'"
+                                            (click)="click_checkDupUserId()"></cmm-button>
+                                        <span style="margin-left: 5px;" *ngIf="checkedDup">등록 가능한 제조사명 입니다.</span>
+                                    </div>
+                            </div>
+
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_reptNm'" [label]="'L_BUP_CEO'"></cmm-label><!-- 대표자 -->
+                            </div>
+                            <div class="col-sm-4 input-group">
+                                <cmm-textinput [name]="'detlForm_reptNm'" formControlName="reptNm"
+                                    [(ngModel)]="detlVo.reptNm" cmmValid></cmm-textinput>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row no-margin">
+                        <div class="form-group form-group-sm">
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_bizRegNo'" [label]="'L_BUP_NUM'" ></cmm-label><!-- 사업자등록번호 -->
+                            </div>
+                            <div class="col-sm-4 input-group">
+                                <cmm-textinput [name]="'detlForm_bizRegNo'" formControlName="bizRegNo" (blured) = "blured_bizRegNo()" [placeholder]="'ex) 000-00-00000'"
+                                    [(ngModel)]="detlVo.bizRegNo" cmmValid></cmm-textinput>
+                            </div>
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_reptPhNo'" [label]="'L_BUP_CEO_PNUM'" ></cmm-label><!-- 대표전화번호 -->
+                            </div>
+                            <div class="col-sm-4 input-group">
+                                <cmm-textinput [name]="'detlForm_reptPhNo'" formControlName="reptPhNo" [placeholder]="'ex) 000-0000-0000'" (blured)="blured_reptPhNo()"
+                                    [(ngModel)]="detlVo.reptPhNo" cmmValid></cmm-textinput>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row no-margin">
+                        <div class="form-group form-group-sm">
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_zipCode'" [label]="'L_ZIP_CODE'"></cmm-label><!-- 우편번호 -->
+                            </div>
+                            <div class="col-sm-4 input-group">
+                                <div style="display: table;">
+                                    <div class="pull-left">
+                                        <cmm-textinput [name]="'detlForm_zipCode'" formControlName="zipCode"
+                                            [readOnly]="true" [(ngModel)]="detlVo.zipCode"></cmm-textinput>
+                                    </div>
+                                    <div class="pull-left">
+                                        <cmm-button [size]="'SM'" [label]="'B_ADDR_SRCH'" [type]="'INQT'"
+                                            (click)="click_searchAddr()"></cmm-button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_lotNoAddr'"
+                                    [label]="'L_LOT_NO_ADDR'"></cmm-label><!-- 지번주소 -->
+                            </div>
+                            <div class="col-sm-4 input-group">
+                                <cmm-textinput [name]="'detlForm_lotNoAddr'" formControlName="lotNoAddr"
+                                    [readOnly]="true" [(ngModel)]="detlVo.lotNoAddr" cmmValid></cmm-textinput>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row no-margin">
+                        <div class="form-group form-group-sm">
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'searchForm_roadNoAddr'"
+                                    [label]="'L_ROAD_NO_ADDR'"></cmm-label><!-- 도로명주소 -->
+                            </div>
+                            <div class="col-sm-10 input-group">
+                                <cmm-textinput [name]="'detlForm_roadNoAddr'" formControlName="roadNoAddr"
+                                    [(ngModel)]="detlVo.roadNoAddr" [readOnly]="true" cmmValid></cmm-textinput>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row no-margin">
+                        <div class="form-group form-group-sm">
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'searchForm_dtlAddr'" [label]="'L_DTL_ADDR'"></cmm-label><!-- 상세주소 -->
+                            </div>
+                            <div class="col-sm-10 input-group">
+                                <cmm-textinput [name]="'detlForm_dtlAddr'" formControlName="dtlAddr"
+                                    [(ngModel)]="detlVo.dtlAddr" [readOnly]="true" cmmValid></cmm-textinput>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row no-margin">
+                        <div class="form-group form-group-sm">
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_faxNo'" [label]="'L_BUP_FNUM'"></cmm-label><!-- 팩스번호 -->
+                            </div>
+                            <div class="col-sm-4 input-group">
+                                <cmm-textinput [name]="'detlForm_faxNo'" formControlName="faxNo"  (blured)="blured_faxNo()"
+                                    [placeholder]="'ex) 000-0000-0000'" [(ngModel)]="detlVo.faxNo"
+                                    cmmValid></cmm-textinput>
+                            </div>
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_chrgrNm'"
+                                    [label]="'L_BUP_CTPS_NAME'"></cmm-label><!-- 담당자명 -->
+                            </div>
+                            <div class="col-sm-4 input-group">
+                                <cmm-textinput [name]="'detlForm_chrgrNm'" formControlName="chrgrNm"
+                                    [(ngModel)]="detlVo.chrgrNm"></cmm-textinput>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row no-margin">
+                        <div class="form-group form-group-sm">
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_chrgrPhNo'"
+                                    [label]="'L_BUP_CTPS_PNUM'"></cmm-label><!-- 담당자전화 -->
+                            </div>
+                            <div class="col-sm-4 input-group">
+                                <cmm-textinput [name]="'detlForm_chrgrPhNo'" formControlName="chrgrPhNo"
+                                    [placeholder]="'ex) 000-0000-0000'" [(ngModel)]="detlVo.chrgrPhNo" (blured)="blured_chrgrPhNo()"
+                                    cmmValid></cmm-textinput>
+                            </div>
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_chrgrEMail'"
+                                    [label]="'L_BUP_CTPS_EML'"></cmm-label><!-- 담당자 이메일 -->
+                            </div>
+                            <div class="col-sm-4 input-group">
+                                <cmm-textinput [name]="'detlForm_chrgrEMail'" formControlName="chrgrEMail"
+                                    [(ngModel)]="detlVo.chrgrEMail" cmmValid></cmm-textinput>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- <div class="row no-margin">
+                        <div class="form-group form-group-sm">
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_delYn'" [label]="'L_USE_YN'"></cmm-label>삭제여부
+                            </div>
+                            <div class="col-sm-10 input-group">
+                                <cmm-radiobox [name]="'delYn'" formControlName="delYn" [(ngModel)]="detlVo.delYn"
+                                    [codeId]="'COM_0108'"></cmm-radiobox>
+                            </div>
+                        </div>
+                    </div> -->
+
+
+
+
+                </fieldset>
+
+            </div>
+        </form>
+
+
+        <div class="btn-groups">
+            <cmm-button *ngIf="locationActive && !first" [type]="'LEFT'" [label]="'이전'" (click)="_click_Before()"></cmm-button>
+            <cmm-button [type]="'LIST'" [label]="'B_LST'" (click)="click_List()"></cmm-button>
+            <cmm-button *ngIf="locationActive && !end" [type]="'RIGHT'" [label]="'다음'" (click)="_click_After()"></cmm-button>
+            <div>
+                <div *ngIf="isRegist">
+                    <cmm-button [type]="'RGSR'" [label]="'B_RGSR'" (click)="click_Regist()"></cmm-button>
+                </div>
+                <div *ngIf="!isRegist">
+                    <cmm-button [type]="'ATR'" [label]="'B_ATR'" (click)="click_Update()"></cmm-button>
+                </div>
+                <!-- 관리자 영역은 삭제 기능 없고 탈퇴 처리하는 방향으로 설정함.
+                <div  *ngIf="!isRegist">
+                    <cmm-button [type]="'DEL'" [label]="'B_DEL'" (click)="click_Delete()"></cmm-button>
+                </div>
+                -->
+            </div>
+        </div>
+
+    </div>
+</section>

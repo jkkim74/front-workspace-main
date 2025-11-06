@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="initial-scale=1.0,user-scalable=no,maximum-scale=1,width=device-width"
+    />
+    <title>의성군 농기계임대사업</title>
+    <!--jquery-->
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <!--swiper-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <!--font-->
+    <link
+      rel="stylesheet"
+      as="style"
+      crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css"
+    />
+  </head>
+  <body>
+    <!--header-->
+    <header>
+      <div class="inner">
+        <div class="login-area">
+          <!--로그인 전 display:flex-->
+          <ul class="login-btn login-before">
+            <li><a href="login.html">로그인</a></li>
+            <li class="green"><a href="join.html">회원가입</a></li>
+          </ul>
+          <!--로그인 후 display:none-->
+          <ul class="login-btn login-after">
+            <li><a href="mypage.html">마이페이지</a></li>
+            <li><a href="#">로그아웃</a></li>
+          </ul>
+        </div>
+        <div class="nav-area">
+          <a href="index.html" class="logo">
+            <img
+              src="assets/img/global/logo.png"
+              alt="의성군 농기계 임대사업"
+            />
+          </a>
+          <ul class="main-nav">
+            <li>
+              <a href="about.html">임대사업소개</a>
+            </li>
+            <li>
+              <a href="step.html">임대절차</a>
+            </li>
+            <li>
+              <a href="cost.html">임대사용료</a>
+            </li>
+            <li>
+              <a href="apply.html">임대신청</a>
+            </li>
+            <li>
+              <a href="education.html">교육목록</a>
+            </li>
+            <li>
+              <a href="bylaw.html">조례</a>
+            </li>
+          </ul>
+          <div class="menu-open">
+            <img src="assets/img/icon/ico-menu.svg" alt="메뉴아이콘" />
+          </div>
+        </div>
+      </div>
+    </header>
+    <!--side-menu-->
+    <div class="side-menu">
+      <div class="menu-wrap">
+        <div class="menu-tit">
+          <p>전체메뉴</p>
+          <img
+            class="menu-close"
+            src="assets/img/icon/ico-close.svg"
+            alt="닫기 아이콘"
+          />
+        </div>
+        <ul class="mob-nav">
+          <li>
+            <a href="about.html">임대사업소개</a>
+          </li>
+          <li>
+            <a href="step.html">임대절차</a>
+          </li>
+          <li>
+            <a href="cost.html">임대사용료</a>
+          </li>
+          <li>
+            <a href="apply.html">임대신청</a>
+          </li>
+          <li>
+            <a href="education.html">교육목록</a>
+          </li>
+          <li>
+            <a href="bylaw.html">조례</a>
+          </li>
+        </ul>
+        <div class="login-area">
+          <!--로그인 전 display:flex-->
+          <ul class="login-btn login-before">
+            <li><a href="login.html">로그인</a></li>
+            <li class="green"><a href="join.html">회원가입</a></li>
+          </ul>
+          <!--로그인 후 display:none-->
+          <ul class="login-btn login-after">
+            <li><a href="mypage.html">마이페이지</a></li>
+            <li><a href="#">로그아웃</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <!--content-->
+    <div class="wrap sub-wrap">
+      <!--subtop-->
+      <div class="sub-top">
+        <div class="inner">
+          <a class="back-btn" href="javascript:window.history.back();">
+            <img src="assets/img/icon/ico-back.svg" alt="뒤로가기 버튼" />
+          </a>
+          <h2 class="tit-style05">임대사업소개</h2>
+          <ul class="sub-nav">
+            <li>
+              <img src="assets/img/icon/ico-home.svg" alt="홈 아이콘" />
+            </li>
+            <li class="txt-style05">HOME > 임대사업소개</li>
+          </ul>
+        </div>
+      </div>
+      <!--임대사업소개-->
+      <section class="about-wrap padding">
+        <div class="inner2">
+          <div class="about-intro">
+            <div class="tit">
+              <p>사업목적</p>
+            </div>
+            <div class="con">
+              농기계의 이용률 제고 및 농업기계화를 촉진하며 농가부담경감과
+              농업의 생산성을 향상하게 함으로써 농촌경제의 활성화를 촉진시키는
+              것을 목적으로 합니다.
+            </div>
+          </div>
+          <div class="about-list">
+            <div class="list-item">
+              <h3 class="sub-tit">방침</h3>
+              <ul class="list">
+                <li>의성군 농기계임대사업 운영조례에 의거 시행</li>
+                <li>의성군수의 명을 받아 농업기술센터소장이 운영관리</li>
+                <li>임대사용료 징수액은 의성군 금고에 납부</li>
+                <li>
+                  신청 농가에 임대(신청자 순으로) 및 출고자 안전사용요령
+                  교육실시
+                </li>
+              </ul>
+            </div>
+            <div class="list-item">
+              <h3 class="sub-tit">운영방법</h3>
+              <ul class="list">
+                <li>임대기간 : 연중(근무일에 한 함)</li>
+                <li>임대장소 : 의성임대사업소, 남부농기계임대사업소</li>
+                <li>임대대상 : 등록지나 경작지가 의성군에 있는 농업인</li>
+                <li>임대기종 : 곡물적재함 등 655 대</li>
+              </ul>
+            </div>
+            <div class="list-item">
+              <h3 class="sub-tit">임대방법</h3>
+              <ul class="list">
+                <li>
+                  사용기간 : 농가당 1대 2일 이내(임대 신청자가 없을 경우
+                  허가기간 연장 가능)<br />※ 사용기간을 2일로 제한하여 많은 농가 혜택
+                </li>
+                <li>사용료 : 유상임대</li>
+                <li>
+                  출고전 농기계의 이상유무를 확인ㆍ점검후 이상이 없을 때 출고
+                </li>
+                <li>
+                  사용허가조건을 이행하지 아니하는 경우에는 사용허가를 제한
+                </li>
+                <li>
+                  농기계의 운반비용, 사용 유류대, 재료비 등은 사용자가 부담
+                </li>
+                <li>
+                  출고한 후에 발생하는 인적ㆍ물적피해사고 등에 대하여는 사용자가
+                  모든 책임을 진다.
+                </li>
+              </ul>
+            </div>
+            <div class="list-item">
+              <h3 class="sub-tit">기대효과</h3>
+              <ul class="list">
+                <li>농기계 임대로 농업인 농기계 구입비 경감 및 효율성 제고</li>
+                <li>농기계의 효율적인 활용으로 적기영농 추진 도모</li>
+                <li>
+                  농가 영농 편익 제공으로 노동력 해소 및 대 농업인 서비스 향상
+                </li>
+                <li>
+                  농기계임대사업 운영으로 농기계 활용도 증대 및 생산비 절감
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <!--home-indicator-->
+    <div class="home-indicator">
+      <ul class="indicator-btn">
+        <li>
+          <a href="javascript:window.scrollTo(0,0);">
+            <img src="assets/img/icon/ico-tasks.svg" alt="작업아이콘" />
+          </a>
+        </li>
+        <li>
+          <a href="index.html">
+            <img src="assets/img/icon/ico-home2.svg" alt="홈아이콘" />
+          </a>
+        </li>
+        <li>
+          <a href="javascript:window.history.back();">
+            <img src="assets/img/icon/ico-back2.svg" alt="뒤로가기 아이콘" />
+          </a>
+        </li>
+      </ul>
+    </div>
+    <!--footer-->
+    <footer>
+      <div class="inner">
+        <a href="index.html" class="f-logo">
+          <img
+            src="assets/img/global/logo-gray.png"
+            alt="의성군 농기계임대사업"
+          />
+        </a>
+        <div class="f-info">
+          <div class="info-top">
+            <ul class="f-etc">
+              <li><a href="#">개인정보처리방침</a></li>
+              <li><a href="#">회원약관</a></li>
+              <li><a href="#">이메일문단수집거부</a></li>
+            </ul>
+            <a href="#" class="other-site">관련사이트</a>
+          </div>
+          <div class="info-bottom">
+            <div class="left-info">
+              <p>
+                농업기술센터: 경북 의성군 의성읍 도효자로 87-56 / 전화:
+                054-650-8200 <br />
+                남부농기계임대사업소: 경북 의성군 풍양면 삼강로 451-1 / 전화:
+                054-650-8144
+              </p>
+            </div>
+            <div class="right-info">
+              <p>copyright(c) 농기계임대사업 All rights reserved.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!--js-->
+    <script src="assets/js/global.js"></script>
+    <script src="assets/js/sub.js"></script>
+  </body>
+</html>

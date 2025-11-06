@@ -1,0 +1,10 @@
+<wj-flex-grid #excelGrid *ngIf="!multiGridYn"
+  style="display:none;"
+  [itemsSource]="dataList"
+  (itemsSourceChanged)="event_itemSourceChanged(excelGrid)">
+</wj-flex-grid>
+<wj-multi-row #multiGrid *ngIf="multiGridYn"
+  style="display:none;"
+  [itemsSource]="dataList"
+  (itemsSourceChanged)="event_multiGrid_itemSourceChanged(multiGrid)">
+</wj-multi-row>

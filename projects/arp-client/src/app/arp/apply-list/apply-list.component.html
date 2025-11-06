@@ -1,0 +1,124 @@
+<!--content-->
+<div class="wrap sub-wrap">
+    <!--subtop-->
+    <div class="sub-top">
+        <div class="inner">
+            <a class="back-btn" href="javascript:window.history.back();">
+                <img src="assets/img/icon/ico-back.svg" alt="뒤로가기 버튼" />
+            </a>
+            <h2 class="tit-style05">임대신청</h2>
+            <ul class="sub-nav">
+                <li>
+                    <img src="assets/img/icon/ico-home.svg" alt="홈 아이콘" />
+                </li>
+                <li class="txt-style05">HOME > 임대신청 > 임대장비목록</li>
+            </ul>
+        </div>
+    </div>
+    <!--임대신청-->
+    <img src="/arp/upload/2025/01/19/20250119-367794e6-bea2-439d-8196-2b3dd6a511d9.jpg" alt="Sample Image" style="display: none;"/>
+    <section class="apply-select padding">
+        <div class="inner">
+            <!-- <div class="apply-reserve">
+                <h3 class="sub-tit">임대신청 예약하기</h3>
+                <div>
+                    <form class="form-horizontal" [formGroup]="detlForm">
+                    <div class="input-wrap">
+                        <div class="input-box">
+                            <cmm-selectbox [name]="'detlForm_rentlOffCd'" formControlName="rentlOffCd" [addItem]="'all'" [codeId]="'POT_0070'"
+                                [(ngModel)]="detlVo.rentlOffCd"></cmm-selectbox>
+                        </div>
+                        <div class="input-box">
+                        <cmm-textinput [name]="'detlForm_workNm'" formControlName="workNm"
+                            [(ngModel)]="detlVo.workNm" [placeholder]="'임대장비입력'"></cmm-textinput>
+                        </div>
+                        </div>
+                    <button>검색</button>
+                    </form>
+                </div>
+            </div> -->
+            <!-- <div class="apply-place">
+                <div>
+                    <h3>농업기술센터</h3>
+                    <ul class="place-info">
+                        <li>
+                            <img src="assets/img/icon/ico-nav.svg" alt="위치 아이콘" />
+                            주소 : 경북 의성군 의성읍 도효자로 87-56
+                        </li>
+                        <li>
+                            <img src="assets/img/icon/ico-tel.svg" alt="전화 아이콘" />
+                            전화 : 054-650-8200
+                        </li>
+                    </ul>
+                </div>
+                <a href="#" class="map-btn">지도보기</a>
+            </div> -->
+            <div class="apply-list">
+                <h3 class="sub-tit">임대장비목록</h3>
+                <div class="list-wrap" id="listWrap">
+                    <div class="list-item">
+                    </div>
+                </div>
+                <!-- <cmm-paging3 #paging (onChangePagingInfo)="event_changedPagingInfo($event)"></cmm-paging3> -->
+
+                <!-- <div class="table-wrap">
+                    <wj-flex-grid #flexGrid id="theGridTallRows" cssClass="theGridTallRows" [itemsSource]="mchnList" [selectionMode]="'Row'"
+                        [allowSorting]="false" (initialized)="event_initGrid(flexGrid)" 
+                        headersVisibility="Column"
+                        (cellEditEnded)="event_cellEditEnded(flexGrid, $event)">
+                        <wj-flex-grid-column [header]="'mchnId'" [binding]="'mchnId'" [width]="" [isReadOnly]="true" style="display: none;"
+                            [align]="'center'"></wj-flex-grid-column>
+                        <wj-flex-grid-column [header]="'mchnGrpNm'" [binding]="'mchnGrpNm'" [width]="" [isReadOnly]="true"
+                            style="display: none;" [align]="'center'"></wj-flex-grid-column>
+                        <wj-flex-grid-column [header]="'mchnDtlNm'" [binding]="'mchnDtlNm'" [width]="" [isReadOnly]="true"
+                            [align]="'center'"></wj-flex-grid-column>
+                        <wj-flex-grid-column [header]="'rentlAmt'" [binding]="'rentlAmt'" [width]="" [isReadOnly]="true"
+                            [align]="'center'"></wj-flex-grid-column>
+                        <wj-flex-grid-column [header]="'mchnStsCd'" [binding]="'mchnStsCd'" [width]="" [isReadOnly]="true"
+                            [align]="'center'"></wj-flex-grid-column>
+                    
+                        <wj-flex-grid-column [header]="'상세정보'" [binding]="'dtlMm'" [width]="450" [isReadOnly]="true" multiLine="true"
+                            [align]="'left'">
+                        </wj-flex-grid-column>
+                        <wj-flex-grid-column binding="picFilepath" header="농기계사진" cssClass="cell-img" [width]="300"
+                            [cellTemplate]="tplImage">
+                        </wj-flex-grid-column>
+                        <wj-flex-grid-column [header]="'임대가능일'" [width]="'*'" [isReadOnly]="true">
+                            <ng-template wjFlexGridCellTemplate [cellType]="'Cell'" let-cell="cell">
+                            </ng-template>
+                        </wj-flex-grid-column>
+
+                        <wj-flex-grid-column [header]="'임대신청'" [width]="150" [isReadOnly]="true"
+                            [align]="'center'">
+                            <ng-template wjFlexGridCellTemplate [cellType]="'Cell'" let-cell="cell">
+                                <div id="application" class="application" style="height: 250px;">
+                                </div>
+                            </ng-template>
+                        </wj-flex-grid-column>
+                    </wj-flex-grid>
+                    <cmm-paging3 #paging (onChangePagingInfo)="event_changedPagingInfo($event)"></cmm-paging3>
+                </div> -->
+            </div>
+        </div>
+    </section>
+</div>
+<!--home-indicator-->
+<div class="home-indicator">
+    <ul class="indicator-btn">
+        <li>
+            <a href="javascript:window.scrollTo(0,0);">
+                <img src="assets/img/icon/ico-tasks.svg" alt="작업아이콘" />
+            </a>
+        </li>
+        <li>
+            <a href="index.html">
+                <img src="assets/img/icon/ico-home2.svg" alt="홈아이콘" />
+            </a>
+        </li>
+        <li>
+            <a href="javascript:window.history.back();">
+                <img src="assets/img/icon/ico-back2.svg" alt="뒤로가기 아이콘" />
+            </a>
+        </li>
+    </ul>
+</div>

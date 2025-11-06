@@ -1,0 +1,17 @@
+.noApply {
+  background-color: #EEEEEE;
+  color: #444;
+  border-color: #ddd;
+}
+
+::-ms-clear {
+  display: none;
+}
+
+.form-control-clear {
+  z-index: 10;
+  pointer-events: auto;
+  cursor: pointer;
+  color: #d2d6de;
+  margin-top: -1px;
+}

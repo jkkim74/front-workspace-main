@@ -1,0 +1,97 @@
+<div class="box">
+  <div class="box-body no-padding form-2 top-border bottom-border">
+    
+    <ng-container *ngFor="let item of applyLayout; let idx = index; trackBy: trackByItem">
+      <div class="row no-margin" *ngIf="item.input !== 'detailtitle'">
+        <div class="form-group form-group-sm">
+          
+          <ng-container *ngIf="!item.propNm.includes('blank_')"
+            [ngTemplateOutlet]="dynBf" 
+            [ngTemplateOutletContext]="{item:item, bfItem: getBfItem(item)}">
+          </ng-container>
+
+          <ng-container *ngIf="!item.propNm.includes('blank_')"
+            [ngTemplateOutlet]="dynInput" 
+            [ngTemplateOutletContext]="{item:item}">
+          </ng-container>
+
+        </div>
+      </div>
+
+      <div class="row no-margin" *ngIf="item.input === 'detailtitle'">
+        <div class="col-sm-12 no-padding">
+          <h5 class="detailtitle text-light-blue"><span>{{item.label | translate}}</span></h5>
+        </div>
+      </div>
+    </ng-container>
+
+  </div>
+</div>
+
+<ng-template #dynBf let-item="item" let-bfItem="bfItem">
+  <div class="col-sm-2 control-label2 label2_tit">
+    <cmm-label [label]="item.label" [required]="item.required"></cmm-label>
+  </div>
+  <div class="col-sm-4 input-group" [ngClass]="{'txt-one': item.input !== 'textarea', 'txt-multi': item.input === 'textarea'}">
+    <span *ngIf="item.input==='textinput'">{{bfItem.value | textformat:item.patternType}}</span>
+    <span *ngIf="item.input==='numberinput'">{{bfItem.value | number}}</span>
+    <span *ngIf="item.input==='dateinput'">{{bfItem.value}}</span>
+    <span *ngIf="item.input==='datetime'">{{bfItem.value}}</span>
+    <span *ngIf="item.input==='timeinput'">{{bfItem.value}}</span>
+    <span *ngIf="item.input==='yearinput'">{{bfItem.value}}</span>
+    <span *ngIf="item.input==='quarteryear'">{{bfItem.value}}</span>
+    <cmm-checkbox *ngIf="item.input==='checkbox'" [name]="'bfForm_'+item.propNm" [value]="bfItem.value" [codeId]="item.codeId" [addItem]="item.addItem" [removeItem]="item.removeItem? item.removeItem:''" [labelType]="item.labelType? item.labelType:'Label'" [readOnly]="true"></cmm-checkbox>
+    <cmm-radiobox *ngIf="item.input==='radiobox'" [name]="'bfForm_'+item.propNm" [value]="bfItem.value" [codeId]="item.codeId" [addItem]="item.addItem" [removeItem]="item.removeItem? item.removeItem:''" [labelType]="item.labelType? item.labelType:'Label'" [readOnly]="true"></cmm-radiobox>
+    <span *ngIf="item.input==='selectbox'">{{bfItem.value | code:item.codeId:item.labelType}}</span>
+    <span *ngIf="item.input==='textarea'">{{bfItem.value}}</span>
+    
+    <ng-template [ngIf]="item.input==='popup'">
+      <cmm-modal-select #popup style="display:none" [name]="'bfForm_'+item.propNm" [(ngModel)]="bfItem.value" (valueChange)="event_changePopupValue(popup, item.popup)"></cmm-modal-select>
+      <span>{{popup.value}} {{popup.valueNm? ' | ' + popup.valueNm : ''}}</span>
+    </ng-template>
+
+    <ng-template [ngIf]="item.input==='span'">
+      <span *ngIf="item.patternType">{{bfItem.value | textformat:item.patternType}}</span>
+      <span *ngIf="item.codeId">{{bfItem.value | code:item.codeId:item.labelType}}</span>
+      <span *ngIf="!(item.patternType || item.codeId)">{{ bfItem.value }}</span>
+    </ng-template>
+  </div>
+</ng-template>
+
+<ng-template #dynInput let-item="item">
+  <div class="col-sm-2 control-label2 label2_tit">
+    <cmm-label [label]="item.label" [required]="item.required"></cmm-label>
+  </div>
+  <div class="col-sm-4 input-group" [ngClass]="{'txt-one': item.input !== 'textarea', 'txt-multi': item.input === 'textarea', 'bgc-yellow-linear': checkCompare(item)}">
+    <span *ngIf="item.input==='textinput'">{{item.value | textformat:item.patternType}}</span>
+    <span *ngIf="item.input==='numberinput'">{{item.value | number}}</span>
+    <span *ngIf="item.input==='dateinput'">{{item.value}}</span>
+    <span *ngIf="item.input==='datetime'">{{item.value}}</span>
+    <span *ngIf="item.input==='timeinput'">{{item.value}}</span>
+    <span *ngIf="item.input==='yearinput'">{{item.value}}</span>
+    <span *ngIf="item.input==='quarteryear'">{{item.value}}</span>
+    <cmm-checkbox *ngIf="item.input==='checkbox'" [name]="'dynamicForm_'+item.propNm" [value]="item.value" [codeId]="item.codeId" [addItem]="item.addItem" [removeItem]="item.removeItem? item.removeItem:''" [labelType]="item.labelType? item.labelType:'Label'" [readOnly]="true"></cmm-checkbox>
+    <cmm-radiobox *ngIf="item.input==='radiobox'" [name]="'dynamicForm_'+item.propNm" [value]="item.value" [codeId]="item.codeId" [addItem]="item.addItem" [removeItem]="item.removeItem? item.removeItem:''" [labelType]="item.labelType? item.labelType:'Label'" [readOnly]="true"></cmm-radiobox>
+    <span *ngIf="item.input==='selectbox'">{{item.value | code:item.codeId:item.labelType}}</span>
+    <span *ngIf="item.input==='textarea'">{{item.value}}</span>
+    
+    <ng-template [ngIf]="item.input==='popup'">
+      <cmm-modal-select #popup style="display:none" [name]="'dynamicForm_'+item.propNm" [(ngModel)]="item.value" (valueChange)="event_changePopupValue(popup, item.popup)"></cmm-modal-select>
+      <span>{{popup.value}} {{popup.valueNm? ' | ' + popup.valueNm : ''}}</span>
+    </ng-template>
+
+    <ng-template [ngIf]="item.input==='span'">
+      <span *ngIf="item.patternType">{{item.value | textformat:item.patternType}}</span>
+      <span *ngIf="item.codeId">{{item.value | code:item.codeId:item.labelType}}</span>
+      <span *ngIf="!(item.patternType || item.codeId)">{{ item.value }}</span>
+    </ng-template>
+    
+  </div>
+</ng-template>
+
+<ng-template #blankDiv>
+  <div class="col-sm-6 input-group"></div>
+</ng-template>
+
+
+

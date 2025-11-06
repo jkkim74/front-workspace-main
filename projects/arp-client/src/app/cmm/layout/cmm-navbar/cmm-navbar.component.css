@@ -1,0 +1,12 @@
+.navbar-date
+{
+  font-size: 10px;
+  top: 5px !important;
+  right: 0 !important;
+}
+.navbar-link
+{
+  touch-action: manipulation;
+  cursor: pointer;
+  font-size: 14px;
+}

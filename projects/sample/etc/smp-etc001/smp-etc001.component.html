@@ -1,0 +1,177 @@
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+	<!-- Search Form Start -->
+  <div class="box box-info form-horizontal">
+    <div class="box-body no-padding form-2">
+
+      <div class="row no-margin">
+        <div class="col-sm-6 mquick_carousel" style="padding-top: 0px;">
+          <ngx-slick-carousel #slickModal="slick-carousel" class="carousel" [config]="slideConfig"
+            (afterChange)="event_slideChange($event)">
+            <div ngxSlickItem *ngFor="let slidez of slides;let index=index" class="slide carousel-container">
+              <img [cmmSrc]="slidez.image" height="100" style="display: inline;">
+              <div class="carousel-centered">
+                <h4>Slide {{index}}</h4>
+                <p>{{slidez.text}}</p>
+              </div>
+            </div>
+          </ngx-slick-carousel>
+        </div>
+        <div class="col-sm-6">
+          
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-4 control-label2 label2_tit">
+                <cmm-label [for]="'slide01_01'" [label]="'IMAGE : '"></cmm-label>
+              </div>
+              <div class="col-sm-8 input-group">
+                <span class="form-control">{{selectedSlide.image}}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-4 control-label2 label2_tit">
+                <cmm-label [for]="'slide01_02'" [label]="'TEXT : '"></cmm-label>
+              </div>
+              <div class="col-sm-8 input-group">
+                <span class="form-control">{{selectedSlide.text}}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-4 control-label2 label2_tit">
+                <cmm-label [for]="'slide01_02'" [label]="''"></cmm-label>
+              </div>
+              <div class="col-sm-8 input-group">
+                <span class="form-control"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-4 control-label2 label2_tit">
+                <cmm-label [for]="'slide01_02'" [label]="''"></cmm-label>
+              </div>
+              <div class="col-sm-8 input-group">
+                <span class="form-control"></span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+    <!-- Search Form Button -->
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+      </div>
+    </div>
+  </div>
+  <!-- Search Form End -->
+
+  <div class="box form-horizontal">
+    <div class="box-body no-padding form-2 top-border">
+
+      <div class="row no-margin">
+        <div class="col-sm-6 mquick_carousel" style="padding:0">
+          <ngx-slick-carousel #secondModal="slick-carousel" class="carousel" [config]="slideConfig"
+            (afterChange)="event_slide2Change($event)">
+            <div ngxSlickItem *ngFor="let slidez of slides2;let index=index" class="slide carousel-container">
+              <img [cmmSrc]="slidez.image" height="200" style="display: inline;">
+              <div class="carousel-centered" (click)="click_Link(slidez.link)">
+                <h4>Title : {{slidez.title}}</h4>
+                <p>Date : {{slidez.date}}</p>
+                <p>Contents : {{slidez.content}}</p>
+              </div>
+            </div>
+          </ngx-slick-carousel>
+        </div>
+        <div class="col-sm-6">
+          
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-4 control-label2 label2_tit">
+                <cmm-label [for]="'slide01_01'" [label]="'TITLE'"></cmm-label>
+              </div>
+              <div class="input-group col-sm-8">
+                <span class="form-control">{{selectedSlide2.title}}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-4 control-label2 label2_tit">
+                <cmm-label [for]="'slide01_02'" [label]="'DATE'"></cmm-label>
+              </div>
+              <div class="input-group col-sm-8">
+                <span class="form-control">{{selectedSlide2.date}}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-4 control-label2 label2_tit">
+                <cmm-label [for]="'slide01_03'" [label]="'CONTENT'"></cmm-label>
+              </div>
+              <div class="input-group col-sm-8">
+                <span class="form-control" style="height:48px">{{selectedSlide2.content}}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-4 control-label2 label2_tit">
+                <cmm-label [for]="'slide01_04'" [label]="'LINK'"></cmm-label>
+              </div>
+              <div class="input-group col-sm-8">
+                <span class="form-control">{{selectedSlide2.link}}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-4 control-label2 label2_tit">
+                <cmm-label [for]="'slide01_04'" [label]="'IMAGE'"></cmm-label>
+              </div>
+              <div class="input-group col-sm-8">
+                <span class="form-control">{{selectedSlide2.image}}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-4 control-label2 label2_tit">
+                <cmm-label [for]="'slide01_02'" [label]="''"></cmm-label>
+              </div>
+              <div class="col-sm-8 input-group">
+                <span class="form-control"></span>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+
+    </div>
+    <div class="box-footer">
+    </div>
+  </div>
+
+</section>
+<!-- /.content -->

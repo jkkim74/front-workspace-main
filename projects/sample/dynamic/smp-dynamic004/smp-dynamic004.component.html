@@ -1,0 +1,141 @@
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<section class="content">
+
+  <!-- Search Form Start -->
+  <div class="box box-info">
+    <form class="form-horizontal" [formGroup]="searchForm">
+      <div class="box-body no-padding form-2">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_searchCondition'" [label]="'입력구분'" [required]="true"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-radiobox [name]="'searchForm_searchCondition'" formControlName="searchCondition" [(ngModel)]="searchVo.searchCondition" [itemSource]="searchTp"></cmm-radiobox>
+            </div>
+            <div class="col-sm-6 input-group"></div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'레이아웃 조회'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'데이터 조회'" (click)="click_Search()"></cmm-button>
+      </div>
+    </div>
+  </div>
+  <!-- Search Form End -->
+
+  <div class="box">
+    <div class="box-header">
+      <h4 class="subtitle"><span>Basic Edit</span></h4>
+      <div class="box-tools pull-right">
+        <cmm-button [type]="'ROW_ADD'" [label]="'B_ROW_ADD'" (click)="click_insertEditRow(editList)"></cmm-button>
+        <cmm-button [type]="'ROW_DEL'" [label]="'B_ROW_DEL'" (click)="click_deleteEditRow(editList)"></cmm-button>
+        <span> | </span>
+        <cmm-button [type]="'ARROW_UP'" (click)="click_changePosition('up')"></cmm-button>
+        <cmm-button [type]="'ARROW_DOWN'" (click)="click_changePosition('down')"></cmm-button>
+      </div>
+    </div>
+    <div class="box-body no-padding">
+      <cmm-wj-flex-grid #editGrid
+        [itemsSource]="editList"
+        [selectionMode]="'Cell'"
+        [flexRowCnts]="true"
+        (initialized)="event_initEditGrid(editGrid)"
+        (cellEditEnded)="event_cellEditEnded(editGrid, $event)">
+      </cmm-wj-flex-grid>
+    </div>
+    <!--<div class="box">
+      <div class="box-header" cmmCollapse>
+        <h4 class="subtitle text-light-blue"><span>{{'bizValidScript' | translate}}</span></h4>
+      </div>
+      <div class="box-body no-padding bottom-border form-2">
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-12 input-group">
+              <cmm-textarea [name]="'detlForm_comnCd'" [(ngModel)]="bizValidScript" [rows]="10" [tabEnable]="true" [spellcheck]="false"></cmm-textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>-->
+
+    <div class="box-header">
+      <h4 class="subtitle"><span>Sub Title</span></h4>
+      <div class="box-tools pull-right">
+        <cmm-button [type]="'DEFAULT'" [size]="'SM'" [label]="'Apply Layout'" (click)="click_applyLayout()"></cmm-button>
+      </div>
+    </div>
+    <!-- Input Form Start -->
+    <fieldset [disabled]="!detlEdit">
+    <form class="form-horizontal" [formGroup]="detlForm">
+      <div class="box-body no-padding form-2">
+
+        <!-- merge_top -->
+        <div class="col-sm-12 no-padding merge_top">
+          <div class="col-sm-6 merge_tit">
+            <strong class="tit">{{'L_BFUP' | translate}}</strong>
+          </div>
+          <span class="merge_arrow respon_r"><i _ngcontent-c15="" class="fa fa-chevron-right"></i></span>
+          <span class="merge_arrow respon_d"><i _ngcontent-c15="" class="fa fa-chevron-down"></i></span>
+          <div class="col-sm-6 merge_tit">
+            <strong class="tit">{{'L_AFUP' | translate}}</strong>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'L_COMN_CD_ID'" [required]="true"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group txt-one">
+              {{ bfVo.comnCd }}
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_comnCd'" [label]="'L_COMN_CD_ID'" [required]="true"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'detlForm_comnCd'" formControlName="comnCd" [(ngModel)]="detlVo.comnCd" cmmValid></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'L_COMN_CD_NM'" [required]="true"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group txt-one">
+              {{ bfVo.comnCdNm }}
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_comnCdNm'" [label]="'L_COMN_CD_NM'" [required]="true"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'detlForm_comnCdNm'" formControlName="comnCdNm" [(ngModel)]="detlVo.comnCdNm" cmmValid></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+    </fieldset>
+    <com-dynamic-mdfy-input #dynamicInput [layout]="dynamicLayout" [bfItemSource]="bfVo.dynamicData" [(itemSource)]="detlVo.dynamicData" [readOnly]="!detlEdit"></com-dynamic-mdfy-input>
+
+    <div class="box-footer">
+      <div class="pull-right">
+        <cmm-button [type]="'ATR'" [label]="'B_ATR'" (click)="click_Update()" [disabled]="isRegist"></cmm-button>
+        <cmm-button [type]="'DEL'" [label]="'B_DEL'" (click)="click_Delete()" [disabled]="isRegist"></cmm-button>
+      </div>
+    </div>
+
+    <!-- Input Form End -->
+  </div>
+
+</section>
+

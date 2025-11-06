@@ -1,0 +1,40 @@
+<div>
+  <div class="pdfpopup"> <!-- Size : modal-lg, modal-md, modal-sm -->
+    <div class="modal-content">
+      <div class="modal-header toolbar">
+        <div class="col-sm-4">
+          <h4 class="modal-title pull-left">{{title | translate}}</h4>&nbsp;&nbsp;<small>[{{scrnId}}]</small>
+        </div>
+        <!-- Close Button(X) -->
+        <div class="col-sm-8 pull-right">
+          <button type="button" class="close" style="float:right !important;" aria-label="Close" (click)="click_Close($event)">
+            <i class="fa fa-close"></i>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body" >
+        <div class="no-padding">
+          <div class="zoom" #zoomEle>
+            <div *ngIf="!isLoad">{{loadStat}} [ {{fileVo.procRate}} %]</div>
+            <div [ngClass]="{collapse: !isLoad}" style="height:700px;">
+              
+              <ngx-extended-pdf-viewer #pdfViewer [src]="pdfSrc" [height]="viewHeight"
+                [useBrowserLocale]="true"
+                [textLayer]="true"
+                [showHandToolButton]="true"
+                [showFindButton]="false"
+                [filenameForDownload]="title+'.pdf'"
+                [zoom]="zoom"
+                (pagesLoaded)="event_pagesLoaded($event)">
+              </ngx-extended-pdf-viewer>
+
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer" style="background-color: rgba(0,0,0,0.23);">
+        <button type="button" class="btn btn-outline" (click)="click_Close($event)">{{ 'B_CLS' | translate }}</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,132 @@
+<cmm-loading-spinner></cmm-loading-spinner>
+<div class="qpopup modal-primary" cmmDraggable="popup">
+  
+  <div class="modal-header">
+    <h4 class="modal-title pull-left">{{title|translate}}</h4>
+    &nbsp;&nbsp;<small>[{{scrnId}}]</small>
+    <div class="pull-right">
+      <button type="button" class="close" aria-label="Close" (click)="click_Close($event)">
+        <i class="fa fa-close"></i>
+      </button>
+      <button *ngIf="bodyState === 'down'" type="button" class="close drop" aria-label="Up" (click)="click_changeBody('up');">
+        <i class="fa fa-angle-up"></i>
+      </button>
+      <button *ngIf="bodyState === 'up'"type="button" class="close drop" aria-label="Down" (click)="click_changeBody('down');">
+        <i class="fa fa-angle-down"></i>
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="bodyState === 'down'" class="box-body" style="height:600px; overflow-y:auto; overscroll-behavior:none;">
+
+    <div class="box no-margin">
+      <div class="box-body no-padding mgb05">
+        <cmm-wj-flex-grid #flexGrid
+          [itemsSource]="gridList"
+          [displayRowCnts]="5"
+          [isReadOnly]="true"
+          (selectionChanged)="event_selectGrid($event)">
+        </cmm-wj-flex-grid>
+        <cmm-paging #paging [pageSize]="5" [sizeArr]="[5, 10]" (onChangePagingInfo)="event_changedPagingInfo($event)"></cmm-paging>
+      </div>
+      <!-- Input Form Start -->
+      <form class="form-horizontal" [formGroup]="impvOpinForm">
+      <div class="box-body no-padding top-border form-2">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'impvOpinForm_impvOpinTtle'" [label]="'L_TTLE'" [required]="true"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-textinput [name]="'impvOpinForm_impvOpinTtle'" formControlName="impvOpinTtle" [(ngModel)]="impvOpinVo.impvOpinTtle" cmmValid></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'impvOpinForm_prcsSttsCd'" [label]="'L_PRCS_STTS'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-selectbox [name]="'impvOpinForm_prcsSttsCd'" formControlName="prcsSttsCd" [(ngModel)]="impvOpinVo.prcsSttsCd" [codeId]="'POT_0005'"></cmm-selectbox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'impvOpinForm_impvOpinCn'" [label]="'L_CN'" [required]="true"></cmm-label>
+            </div>
+            <div class="input-group col-sm-10">
+              <cmm-textarea [name]="'impvOpinForm_impvOpinCn'" formControlName="impvOpinCn" [(ngModel)]="impvOpinVo.impvOpinCn" [rows]="8" cmmValid></cmm-textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin no-border">
+          <div class="col-sm-12 no-padding">
+            <h5 class="detailtitle text-light-blue"><span>{{ 'L_ATCH' | translate }}</span></h5>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="col-sm-12 no-padding">
+            <cmm-file-multiupload #fileUploader [bsopClsfCd]="'COM'"></cmm-file-multiupload>
+          </div>
+        </div>
+
+      </div>
+      </form>
+
+      <div class="box-footer"><!-- [ngClass]="{'mgt10': fileUploader.downloader.length > 0}" -->
+        <cmm-button [type]="'NEW'" [label]="'B_NEW'" (click)="click_New()"></cmm-button>
+        <div class="pull-right">
+          <cmm-button [type]="'RGSR'" [label]="'B_RGSR'" (click)="click_Regist()" [disabled]="! isRegist"></cmm-button>
+          <cmm-button [type]="'ATR'" [label]="'B_ATR'" (click)="click_Update()" [disabled]="isRegist"></cmm-button>
+          <cmm-button [type]="'DEL'" [label]="'B_DEL'" (click)="click_Delete()" [disabled]="isRegist"></cmm-button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Answ List -->
+    <div class="box no-margin">
+      <div class="box-header"><!-- SubTitle-->
+        <h4 class="subtitle text-light-blue"><span>{{ 'L_LST_ANSW' | translate }}</span></h4>
+      </div>
+      <div class="box-body no-padding">
+        <div class="answ-item" *ngFor="let answ of answList; let answIdx=index">
+          <div>
+            <span class="username" style="color: #72afd2;"><b>{{answ.anpnId}}</b></span>
+            <span class="text-sm pull-right"><i class="fa fa-clock-o"></i> {{answ.answDttm | cmmDate}}</span>
+          </div>
+          <p style="white-space: pre-line;">{{answ.answCn}}</p>
+          <div style="padding-bottom:8px;">
+            <button class="btn-username-trash pull-right" (click)="click_answDelete(answ)"><i class="fa fa-trash"></i></button>
+            <button class="btn-answ-edit pull-right" (click)="click_changeAnswState(answ, answIdx)"><i class="fa fa-check"></i></button>
+          </div>
+          <!-- Answer Update -->
+          <div *ngIf="answState === 'update'+answIdx" style="padding: 8px;">
+            <div>
+              <cmm-textarea [name]="'answCn'" [(ngModel)]="impvOpinAnswVo.answCn" [rows]="4"></cmm-textarea>
+            </div>
+            <div style="padding-top:8px;">
+              <button (click)="click_answUpdate(answ)" class="btn btn-sm btn-info pull-right" [disabled]="isRegist">{{ 'B_ATR_ANSW' | translate }}</button>
+            </div>
+          </div>
+        </div>
+        <!-- answer form -->
+        <div style="padding-top:8px;">
+          <div>
+            <cmm-textarea [name]="'answCn'" [(ngModel)]="answCn" [rows]="3"></cmm-textarea>
+          </div>
+          <div style="padding-top:8px;">
+            <button type="button" (click)="click_answRegist()" class="btn btn-sm btn-primary pull-right" [disabled]="isRegist">{{ 'B_RGSR_ANSW' | translate }}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div *ngIf="bodyState === 'down'" class="modal-footer">
+    <cmm-button [type]="'OUTLINE'" [label]="'B_CLS'" (click)="click_Close($event)"></cmm-button>
+  </div>
+    
+</div>

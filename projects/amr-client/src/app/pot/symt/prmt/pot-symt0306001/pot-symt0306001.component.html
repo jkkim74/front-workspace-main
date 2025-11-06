@@ -1,0 +1,163 @@
+<cmm-page-header [pageHeader]="pageHeader" [ngClass]="{collapse:!headerVisible}"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+  <!-- Search Form Start -->
+  <div class="box box-info">
+    <form class="form-horizontal" [formGroup]="searchForm">
+      <div class="box-body no-padding form-2">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searBsopClsfCd'" [label]="'L_BSOP_CLSF_CD'"></cmm-label><!-- Code de type de travail !==업무분류코드==! -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'searBsopClsfCd'" formControlName="searBsopClsfCd" [(ngModel)]="searchVo.searBsopClsfCd" [codeId]="'COM_0022'" [addItem]="'select'"></cmm-selectbox>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searPrmtNm'" [label]="'L_PRMT_NM'"></cmm-label><!--  !==파라미터명==! -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'searPrmtNm'" formControlName="searPrmtNm" [(ngModel)]="searchVo.searPrmtNm" cmmValid [maxLength]="512"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searPrmtId'" [label]="'L_PRMT_ID'"></cmm-label><!-- ID du paramètre !==파라미터ID==! -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'searPrmtId'" formControlName="searPrmtId" [(ngModel)]="searchVo.searPrmtId" cmmValid [maxLength]="50"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searPrmtValCn'" [label]="'L_PRMT_VAL_CN'"></cmm-label><!-- Contenu de la valeur de paramètre !==파라미터값내용==! -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'searPrmtValCn'" formControlName="searPrmtValCn" [(ngModel)]="searchVo.searPrmtValCn" cmmValid></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searPrmtDesc'" [label]="'L_PRMT_DESC'" ></cmm-label><!-- Description des paramètres !==파라미터설명==! -->
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-textinput [name]="'searPrmtDesc'" formControlName="searPrmtDesc" [(ngModel)]="searchVo.searPrmtDesc" cmmValid [maxLength]="512"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+      </div>
+    </div>
+  </div>
+  <!-- Search Form End -->
+
+  <div class="box">
+   	<div class="box-body no-padding">
+      <cmm-wj-flex-grid #flexGrid
+        [itemsSource]="gridList"
+        [isReadOnly]="true"
+        (initialized)="event_initGrid(flexGrid)"
+        (selectionChanged)="event_selectGrid($event)">
+      </cmm-wj-flex-grid>
+      <cmm-paging #paging (onChangePagingInfo)="event_changedPagingInfo($event)"></cmm-paging>
+    </div>
+    
+    <div class="box-header">
+      <h4 class="subtitle"><span>{{'T_DTL_CN'|translate}}</span></h4>
+      <div class="box-tools pull-right">
+        <cmm-button [type]="'HIST'" (click)="click_History()"></cmm-button>
+      </div>
+    </div>
+    <fieldset [disabled]="!detlEdit">
+    <form class="form-horizontal" [formGroup]="detlForm">
+      <div class="box-body no-padding form-2">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'bsopClsfCd'" [label]="'L_BSOP_CLSF_CD'" [required]="true"></cmm-label><!-- Code de type de travail !==업무분류코드==! -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox #bsopClsfCd [name]="'bsopClsfCd'" formControlName="bsopClsfCd" [(ngModel)]="detlVo.bsopClsfCd" [codeId]="'COM_0022'" [addItem]="'select'" [readOnly]="!isRegist"></cmm-selectbox>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'prmtId'" [label]="'L_PRMT_ID'" [required]="true"></cmm-label><!-- ID du paramètre !==파라미터ID==! -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'prmtId'" formControlName="prmtId" [(ngModel)]="detlVo.prmtId" cmmValid [maxLength]="50" [inputType]="'UPPER'" [readOnly]="!isRegist"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'prmtNm'" [label]="'L_PRMT_NM'" [required]="true"></cmm-label><!--  !==파라미터명==! -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'prmtNm'" formControlName="prmtNm" [(ngModel)]="detlVo.prmtNm" cmmValid [maxLength]="512"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'prmtValCn'" [label]="'L_PRMT_VAL_CN'" [required]="true"></cmm-label><!-- Contenu de la valeur de paramètre !==파라미터값내용==! -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'prmtValCn'" formControlName="prmtValCn" [(ngModel)]="detlVo.prmtValCn" cmmValid [maxLength]="20"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'aplyStrtDt'" [label]="'L_APLY_STRT_DT'"  [required]="true"></cmm-label><!-- Date de début d'application !==적용시작일자==! -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-dateinput [name]="'aplyStrtDt'" formControlName="aplyStrtDt" [(ngModel)]="detlVo.aplyStrtDt"></cmm-dateinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'aplyEndDt'" [label]="'L_APLY_END_DT'"  [required]="true"></cmm-label><!-- Date de fin d'application !==적용종료일자==! -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-dateinput [name]="'aplyEndDt'" formControlName="aplyEndDt" [(ngModel)]="detlVo.aplyEndDt"></cmm-dateinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'prmtDesc'" [label]="'L_PRMT_DESC'"></cmm-label><!-- Description des paramètres !==파라미터설명==! -->
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-textarea [name]="'prmtDesc'" formControlName="prmtDesc" [(ngModel)]="detlVo.prmtDesc" cmmValid [rows]="6"></cmm-textarea>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+    </fieldset>
+    <div class="box-footer">
+      <cmm-button [type]="'NEW'" [label]="'B_NEW'" (click)="click_New()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'RGSR'" [label]="'B_RGSR'" (click)="click_Regist()" [disabled]="! isRegist"></cmm-button>
+        <cmm-button [type]="'ATR'" [label]="'B_ATR'" (click)="click_Update()" [disabled]="isRegist"></cmm-button>
+        <cmm-button [type]="'DEL'" [label]="'B_DEL'" (click)="click_Delete()" [disabled]="isRegist"></cmm-button>
+      </div>
+    </div>
+  </div>
+
+</section>
+

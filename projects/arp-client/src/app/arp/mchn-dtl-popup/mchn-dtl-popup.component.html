@@ -1,0 +1,43 @@
+<cmm-loading-spinner></cmm-loading-spinner>
+<div class="modal-info" cmmRtl style="padding: 20px;">
+
+  <div class="modal-header" style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #ddd; padding: 10px;">
+    <h4 class="modal-title" style="margin: 0; font-size: 18px;">{{title | translate}}</h4>
+    &nbsp;&nbsp;<small>{{scrnId}}</small>
+    <button type="button" class="close" aria-label="Close" (click)="click_Close($event)" style="background: none; border: none; font-size: 18px; cursor: pointer;">
+      <i class="fa fa-close"></i>
+    </button>
+  </div>
+
+  <div class="box-body" style="padding: 20px;">
+
+    <!-- Search Form Start -->
+    <form class="form-horizontal" [formGroup]="searchForm">
+      <div class="box-header" style="margin-bottom: 10px;">
+        <!-- SubTitle can be added here if necessary -->
+      </div>
+      <div class="box box-info" style="max-width: 600px; margin: 0 auto;">
+        <div style="border: 1px solid #ccc; border-radius: 10px; font-family: Arial, sans-serif; background-color: #f9f9f9;">
+          <div style="background-color: #006400; color: white; text-align: center; padding: 10px; font-size: 18px; border-radius: 10px 10px 0 0;">
+            {{this.detlVo.workNm}} ( {{this.detlVo.amdNm}})
+          </div>
+          <div style="padding: 15px; font-size: 14px;">
+            <ul style="padding: 0; list-style-type: none; margin: 0;">
+              <li>일일 임대 {{this.detlVo.dlyRentlCnt}}회 가능</li>
+              <li><span style="color: red; font-weight: bold;">임대 일수 : {{this.detlVo.cntnRentlCnt}}일 가능 합니다.</span></li>
+              <li>장비구분 : 농업기술센터 ({{this.detlVo.rentlOffCd}})</li>
+            </ul>
+            <div class="box-body no-padding form-2" [innerHTML]="detlVo.smplDesc" style="margin-top: 10px;">
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+
+  </div>
+
+  <div class="modal-footer" style="text-align: right; border-top: 1px solid #ddd; padding: 10px;">
+    <cmm-button [type]="'OUTLINE'" [label]="'B_CLS'" (click)="click_Close($event)"></cmm-button>
+  </div>
+
+</div>

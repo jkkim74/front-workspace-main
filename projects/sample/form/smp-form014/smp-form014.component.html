@@ -1,0 +1,91 @@
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+
+  <div class="box">
+    <!-- form start -->
+    <form class="form-horizontal" [formGroup]="detlForm">
+      <div class="box-body no-padding form-2 top-border bottom-border">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_param1'" [label]="'param1'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'detlForm_param1'" formControlName="param1" cmmValid [(ngModel)]="detlVo.param1"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_param2'" [label]="'param2'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'detlForm_param2'" formControlName="param2" cmmValid [(ngModel)]="detlVo.param2"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="box-header">
+        <h5 class="detailtitle"><span>Child Vo</span></h5>
+      </div>
+
+      <div class="box-body no-padding form-2 bottom-border">
+        
+        <div class="row no-margin" formGroupName="codeVo">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_comnCd'" [label]="'comnCd'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'detlForm_comnCd'" formControlName="comnCd" cmmValid [(ngModel)]="detlVo.codeVo.comnCd"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_comnCdNm'" [label]="'comnCdNm'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'detlForm_comnCdNm'" formControlName="comnCdNm" cmmValid [(ngModel)]="detlVo.codeVo.comnCdNm"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="box-header">
+        <h5 class="detailtitle"><span>List Vo</span></h5>
+      </div>
+
+      <div class="box-body no-padding form-2 multirow_add" formArrayName="langList">
+        <!-- validation을 위해 id가 지정되어야 함 -->
+          
+        <div id="langList{{idx}}" class="row no-margin" *ngFor="let item of detlVo.langList; let idx=index;" [formGroupName]="idx">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit"><!-- label:for는 formControlName으로 끝나야 함-->
+              <cmm-label [for]="idx+'detlForm_langCd'" [label]="'langCd:'+idx" [required]="true"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="idx+'detlForm_langCd'" formControlName="langCd" [(ngModel)]="detlVo.langList[idx].langCd"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="idx+'detlForm_langCn'" [label]="'langCn:'+idx"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="idx+'detlForm_langCn'" formControlName="langCn" [(ngModel)]="detlVo.langList[idx].langCn"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [label]="'Check Valid'" (click)="click_checkValid()"></cmm-button>
+      </div>
+    </div>
+  </div>
+
+</section>

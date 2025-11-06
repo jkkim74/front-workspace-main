@@ -1,0 +1,79 @@
+<cmm-loading-spinner></cmm-loading-spinner>
+<div class="modal-info" cmmRtl>
+  
+  <div class="modal-header">
+    <h4 class="modal-title pull-left">{{title|translate}}</h4>
+    &nbsp;&nbsp;<small>{{scrnId}}</small>
+    <button type="button" class="close pull-right" aria-label="Close" (click)="click_Close($event)">
+      <i class="fa fa-close"></i>
+    </button>
+  </div>
+  <div class="box-body">
+
+    <!-- Search Form Start -->
+    <form class="form-horizontal" [formGroup]="searchForm">
+      <div class="box box-info">
+        <div class="box-body no-padding form-2">
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'searAppClsfCd'" [label]="'L_APP_CLSF_CD'"></cmm-label><!-- Code du système de classification des programmes d'application  !==응용분류코드==! -->
+              </div>
+              <div class="input-group col-sm-4">
+                <cmm-selectbox [name]="'searAppClsfCd'" formControlName="searAppClsfCd" [itemSource]="codeCom0033" [addItem]="'select'" [(ngModel)]="searchVo.searAppClsfCd" (changed)="selectChangeAppClsfCd($event)" [readOnly]="searchVo.readOnlyYn"></cmm-selectbox>
+              </div>
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'searBsopClsfCd'" [label]="'L_BSOP_CLSF_CD'"></cmm-label><!-- Code de type de travail  !==업무분류코드==! -->
+              </div>
+              <div class="input-group col-sm-4">
+                <cmm-selectbox [name]="'searBsopClsfCd'" formControlName="searBsopClsfCd" [itemSource]="codeBsopClsfCd" [addItem]="'select'" [(ngModel)]="searchVo.searBsopClsfCd" ></cmm-selectbox>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'searRoleId'" [label]="'L_ROLE_ID'"></cmm-label><!-- ID du rôle  !==역할ID==! -->
+              </div>
+              <div class="input-group col-sm-4">
+                <cmm-textinput [name]="'searRoleId'" formControlName="searRoleId" cmmValid tooltip [(ngModel)]="searchVo.searRoleId" [maxLength]="30"></cmm-textinput>
+              </div>
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'searRoleNm'" [label]="'L_ROLE_NM'"></cmm-label><!-- Nom du rôle  !==역할명==! -->
+              </div>
+              <div class="input-group col-sm-4">
+                <cmm-textinput [name]="'searRoleNm'" formControlName="searRoleNm" cmmValid tooltip [(ngModel)]="searchVo.searRoleNm" [maxLength]="75"></cmm-textinput>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div class="box-footer">
+          <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button><!-- Initialiser  !== 초기화 ==! -->
+          <div class="pull-right">
+            <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button><!-- Voir  !== 조회 ==! -->
+          </div>
+        </div>
+      </div>
+    </form>
+    <!-- Search Form End -->
+
+    <div class="box">
+      <cmm-wj-flex-grid #flexGrid
+        [itemsSource]="gridList"
+        [isReadOnly]="true"
+        (dblclick)="click_selectGrid($event)"
+        (selectionChanged)="event_selectGrid($event)">
+      </cmm-wj-flex-grid>
+      <cmm-paging #paging (onChangePagingInfo)="event_changedPagingInfo($event)"></cmm-paging>
+    </div>
+
+  </div>
+  <div class="modal-footer">
+    <cmm-button [type]="'OUTLINE'" [label]="'B_APLY'" (click)="click_Confirm($event)"></cmm-button>
+    <cmm-button [type]="'OUTLINE'" [label]="'B_CLS'" (click)="click_Close($event)"></cmm-button>
+  </div>
+    
+</div>

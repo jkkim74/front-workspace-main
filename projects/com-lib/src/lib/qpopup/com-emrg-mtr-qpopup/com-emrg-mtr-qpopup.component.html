@@ -1,0 +1,72 @@
+<div class="modal-danger modal-md">
+  
+  <div class="emrg-header-bg-red modal-header">
+    <h4 class="modal-title pull-left">{{title|translate}}</h4>
+    &nbsp;&nbsp;<small>[{{scrnId}}]</small>
+    <button type="button" class="close pull-right" aria-label="Close" (click)="click_Close($event)">
+      <i class="fa fa-close"></i>
+    </button>
+  </div>
+  <div class="box box-body" style="height: 350px; OVERFLOW-Y:auto;">
+    <div class="box form-horizontal no-margin">
+      <div class="box-body no-padding form-2">
+
+        <div class="row no-margin" style="border-top: 1px solid #ddd;">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'L_TTLE'" ></cmm-label><!-- Titre !==제목==! -->
+            </div>
+            <div class="input-group col-sm-10">
+              <span>{{dataParameter.ntcTtle}}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'L_NTCN_TP'"></cmm-label><!-- Code de catégorie d'annonce !== 공지구분코드 ==! -->
+            </div>
+            <div class="input-group col-sm-4">
+              <span>{{dataParameter.ntcTpCd | code : 'POT_0004'}}</span>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'L_MAKE_DTTM'"></cmm-label><!--Date de saisie !==작성일시==! -->
+            </div>
+            <div class="input-group col-sm-4">
+              <span>{{dataParameter.makeDttm}}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="col-sm-12">
+            <div class="form-group form-group-sm">
+              <div class="txt-multi" style="white-space: pre-line;"><span>{{dataParameter.ntcCn}}</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin no-border">
+          <div class="col-sm-12 no-padding">
+            <h5 class="detailtitle text-light-blue"><span>{{ 'L_ATCH' | translate }}</span></h5>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="col-sm-12 no-padding">
+            <cmm-file-multiupload #fileuploader [readOnly]="true" [bsopClsfCd]="'POT'" [oppbYn]="'Y'"></cmm-file-multiupload>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <div class="emrg-footer-bg-red modal-footer">
+    <div class="pull-left">
+      <cmm-checkyn #chk [checkColor]="'warn'" [name]="'closeYn'+dataParameter.ntcMtrSrno" [(ngModel)]="checkedStts" [checkLabel]="'L_EMRG_MTR_CL'|translate" [color]="'white'"></cmm-checkyn>
+    </div>
+    <cmm-button [type]="'OUTLINE'" [label]="'B_CLS'" (click)="click_Close($event)"></cmm-button>
+  </div>
+    
+</div>

@@ -1,0 +1,289 @@
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+            <div class="box">
+                <div class="row no-margin infoHeader dashboardHeader">
+                    <div class="col-sm-6 control-label2 label2_tit">
+
+                    <div class="col-sm-3 control-label2 label2_tit">
+                        <div class="infoHeaderList header_totalPeople" style="background-color: #FFF2CC;" (click)="selectRcecComListDash(0)">
+                            <!-- <div class="chart_area">
+                                <div class="cchart circle totalPeople notVal">
+                                    <div class="cicon game chart_bg"><img src="img/main_total_icon.png" alt=""></div>
+                                </div>
+                            </div> -->
+                            <div class="infoArea">
+                                <em class="title">전체접수</em>
+                                <span class="valList"><span class="countVal" style="color: #BF9000;">{{PotRtmtReceAllVo.selectRcecList}}</span></span>
+                                <!-- <span class="valList"><span class="countVal">152</span><span class="unit">명</span></span> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3 control-label2 label2_tit">
+                        <div class="infoHeaderList header_totalPeople" style="background-color: #FFE699;" (click)="selectRcecListTodayOut(0)">
+                            <div class="infoArea">
+                                <em class="title">내일 출고예정</em>
+                                <span class="valList"><span class="countVal" style="color: #7F6000;">{{PotRtmtReceAllVo.selectRcecListTodayOut}}</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3 control-label2 label2_tit">
+                        <div class="infoHeaderList header_totalPeople" style="background-color: #BDD7EE;" (click)="selectRcecListTomorrowOut(0)">
+                            <div class="infoArea">
+                                <em class="title">오늘 출고예정</em>
+                                <span class="valList"><span class="countVal" style="color: #2E75B6;">{{PotRtmtReceAllVo.selectRcecListTomorrowOut}}</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3 control-label2 label2_tit">
+                        <div class="infoHeaderList header_totalPeople" style="background-color: #9DC3E6;" (click)="selectRcecListTodayIn(0)">
+                            <div class="infoArea">
+                                <em class="title">출고중</em>
+                                <span class="valList"><span class="countVal" style="color: #1F4E79;">{{PotRtmtReceAllVo.selectRcecListTodayIn}}</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    </div>
+                    <div class="col-sm-6 control-label2 label2_tit">
+
+                    <div class="col-sm-3 control-label2 label2_tit">
+                        <div class="infoHeaderList header_totalPeople" style="background-color: #BDD7EE;" (click)="selectRcecListTomorrowOut(0)">
+                            <div class="infoArea">
+                                <em class="title">모레 출고예정</em>
+                                <span class="valList"><span class="countVal" style="color: #2E75B6;">{{PotRtmtReceAllVo.selectRcecListTomorrowOut}}</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3 control-label2 label2_tit">
+                        <div class="infoHeaderList header_totalPeople" style="background-color: #9DC3E6;" (click)="selectRcecListTodayIn(0)">
+                            <div class="infoArea">
+                                <em class="title">오늘 입고예정</em>
+                                <span class="valList"><span class="countVal" style="color: #1F4E79;">{{PotRtmtReceAllVo.selectRcecListTodayIn}}</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3 control-label2 label2_tit">
+                        <div class="infoHeaderList header_totalPeople" style="background-color: #C5E0B4;" (click)="selectRcecListYesterdayNonOut(0)">
+                            <div class="infoArea">
+                                <em class="title">전체 미출고</em>
+                                <span class="valList"><span class="countVal" style="color: #548235;">{{PotRtmtReceAllVo.selectRcecListYesterdayNonOut}}</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3 control-label2 label2_tit">
+                        <div class="infoHeaderList header_totalPeople" style="background-color: #A9D18E;" (click)="selectRcecListYesterdayNonIn(0)">
+                            <div class="infoArea">
+                                <em class="title">전체 미입고</em>
+                                <span class="valList"><span class="countVal" style="color: #385723;">{{PotRtmtReceAllVo.selectRcecListYesterdayNonIn}}</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    </div>
+
+
+
+                </div>
+            </div>
+    <!-- Search Form Start -->
+    <div class="box box-info">
+
+
+
+        <form class="form-horizontal" [formGroup]="searchForm">
+            <div class="box-body no-padding form-2">
+
+
+
+                <div class="row no-margin">
+                    <div class="form-group form-group-sm">
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_mbrNm'" [label]="'L_REPN_NM'"></cmm-label><!-- 신청자 -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-textinput [name]="'searchForm_mbrNm'" formControlName="mbrNm"
+                                [(ngModel)]="searchVo.mbrNm"></cmm-textinput>
+                        </div>
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_mbrId'" [label]="'L_ID'"></cmm-label><!-- ID -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-textinput [name]="'searchForm_mbrId'" formControlName="mbrId"
+                                [(ngModel)]="searchVo.mbrId"></cmm-textinput>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row no-margin">
+                    <div class="form-group form-group-sm">
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_celPhLst'"
+                                [label]="'L_TLPH_MOBL'"></cmm-label><!-- 전화번호/휴대전화번호 -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-textinput [name]="'searchForm_celPhLst'" formControlName="celPhLst" [placeholder]="'(끝자리 4자리)'"
+                                cmmValid [maxLength]="4" [(ngModel)]="searchVo.celPhLst"></cmm-textinput>
+                        </div>
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_rcptUsrId'" [label]="'L_RCPNT'"></cmm-label><!-- 접수자 -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-textinput [name]="'searchForm_rcptUsrId'" formControlName="rcptUsrId" [(ngModel)]="searchVo.rcptUsrId"></cmm-textinput>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- <div class="row no-margin">
+                    <div class="form-group form-group-sm">
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_rentBgnYmd'"
+                                [label]="'L_RSRV_DT'"></cmm-label>임대시작일
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-dateinput [name]="'searchForm_rentBgnYmd'" formControlName="rentBgnYmd" [(ngModel)]="detlVo.rentBgnYmd"></cmm-dateinput>
+                        </div>
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_rentEndYmd'" [label]="'L_XPIR_DT_01'"></cmm-label>임대종료일
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-dateinput [name]="'searchForm_rentEndYmd'" formControlName="rentEndYmd" [(ngModel)]="detlVo.rentEndYmd"></cmm-dateinput>
+                        </div>
+                    </div>
+                </div> -->
+
+                <div class="row no-margin">
+                    <div class="form-group form-group-sm">
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_rentlOffCd'" [label]="'L_RTL_OFFC'"></cmm-label><!-- 임대사업소 -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-selectbox [name]="'searchForm_rentlOffCd'" formControlName="rentlOffCd" [addItem] = "'all'"
+                                [codeId]="'POT_0070'" [(ngModel)]="searchVo.rentlOffCd"></cmm-selectbox>
+                        </div>
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_odrStsCd'" [label]="'L_PRCS_STTS'"></cmm-label><!-- 임대상태 -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-selectbox [name]="'searchForm_odrStsCd'" formControlName="odrStsCd" [addItem] = "'all'" [removeItem]="'ODR002,ODR004'"
+                                [codeId]="'POT_0078'" [(ngModel)]="searchVo.odrStsCd"></cmm-selectbox>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </form>
+        <div class="box-footer btn-groups">
+            <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+            <div class="pull-right">
+                <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search(0)"></cmm-button>
+            </div>
+        </div>
+    </div>
+    <!-- Search Form End -->
+
+    <div class="box">
+        <div class="box-header btn-groups">
+            <cmm-button [type]="'XLS'" [size]="'SM'" [label]="'B_XLS_DWNL'"
+            (click)="click_exportListGroupExcel(group_excelExport)"></cmm-button>
+            <cmm-button [type]="'PDF'" [size]="'SM'" [label]="'B_PDF_DWNL'" 
+            (click)="exportPDF_Grid(flexGrid)"></cmm-button>
+            <div class="pull-right">
+                <cmm-button [type]="'NEW'" [label]="'B_NEW'" (click)="click_New()"></cmm-button>
+            </div>
+        </div>
+
+        <!-- GridList Start -->
+        <div class="box-body no-padding">
+            <cmm-wj-flex-grid 
+                #flexGrid [itemsSource]="gridList" 
+                [isReadOnly]="true" 
+                [allowSorting]="'MultiColumn'"
+                [allowDragging]="true"
+                [headersVisibility]="'All'"
+                [displayRowCnts] = "15"
+                (initialized)="event_initGrid(flexGrid)"
+                [refreshOnEdit] = "false">
+            </cmm-wj-flex-grid>
+            
+            <div style="display:none">
+                <wj-list-box #columnPicker class="column-picker" 
+                    (dragstart)="handleDragStart($event)"
+                    (dragover)="handleDragOver($event)"
+                    (drop)="handleDrop($event)"
+                    (dragend)="handleDragEnd($event)">
+                </wj-list-box>
+            </div>
+            <cmm-paging2 #paging></cmm-paging2>
+            <cmm-excel-export #group_excelExport></cmm-excel-export>
+        </div>
+        <!-- GridList End -->
+            <cmm-button [type]="'NEW'" [label]="'B_SAVE_GRID'" (click)="onSaveStateClick()"></cmm-button>
+            <cmm-print-btn
+                *ngIf="isPrint"
+                #printSad
+                [label]="'임대차계약서'"
+                [title]="'임대차계약서'"
+                [pblsYn]="'N'"
+                [autoClose]="true"
+                [publishAtPrint]="true"
+                (click)="click_printPopup(printSad)"
+                [printParam]="printParam"
+                [compClick]="false"
+                [enabled]="true"
+                [autoClose]="true"
+                [publishAtPrint]="true"
+                [pblsYn]="'Y'"
+                [printComponent]="RtClri0103013s01Component"
+            ></cmm-print-btn>
+            <cmm-print-btn
+                *ngIf="isPrint"
+                #printSad2
+                [label]="'체크리스트'"
+                [title]="'체크리스트'"
+                [pblsYn]="'N'"
+                [autoClose]="true"
+                [publishAtPrint]="true"
+                [printParam]="printParam"
+                [compClick]="false"
+                [enabled]="true"
+                [autoClose]="true"
+                [publishAtPrint]="true"
+                [pblsYn]="'Y'"
+                (click)="click_printCheckPopup(printSad2)"
+                [printComponent]="RtPotg0201004s01Component"></cmm-print-btn>
+            <!-- <cmm-button [type]="'NEW'" [label]="'B_LOAD'" (click)="onRestoreClick()"></cmm-button> -->
+            <div class="pull-right">
+                <cmm-button [type]="'INFO'" *ngIf="isReceCan" [label]="'B_RECE_CAN'" (click)="click_cancelPopup()"></cmm-button>
+                <cmm-button [type]="'INFO'" *ngIf="isPay" [label]="'B_PAY'" (click)="click_payPopup()"></cmm-button>
+                <cmm-button [type]="'INFO'" *ngIf="isPayCan" [label]="'B_PAY_CAN'" (click)="click_payCalcelPopup()"></cmm-button>
+                <cmm-button [type]="'INFO'" *ngIf="ismod" [label]="'B_ATR'" (click)="click_mod()"></cmm-button>
+                <cmm-button [type]="'INFO'" *ngIf="isReceOut" [label]="'B_RECE_OUT'" (click)="click_outPopup()"></cmm-button>
+                <cmm-button [type]="'INFO'" *ngIf="isReceOutCan" [label]="'B_RECE_OUT_CAN'" (click)="click_outCalcelPopup()"></cmm-button>
+                <cmm-button [type]="'INFO'" *ngIf="isReceIn" [label]="'B_RECE_IN'" (click)="click_inPopup()"></cmm-button>
+                <cmm-button [type]="'INFO'" *ngIf="isReceInCan" [label]="'B_RECE_IN_CAN'" (click)="click_inCalcelPopup()"></cmm-button>
+                <cmm-button [type]="'INFO'" *ngIf="isGps" [disabled]="isGpsdisabled" [label]="'GPS'" (click)="click_gpsPopup()"></cmm-button>
+            </div>
+            <!-- <cmm-button [type]="'LIST'" [label]="'B_LST'" (click)="_click_List()"></cmm-button>
+            <div>
+                <div *ngIf="isRegist">
+                    <cmm-button [type]="'RGSR'" [label]="'B_RGSR'" (click)="click_Regist()"></cmm-button>
+                </div>
+                <div *ngIf="!isRegist">
+                    <cmm-button [type]="'ATR'" [label]="'B_ATR'" (click)="click_Update()"></cmm-button>
+                </div> -->
+                <!-- 관리자 영역은 삭제 기능 없고 탈퇴 처리하는 방향으로 설정함.
+                        <div  *ngIf="!isRegist">
+                            <cmm-button [type]="'DEL'" [label]="'B_DEL'" (click)="click_Delete()"></cmm-button>
+                        </div>
+                        -->
+    </div>
+    <!-- <div #map class="map" name="map" id="map" style="width:100%;height:350px;"></div> -->
+    <!-- <script ng-app ng-csp type="text/javascript"
+        src="http://dapi.kakao.com/v2/maps/sdk.js?appkey=578c38789242ad91376da827200cdd24&autoload=false"></script> -->
+</section>
+<!-- /.content -->
+<div id="grid" style="visibility:hidden"></div>

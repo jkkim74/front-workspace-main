@@ -1,0 +1,24 @@
+<div class="input-group" style="width:100%; display: flex;">
+  <mat-select *ngIf="daySelect" id="day_{{name}}" name="day_{{name}}" class="form-control" style="width:25%;"
+    [disabled]="readOnly" [(ngModel)]="dayValue"
+    (selectionChange)="selectionChanged()">
+    <mat-option *ngFor="let item of dayArray" [value]="item.item">{{item.itemLabel! | translate}}</mat-option>
+  </mat-select>
+  <label *ngIf="daySelect" style="width:5%; text-align:center;"> / </label>
+  <mat-select id="month_{{name}}" name="month_{{name}}" class="form-control" style="width:25%;"
+    [disabled]="readOnly" [(ngModel)]="monthValue"
+    (selectionChange)="selectionChanged()">
+    <mat-option *ngFor="let item of monArray" [value]="item.item">{{item.itemLabel! | translate}}</mat-option>
+  </mat-select>
+  <label style="width:5%; text-align:center;"> / </label>
+  <div class="input-group" style="width:40%; display:inline-flex;">
+    <div class="input-group-addon" [ngClass]="{noApply: readOnly}" style="width:40px;" (click)="click_showDropdowns()">
+      <i class="fa fa-calendar-o"></i>
+    </div>
+    <input type="text" class="form-control date-own pull-right"
+      name="year_{{name}}" id="year_{{name}}" [(ngModel)]="yearValue"
+      [disabled]="readOnly" [maxLength]="4">
+  </div>
+</div>
+
+

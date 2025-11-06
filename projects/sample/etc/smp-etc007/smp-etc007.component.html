@@ -1,0 +1,67 @@
+
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+
+  <!-- Answ List -->
+  <div class="box no-margin">
+    <div class="box-header"><!-- SubTitle-->
+      <h4 class="subtitle text-light-blue"><span>Answer List</span></h4>
+    </div>
+    <div class="box-body no-padding">
+      <div class="answ-item" *ngFor="let answ of answList; let answIdx=index">
+        <div>
+          <span class="username" style="color: #72afd2;"><b>{{answ.anpnId}}</b></span>
+          <span class="text-sm pull-right"><i class="fa fa-clock-o"></i> {{answ.answDt}}</span>
+        </div>
+        <p>{{answ.answCn}}</p>
+        <div style="padding-bottom:8px;">
+          <button class="btn btn-sm btn-default" (click)="answState = 'comment'+answIdx">Comment</button>
+          <button class="btn btn-sm btn-default" (click)="answState = 'update'+answIdx">Update</button>
+          <button class="btn btn-sm btn-warning pull-right">Delete</button>
+        </div>
+        <!-- Answer Update -->
+        <div *ngIf="answState === 'update'+answIdx" style="padding: 8px;">
+          <div>
+            <cmm-textarea [name]="'answCn'" [(ngModel)]="answCn" [rows]="3"></cmm-textarea>
+          </div>
+          <div style="padding-top:8px; height:25px;">
+            <button (click)="click_answUpdate()" class="btn btn-sm btn-info pull-right" [disabled]="isRegistered">Answer Update</button>
+          </div>
+        </div>
+        <!-- Comment List -->
+        <div *ngIf="answState === 'comment'+answIdx" style="padding: 8px;">
+          <div class="comment-item" *ngFor="let cmmt of commentList; let cmmtIdx=index;">
+            <div>
+              <span class="username  text-green"><b>{{cmmt.user}}</b></span>
+              <span class="text-sm pull-right"><i class="fa fa-clock-o"></i> {{cmmt.time}}</span>
+            </div>
+            <p>{{cmmt.comment}}</p>
+          </div>
+          <div>
+            <div>
+              <cmm-textarea [name]="'comment'" [rows]="2"></cmm-textarea>
+            </div>
+            <div style="padding-top:8px; height:25px;">
+              <button class="btn btn-sm btn-info pull-right">Comment Regist</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <!-- answer form -->
+      <div style="padding-top:8px;">
+        <div>
+          <cmm-textarea [name]="'answCn'" [(ngModel)]="answCn" [rows]="3"></cmm-textarea>
+        </div>
+        <div style="padding-top:8px;">
+          <button (click)="click_answRegist()" class="btn btn-sm btn-primary pull-right" [disabled]="isRegistered">Answer Regist</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+<!-- /.content -->

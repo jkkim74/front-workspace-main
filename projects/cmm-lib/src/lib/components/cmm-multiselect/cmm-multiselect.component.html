@@ -1,0 +1,12 @@
+<select [multiple]="'multiple'"
+  id="{{name}}" name="{{name}}" class="form-control select2" [disabled]="readOnly"
+>
+<option *ngFor="let item of dataSource" [value]="item.item">{{item.itemLabel! | translate}}</option>
+</select>
+
+<!--
+  <select id="{{name}}" name="{{name}}" class="form-control select2" multiple
+[(ngModel)]="value" (blur)="onTouched($event)">
+<option *ngFor="let item of dataSource" [value]="item.item">{{item.itemLabel}}</option>
+</select>
+-->

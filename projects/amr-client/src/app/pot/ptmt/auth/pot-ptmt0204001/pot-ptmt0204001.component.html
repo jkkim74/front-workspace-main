@@ -1,0 +1,214 @@
+<cmm-page-header [pageHeader]="pageHeader" [ngClass]="{collapse:!headerVisible}"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+
+  <!-- Search Form Start -->
+  <div class="box box-info">
+    <form class="form-horizontal" [formGroup]="searchForm">
+      <div class="box-body no-padding form-2">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_appClsfCd'" [label]="'L_APP_CLSF_CD'"></cmm-label><!-- 응용분류코드 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'searchForm_appClsfCd'" formControlName="appClsfCd" [(ngModel)]="searchVo.appClsfCd" [codeId]="'COM_0033'" [addItem]="'all'"></cmm-selectbox>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_bsopClsfCd'" [label]="'L_BSOP_CLSF_CD'"></cmm-label><!-- 업무분류코드 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'searchForm_bsopClsfCd'" formControlName="bsopClsfCd" [(ngModel)]="searchVo.bsopClsfCd" [codeId]="'COM_0022'" [addItem]="'all'" ></cmm-selectbox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_scrnGdCd'" [label]="'L_SCRN_GD_CD'"></cmm-label><!-- 화면등급코드 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'searchForm_scrnGdCd'" formControlName="scrnGdCd" [(ngModel)]="searchVo.scrnGdCd" [codeId]="'COM_0032'" [addItem]="'all'" ></cmm-selectbox>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_scrnId'" [label]="'L_SCRN_ID'"></cmm-label><!-- 화면ID -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'searchForm_scrnId'" formControlName="scrnId" [(ngModel)]="searchVo.scrnId" cmmValid [maxLength]="17"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_scrnNm'" [label]="'L_SCRN_NM'"></cmm-label><!-- 화면명 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'searchForm_scrnNm'" formControlName="scrnNm"  [(ngModel)]="searchVo.scrnNm" cmmValid [maxLength]="150"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_scrnDesc'" [label]="'L_SCRN_DESC'"></cmm-label><!-- 화면설명 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'searchForm_scrnDesc'" formControlName="scrnDesc" [(ngModel)]="searchVo.scrnDesc" cmmValid [maxLength]="4000"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+      </div>
+    </div>
+  </div>
+  <!-- Search Form End -->
+
+  <div class="box">
+    <div class="box-body no-padding">
+      <cmm-wj-flex-grid #flexGrid
+        [itemsSource]="gridList"
+        [isReadOnly]="true"
+        (initialized)="event_initGrid(flexGrid)"
+        (selectionChanged)="event_selectGrid($event)">
+      </cmm-wj-flex-grid>
+      <cmm-paging #paging (onChangePagingInfo)="event_changedPagingInfo($event)"></cmm-paging>
+    </div>
+
+    <div class="box-header">
+      <h4 class="subtitle"><span>{{'T_DTL_CN'|translate}}</span></h4>
+      <div class="box-tools pull-right">
+        <cmm-button [type]="'HIST'" (click)="click_History()"></cmm-button>
+      </div>
+    </div>
+    <fieldset [disabled]="!detlEdit">
+    <form class="form-horizontal" [formGroup]="detlForm">
+      <div class="box-body no-padding form-2">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_scrnId'" [label]="'L_SCRN_ID'" [required]="true"></cmm-label><!-- 화면ID -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'detlForm_scrnId'" formControlName="scrnId" [(ngModel)]="detlVo.scrnId" cmmValid [readOnly]="true" [inputType]="'UPPER'" [maxLength]="17"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_docScrnId'" [label]="'L_DOC_SCRN_ID'" [required]="true"></cmm-label><!-- 문서화면ID -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'detlForm_docScrnId'" formControlName="docScrnId" [(ngModel)]="detlVo.docScrnId" cmmValid [inputType]="'UPPER'" [maxLength]="24"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_appClsfCd'" [label]="'L_APP_CLSF_CD'" [required]="true"></cmm-label><!-- 응용분류코드 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'detlForm_appClsfCd'" formControlName="appClsfCd" [(ngModel)]="detlVo.appClsfCd" [codeId]="'COM_0033'" [addItem]="'select'" [readOnly]="!isRegist"></cmm-selectbox>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_bsopClsfCd'" [label]="'L_BSOP_CLSF_CD'" [required]="true"></cmm-label><!-- 업무분류코드 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'detlForm_bsopClsfCd'" formControlName="bsopClsfCd" [(ngModel)]="detlVo.bsopClsfCd" [codeId]="'COM_0022'" [addItem]="'select'" [readOnly]="!isRegist"></cmm-selectbox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_acesUrl'" [label]="'L_ACES_URL'" [required]="true"></cmm-label><!-- 접근URL -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'detlForm_acesUrl'" formControlName="acesUrl" [(ngModel)]="detlVo.acesUrl" cmmValid></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_acesPrmtNm'" [label]="'L_ACES_PRMT_NM'"></cmm-label><!-- 접근파라미터명 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'detlForm_acesPrmtNm'" formControlName="acesPrmtNm" [(ngModel)]="detlVo.acesPrmtNm" cmmValid></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_acesSvrUrl'" [label]="'L_ACES_SVR_URL'" [required]="true"></cmm-label><!-- 접근서버URL -->
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-textinput [name]="'detlForm_acesSvrUrl'" formControlName="acesSvrUrl" [(ngModel)]="detlVo.acesSvrUrl" cmmValid></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_scrnGdCd'" [label]="'L_SCRN_GD_CD'" ></cmm-label><!-- 화면등급코드 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'detlForm_scrnGdCd'" formControlName="scrnGdCd" [(ngModel)]="detlVo.scrnGdCd" [codeId]="'COM_0032'" [addItem]="'select'"></cmm-selectbox>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label #useYn [for]="'detlForm_useYn'" [label]="'L_USE_YN'"></cmm-label><!-- 사용여부 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-radiobox [name]="'detlForm_useYn'" formControlName="useYn" [(ngModel)]="detlVo.useYn" [codeId]="'COM_0016'"></cmm-radiobox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_scrnNm'" [label]="'L_SCRN_NM'" [required]="true"></cmm-label><!-- 화면명 -->
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-modal-select #scrnPopup
+                [name]="'detlForm_scrnNm'" formControlName="scrnNm" [(ngModel)]="detlVo.scrnNm"
+                [popupOnly]="false" [inputSize]="300"
+                (popup)="click_popupScrnId(scrnPopup)" (valueChange)="event_changeScrnIdPopup(scrnPopup)">
+              </cmm-modal-select>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_scrnDesc'" [label]="'L_SCRN_DESC'"></cmm-label><!-- 화면설명 -->
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-textarea [name]="'detlForm_scrnDesc'" formControlName="scrnDesc" [(ngModel)]="detlVo.scrnDesc" cmmValid [rows]="6"></cmm-textarea>
+              {{ detlVo.frstRgsrDttm | cmmTimestamp }} | {{ detlVo.lastChgDttm | cmmTimestamp }}
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+    </fieldset>
+
+    <div class="box-footer">
+      <cmm-button [type]="'NEW'" [label]="'B_NEW'" (click)="click_New()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'RGSR'" [label]="'B_RGSR'" (click)="click_Regist()" [disabled]="! isRegist"></cmm-button>
+        <cmm-button [type]="'ATR'" [label]="'B_ATR'" (click)="click_Update()" [disabled]="isRegist"></cmm-button>
+        <cmm-button [type]="'DEL'" [label]="'B_DEL'" (click)="click_Delete()" [disabled]="isRegist"></cmm-button>
+      </div>
+    </div>
+  </div>
+
+</section>

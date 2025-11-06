@@ -1,0 +1,28 @@
+/* To learn more about this file see: https://angular.io/config/tsconfig. */
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": "../../",
+    "paths": {
+      "cmm-lib": [
+        "dist/cmm-lib/cmm-lib",
+        "dist/cmm-lib"
+      ],
+      "com-lib": [
+        "dist/com-lib/com-lib",
+        "dist/com-lib"
+      ],
+      "comModule": [
+        "projects/arp-client/src/app/com/com.module"
+      ]
+    },
+    "outDir": "../../out-tsc/app",
+    "types": []
+  },
+  "files": [
+    "src/main.ts"
+  ],
+  "include": [
+    "src/**/*.d.ts"
+  ]
+}

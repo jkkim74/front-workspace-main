@@ -1,0 +1,13 @@
+<cmm-modal-select #wijmoPopup
+[name]="cell?.col.binding + cell?.row.index"
+[(ngModel)]="cell?.item[cell?.col.binding]"
+[(valueNm)]="valueNm" 
+[inGrid]="true"
+[inputSize]="inputSize"
+[inputType]="'UPPER'"
+[codeOnly]="codeOnly" 
+[readOnly]="readOnly" 
+[popupOnly]="popupOnly" 
+(popup)="click_wijmoPopup(wijmoPopup)"
+(valueChange)="event_changewijmoPopup(wijmoPopup)"
+></cmm-modal-select>

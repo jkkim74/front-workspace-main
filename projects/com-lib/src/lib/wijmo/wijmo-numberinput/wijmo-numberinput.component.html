@@ -1,0 +1,9 @@
+<cmm-numberinput
+  [name]="cell?.col.binding + cell?.row.index"
+  [inGrid]="true"
+  [readOnly]="readOnly"
+  [nullable]="nullable"
+  [digit]="digit"
+  [maxLength]="maxLength"
+  (blured)="event_blured($event)"
+  [(ngModel)]="cell?.item[cell?.col.binding]"></cmm-numberinput>

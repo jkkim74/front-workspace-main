@@ -1,0 +1,36 @@
+
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+	<!-- Search Form Start -->
+  <div class="box box-info">
+    <!-- form start -->
+    <form class="form-horizontal">
+      <div class="box-body">
+        <p>
+          CmmLoadingSpinner<br>
+          - 화면 최상단 레이아웃에 위치되어 있음<br>
+          - CmmSpinnerService로 시작과 종료를 컨트롤 함<br>
+          - 서버로 데이터를 조회하는 경우에는 CmmGatewayService에서 자동 컨트롤 함<br>
+          - 개별 팝업에서는 cmm-loading-spinner를 팝업상단에 위치시켜야 함
+        </p>
+      </div>
+      <!-- Search Form Button -->
+      <div class="box-footer">
+        <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+        <div class="pull-right">
+          <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+        </div>
+      </div>
+    </form>
+  </div>
+  <!-- Search Form End -->
+
+  <div class="box">
+  	  
+  </div>
+
+</section>
+<!-- /.content -->

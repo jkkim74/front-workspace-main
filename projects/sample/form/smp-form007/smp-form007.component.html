@@ -1,0 +1,316 @@
+
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<section class="content">
+
+  <div class="box">
+    <form class="form-horizontal" [formGroup]="detlForm">
+      <div class="box-body no-padding form-2 top-border">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_selectbox'" [label]="'cmm-selectbox'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'form_selectbox'" formControlName="selectbox" [(ngModel)]="detlVo.selectbox" [codeId]="'COM_0040'"></cmm-selectbox>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_readOnly'" [label]="'readOnly'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'form_readOnly'" formControlName="readOnly" [(ngModel)]="detlVo.readOnly" [codeId]="'COM_0040'" [readOnly]="true"></cmm-selectbox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_typeCode'" [label]="'labelType: Code'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'form_typeCode'" formControlName="typeCode" [(ngModel)]="detlVo.typeCode" [codeId]="'COM_0040'" [labelType]="'Code'"></cmm-selectbox>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_typeCodeLabel'" [label]="'labelType: CodeLabel'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'form_typeCodeLabel'" formControlName="typeCodeLabel" [(ngModel)]="detlVo.typeCodeLabel" [codeId]="'COM_0040'" [labelType]="'CodeLabel'"></cmm-selectbox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_addAll'" [label]="'addItem: all'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'form_addAll'" formControlName="addAll" [(ngModel)]="detlVo.addAll" [codeId]="'COM_0040'" [addItem]="'all'"></cmm-selectbox>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_addSelect'" [label]="'addItem: select'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'form_addSelect'" formControlName="addSelect" [(ngModel)]="detlVo.addSelect" [codeId]="'COM_0040'" [addItem]="'select'"></cmm-selectbox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_removeItem'" [label]="'removeItem: 002,003'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'form_removeItem'" formControlName="removeItem" [(ngModel)]="detlVo.removeItem" [codeId]="'COM_0040'" [removeItem]="'002,003'"></cmm-selectbox>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_searchable'" [label]="'searchable: true'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'form_searchable'" formControlName="searchable" [(ngModel)]="detlVo.searchable" [codeId]="'COM_0040'" [searchable]="true"></cmm-selectbox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_itemSource'" [label]="'itemSource'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'form_itemSource'" formControlName="itemSource" [(ngModel)]="detlVo.itemSource" [itemSource]="itemSource"></cmm-selectbox>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_changed'" [label]="'changed event'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'form_changed'" formControlName="changed" [(ngModel)]="detlVo.changed" [codeId]="'COM_0040'" (changed)="event_changedSelectbox($event)"></cmm-selectbox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_multiselect'" [label]="'cmm-multiselect'"></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-multiselect [name]="'detlForm_multiselect'" formControlName="multiselect" [(ngModel)]="detlVo.multiselect" [codeId]="'COM_0040'" [max]="4" (changed)="event_changedMultiSelect($event)"></cmm-multiselect>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="box-header"><!-- SubTitle-->
+        <h4 class="subtitle"><span>etc.</span></h4>
+      </div>
+
+      <div class="box-body no-padding form-2 bottom-border">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_selectbox2'" [label]="'cmm-selectbox2'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox2 [name]="'form_selectbox2'" formControlName="selectbox2" [(ngModel)]="detlVo.selectbox2" [codeId]="'COM_0040'"></cmm-selectbox2>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_readOnly2'" [label]="'readOnly'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox2 [name]="'form_readOnly2'" formControlName="readOnly2" [(ngModel)]="detlVo.readOnly2" [codeId]="'COM_0040'" [readOnly]="true"></cmm-selectbox2>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_autocomplete'" [label]="'cmm-autocomplete'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-autocomplete [name]="'form_autocomplete'" formControlName="autocomplete" [(ngModel)]="detlVo.autocomplete" [itemSource]="autoSource" (blured)="event_autoBlured($event)"></cmm-autocomplete>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_iconSelect'" [label]="'cmm-icon-select'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-icon-select [name]="'form_iconSelect'" formControlName="iconSelect" [(ngModel)]="detlVo.iconSelect"></cmm-icon-select>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+
+      <div class="box-header"><!-- SubTitle-->
+        <h4 class="subtitle"><span>modal select</span></h4>
+      </div>
+
+      <div class="box-body no-padding form-2 bottom-border">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_modalSelect'" [label]="'cmm-modal-select'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-modal-select #modalSelect 
+                [name]="'form_modalSelect'" formControlName="modalSelect" [(ngModel)]="detlVo.modalSelect"
+                [maxLength]="3" [inputType]="'UPPER'"
+                (popup)="click_popupModalSelect(modalSelect)" 
+                (valueChange)="event_changeModalSelect(modalSelect)" >
+              </cmm-modal-select>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_modalReadOnly'" [label]="'readOnly'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-modal-select #modalSelect2
+                [name]="'form_modalReadOnly'" formControlName="modalSelect" [(ngModel)]="detlVo.modalSelect"
+                [maxLength]="3" [inputType]="'UPPER'" [readOnly]="true"
+                (popup)="click_popupModalSelect(modalSelect2)" 
+                (valueChange)="event_changeModalSelect(modalSelect2)">
+              </cmm-modal-select>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_modalPopupOnly'" [label]="'popupOnly'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-modal-select #modalSelect3 
+                [name]="'form_modalPopupOnly'" formControlName="modalSelect" [(ngModel)]="detlVo.modalSelect"
+                [maxLength]="3" [inputType]="'UPPER'" [popupOnly]="true"
+                (popup)="click_popupModalSelect(modalSelect3)"
+                (valueChange)="event_changeModalSelect(modalSelect3)">
+              </cmm-modal-select>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_modalCodeOnly'" [label]="'codeOnly'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-modal-select #modalSelect4
+                [name]="'form_modalCodeOnly'" formControlName="modalSelect" [(ngModel)]="detlVo.modalSelect"
+                [maxLength]="3" [inputType]="'UPPER'" [codeOnly]="true"
+                (popup)="click_popupModalSelect(modalSelect4)"
+                (valueChange)="event_changeModalSelect(modalSelect4)">
+              </cmm-modal-select>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="box-header"><!-- SubTitle-->
+        <h4 class="subtitle"><span>Material Selectbox: Test</span></h4>
+      </div>
+
+      <div class="box-body no-padding form-2 bottom-border">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'mat_selectbox'" [label]="'mat-selectbox'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <mat-selectbox [name]="'mat_selectbox'" formControlName="selectbox" [(ngModel)]="detlVo.selectbox" [codeId]="'COM_0040'"></mat-selectbox>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'mat_readOnly'" [label]="'readOnly'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <mat-selectbox [name]="'mat_readOnly'" formControlName="readOnly" [(ngModel)]="detlVo.readOnly" [codeId]="'COM_0040'" [readOnly]="true"></mat-selectbox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'mat_typeCode'" [label]="'labelType: Code'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <mat-selectbox [name]="'mat_typeCode'" formControlName="typeCode" [(ngModel)]="detlVo.typeCode" [codeId]="'COM_0040'" [labelType]="'Code'"></mat-selectbox>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'mat_typeCodeLabel'" [label]="'labelType: CodeLabel'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <mat-selectbox [name]="'mat_typeCodeLabel'" formControlName="typeCodeLabel" [(ngModel)]="detlVo.typeCodeLabel" [codeId]="'COM_0040'" [labelType]="'CodeLabel'"></mat-selectbox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'mat_addAll'" [label]="'addItem: all'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <mat-selectbox [name]="'mat_addAll'" formControlName="addAll" [(ngModel)]="detlVo.addAll" [codeId]="'COM_0040'" [addItem]="'all'"></mat-selectbox>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'mat_addSelect'" [label]="'addItem: select'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <mat-selectbox [name]="'mat_addSelect'" formControlName="addSelect" [(ngModel)]="detlVo.addSelect" [codeId]="'COM_0040'" [addItem]="'select'"></mat-selectbox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'mat_removeItem'" [label]="'removeItem: 002,003'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <mat-selectbox [name]="'mat_removeItem'" formControlName="removeItem" [(ngModel)]="detlVo.removeItem" [codeId]="'COM_0040'" [removeItem]="'002,003'"></mat-selectbox>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'mat_searchable'" [label]="'searchable: true'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <mat-selectbox [name]="'mat_searchable'" formControlName="searchable" [(ngModel)]="detlVo.searchable" [codeId]="'COM_0040'" [searchable]="true"></mat-selectbox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'mat_itemSource'" [label]="'itemSource'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <mat-selectbox [name]="'mat_itemSource'" formControlName="itemSource" [(ngModel)]="detlVo.itemSource" [itemSource]="itemSource"></mat-selectbox>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'mat_changed'" [label]="'changed event'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <mat-selectbox [name]="'mat_changed'" formControlName="changed" [(ngModel)]="detlVo.changed" [codeId]="'COM_0040'" (changed)="event_changedSelectbox($event)"></mat-selectbox>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [label]="'Check Valid'" (click)="click_checkValid()"></cmm-button>
+      </div>
+    </div>
+  </div>
+  
+</section>
+<!-- /.content -->

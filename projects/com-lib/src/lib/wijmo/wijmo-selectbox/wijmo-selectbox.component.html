@@ -1,0 +1,11 @@
+<div class="wijmo-select">
+  <cmm-selectbox
+  [name]="cell?.col.binding + cell?.row.index"
+  [inGrid]="true"
+  [readOnly]="readOnly"
+  [(ngModel)]="cell?.item[cell?.col.binding]"
+  [codeId]="codeId" [itemSource]="itemSource"
+  [labelType]="labelType" [addItem]="addItem" [removeItem]="removeItem"
+  (changed)="event_changed($event)"></cmm-selectbox>
+</div>
+

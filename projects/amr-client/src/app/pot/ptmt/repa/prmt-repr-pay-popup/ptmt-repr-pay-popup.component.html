@@ -1,0 +1,201 @@
+<cmm-loading-spinner></cmm-loading-spinner>
+<div class="modal-info" cmmRtl>
+
+  <div class="modal-header">
+    <h4 class="modal-title pull-left">{{title|translate}}</h4>
+    &nbsp;&nbsp;<small>{{scrnId}}</small>
+    <button type="button" class="close pull-right" aria-label="Close" (click)="click_Close($event)">
+      <i class="fa fa-close"></i>
+    </button>
+  </div>
+  <div class="box-body">
+
+    <!-- Search Form Start -->
+    <form class="form-horizontal" [formGroup]="searchForm">
+      <div class="box-header"><!-- SubTitle-->
+        <h4 class="subtitle"><span>{{ 'T_RSRV_INFO' | translate }}</span></h4>
+      </div>
+      <div class="box box-info">
+        <div class="box-body no-padding form-2">
+          <fieldset>
+            <div class="row no-margin">
+              <div class="form-group form-group-sm">
+                <div class="col-sm-1 control-label2 label2_tit">
+                  <cmm-label [for]="'detlForm_userNm'" [label]="'L_USER_NM'"></cmm-label><!-- 이름 -->
+                </div>
+                <div class="col-sm-2 input-group">
+                  <cmm-textinput [name]="'detlForm_userNm'" formControlName="userNm" [readOnly]="true"
+                    [(ngModel)]="detlVo.userNm"></cmm-textinput>
+                </div>
+                <div class="col-sm-1 control-label2 label2_tit">
+                  <cmm-label [for]="'detlForm_userId'" [label]="'L_USER_ID'"></cmm-label><!-- 회원 ID -->
+                </div>
+                <div class="col-sm-2 input-group">
+                  <cmm-textinput [name]="'detlForm_userId'" formControlName="userId" [readOnly]="true"
+                    [(ngModel)]="detlVo.userId"></cmm-textinput>
+                </div>
+                <div class="col-sm-1 control-label2 label2_tit">
+                  <cmm-label [for]="'detlForm_mobileNumber'" [label]="'L_MOBL_NO'"></cmm-label><!-- 휴대전화번호 -->
+                </div>
+                <div class="col-sm-2 input-group">
+                  <cmm-textinput [name]="'detlForm_mobileNumber'" formControlName="mobileNumber" [readOnly]="true"
+                     [(ngModel)]="detlVo.mobileNumber"></cmm-textinput>
+                </div>
+                <div class="col-sm-1 control-label2 label2_tit">
+                  <cmm-label [for]="'detlForm_reprDist'" [label]="'수리지역'"></cmm-label><!-- 수리지역 -->
+                </div>
+                <div class="col-sm-2 input-group">
+                  <cmm-textinput [name]="'detlForm_reprDist'" formControlName="reprDist" [readOnly]="true"
+                     [(ngModel)]="detlVo.reprDist"></cmm-textinput>
+                </div>
+              </div>
+            </div>
+
+            <div class="row no-margin">
+              <div class="form-group">
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [for]="'detlForm_mchnNm'" [label]="'농기계이름'"></cmm-label><!-- 농기계그룹 -->
+                </div>
+                <div class="col-sm-10 input-group">
+                  <cmm-textinput [name]="'detlForm_mchnNm'" formControlName="mchnNm" [readOnly]="true"
+                    [(ngModel)]="detlVo.mchnNm"></cmm-textinput>
+                </div>
+              </div>
+            </div>
+
+            <div class="row no-margin">
+              <div class="form-group">
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [for]="'detlForm_defectNm'" [label]="'DFCT_NM'"></cmm-label><!-- 불량명 -->
+                </div>
+                <div class="col-sm-4 input-group">
+                  <cmm-textinput [name]="'detlForm_defectNm'" formControlName="defectNm" [readOnly]="true"
+                  [(ngModel)]="detlVo.defectNm"></cmm-textinput>
+                </div>
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [for]="'detlForm_reprCntnts'" [label]="'L_MCHN_CHK_DTL'"></cmm-label><!-- 정비내용 -->
+                </div>
+                <div class="col-sm-4 input-group">
+                  <cmm-textinput [name]="'detlForm_reprCntnts'" formControlName="reprCntnts" [readOnly]="true"
+                  [(ngModel)]="detlVo.reprCntnts"></cmm-textinput>
+                </div>
+              </div>
+            </div>
+
+            <div class="row no-margin">
+              <div class="form-group">
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [for]="'detlForm_depoYmd'" [label]="'결제일'"></cmm-label><!-- 결제일 -->
+                </div>
+                <div class="col-sm-4 input-group">
+                  <cmm-dateinput [name]="'detlForm_depoYmd'" formControlName="depoYmd" [(ngModel)]="detlVo.depoYmd"
+                    [readOnly]="false"></cmm-dateinput>
+                </div>
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [for]="'detlForm_payMethCd'" [label]="'L_PAY_METH'"></cmm-label><!-- 결제방법 -->
+                </div>
+                <div class="col-sm-4 input-group">
+                  <cmm-selectbox [name]="'detlForm_payMethCd'" formControlName="payMethCd" [readOnly]="false"
+                    [(ngModel)]="detlVo.payMethCd" [codeId]="'POT_0071'"></cmm-selectbox>
+                </div>
+              </div>
+            </div>
+
+            <div class="row no-margin">
+              <div class="form-group">
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [for]="'detlForm_depoNm'" [label]="'결제자'"></cmm-label><!-- 결제자 -->
+                </div>
+                <div class="col-sm-10 input-group">
+                  <cmm-textinput [name]="'detlForm_depoNm'" formControlName="depoNm" [(ngModel)]="detlVo.depoNm"
+                    [readOnly]="false"></cmm-textinput>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+
+      <div class="box-header"><!-- SubTitle-->
+        <h4 class="subtitle"><span>{{ 'L_RENT_FEE' | translate }}</span></h4>
+      </div>
+      <div class="box box-info">
+        <div class="box-body no-padding form-2">
+          <fieldset>
+
+            <div class="row no-margin">
+              <div class="form-group">
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [for]="'detlForm_paidAmt'" [label]="'소요금액'"></cmm-label><!-- 소요금액 -->
+                </div>
+                <div class="col-sm-4 input-group">
+                  <cmm-numberinput [name]="'detlForm_paidAmt'" formControlName="paidAmt"
+                    [(ngModel)]="detlVo.paidAmt" [readOnly]="true"></cmm-numberinput>
+                </div>
+                <div class="col-sm-2 control-label2 label2_tit" >
+                  <cmm-label [for]="'detlForm_freeAmt'" [label]="'무상금액'"></cmm-label><!-- 무상금액 -->
+                </div>
+                <div class="col-sm-4 input-group" >
+                  <cmm-numberinput [name]="'detlForm_freeAmt'" formControlName="freeAmt" [(ngModel)]="detlVo.freeAmt"
+                    [readOnly]="true"></cmm-numberinput>
+                </div>
+              </div>
+            </div>
+
+            <div class="row no-margin">
+              <div class="form-group">
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [for]="'detlForm_unfreeAmt'" [label]="'유상금액'"></cmm-label><!-- 유상금액 -->
+                </div>
+                <div class="col-sm-4 input-group">
+                  <cmm-numberinput [name]="'detlForm_unfreeAmt'" formControlName="unfreeAmt"
+                    [(ngModel)]="detlVo.unfreeAmt" [readOnly]="true"></cmm-numberinput>
+                </div>
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [for]="'detlForm_depoAmt'" [label]="'납부금액'"></cmm-label> <!-- 납입료 -->
+                </div>
+                <div class="col-sm-4 input-group">
+                  <cmm-numberinput [name]="'detlForm_depoAmt'" formControlName="depoAmt" [(ngModel)]="detlVo.depoAmt"
+                    [readOnly]="true"></cmm-numberinput>
+                </div>
+              </div>
+            </div>
+
+            <div class="row no-margin">
+              <div class="form-group">
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [for]="'detlForm_outAmt'" [label]="'결제금액'"></cmm-label><!-- 금액 -->
+                </div>
+                <div class="col-sm-10 input-group">
+                  <cmm-numberinput [name]="'detlForm_outAmt'" formControlName="outAmt" [(ngModel)]="detlVo.outAmt"
+                    [readOnly]="false"></cmm-numberinput>
+                </div>
+              </div>
+            </div>
+
+            <div class="row no-margin">
+              <div class="form-group">
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [for]="'detlForm_comments'" [label]="'L_RECE_MM'"></cmm-label><!-- 메모 -->
+                </div>
+                <div class="col-sm-10 input-group">
+                  <cmm-textarea [name]="'detlForm_comments'" formControlName="comments" [(ngModel)]="detlVo.comments"
+                    [rows]="5"></cmm-textarea>
+                </div>
+              </div>
+            </div>
+
+          </fieldset>
+        </div>
+      </div>
+    </form>
+
+  </div>
+  <div class="modal-footer">
+    <!-- <cmm-button [type]="'OUTLINE'" [label]="'일괄결제'" *ngIf="isPayAll" (click)="click_ConfirmAll($event)"></cmm-button> -->
+    <cmm-button [type]="'OUTLINE'" [label]="'결제취소'" (click)="click_payCalcelPopup($event)"></cmm-button>
+    <cmm-button [type]="'OUTLINE'" [label]="'결제'" (click)="click_Confirm($event)"></cmm-button>
+    <cmm-button [type]="'OUTLINE'" [label]="'B_CLS'" (click)="click_Close($event)"></cmm-button>
+  </div>
+
+</div>

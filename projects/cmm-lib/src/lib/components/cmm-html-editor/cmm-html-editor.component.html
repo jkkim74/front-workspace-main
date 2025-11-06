@@ -1,0 +1,11 @@
+<angular-editor id="{{name}}" name="{{name}}"
+  [config]="editorConfig"  
+  [ngClass]="{'border-warning': !isValid, 'writeArea': !readOnly, 'readArea': readOnly}"
+  [placeholder]="placeholder" 
+  [(ngModel)]="value"
+  (ngModelChange)= "emitValue($event)"
+  (blur)="event_blur($event)"
+  (focusout)="event_blur($event)"
+  [tooltip]="tooltip"
+>
+</angular-editor>

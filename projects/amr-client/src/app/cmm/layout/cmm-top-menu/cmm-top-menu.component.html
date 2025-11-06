@@ -1,0 +1,35 @@
+<!-- topmenubar -->
+<ul class="topmenubar">
+	<li class="topmenuLI" *ngFor="let menu of topMenuList; let idx=index" >
+		<a #menuLink (click)="navigateUrl(menu.link);" class="menu_deth" tabindex="0" (keydown.enter)="navigateUrl(menu.link);" (focus)="onMenuFocus(menu.link)" [ngClass]="{'active':selectedMenu==menu.link}">
+			<i class="fa {{menu.icon}}"></i>
+			<span>{{menu.menuNm}}</span>
+		</a>
+	</li>
+
+	<!-- moreBtn -->
+	<li #moreBtn name="moreBtn" *ngIf="isShowMoreMenuBtn===true" class="more">
+		<a data-toggle="collapse" data-target="#moreMenu" class="more_btn">
+        <i class="fa fa-chevron-up" *ngIf="isDisplayMoreMenu===true"></i>
+        <i class="fa fa-chevron-down" *ngIf="isDisplayMoreMenu===false"></i>
+        <!-- 이건 정상 작동하지 않음 ㅡㅡ; 앵귤러 버그인가...
+          <i [ngClass]="{'fa fa-chevron-up':isDisplayMoreMenu===true, 'fa fa-chevron-down':isDisplayMoreMenu===false}"></i>
+        -->
+			<span class="blind">More...</span>
+		</a>
+	</li>
+</ul>
+<!-- //topmenubar -->
+
+<!-- collapse -->
+<div #moreMenu *ngIf="isShowMoreMenuBtn===true" id="moreMenu" class="collapse">
+	<ul class="moremenubar">
+		<li class="moremenuLI" *ngFor="let menu of moreMenuList; let idx=index" >
+			<a (click)="navigateUrl(menu.link);" (keydown.enter)="navigateUrl(menu.link);"  tabindex="0">
+				<i class="fa {{menu.icon}}"></i>
+				<span style="color:white">{{menu.menuNm}}</span>
+			</a>
+		</li>
+	</ul>
+</div>
+<!-- //collapse -->

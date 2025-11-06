@@ -1,0 +1,80 @@
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<section class="content">
+
+  <div class="box">
+    <form class="form-horizontal" [formGroup]="sadForm">
+    <div class="box-body no-padding form-2 top-border bottom-border">
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [for]="'dclrTpCd'" [label]="'Mode of Declaration'" [color]="'blue'" [tooltip]="'tooltip'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group">
+            <!-- <cmm-selectbox [name]="'dclrTpCd'" formControlName="dclrTpCd" [(ngModel)]="sadVo.dclrTpCd" [codeId]="'dclrTpCd'" [labelType]="'CodeLabel'"></cmm-selectbox> -->
+          </div>
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [for]="'dclrOfcCd'" [label]="'Processing Clearing office'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group">
+            
+          </div>
+        </div>
+      </div>
+    </div>
+    </form>
+  </div>
+
+  <div class="box">
+    <!-- <ng-container *ngFor="let item of uiList;">
+      {{item.sctnNm}} <br>
+      <ng-container *ngFor="let item of item.subGrpList;">
+        헤더 {{item.subGrpNm}} <br>
+        <ng-container *ngFor="let item of item.columnList;">
+          라벨 {{item.label | translate}} <br>
+        </ng-container>
+      </ng-container>
+    </ng-container> -->
+    <tabset>
+      <ng-container *ngFor="let item1 of uiList; let idx = index">
+        <tab [heading]="item1.sctnNm" (selectTab)="event_selectTab2(idx, item1, $event)">
+          <div class="box-body no-padding">
+            <ng-container *ngFor="let item2 of item1.subGrpList;">
+              <ng-container *ngIf="item1.gridYn === 'Y'">
+                <com-dynamic-grid-input #dynamicGrid [layout]="item2.columnList" [(itemSource)]="item2.gridDataList" [readOnly]="!detlEdit"></com-dynamic-grid-input>
+              </ng-container>
+              <ng-container *ngIf="item1.gridYn === 'N'">
+                <div class="box-header">
+                  <h4 class="subtitle"><span>{{item2.subGrpNm}}</span></h4>
+                </div>
+                <com-dynamic-input #dynamicInput [layout]="item2.columnList" [(itemSource)]="item2.columnList" [readOnly]="!detlEdit"></com-dynamic-input>
+              </ng-container>
+              <!-- <ng-container *ngFor="let item of item.columnList;">
+                라벨 {{item.label | translate}} <br>
+              </ng-container> -->
+            </ng-container>
+          </div>
+          <div class="box-footer">
+            <cmm-button [type]="'NEW'" [label]="'B_NEW'" (click)="click_New()"></cmm-button>
+            <div class="pull-right">
+              <cmm-button [type]="'RGSR'" [label]="'B_RGSR'" (click)="click_Regist()" [disabled]="!isRegist"></cmm-button>
+              <cmm-button [type]="'ATR'" [label]="'B_ATR'" (click)="click_Update()" [disabled]="isRegist"></cmm-button>
+              <cmm-button [type]="'DEL'" [label]="'B_DEL'" (click)="click_Delete()" [disabled]="isRegist"></cmm-button>
+            </div>
+          </div>
+        </tab>
+      </ng-container>
+    </tabset>
+    
+    <cmm-button [type]="'NEW'" [label]="'B_NEW'" (click)="click_New2()"></cmm-button>
+    <cmm-button [type]="'RGSR'" [label]="'B_RGSR'" (click)="click_Regist2(true)" [disabled]="false"></cmm-button>
+    <cmm-button [type]="'ATR'" [label]="'B_ATR'" (click)="click_Regist2(false)" [disabled]="false"></cmm-button>
+    <cmm-button [type]="'DEL'" [label]="'B_DEL'" (click)="click_Delete()" [disabled]="isRegist"></cmm-button>
+    <cmm-button [type]="'INFO'" [label]="'데이터검증'" (click)="click_info1()"></cmm-button>
+    <cmm-button [type]="'INFO'" [label]="'데이터검증 그리드'" (click)="click_info2()"></cmm-button>
+
+    <!-- Input Form End -->
+  </div>
+
+</section>
+

@@ -1,0 +1,80 @@
+<cmm-loading-spinner></cmm-loading-spinner>
+<div class="modal-info" cmmRtl>
+  
+  <div class="modal-header">
+    <h4 class="modal-title pull-left">{{title|translate}}</h4>
+    &nbsp;&nbsp;<small>{{scrnId}}</small>
+    <button type="button" class="close pull-right" aria-label="Close" (click)="click_Close($event)">
+      <i class="fa fa-close"></i>
+    </button>
+  </div>
+  <div class="box-body">
+
+    <!-- Search Form Start -->
+    <form class="form-horizontal" [formGroup]="searchForm">
+      <div class="box box-info">
+        <div class="box-body no-padding form-2">
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'userNm'" [label]="'L_USER_NM'"></cmm-label><!-- 이름 -->
+              </div>
+              <div class="input-group col-sm-4">
+                <cmm-textinput [name]="'userNm'" formControlName="userNm" [(ngModel)]="searchVo.userNm"></cmm-textinput>
+              </div>
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'userTpCd'" [label]="'L_USER_TP'"></cmm-label><!-- 사용자구분 -->
+              </div>
+              <div class="input-group col-sm-4">
+                <cmm-selectbox [name]="'userTpCd'" [addItem]="'select'" formControlName="userTpCd" [itemSource]="codeCOM0023" [(ngModel)]="searchVo.userTpCd"></cmm-selectbox>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'ittNm'" [label]="'L_ITT_NM'"></cmm-label><!-- 기관명 -->
+              </div>
+              <div class="input-group col-sm-4">
+                <cmm-textinput [name]="'ittNm'" formControlName="ittNm" [(ngModel)]="searchVo.ittNm"></cmm-textinput>
+              </div>
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'orgnNm'" [label]="'L_ORGN_NM'"></cmm-label><!-- 조직명 -->
+              </div>
+              <div class="input-group col-sm-4">
+                <cmm-textinput [name]="'orgnNm'" formControlName="orgnNm" [(ngModel)]="searchVo.orgnNm"></cmm-textinput>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div class="box-footer">
+          <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button><!-- 초기화 -->
+          <div class="pull-right">
+            <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button><!-- 조회 -->
+          </div>
+        </div>
+      </div>
+    </form>
+    <!-- Search Form End -->
+
+    <div class="box">
+      <cmm-wj-flex-grid #flexGrid
+        [itemsSource]="gridList"
+        [isReadOnly]="true"
+        (initialized)="event_initGrid(flexGrid)"
+        (dblclick)="click_selectGrid($event)"
+        (selectionChanged)="event_selectGrid($event)">
+      </cmm-wj-flex-grid>
+      <cmm-paging #paging (onChangePagingInfo)="event_changedPagingInfo($event)"></cmm-paging>
+    </div>
+
+  </div>
+  <div class="modal-footer">
+    <cmm-button [type]="'OUTLINE'" [label]="'B_APLY'" (click)="click_Confirm($event)"></cmm-button>
+    <cmm-button [type]="'OUTLINE'" [label]="'B_CLS'" (click)="click_Close($event)"></cmm-button>
+  </div>
+    
+</div>

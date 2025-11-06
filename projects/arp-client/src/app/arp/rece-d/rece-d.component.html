@@ -1,0 +1,137 @@
+<div class="wrap join-wrap">
+    <!--subtop-->
+    <div class="sub-top">
+        <div class="inner">
+            <a class="back-btn" href="javascript:window.history.back();">
+                <img src="assets/img/icon/ico-back.svg" alt="뒤로가기 버튼">
+            </a>
+            <h2 class="tit-style05">장비임대내역</h2>
+            <ul class="sub-nav">
+                <li>
+                    <img src="assets/img/icon/ico-home.svg" alt="홈 아이콘">
+                </li>
+                <li class="txt-style05">HOME &gt; 장비임대내역 > 장비임대상세내역</li>
+            </ul>
+        </div>
+    </div>
+    <!--step-wrap-->
+    <section class="step-wrap">
+        <div class="inner arp-inner">
+            <form class="form-horizontal" [formGroup]="detlForm">
+                <div class="box-body no-padding form-2">
+                    <div class="inner">
+                        <fieldset>
+                            <div class="row no-margin">
+                            </div>
+                            <div class="row no-margin">
+                                <div class="form-group form-group-sm">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_trnTitleNm'" [label]="'사업소'"
+                                            [required]="false"></cmm-label><!-- 교육명 -->
+                                    </div>
+                                    <div class="col-sm-10 input-group">
+                                        {{detlVo.rentlOffCd}}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row no-margin">
+                                <div class="form-group form-group-sm">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_rcvStrYmd'"
+                                            [label]="'상세기종'"></cmm-label><!-- 상세기종 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        {{detlVo.mchnDtlNm}}
+                                    </div>
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_rcvEndYmd'"
+                                            [label]="'규격/형식'"></cmm-label><!-- 규격/형식 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        {{detlVo.amdType}} / {{detlVo.formNm}}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row no-margin">
+                                <div class="form-group form-group-sm">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_trnStrYmd'" [label]="'임대날짜'"
+                                            [required]="false"></cmm-label><!-- 임대날짜 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        {{detlVo.rentBgnYmd}} ~ {{detlVo.rentEndYmd}}
+                                    </div>
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_trnEndYmd'" [label]="'임대일수'"
+                                            [required]="false"></cmm-label><!-- 임대일수 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        {{detlVo.rentlPerd}} 일
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row no-margin">
+                                <div class="form-group form-group-sm">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_trnPlace'"
+                                            [label]="'임대료'"></cmm-label><!-- 임대료 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        {{detlVo.rentlAmtTotal}}
+                                    </div>
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_trnTime'"
+                                            [label]="'배송'"></cmm-label><!-- 배송 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        {{detlVo.dlvryType}}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row no-margin">
+                                <div class="form-group form-group-sm">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_effStrYmd'" [label]="'작업자'"
+                                            [required]="false"></cmm-label><!-- 작업자 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        {{detlVo.workerNm}}
+                                    </div>
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_effEndYmd'" [label]="'작업종류'"
+                                            [required]="false"></cmm-label><!-- 작업종류 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        {{detlVo.wkType}}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row no-margin">
+                                <div class="form-group form-group-sm">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_effStrYmd'" [label]="'작업량'"
+                                            [required]="false"></cmm-label><!-- 작업량 -->
+                                    </div>
+                                    <div class="col-sm-10 input-group">
+                                        {{detlVo.wkLoad}} {{detlVo.wkLoadUnitCd}}
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="btn-wrap">
+                    <button onclick="location.href = 'javascript:history.back();'">목록</button>
+                    <cmm-button [type]="'DANGER'" *ngIf="isReceCan" [label]="'예약취소'"
+                        (click)="click_cancelPopup()"></cmm-button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+</div>

@@ -1,0 +1,36 @@
+
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+	<!-- Search Form Start -->
+  	<div class="box box-info">
+  		<!-- form start -->
+    	<form class="form-horizontal">
+      		<div class="box-body">
+            <p>
+              Draggable 팝업 호출<br>
+              - 위치이동이 가능<br>
+              - 부모창 업무처리 가능<br>
+            </p>
+      		</div>
+      		<!-- Search Form Button -->
+      		<div class="box-footer">
+            <cmm-button [type]="'POPUP'" [label]="'L_CNTY_CD'" (click)="click_quickPopup('cnty')"></cmm-button>
+            <cmm-button [type]="'POPUP'" [label]="'L_REGN_CD'" (click)="click_quickPopup('regn')"></cmm-button>
+            <cmm-button [type]="'POPUP'" [label]="'L_COMN_CD'" (click)="click_quickPopup('comn')"></cmm-button>
+            <cmm-button [type]="'POPUP'" [label]="'L_CURR_CD'" (click)="click_quickPopup('curr')"></cmm-button>
+            <cmm-button [type]="'POPUP'" [label]="'L_STGE_BNBN_WRHS_CD'" (click)="click_quickPopup('wrhs')"></cmm-button>
+						<cmm-button [type]="'POPUP'" [label]="'openAi: ChatGPT'" (click)="click_quickPopup('aiChat')"></cmm-button>
+      		</div>
+    	</form>
+  	</div>
+  	<!-- Search Form End -->
+
+  	<div class="box">
+  		
+  	</div>
+
+</section>
+<!-- /.content -->

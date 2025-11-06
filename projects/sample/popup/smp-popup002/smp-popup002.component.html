@@ -1,0 +1,23 @@
+
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+	<div class="box">
+    <div class="box-header"><!-- SubTitle-->
+      <h4 class="subtitle"><span>Message Type</span></h4>
+    </div>
+    <div class="box-footer">
+      <cmm-button [type]="'PRIMARY'" [size]="'SM'" [label]="'T_NTCE'" (click)="openModalType('primary')"></cmm-button>
+      <cmm-button [type]="'INFO'" [size]="'SM'" [label]="'T_INFO'" (click)="openModalType('info')"></cmm-button>
+      <cmm-button [type]="'SUCCESS'" [size]="'SM'" [label]="'T_SUCS'" (click)="openModalType('success')"></cmm-button>
+      <cmm-button [type]="'WARN'" [size]="'SM'" [label]="'T_WARN'" (click)="openModalType('warning')"></cmm-button>
+      <cmm-button [type]="'DANGER'" [size]="'SM'" [label]="'T_ERR'" (click)="openModalType('danger')"></cmm-button>
+      <cmm-button [size]="'SM'" [label]="'DEFAULT'" (click)="openModalType('default')"></cmm-button>
+      <cmm-button [type]="'AI'" [size]="'SM'" [label]="'DragPopup'" (click)="click_dragPopup()"></cmm-button>
+    </div>
+  </div>
+
+</section>
+<!-- /.content -->

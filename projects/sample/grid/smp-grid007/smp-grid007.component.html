@@ -1,0 +1,62 @@
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+
+  <div class="box box-info">
+    <div class="box-header">
+      <h3 class="box-title"><span>Tree Grid</span></h3>
+    </div>
+    <!-- GridList Start -->
+   	<div class="box-body">
+			<cmm-wj-flex-grid #flexGrid
+        [itemsSource]="gridList"
+        [childItemsPath]="'children'"
+        (initialized)="event_initGrid(flexGrid)">
+			</cmm-wj-flex-grid>
+    </div>
+    <!-- GridList End -->
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button><!-- Initialiser  !== 초기화 ==! -->
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button><!-- Voir  !== 조회 ==! -->
+      </div>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="box-header no-border">
+      <h4 class="subtitle"><span>Tree View</span></h4>
+      <div class="box-tools pull-right">
+        <cmm-button [size]="'SM'" [label]="'Set Check'" (click)="click_setCheck(treeView)"></cmm-button>
+      </div>
+    </div>
+    <!-- GridList Start -->
+    <div class="box-body no-padding">
+      <div class="col-sm-6 no-padding" style="display: flex;">
+        <wj-tree-view #treeView
+          [itemsSource]="treeSource"
+          [displayMemberPath]="'name'"
+          [childItemsPath]="'children'"
+          [showCheckboxes]="true"
+          [autoCollapse]="false"
+          [style.height.px]="300"
+          (checkedItemsChanged)="event_checkedItems(treeView)"
+          (loadedItems)="event_initTreeView(treeView)">
+        </wj-tree-view>
+        <!-- 
+          (itemClicked)="event_itemClicked(treeView)": 트리노드를 클릭한 경우 발생. 데이터 변경의 경우 발생 안함
+          (checkedItemsChanged)="event_checkedItems(treeView)": 체크된 항목의 속성이 변경된 경우 발생
+          (isCheckedChanged)="event_isCheckedChanged($event)": 체크값이 변경된 경우 발생
+        -->
+        <cmm-divider [vertical]="true"></cmm-divider>
+      </div>
+      <div class="col-sm-6 no-padding">
+        <div [innerHTML]="treeViewSelected"></div>
+      </div>
+    </div>
+  </div>
+
+</section>
+

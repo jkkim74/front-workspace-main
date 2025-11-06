@@ -1,0 +1,68 @@
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+
+	<div class="box">
+
+		<form class="form-horizontal" [formGroup]="pwdChngForm">
+			<div class="box-body top-border no-padding form-2">
+
+		 		<div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'pwdChngForm_oldPwd'" [label]="'L_LGCY_PWD'" [required]="true"></cmm-label>  <!-- 기존비밀번호 -->
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-textinput [name]="'pwdChngForm_oldPwd'" formControlName="oldPwd" [(ngModel)]="pwdChngVo.oldPwd" [displayType]="'password'"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'pwdChngForm_eml'" [label]="'L_EML'"></cmm-label>  <!-- 이메일 -->
+            </div>
+            <div class="input-group txt-one col-sm-4">
+              <span>{{pwdChngVo.eml}}</span>
+            </div>
+          </div>
+		 		</div>
+
+     		<div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'pwdChngForm_newPwd'" [label]="'L_NEW_PWD'" [required]="true"></cmm-label> <!-- 신규비밀번호 -->
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-textinput [name]="'pwdChngForm_newPwd'" formControlName="newPwd" [(ngModel)]="pwdChngVo.newPwd" [displayType]="'password'"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'pwdChngForm_newPwdConf'" [label]="'L_NEW_PWD_CFRM'" [required]="true"></cmm-label>  <!-- 신규비밀번호확인 -->
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-textinput [name]="'pwdChngForm_newPwdConf'" formControlName="newPwdConf" [(ngModel)]="pwdChngVo.newPwdConf" [displayType]="'password'"></cmm-textinput>
+            </div>
+          </div>
+     		</div>
+
+     	</div>
+
+     	<div class="box-footer">
+     		<div class="pull-right">
+     			<cmm-button [type]="'ATR'" [label]="'B_ATR'" (click)="click_Update()"></cmm-button>
+     		</div>
+     	</div>
+    </form>
+  </div>
+
+  <div class="box">
+    <div class="box-header no-padding">
+      <h4 class="subtitle"><span>{{ 'L_PWD_CRET_RUL' | translate }}</span></h4> <!-- 비밀번호 생성 규칙 -->
+    </div>
+    <div class="box-body mgt05 bottom-border no-padding">
+      <!-- 숫자, 대문자, 소문자, 특수문자 조합으로 8~15자리 -->
+      <p class="info_txt mgl05"><i class="fa fa-arrow-circle-right"></i><span class="mgl05">{{ 'L_PWD_CRET_RUL_01' | translate }}</span></p>
+      <!-- 같은 문자를 4번 이상 사용 금지 -->
+      <p class="info_txt mgl05"><i class="fa fa-arrow-circle-right"></i><span class="mgl05">{{ 'L_PWD_CRET_RUL_02' | translate }}</span></p>
+      <!-- 비밀번호에 아이디 포함 금지 -->
+      <p class="info_txt mgl05"><i class="fa fa-arrow-circle-right"></i><span class="mgl05">{{ 'L_PWD_CRET_RUL_03' | translate }}</span></p>
+    </div>
+  </div>
+</section>

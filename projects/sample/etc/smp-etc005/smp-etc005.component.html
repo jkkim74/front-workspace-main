@@ -1,0 +1,34 @@
+
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+	<!-- Search Form Start -->
+  <div class="box box-info">
+    <!-- form start -->
+    <form class="form-horizontal">
+      <div class="box-body">
+        <p>
+          Youtube player<br>
+          - videoId: Youtube Video ID<br>
+          - suggestedQuality: 해상도(default, small, medium, large, hd720, hd1080, highres)<br>
+          - startSeconds: 시작지점<br>
+          - videoSize: Default(600x300), Large(900x450)<br>
+        </p>
+      </div>
+      <!-- Search Form Button -->
+      <div class="box-footer">
+				<button (click)="click_defaultSizePopup()" class="btn btn-default">Default Size</button>
+				<button (click)="click_largeSizePopup()" class="btn btn-default">Large Size</button>
+      </div>
+    </form>
+  </div>
+  <!-- Search Form End -->
+
+  <div class="box">
+  	  
+  </div>
+
+</section>
+<!-- /.content -->

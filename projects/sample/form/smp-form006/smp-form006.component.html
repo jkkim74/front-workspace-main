@@ -1,0 +1,158 @@
+
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<section class="content">
+
+  <div class="box">
+    <form class="form-horizontal" [formGroup]="radioForm">
+      <div class="box-body no-padding form-2 top-border">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_radiobox'" [label]="'cmm-radiobox'" ></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-radiobox [name]="'form_radiobox'" formControlName="radiobox" [codeId]="'COM_0040'" [(ngModel)]="radioVo.radiobox"></cmm-radiobox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_readOnly'" [label]="'readOnly'" ></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-radiobox [name]="'form_readOnly'" formControlName="readOnly" [codeId]="'COM_0040'" [(ngModel)]="radioVo.readOnly" [readOnly]="true"></cmm-radiobox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_typeCode'" [label]="'labelType: Code'" ></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-radiobox [name]="'form_typeCode'" formControlName="typeCode" [codeId]="'COM_0040'" [(ngModel)]="radioVo.typeCode" [labelType]="'Code'"></cmm-radiobox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_typeCodeLabel'" [label]="'labelType: CodeLabel'" ></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-radiobox [name]="'form_typeCodeLabel'" formControlName="typeCodeLabel" [codeId]="'COM_0040'" [(ngModel)]="radioVo.typeCodeLabel" [labelType]="'CodeLabel'"></cmm-radiobox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_addItem'" [label]="'addItem: all'" ></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-radiobox [name]="'form_addItem'" formControlName="addItem" [codeId]="'COM_0040'" [(ngModel)]="radioVo.addItem" [addItem]="'all'"></cmm-radiobox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_removeItem'" [label]="'removeItem: 002,003'" ></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-radiobox [name]="'form_removeItem'" formControlName="removeItem" [codeId]="'COM_0040'" [(ngModel)]="radioVo.removeItem" [removeItem]="'002,003'"></cmm-radiobox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_color'" [label]="'color: red'" ></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-radiobox [name]="'form_color'" formControlName="color" [codeId]="'COM_0040'" [(ngModel)]="radioVo.color" [color]="'red'"></cmm-radiobox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_checkColor'" [label]="'checkColor: primary'" ></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-radiobox [name]="'form_checkColor'" formControlName="checkColor" [codeId]="'COM_0040'" [(ngModel)]="radioVo.checkColor" [checkColor]="'primary'"></cmm-radiobox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_checkColor2'" [label]="'checkColor: accent'" ></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-radiobox [name]="'form_checkColor2'" formControlName="checkColor" [codeId]="'COM_0040'" [(ngModel)]="radioVo.checkColor" [checkColor]="'accent'"></cmm-radiobox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_checkColor3'" [label]="'checkColor: warn'" ></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-radiobox [name]="'form_checkColor3'" formControlName="checkColor" [codeId]="'COM_0040'" [(ngModel)]="radioVo.checkColor" [checkColor]="'warn'"></cmm-radiobox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_itemSource'" [label]="'itemSource'" ></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-radiobox [name]="'form_itemSource'" formControlName="itemSource" [itemSource]="itemSource" [(ngModel)]="radioVo.itemSource"></cmm-radiobox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_colWidth'" [label]="'colWidth: 3(/12)'" ></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-radiobox [name]="'form_colWidth'" formControlName="colWidth" [codeId]="'COM_0018'" [(ngModel)]="radioVo.colWidth" [colWidth]="3"></cmm-radiobox>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [label]="'Check Valid'" (click)="click_checkValid()"></cmm-button>
+      </div>
+    </div>
+  </div>
+
+  <div class="box box-info">
+
+  </div>
+</section>
+<!-- /.content -->

@@ -1,0 +1,56 @@
+<div class="modal-info">
+  <div class="modal-dialog modal-md"> <!-- Size : modal-lg, modal-md, modal-sm -->
+    <div class="modal-content" cmmRtl>
+      <div class="modal-header">
+        <h4 class="modal-title pull-left">{{title}}</h4>
+        &nbsp;&nbsp;<small>{{scrnId}}</small>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="bsModalRef.hide()">
+          <i class="fa fa-close"></i>
+        </button>
+      </div>
+      <div class="box-body">
+
+        <!-- Search Form Start -->
+        <form class="form-horizontal">
+          <div class="box box-info">
+            <div class="box-body no-padding form-2">
+
+              <div class="row no-margin">
+                <div class="form-group form-group-sm">
+                  <div class="col-sm-4 control-label2 label2_tit">
+                    <cmm-label [for]="'apcNm'" [label]="'APC Name'"></cmm-label>
+                  </div>
+                  <div class="input-group col-sm-8">
+                    <cmm-textinput [name]="'apcNm'" [(ngModel)]="apcNm"></cmm-textinput>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+            <div class="box-footer">
+              <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button><!-- Initialiser  !== 초기화 ==! -->
+              <div class="pull-right">
+                <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button><!-- Voir  !== 조회 ==! -->
+              </div>
+            </div>
+          </div>
+        </form>
+        <!-- Search Form End -->
+
+        <div class="box">
+          <cmm-wj-flex-grid #grid
+            [itemsSource]="gridList"
+            [isReadOnly]="true"
+            (initialized)="event_initGrid(grid)"
+            (selectionChanged)="event_selectGrid($event)">
+          </cmm-wj-flex-grid>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <cmm-button [type]="'OUTLINE'" [label]="'B_APLY'" (click)="click_Confirm($event)"></cmm-button>
+        <cmm-button [type]="'OUTLINE'" [label]="'B_CLS'" (click)="click_Close($event)"></cmm-button>
+      </div>
+    </div>
+  </div>
+</div>

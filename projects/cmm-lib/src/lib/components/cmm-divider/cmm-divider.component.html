@@ -1,0 +1,15 @@
+<div *ngIf="!vertical">
+  <mat-divider *ngIf="!label" [inset]="inset" [vertical]="vertical"
+  [ngStyle]="{'border-top-color': color, 'border-top-width': width+'px', 'border-top-style': style}"
+  ></mat-divider>
+  <div *ngIf="label" class="container">
+    <div class="line"><mat-divider [ngStyle]="{'border-top-color': color, 'border-top-width': width+'px', 'border-top-style': style}"></mat-divider></div>
+    <div class="text mat-typography" [ngStyle]="{'color': color}">{{label|translate}}</div>
+    <div class="line"><mat-divider [ngStyle]="{'border-top-color': color, 'border-top-width': width+'px', 'border-top-style': style}"></mat-divider></div>
+  </div>
+</div>
+<div *ngIf="vertical" style="height: 100%">
+  <mat-divider [vertical]="vertical" class="mat-vertical"
+    [ngStyle]="{'border-right-color': color, 'border-right-width': width+'px', 'border-right-style': style}">
+  </mat-divider>
+</div>

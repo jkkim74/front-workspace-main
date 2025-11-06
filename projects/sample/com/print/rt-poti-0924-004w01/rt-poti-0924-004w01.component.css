@@ -1,0 +1,48 @@
+.print .table > tbody > tr > td.bottom-border {
+    border-collapse: collapse;
+    border: 1px solid #000;
+  }
+  
+  td.label-title {
+    font-size: 16px !important;
+    font-weight: bold;
+  }
+  
+  td.label-fr {
+    font-size: 11px !important;
+    font-weight: bold;
+  }
+  
+  td.label-en {
+    font-size: 10px !important;
+    font-style: italic;
+    color: #888888;
+  }
+  
+  span.label-fr {
+    font-size: 11px !important;
+    font-weight: bold;
+  }
+  
+  span.label-en {
+    font-size: 10px !important;
+    font-style: italic;
+    color: #888888;
+  }
+  
+  container:after{ clear: both; display: block; content: '' }
+  container .item {
+      float: left;
+      width: 100px;
+      text-align: center;
+  }
+  container .item.last {
+      float: right;
+      border-right: none;
+  }
+  
+  table, th, td {
+    border: 1px solid black;
+    border-collapse: collapse;
+  }
+  

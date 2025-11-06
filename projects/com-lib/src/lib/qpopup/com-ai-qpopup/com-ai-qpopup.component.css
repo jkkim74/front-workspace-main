@@ -1,0 +1,20 @@
+.query-text {
+  font-size: 14px;
+  color: #008aef;
+}
+
+.answ-text {
+  display: block;
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+  background-color: #f5f5f5;
+  font-size: 14px;
+  word-break: break-all;
+  white-space: pre-line;
+}
+
+.mic-icon {
+  cursor: pointer; 
+  padding: 2px 6px;
+  font-size: 18px;
+}

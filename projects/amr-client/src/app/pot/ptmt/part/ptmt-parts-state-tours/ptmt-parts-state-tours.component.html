@@ -1,0 +1,100 @@
+<cmm-page-header [pageHeader]="pageHeader" ></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+    <!-- Search Form Start -->
+    <div class="box box-info">
+        <form class="form-horizontal" [formGroup]="searchForm">
+            <div class="box-body no-padding form-2">
+                <div class="row no-margin">
+                    <div class="form-group form-group-sm">
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_purchsYmd'" [label]="'L_INQ_DATE'"></cmm-label> <!-- 조회일자 -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-dateinput [name]="'searchForm_purchsYmd'" formControlName="purchsYmd"
+                                [minDate]="minDate" (keydown.enter)="click_Search()"
+                                [(ngModel)]="searchVo.purchsYmd"></cmm-dateinput>
+
+                            <!-- <cmm-daterange [name]="'searchForm_amdNm'" [daterange]="searchRange" (changed)="event_changedRange($event)"></cmm-daterange> -->
+                        </div>
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_partsNm'" [label]="'L_PART_NAME'"></cmm-label> <!-- 부품명 -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-textinput [name]="'searchForm_partsNm'" formControlName="partsNm"
+                                (keydown.enter)="click_Search()" [(ngModel)]="searchVo.partsNm"></cmm-textinput>
+
+                        </div>
+                    </div>
+
+                    <div class="form-group form-group-sm">
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_partsId'" [label]="'L_PART_ID'"></cmm-label> <!-- 부품ID -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-textinput [name]="'searchForm_partsId'" formControlName="partsId"
+                                (keydown.enter)="click_Search()" [(ngModel)]="searchVo.partsId"></cmm-textinput>
+
+                            <!-- <cmm-daterange [name]="'searchForm_amdNm'" [daterange]="searchRange" (changed)="event_changedRange($event)"></cmm-daterange> -->
+                        </div>
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_partsSpec'" [label]="'L_PART_SPEC'"></cmm-label> <!-- 부품규격 -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-textinput [name]="'searchForm_partsSpec'" formControlName="partsSpec"
+                                (keydown.enter)="click_Search()" [(ngModel)]="searchVo.partsSpec"></cmm-textinput>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="box-footer btn-groups">
+            <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+            <div class="pull-right">
+                <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+            </div>
+        </div>
+    </div>
+    <!-- Search Form End -->
+
+    <div class="box">
+        <div class="box-header btn-groups">
+            <cmm-button [type]="'XLS'" [size]="'SM'" [label]="'B_XLS_DWNL'"
+                (click)="exportExcel(flexGrid, printoutNm)"></cmm-button>
+            <cmm-button [type]="'PDF'" [size]="'SM'" [label]="'B_PDF_DWNL'"
+                (click)="exportPdf(flexGrid, printoutNm)"></cmm-button>
+            <cmm-button [type]="'DEFAULT'" *ngIf="cipr" [label]="'일괄출력'" (click)="printCarryAllClick()"></cmm-button>
+            <cmm-button [type]="'DEFAULT'" *ngIf="cipr" [label]="'양식출력'"
+                (click)="printClick()"></cmm-button>
+            <cmm-button [type]="'DEFAULT'" *ngIf="carryPrintBtn && cipr" [label]="'이월출력'"
+                (click)="printCarryClick()"></cmm-button>
+            <div class="pull-right">
+                <!-- <cmm-button [type]="'NEW'" [label]="'B_NEW'" (click)="click_New()"></cmm-button> -->
+            </div>
+        </div>
+        <!-- GridList Start -->
+        <!-- <div class="box-body no-padding" *ngIf="isIn"> -->
+        <cmm-wj-flex-grid *ngIf="isIn" #flexGrid [itemsSource]="gridList" [isReadOnly]="true" [allowSorting]="'MultiColumn'"
+            [allowDragging]="true" [headersVisibility]="'All'" [refreshOnEdit]="false" [displayRowCnts]="15"
+            (click)="onSaveStateClick()" (dragend)="onSaveStateClick()" (initialized)="event_initGrid(flexGrid)">
+        </cmm-wj-flex-grid>
+
+        <div style="display:none">
+            <wj-list-box #columnPicker class="column-picker" (click)="onSaveStateClick()"
+                (dragstart)="handleDragStart($event)" (dragover)="handleDragOver($event)" (drop)="handleDrop($event)"
+                (dragend)="handleDragEnd($event)">
+            </wj-list-box>
+        </div>
+        <cmm-paging2 *ngIf="isIn" #paging></cmm-paging2>
+        <cmm-excel-export #group_excelExport></cmm-excel-export>
+        <cmm-button [type]="'NEW'" [label]="'B_SAVE_RESET'" (click)="onResetStateClick()"></cmm-button>
+        <!-- </div> -->
+        <!-- GridList End -->
+
+    </div>
+    <div id="grid" style="visibility:hidden"></div>
+
+</section>
+<!-- /.content -->

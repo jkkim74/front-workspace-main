@@ -1,0 +1,47 @@
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+  <!-- Search Form Start -->
+  <div class="box box-info">
+    <div class="box-header">
+      <h3 class="box-title">Sub Title</h3>
+    </div>
+    <form class="form-horizontal">
+      <div class="box-body no-padding">
+
+        <div class="row no-margin">
+          <div class="col-sm-6">
+            <div class="form-group form-group-sm">
+              <cmm-label [label]="'label'"></cmm-label>
+              <div class="col-sm-8 txt-one">
+                <span></span>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="form-group form-group-sm">
+              <cmm-label [label]="'label'"></cmm-label>
+              <div class="input-group col-sm-8">
+                <span class="form-control"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="box-footer">
+        <button type="button" (click)="click_Reset()" cmmBlur class="btn btn-default">
+        	<i class="fa fa-rotate-left"></i> {{ 'B_INT' | translate }}
+        </button>
+        <button type="button" (click)="click_Search()" cmmBlur class="btn btn-result pull-right">
+        	<i class="fa fa-search"></i> {{ 'B_INQT' | translate }}
+        </button>
+      </div>
+    </form>
+  </div>
+  <!-- Search Form End -->
+
+</section>
+<!-- /.content -->

@@ -1,0 +1,105 @@
+<div class="box">
+  <div>
+    <h5 class="detailtitle text-green"><span>{{'L_BFUP' | translate}}</span></h5>
+  </div>
+  <div class="box-body no-padding">
+    <cmm-wj-flex-grid #bfFlexGrid
+      [itemsSource]="bfGridList"
+      [isReadOnly]="true"
+      [flexRowCnts]="true"
+      [maxRowCnts]="5"
+      (selectionChanged)="event_selectBfGrid($event)">
+    </cmm-wj-flex-grid>
+  </div>
+  <div>
+    <h5 class="detailtitle text-light-blue"><span>{{'L_AFUP' | translate}}</span></h5>
+  </div>
+  <div class="box-body no-padding">
+    <cmm-wj-flex-grid #afFlexGrid
+      [itemsSource]="afGridList"
+      [isReadOnly]="true"
+      [flexRowCnts]="true"
+      [maxRowCnts]="5"
+      (loadedRows)="event_loadedRows(afFlexGrid)"
+      (selectionChanged)="event_selectAfGrid($event)">
+    </cmm-wj-flex-grid>
+  </div>
+  <div class="box-header grid-button-area">
+    <h5 class="detailtitle" [ngClass]="selGrid === 'BF'? 'text-green':'text-light-blue'">
+      <span>{{(selGrid === 'BF'? 'L_BFUP':'L_AFUP') | translate}} {{'T_DTL_CN' | translate}}</span>
+    </h5>
+    <div class="box-tools pull-right" *ngIf="selGrid === 'AF'">
+      <cmm-button [type]="'GRID'" [label]="'B_NEW'" (click)="click_newRow()"></cmm-button>
+      <cmm-button [type]="'GRID'" [label]="'B_SAVE'" (click)="click_saveRow()"></cmm-button>
+      <cmm-button [type]="'GRID'" [label]="'B_DEL'" (click)="click_delRow()"></cmm-button>
+    </div>
+  </div>
+
+  <fieldset [disabled]="!editRow">
+    <form class="form-horizontal" [formGroup]="dynamicForm">
+      <div class="box-body no-padding form-2 top-border bottom-border">
+        
+        <ng-container *ngFor="let item of applyLayout; let idx = index; let even = even; trackBy: trackByItem">
+          <div class="row no-margin" *ngIf="even && item.input !== 'detailtitle'">
+            <div class="form-group form-group-sm">
+              
+              <ng-container 
+                [ngTemplateOutlet]="dynInput" 
+                [ngTemplateOutletContext]="{item:item, control:dynamicForm.controls[item.propNm]}">
+              </ng-container>
+              <ng-container *ngIf="item.width === 'HALF'"
+                [ngTemplateOutlet]="dynInput" 
+                [ngTemplateOutletContext]="{item:applyLayout[idx+1], control:dynamicForm.controls[applyLayout[idx+1].propNm]}">
+              </ng-container>
+              <ng-container *ngIf="item.width === 'HALFBLANK'"
+                [ngTemplateOutlet]="blankDiv">
+              </ng-container>
+
+            </div>
+          </div>
+
+          <div class="row no-margin" *ngIf="item.input === 'detailtitle'">
+            <div class="col-sm-12 no-padding">
+              <h5 class="detailtitle text-light-blue"><span>{{item.label | translate}}</span></h5>
+            </div>
+          </div>
+        </ng-container>
+
+      </div>
+    </form>
+  </fieldset>
+</div>
+
+<ng-template #dynInput let-item="item" let-control="control">
+  <div class="col-sm-2 control-label2 label2_tit">
+    <cmm-label [for]="'dynamicForm_'+item.propNm" [label]="item.label" [required]="item.required"></cmm-label>
+  </div>
+  <div class="input-group" [ngClass]="{'col-sm-10': item.width === 'FULL', 'col-sm-4': item.width !== 'FULL', 'txt-one': item.input.includes('span')}">
+    <cmm-textinput *ngIf="item.input==='textinput'" [name]="'dynamicForm_'+item.propNm" [formControl]="control" [(ngModel)]="detlVo[item.propNm]" [maxLength]="item.maxLength? item.maxLength:4000" [patternType]="item.patternType? item.patternType:''" [inputType]="item.upperType? 'UPPER':''" cmmValid></cmm-textinput>
+    <cmm-numberinput *ngIf="item.input==='numberinput'" [name]="'dynamicForm_'+item.propNm" [formControl]="control" [(ngModel)]="detlVo[item.propNm]" [maxLength]="item.maxLength? item.maxLength:18" cmmValid></cmm-numberinput>
+    <cmm-dateinput *ngIf="item.input==='dateinput'" [name]="'dynamicForm_'+item.propNm" [formControl]="control" [(ngModel)]="detlVo[item.propNm]" cmmValid></cmm-dateinput>
+    <cmm-datetime *ngIf="item.input==='datetime'" [name]="'dynamicForm_'+item.propNm" [formControl]="control" [(ngModel)]="detlVo[item.propNm]" cmmValid></cmm-datetime>
+    <cmm-timeinput *ngIf="item.input==='timeinput'" [name]="'dynamicForm_'+item.propNm" [formControl]="control" [(ngModel)]="detlVo[item.propNm]" cmmValid></cmm-timeinput>
+    <cmm-yearinput *ngIf="item.input==='yearinput'" [name]="'dynamicForm_'+item.propNm" [formControl]="control" [(ngModel)]="detlVo[item.propNm]" cmmValid></cmm-yearinput>
+    <cmm-quarteryear *ngIf="item.input==='quarteryear'" [name]="'dynamicForm_'+item.propNm" [formControl]="control" [(ngModel)]="detlVo[item.propNm]" cmmValid></cmm-quarteryear>
+    <cmm-checkbox *ngIf="item.input==='checkbox'" [name]="'dynamicForm_'+item.propNm" [formControl]="control" [(ngModel)]="detlVo[item.propNm]" [codeId]="item.codeId" [addItem]="item.addItem" [removeItem]="item.removeItem? item.removeItem:''" [labelType]="item.labelType? item.labelType:'Label'"></cmm-checkbox>
+    <cmm-radiobox *ngIf="item.input==='radiobox'" [name]="'dynamicForm_'+item.propNm" [formControl]="control" [(ngModel)]="detlVo[item.propNm]" [codeId]="item.codeId" [addItem]="item.addItem" [removeItem]="item.removeItem? item.removeItem:''" [labelType]="item.labelType? item.labelType:'Label'"></cmm-radiobox>
+    <cmm-selectbox *ngIf="item.input==='selectbox'" [name]="'dynamicForm_'+item.propNm" [formControl]="control" [(ngModel)]="detlVo[item.propNm]" [codeId]="item.codeId" [addItem]="item.addItem" [removeItem]="item.removeItem? item.removeItem:''" [labelType]="item.labelType? item.labelType:'Label'"></cmm-selectbox>
+    <cmm-textarea *ngIf="item.input==='textarea'" [name]="'dynamicForm_'+item.propNm" [formControl]="control" [(ngModel)]="detlVo[item.propNm]" [maxLength]="item.maxLength? item.maxLength:4000" cmmValid></cmm-textarea>
+    <cmm-modal-select *ngIf="item.input==='popup'" #popup [name]="'dynamicForm_'+item.propNm" [formControl]="control" [(ngModel)]="detlVo[item.propNm]" (popup)="click_popupComponent(popup, item.popup)" (valueChange)="event_changePopupValue(popup, item.popup)" [popupOnly]="true" [maxLength]="item.maxLength? item.maxLength:20" [patternType]="item.patternType? item.patternType:''" cmmValid></cmm-modal-select>
+    
+    <ng-template [ngIf]="item.input==='span'">
+      <span *ngIf="item.patternType">{{detlVo[item.propNm] | textformat:item.patternType}}</span>
+      <span *ngIf="item.codeId">{{detlVo[item.propNm] | code:item.codeId:item.labelType}}</span>
+      <span *ngIf="!(item.patternType || item.codeId)">{{ detlVo[item.propNm] }}</span>
+    </ng-template>
+    
+  </div>
+</ng-template>
+
+<ng-template #blankDiv>
+  <div class="col-sm-6 input-group"></div>
+</ng-template>
+
+
+

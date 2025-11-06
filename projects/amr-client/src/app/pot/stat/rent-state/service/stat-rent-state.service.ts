@@ -1,0 +1,25 @@
+import { Injectable } from '@angular/core';
+import { CmmGatewayService } from 'cmm-lib';
+import { StatRentalStateVo } from '../model/stat-rental-state-vo';
+import { StatTestStateVo } from '../model/stat-test-state-vo';
+
+/**
+ * 게시판 서비스
+ *
+ * jsj
+ */
+@Injectable({
+  providedIn: 'root'
+})
+export class StatRentSateService {
+
+  constructor(public cmmGateway: CmmGatewayService) { }
+
+  public callPcStatTest(searchVo: StatRentalStateVo){
+    return this.cmmGateway.post('pot/stat/rent/callGroupList.do', searchVo);
+  }
+  public selectNoung(searchVo: StatTestStateVo) {
+    return this.cmmGateway.post('pot/stat/rent/selectNoung.do', searchVo);
+  }
+
+}

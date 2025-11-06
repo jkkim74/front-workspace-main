@@ -1,0 +1,161 @@
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader" [ngClass]="{collapse:!headerVisible}"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+
+  <!-- Search Form Start -->
+  <div class="box box-info">
+    <form class="form-horizontal" [formGroup]="searchForm">
+      <div class="box-body no-padding form-2">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_searchKeywordFrom'" [label]="'L_RGSR_DT'" [required]="true"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-daterange [name]="'searchForm_searchKeywordFrom'" [(daterange)]="searchRange" (changed)="event_changedRange($event)"></cmm-daterange>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_comnCd'" [label]="'L_COMN_CD_ID'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'searchForm_comnCd'" formControlName="comnCd" cmmValid [(ngModel)]="searchVo.comnCd"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_comnCdNm'" [label]="'L_COMN_CD_NM'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'searchForm_comnCdNm'" formControlName="comnCdNm" cmmValid [(ngModel)]="searchVo.comnCdNm"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_useYn'" [label]="'L_USE_YN'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-radiobox [name]="'searchForm_useYn'" formControlName="useYn" [codeId]="'COM_0016'" [(ngModel)]="searchVo.useYn"></cmm-radiobox>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+      </div>
+    </div>
+  </div>
+  <!-- Search Form End -->
+
+  <div class="box">
+    <div class="box-body no-padding">
+			<cmm-wj-flex-grid #flexGrid
+        [itemsSource]="gridList"
+        [isReadOnly]="true"
+        (initialized)="event_initGrid(flexGrid)"
+        (selectionChanged)="event_selectGrid($event)">
+			</cmm-wj-flex-grid>
+	 		<cmm-paging #paging (onChangePagingInfo)="event_changedPagingInfo($event)"></cmm-paging>
+    </div>
+
+    <div class="box-header">
+      <h4 class="subtitle"><span>Sub Title</span></h4>
+      <div class="box-tools pull-right">
+        <cmm-button [type]="'HIST'" (click)="click_History()"></cmm-button>
+      </div>
+    </div>
+
+    <!-- Input Form Start -->
+    <fieldset [disabled]="!detlEdit">
+    <form class="form-horizontal" [formGroup]="detlForm">
+      <div class="box-body no-padding form-2">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_comnCd'" [label]="'L_COMN_CD_ID'" [required]="true"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'detlForm_comnCd'" formControlName="comnCd" cmmValid [(ngModel)]="detlVo.comnCd"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_comnCdNm'" [label]="'L_COMN_CD_NM'" [required]="true"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'detlForm_comnCdNm'" formControlName="comnCdNm" cmmValid [(ngModel)]="detlVo.comnCdNm"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_cdDesc'" [label]="'L_COMN_CD_DESC'" ></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-textinput [name]="'detlForm_cdDesc'" formControlName="cdDesc" cmmValid [(ngModel)]="detlVo.cdDesc"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_bsopClsfCd'" [label]="'L_BSOP_CLSF_CD'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'detlForm_bsopClsfCd'" formControlName="bsopClsfCd" [(ngModel)]="detlVo.bsopClsfCd" [codeId]="'COM_0022'" [addItem]="'select'" [readOnly]="!detlEdit"></cmm-selectbox>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_useYn'" [label]="'L_USE_YN'" [required]="true"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-radiobox [name]="'detlForm_useYn'" formControlName="useYn" [(ngModel)]="detlVo.useYn" [codeId]="'COM_0016'"></cmm-radiobox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="col-sm-12 no-padding">
+            <h5 class="detailtitle"><span>Multi File</span></h5>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'File'" ></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-file-multiupload #fileUploader 
+                [bsopClsfCd]="'COM'">
+              </cmm-file-multiupload>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+    </fieldset>
+
+    <div class="box-footer">
+      <cmm-button [type]="'NEW'" [label]="'B_NEW'" (click)="click_New()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'RGSR'" [label]="'B_RGSR'" (click)="click_Regist()" [disabled]="! isRegist"></cmm-button>
+        <cmm-button [type]="'ATR'" [label]="'B_ATR'" (click)="click_Update()" [disabled]="isRegist"></cmm-button>
+        <cmm-button [type]="'DEL'" [label]="'B_DEL'" (click)="click_Delete()" [disabled]="isRegist"></cmm-button>
+      </div>
+    </div>
+
+    <!-- Input Form End -->
+  </div>
+
+</section>
+

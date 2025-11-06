@@ -1,0 +1,30 @@
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+
+  <div class="box box-info">
+    <div class="box-header">
+      <h3 class="box-title"><span>PDF Report</span></h3>
+    </div>
+    
+    <!-- Contents -->
+    <div>
+      Published No: {{ pblsNo }}
+    </div>
+
+    <div class="box-footer">
+      <button (click)="exportPDF_Print()" class="btn btn-danger"><i class="fa fa-file-pdf-o"></i> Export PDF(Print)</button>
+      <button (click)="exportPDF_Publish()" class="btn btn-danger"><i class="fa fa-file-pdf-o"></i> Export PDF(Publish)</button>
+      <button (click)="viewPDF_Report()" class="btn btn-danger"><i class="fa fa-file-pdf-o"></i> view PDF(publishNo)</button>
+    </div>
+  </div>
+</section>
+
+<!-- 인쇄물 -->
+<!--<sample-pdf-0101 #pdfReport></sample-pdf-0101>-->
+<smp-rt-pdf0101 #pdfReport1></smp-rt-pdf0101>
+<smp-rt-pdf0102 #pdfReport2></smp-rt-pdf0102>
+
+

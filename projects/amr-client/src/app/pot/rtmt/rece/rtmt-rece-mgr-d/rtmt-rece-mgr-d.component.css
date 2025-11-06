@@ -1,0 +1,11 @@
+/* .wj-flexgrid {
+  max-height: 130px !important;
+} */
+.wj-calendar img {
+    height: 12px;
+    margin-top: -12px;
+}
+
+.btn .btn-sm .no-padding .wj-control .wj-content .wj-dropdown .wj-combobox{
+  display: none;
+}

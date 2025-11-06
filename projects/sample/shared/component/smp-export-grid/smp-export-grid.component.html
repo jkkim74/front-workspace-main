@@ -1,0 +1,11 @@
+<!-- GridList Start  -->
+<div class="box-body no-padding">
+  <cmm-wj-flex-grid #flexGrid
+    [itemsSource]="gridList"
+    [isReadOnly]="true"
+    (initialized)="event_initGrid(flexGrid)"
+    (selectionChanged)="event_selectGrid($event)">
+  </cmm-wj-flex-grid>
+   <cmm-paging #paging (onChangePagingInfo)="event_changedPagingInfo($event)"></cmm-paging>
+</div>
+<!-- GridList End -->

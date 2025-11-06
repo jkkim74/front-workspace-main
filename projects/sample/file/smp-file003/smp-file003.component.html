@@ -1,0 +1,59 @@
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+	<!-- Search Form Start -->
+  <div class="box box-info">
+    <form class="form-horizontal">
+      <div class="box-body">
+        <p>
+          Image Preview<br>
+          - subTitle: 팝업제목<br>
+          - fileObj: 파일정보<br>
+          - popupHeight: 팝업 높이(default: 400px)<br>
+          - 팝업 넓이는 팝업창 크기에 맞춤<br>
+          - 기능: 확대, 축소, 전체화면, 회전, 드래그이동<br>
+        </p>            
+      </div>
+    </form>
+    <!-- Search Form Button -->
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button><!-- Initialiser  !== 초기화 ==! -->
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button><!-- Voir  !== 조회 ==! -->
+      </div>
+  	</div>
+  </div>
+  <!-- Search Form End -->
+  
+  <form class="form-horizontal">
+    <div class="box-body no-padding form-2 top-border bottom-border">
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'IMAGE'" ></cmm-label>
+          </div>
+          <div class="input-group col-sm-10">
+            <cmm-file-singleupload #fileUploader 
+              [bsopClsfCd]="'SMP'"
+              [allowedFileType]="allowedFileTypes" 
+              [addButton]="'Preview'" 
+              (addClick)="click_previewPopup($event)">
+            </cmm-file-singleupload>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </form>
+
+  	<div class="box">
+  	  <p>
+        
+      </p>
+  	</div>
+
+</section>
+<!-- /.content -->

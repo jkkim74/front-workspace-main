@@ -1,0 +1,12 @@
+.select2-container--default .select2-selection--single {
+    background-color: #fff;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    height: 40px !important;
+}
+
+
+dl, ol, ul {
+    margin-top: 0;
+    margin-bottom: 0rem;
+}

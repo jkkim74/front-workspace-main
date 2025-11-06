@@ -1,0 +1,270 @@
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+
+  <!-- Search Form Start -->
+  <div class="box box-info">
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button><!-- Initialiser  !== 초기화 ==! -->
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button><!-- Voir  !== 조회 ==! -->
+      </div>
+    </div>
+  </div>
+  <!-- Search Form End -->
+
+  <!-- Standard: 상세입력 후 그리드 업로드 -->
+  <div class="box-header">
+    <h4 class="subtitle"><span>Standard Edit</span></h4>
+  </div>
+  <div class="box">
+    <div class="box-body no-padding">
+      <cmm-wj-flex-grid #flexGrid
+        [itemsSource]="gridList"
+        [displayRowCnts]="5"
+        (initialized)="event_initGrid(flexGrid)"
+        (selectionChanged)="event_selectGrid($event)">
+      </cmm-wj-flex-grid>
+    </div>
+    <div class="box-header grid-button-area">
+      <h5 class="detailtitle"><span>detail</span></h5>
+      <div class="box-tools pull-right">
+        <cmm-button [type]="'GRID'" [label]="'B_NEW'" (click)="click_newRow()"></cmm-button>
+        <cmm-button [type]="'GRID'" [label]="'B_SAVE'" (click)="click_saveRow()"></cmm-button>
+        <cmm-button [type]="'GRID'" [label]="'B_DEL'" (click)="click_delRow()"></cmm-button>
+      </div>
+    </div>
+    <fieldset [disabled]="!editRow">
+    <form class="form-horizontal" [formGroup]="detlForm">
+      <div class="box-body no-padding form-2 bottom-border">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_comnCd'" [label]="'L_COMN_CD_ID'" [required]="true"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'detlForm_comnCd'" formControlName="comnCd" [(ngModel)]="detlVo.comnCd" cmmValid [inputType]="'UPPER'"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_comnCdNm'" [label]="'L_COMN_CD_NM'" [required]="true"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'detlForm_comnCdNm'" formControlName="comnCdNm" [(ngModel)]="detlVo.comnCdNm" cmmValid></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_pageSize'" [label]="'NUMBER'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-numberinput [name]="'detlForm_pageSize'" formControlName="pageSize" [(ngModel)]="detlVo.pageSize" [digit]="'1.0-0'"></cmm-numberinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_bsopClsfCd'" [label]="'L_BSOP_CLSF_CD'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'detlForm_bsopClsfCd'" formControlName="bsopClsfCd" [(ngModel)]="detlVo.bsopClsfCd" [codeId]="'COM_0022'" [addItem]="'select'" [readOnly]="!editRow"></cmm-selectbox>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+    </fieldset>
+  </div>
+
+  <cmm-divider></cmm-divider>
+
+
+
+
+  <!-- Basic: 그리드 내 입력 기본 -->
+  <div class="box">
+    <div class="box-header">
+      <h4 class="subtitle"><span>Basic Edit</span></h4>
+      <div class="box-tools pull-right">
+        <cmm-button [type]="'ROW_ADD'" [label]="'B_ROW_ADD'" (click)="click_insertEditRow(editList)"></cmm-button>
+        <cmm-button [type]="'ROW_DEL'" [label]="'B_ROW_DEL'" (click)="click_deleteEditRow(editList)"></cmm-button>
+      </div>
+    </div>
+    <div class="box-body no-padding">
+      <cmm-wj-flex-grid #editGrid
+        [itemsSource]="editList"
+        [selectionMode]="'Cell'"
+        [flexRowCnts]="true"
+        [maxRowCnts]="5"
+        (initialized)="event_initEditGrid(editGrid)"
+        (cellEditEnded)="event_cellEditEnded(editGrid, $event)">
+      </cmm-wj-flex-grid>
+    </div>
+  </div>
+
+  <cmm-divider></cmm-divider>
+
+
+
+
+
+
+  <!-- Custom Component: 팝업, 달력 등 -->
+
+  <div class="box">
+    <div class="box-header">
+      <h4 class="subtitle"><span>Custom Component</span></h4>
+      <div class="box-tools pull-right">
+        <cmm-button [type]="'ROW_ADD'" [label]="'B_ROW_ADD'" (click)="click_insertEditRow(editList)"></cmm-button>
+        <cmm-button [type]="'ROW_DEL'" [label]="'B_ROW_DEL'" (click)="click_deleteEditRow(editList)"></cmm-button>
+      </div>
+    </div>
+    <div class="box-body no-padding">
+      <cmm-wj-flex-grid #compGrid
+        [itemsSource]="editList"
+        [selectionMode]="'Cell'"
+        [displayRowCnts]="5"
+        (initialized)="event_initCompGrid(compGrid)"
+        (cellEditEnded)="event_cellEditEnded(compGrid, $event)">
+        <wj-flex-grid-column [header]="''" [binding]="'chkSel'" [width]="40"></wj-flex-grid-column>
+        <wj-flex-grid-column [header]="'*L_BRWS!(USD)'" [binding]="'comnCd'" [width]="100" [isReadOnly]="true"></wj-flex-grid-column>
+				<wj-flex-grid-column [header]="'TEXT'" [binding]="'comnCdNm'" [width]="100" [cssClass]="'wijmo-cell-edit'"></wj-flex-grid-column>
+        <wj-flex-grid-column [header]="'NUMBER'" [binding]="'pageUnit'" [width]="100" [format]="'n2'" [align]="'right'" [cssClass]="'wijmo-cell-edit'"></wj-flex-grid-column>
+        <wj-flex-grid-column [header]="'SELECT'" [binding]="'useYn'" [width]="100" [dataMap]="com0016DataMap" [cssClass]="'wijmo-cell-edit'"></wj-flex-grid-column>
+
+        <wj-flex-grid-column [header]="'CUSOM TEXT'" [binding]="'frstRegstId'" [width]="100" [isReadOnly]="true" [cssClass]="'cmm-cell-edit'">
+          <ng-template wjFlexGridCellTemplate [cellType]="'Cell'" let-cell="cell">
+            <wj-component-loader [component]="wijmoTextinputComponent" [properties]="{cell: cell, readOnly:cell.item['useYn'] === 'N'}"></wj-component-loader>
+          </ng-template>
+        </wj-flex-grid-column>
+
+        <wj-flex-grid-column [header]="'CUSTOM NUMBER'" [binding]="'pageIndex'" [width]="100" [isReadOnly]="true" [cssClass]="'cmm-cell-edit'">
+          <ng-template wjFlexGridCellTemplate [cellType]="'Cell'" let-cell="cell">
+            <wj-component-loader [component]="wijmoNumberinputComponent" [properties]="{cell: cell, maxLength:4, readOnly:cell.item['useYn'] === 'N'}"></wj-component-loader>
+          </ng-template>
+        </wj-flex-grid-column>
+
+        <wj-flex-grid-column [header]="'DATE'" [binding]="'frstRgsrDttm'" [width]="120" [isReadOnly]="true" [cssClass]="'cmm-cell-edit'">
+          <ng-template wjFlexGridCellTemplate [cellType]="'Cell'" let-cell="cell">
+            <wj-component-loader [component]="wijmoDateinputComponent" [properties]="{cell: cell, readOnly:cell.item['useYn'] === 'N'}"></wj-component-loader>
+          </ng-template>
+        </wj-flex-grid-column>
+
+        <wj-flex-grid-column [header]="'CHECK'" [binding]="'testCheck'" [width]="200" [isReadOnly]="true" [cssClass]="'cmm-cell-edit'">
+          <ng-template wjFlexGridCellTemplate [cellType]="'Cell'" let-cell="cell">
+            <wj-component-loader [component]="wijmoCheckboxComponent" [properties]="{cell: cell, codeId:'COM_0016', addItem: 'all'}"></wj-component-loader>
+          </ng-template>
+        </wj-flex-grid-column>
+
+        <wj-flex-grid-column [header]="'RADIO'" [binding]="'useYn'" [width]="120" [isReadOnly]="true" [cssClass]="'cmm-cell-edit'">
+          <ng-template wjFlexGridCellTemplate [cellType]="'Cell'" let-cell="cell">
+            <wj-component-loader [component]="wijmoRadioboxComponent" [properties]="{cell: cell, codeId:'COM_0016', readOnly:cell.item['useYn'] === 'N'}"></wj-component-loader>
+          </ng-template>
+        </wj-flex-grid-column>
+
+        <wj-flex-grid-column [header]="'Co Popup'" [binding]="'xtrnOfrYn'" [width]="200" [isReadOnly]="true" [cssClass]="'cmm-cell-edit'">
+          <ng-template wjFlexGridCellTemplate [cellType]="'Cell'" let-cell="cell">
+            <wj-component-loader [component]="wijmoCoPopupComponent" [properties]="{cell: cell}"></wj-component-loader>
+          </ng-template>
+        </wj-flex-grid-column>
+
+        <wj-flex-grid-column [header]="'CurrCd Popup'" [binding]="'cdDesc'" [width]="200" [isReadOnly]="true" [cssClass]="'cmm-cell-edit'">
+          <ng-template wjFlexGridCellTemplate [cellType]="'Cell'" let-cell="cell">
+          </ng-template>
+        </wj-flex-grid-column>
+        
+        <wj-flex-grid-column [header]="'CntyCd Popup'" [binding]="'uprComnCd'" [width]="200" [isReadOnly]="true" [cssClass]="'cmm-cell-edit'">
+          <ng-template wjFlexGridCellTemplate [cellType]="'Cell'" let-cell="cell">
+          </ng-template>
+        </wj-flex-grid-column>
+        
+        <wj-flex-grid-column [header]="'Code Popup'" [binding]="'bsopClsfCd'" [width]="100" [isReadOnly]="true" [cssClass]="'cmm-cell-edit'">
+          <ng-template wjFlexGridCellTemplate [cellType]="'Cell'" let-cell="cell">
+            <wj-component-loader [component]="wijmoCodeDetlPopupComponent" [properties]="{cell: cell, comnCd:'COM_0022', minLen:3, inputSize:40, codeOnly:true}"></wj-component-loader>
+          </ng-template>
+        </wj-flex-grid-column>
+        
+      </cmm-wj-flex-grid>
+    </div>    
+  </div>
+
+  <cmm-divider></cmm-divider>
+
+
+
+
+  
+  <!-- Custom Multi Component: 팝업, 달력 등 -->
+
+  <div class="box">
+    <div class="box-header">
+      <h4 class="subtitle"><span>Custom Multi Component</span></h4>
+      <div class="box-tools pull-right">
+        <cmm-button [type]="'ROW_ADD'" [label]="'B_ROW_ADD'" (click)="click_insertEditRow(editList)"></cmm-button>
+        <cmm-button [type]="'ROW_DEL'" [label]="'B_ROW_DEL'" (click)="click_deleteEditRow(editList)"></cmm-button>
+      </div>
+    </div>
+    <div class="box-body no-padding">
+      <cmm-wj-multi-row #multiGrid
+        [itemsSource]="editList"
+        [selectionMode]="'Cell'"
+        [flexRowCnts]="true"
+        [maxRowCnts]="5"
+        (initialized)="event_initCompMultiGrid(multiGrid)">
+        <wj-multi-row-cell-group>
+          <wj-multi-row-cell [header]="''" [binding]="'chkSel'" [width]="40"></wj-multi-row-cell>
+        </wj-multi-row-cell-group>
+
+        <wj-multi-row-cell-group>
+          <wj-multi-row-cell [header]="'*L_BRWS!(USD)'" [binding]="'comnCd'" [width]="100" [isReadOnly]="true"></wj-multi-row-cell>
+          <wj-multi-row-cell [header]="'TEXT'" [binding]="'comnCdNm'" [width]="100" [cssClass]="'wijmo-cell-edit'"></wj-multi-row-cell>
+        </wj-multi-row-cell-group>
+
+        <wj-multi-row-cell-group>
+          <wj-multi-row-cell [header]="'NUMBER'" [binding]="'pageUnit'" [width]="100" [format]="'n2'" [align]="'right'" [cssClass]="'wijmo-cell-edit'"></wj-multi-row-cell>
+          <wj-multi-row-cell [header]="'SELECT'" [binding]="'useYn'" [width]="100" [dataMap]="com0016DataMap" [cssClass]="'wijmo-cell-edit'"></wj-multi-row-cell>
+        </wj-multi-row-cell-group>
+
+        <wj-multi-row-cell-group [colspan]="2">
+          <wj-multi-row-cell [colspan]="2" [header]="'CUSOM TEXT'" [binding]="'frstRegstId'" [isReadOnly]="true" [cssClass]="'cmm-cell-edit'">
+            <ng-template wjMultiRowCellTemplate [cellType]="'Cell'" let-cell="cell">
+              <wj-component-loader [component]="wijmoTextinputComponent" [properties]="{cell: cell, readOnly:cell.item['useYn'] === 'N'}"></wj-component-loader>
+            </ng-template>
+          </wj-multi-row-cell>
+          <wj-multi-row-cell [header]="'CUSTOM NUMBER'" [binding]="'pageIndex'" [width]="100" [isReadOnly]="true" [cssClass]="'cmm-cell-edit'">
+            <ng-template wjMultiRowCellTemplate [cellType]="'Cell'" let-cell="cell">
+              <wj-component-loader [component]="wijmoNumberinputComponent" [properties]="{cell: cell, maxLength:4, readOnly:cell.item['useYn'] === 'N'}"></wj-component-loader>
+            </ng-template>
+          </wj-multi-row-cell>
+          <wj-multi-row-cell [header]="'DATE'" [binding]="'frstRgsrDttm'" [width]="100" [isReadOnly]="true" [cssClass]="'cmm-cell-edit'">
+            <ng-template wjMultiRowCellTemplate [cellType]="'Cell'" let-cell="cell">
+              <wj-component-loader [component]="wijmoDateinputComponent" [properties]="{cell: cell, readOnly:cell.item['useYn'] === 'N'}"></wj-component-loader>
+            </ng-template>
+          </wj-multi-row-cell>
+        </wj-multi-row-cell-group>
+
+        <wj-multi-row-cell-group [colspan]="2">
+          <wj-multi-row-cell [colspan]="2" [header]="'Co Popup'" [binding]="'xtrnOfrYn'" [isReadOnly]="true" [cssClass]="'cmm-cell-edit'">
+            <ng-template wjMultiRowCellTemplate [cellType]="'Cell'" let-cell="cell">
+              <wj-component-loader [component]="wijmoCoPopupComponent" [properties]="{cell: cell}"></wj-component-loader>
+            </ng-template>
+          </wj-multi-row-cell>
+          <wj-multi-row-cell [header]="'CurrCd Popup'" [binding]="'cdDesc'" [width]="'*'" [isReadOnly]="true" [cssClass]="'cmm-cell-edit'">
+            <ng-template wjMultiRowCellTemplate [cellType]="'Cell'" let-cell="cell">
+            </ng-template>
+          </wj-multi-row-cell>
+          <wj-multi-row-cell [header]="'CntyCd Popup'" [binding]="'uprComnCd'" [width]="'*'" [isReadOnly]="true" [cssClass]="'cmm-cell-edit'">
+            <ng-template wjMultiRowCellTemplate [cellType]="'Cell'" let-cell="cell">
+            </ng-template>
+          </wj-multi-row-cell>
+        </wj-multi-row-cell-group>
+        
+      </cmm-wj-multi-row>
+    </div>    
+  </div>
+
+</section>
+

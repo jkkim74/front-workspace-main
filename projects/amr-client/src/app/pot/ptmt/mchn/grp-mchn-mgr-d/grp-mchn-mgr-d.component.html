@@ -1,0 +1,78 @@
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+<!-- Main content -->
+<section class="content">
+    <div class="box box-info">
+        <div class="row no-margin" style="display: grid;">
+            <div class="form-group form-group-sm">
+                <div class="col-sm-1 control-label2 label2_tit" style="background-color: white;"></div>
+                <div class="col-sm-5 control-label2 label2_tit" style="background-color: white;">
+                    <div class="box">
+                        <div class="box-header">
+                            <h4 class="subtitle"><span>{{ '그룹1' | translate}}</span></h4>
+                            <div class="box-tools pull-right">
+                                <cmm-button [type]="'GRID'" [label]="'B_BNDL_APLY'"
+                                    (click)="click_applyGroup1(insrList1)"></cmm-button>
+                                <cmm-button [type]="'ROW_ADD'" [label]="'B_ROW_ADD'"
+                                    (click)="click_insertEditRow(insrList1)"></cmm-button>
+                                <cmm-button [type]="'ROW_DEL'" [label]="'B_ROW_DEL'"
+                                    (click)="click_deleteEditRow(insrList1)" [disabled]="false"></cmm-button>
+                            </div>
+                        </div>
+                        <div class="form-horizontal no-padding">
+                            <cmm-wj-flex-grid #flexGrid1 [itemsSource]="insrList1" [selectionMode]="'Row'"
+                                (initialized)="event_initGrid1(flexGrid1)">
+                            </cmm-wj-flex-grid>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-5 control-label2 label2_tit" style="background-color: white;">
+                    <div class="box">
+                        <div class="box-header">
+                            <h4 class="subtitle"><span>{{ '그룹2' | translate}}</span></h4>
+                            <div class="box-tools pull-right">
+                                <cmm-button [type]="'GRID'" [label]="'B_BNDL_APLY'"
+                                    (click)="click_applyGroup2(insrList2)"></cmm-button>
+                                <cmm-button [type]="'ROW_ADD'" [label]="'B_ROW_ADD'"
+                                    (click)="click_insertEditRow(insrList2)"></cmm-button>
+                                <cmm-button [type]="'ROW_DEL'" [label]="'B_ROW_DEL'"
+                                    (click)="click_deleteEditRow(insrList2)" [disabled]="false"></cmm-button>
+                            </div>
+                        </div>
+                        <div class="form-horizontal no-padding">
+                            <cmm-wj-flex-grid #flexGrid2 [itemsSource]="insrList2" [selectionMode]="'Row'"
+                                class="all-scrollbars" (initialized)="event_initGrid2(flexGrid2)">
+                            </cmm-wj-flex-grid>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="box box-default">
+        <div class="box-header">
+            <h4 class="subtitle"><span>{{ '그룹별 농기계' | translate}}</span></h4>
+            <div class="box-tools pull-right">
+                <cmm-button [type]="'GRID'" [label]="'B_BNDL_APLY'"
+                    (click)="click_applyCompany(insrList4)"></cmm-button>
+                <cmm-button [type]="'ROW_ADD'" [label]="'B_ROW_ADD'"
+                    (click)="click_popupCodeDetlPopup(insrList4)"></cmm-button>
+                <cmm-button [type]="'ROW_DEL'" [label]="'B_ROW_DEL'" (click)="click_deleteEditRow(insrList4)"
+                    [disabled]="false"></cmm-button>
+            </div>
+        </div>
+        <div class="form-horizontal no-padding">
+            <cmm-wj-flex-grid #flexGrid4 [isReadOnly]="false" [itemsSource]="insrList4" [selectionMode]="'Row'"
+                (initialized)="event_initGrid4(flexGrid4)">
+                <wj-flex-grid-column [binding]="'chkSel'" [width]="40"></wj-flex-grid-column>
+            </cmm-wj-flex-grid>
+            <cmm-paging2 #paging></cmm-paging2>
+        </div>
+    </div>
+
+    <div class="btn-groups">
+        <cmm-button [type]="'LIST'" [label]="'B_LST'" (click)="_click_List()"></cmm-button>
+
+    </div>
+
+</section>

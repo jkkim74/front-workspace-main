@@ -1,0 +1,40 @@
+<header class="print">
+  Header
+</header>
+<footer class="print">footer</footer>
+<div class="print" style="page-break-after:always; padding-top: 20px; padding-bottom: 20px;"
+    *ngFor="let itemList of codeList; let itemIdx=index">
+  <div class="watermark">
+    <!--transform:translate(-50%, -50%)-->
+    <img class="watermark-img" cmmImgBase64="/assets/img/bg_index.png"/>
+  </div>
+  <table class="table table-bordered no-margin" style="font-size: 10px;" >
+    <thead>
+      <tr>
+        <td>NO</td>
+        <td>CODE</td>
+        <td>CODE NAME</td>
+        <td>DESCRIPTION</td>
+        <td>CLSF CODE</td>
+        <td>UPPER CODE</td>
+        <td>OFFER YN</td>
+        <td>USE YN</td>
+        <td>FIRST REGISTER</td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of itemList; let idx=index">
+        <td>{{(itemIdx * 20) + idx + 1}}</td>
+        <td>{{item.comnCd}}</td>
+        <td>{{item.comnCdNm}}</td>
+        <td>{{item.cdDesc}}</td>
+        <td>{{item.bsopClsfCd}}</td>
+        <td>{{item.uprComnCd}}</td>
+        <td>{{item.xtrnOfrYn}}</td>
+        <td>{{item.useYn}}</td>
+        <td>{{item.frstRegstId}}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+

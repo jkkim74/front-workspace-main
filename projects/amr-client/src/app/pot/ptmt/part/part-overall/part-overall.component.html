@@ -1,0 +1,111 @@
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+    <!-- Search Form Start -->
+    <div class="box box-info">
+        <form class="form-horizontal" [formGroup]="searchForm">
+            <div class="box-body no-padding form-2">
+                <div class="row no-margin">
+                    <div class="form-group form-group-sm">
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_makeDt'" [label]="'정비일'"></cmm-label><!-- 임대시작일 -->
+                        </div>
+                        <div class="col-sm-10 input-group">
+                            <cmm-daterange [name]="'searchForm_makeDt'" [daterange]="searchRange"
+                                (changed)="event_changedRange($event)"></cmm-daterange>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="box-footer btn-groups">
+            <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+            <div class="pull-right">
+                <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+            </div>
+        </div>
+    </div>
+    <!-- Search Form End -->
+
+    <div class="box">
+        <!-- GridList Start -->
+        <tabset>
+            <tab [heading]="'총괄집계표'">
+                <div class="box-header btn-groups">
+                    <cmm-button [type]="'XLS'" [size]="'SM'" [label]="'B_XLS_DWNL'"
+                        (click)="exportMultipleGrids('장비현황 집계표')"></cmm-button>
+                    <cmm-button [type]="'PDF'" [size]="'SM'" [label]="'B_PDF_DWNL'"
+                        (click)="exportPdf(flexGrid1, '총괄집계표')"></cmm-button>
+                    <div class="pull-right">
+                        <!-- <cmm-button [type]="'NEW'" [label]="'B_NEW'" (click)="click_New()"></cmm-button> -->
+                    </div>
+                </div>
+                <cmm-wj-flex-grid #flexGrid1 [itemsSource]="gridList1" [isReadOnly]="true" [allowSorting]="'MultiColumn'"
+                    [allowDragging]="true" [headersVisibility]="'All'" [refreshOnEdit]="false" [displayRowCnts]="15"
+                    (click)="onSaveStateClick()" (dragend)="onSaveStateClick()"
+                    (initialized)="event_initGrid1(flexGrid1)">
+                </cmm-wj-flex-grid>
+                <cmm-paging2 #paging1></cmm-paging2>
+            </tab>
+            <tab [heading]="'본소'">
+                <div class="box-header btn-groups">
+                    <cmm-button [type]="'XLS'" [size]="'SM'" [label]="'B_XLS_DWNL'"
+                        (click)="exportMultipleGrids('장비현황 집계표')"></cmm-button>
+                    <cmm-button [type]="'PDF'" [size]="'SM'" [label]="'B_PDF_DWNL'"
+                        (click)="exportPdf(flexGrid2, '장비현황 집계표(본소)')"></cmm-button>
+                    <div class="pull-right">
+                        <!-- <cmm-button [type]="'NEW'" [label]="'B_NEW'" (click)="click_New()"></cmm-button> -->
+                    </div>
+                </div>
+                <cmm-wj-flex-grid #flexGrid2 [itemsSource]="gridList2" [isReadOnly]="true" [allowSorting]="'MultiColumn'"
+                    [allowDragging]="true" [headersVisibility]="'All'" [refreshOnEdit]="false" [displayRowCnts]="15"
+                    (click)="onSaveStateClick()" (dragend)="onSaveStateClick()"
+                    (initialized)="event_initGrid2(flexGrid2)">
+                </cmm-wj-flex-grid>
+                <cmm-paging2 #paging2></cmm-paging2>
+            </tab>
+            <tab [heading]="'산서분소'">
+                <div class="box-header btn-groups">
+                    <cmm-button [type]="'XLS'" [size]="'SM'" [label]="'B_XLS_DWNL'"
+                        (click)="exportMultipleGrids('장비현황 집계표')"></cmm-button>
+                    <cmm-button [type]="'PDF'" [size]="'SM'" [label]="'B_PDF_DWNL'"
+                        (click)="exportPdf(flexGrid3, '장비현황 집계표(산서분소)')"></cmm-button>
+                    <div class="pull-right">
+                        <!-- <cmm-button [type]="'NEW'" [label]="'B_NEW'" (click)="click_New()"></cmm-button> -->
+                    </div>
+                </div>
+                <cmm-wj-flex-grid #flexGrid3 [itemsSource]="gridList3" [isReadOnly]="true" [allowSorting]="'MultiColumn'"
+                    [allowDragging]="true" [headersVisibility]="'All'" [refreshOnEdit]="false" [displayRowCnts]="15"
+                    (click)="onSaveStateClick()" (dragend)="onSaveStateClick()"
+                    (initialized)="event_initGrid3(flexGrid3)">
+                </cmm-wj-flex-grid>
+                <cmm-paging2 #paging3></cmm-paging2>
+            </tab>
+            <tab [heading]="'산동분소'">
+                <div class="box-header btn-groups">
+                    <cmm-button [type]="'XLS'" [size]="'SM'" [label]="'B_XLS_DWNL'"
+                        (click)="exportMultipleGrids('장비현황 집계표')"></cmm-button>
+                    <cmm-button [type]="'PDF'" [size]="'SM'" [label]="'B_PDF_DWNL'"
+                        (click)="exportPdf(flexGrid4, '장비현황 집계표(산동분소)')"></cmm-button>
+                    <div class="pull-right">
+                        <!-- <cmm-button [type]="'NEW'" [label]="'B_NEW'" (click)="click_New()"></cmm-button> -->
+                    </div>
+                </div>
+                <cmm-wj-flex-grid #flexGrid4 [itemsSource]="gridList4" [isReadOnly]="true" [allowSorting]="'MultiColumn'"
+                    [allowDragging]="true" [headersVisibility]="'All'" [refreshOnEdit]="false" [displayRowCnts]="15"
+                    (click)="onSaveStateClick()" (dragend)="onSaveStateClick()"
+                    (initialized)="event_initGrid4(flexGrid4)">
+                </cmm-wj-flex-grid>
+                <cmm-paging2 #paging4></cmm-paging2>
+            </tab>
+        </tabset>
+        <cmm-button [type]="'NEW'" [label]="'B_SAVE_RESET'" (click)="onResetStateClick()"></cmm-button>
+        <!-- </div> -->
+        <!-- GridList End -->
+
+    </div>
+    <div id="grid" style="visibility:hidden"></div>
+
+</section>
+<!-- /.content -->

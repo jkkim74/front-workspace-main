@@ -1,0 +1,5 @@
+<select id="{{name}}" name="{{name}}" class="form-control select2" [disabled]="readOnly"
+[(ngModel)]="value" (blur)="onTouched($event)">
+
+<option *ngFor="let item of dataSource" [value]="item.item">{{item.itemLabel! | translate}}</option>
+</select>

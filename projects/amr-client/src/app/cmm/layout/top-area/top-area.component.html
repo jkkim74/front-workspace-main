@@ -1,0 +1,52 @@
+<header class="main-header" *ngIf="direction === 'ltr'">
+  <!-- Logo -->
+  <a (click)="click_home();" class="logo" style="cursor: pointer;">
+    <!-- mini logo for sidebar mini 50x50 pixels -->
+    <span class="logo-mini"><strong class="logo_symbol"><span class="blind">{{dmscCntyNm}} USC</span></strong></span>
+    <!-- logo for regular state and mobile devices -->
+    <span class="logo-lg"><strong class="logo_real"><span class="blind">USC</span></strong></span>
+  </a>
+  <!-- Header Navbar: style can be found in header.less -->
+  <nav class="navbar navbar-static-top">
+    <!-- Sidebar toggle button -->
+    <a (click)="event_resize();" id="sidebar-toggle" class="sidebar-toggle" data-toggle="offcanvas" role="button">
+        <span class="sr-only">Toggle navigation</span>
+    </a>
+    <div style="float:left;">
+      <cmm-top-menu></cmm-top-menu>
+    </div>
+    <a id="m_sidebar-toggle" class="m_sidebar-toggle" data-toggle="offcanvas" role="button">
+        <span class="sr-only">Toggle navigation2</span>
+    </a>
+
+    <cmm-navbar></cmm-navbar>
+  </nav>
+</header>
+
+<!------ RTL ------->
+
+<header class="main-header" dir="rtl" *ngIf="direction === 'rtl'">
+  <!-- Logo -->
+  <a (click)="click_home();" class="logo" style="cursor: pointer;">
+    <!-- mini logo for sidebar mini 50x50 pixels -->
+    <span class="logo-mini"><strong class="logo_symbol"><span class="blind">{{dmscCntyNm}}} USC</span></strong></span>
+    <!-- logo for regular state and mobile devices -->
+    <span class="logo-lg"><strong class="logo_real"><span class="blind">USC</span></strong></span>
+  </a>
+  <!-- Header Navbar: style can be found in header.less -->
+  <nav class="navbar navbar-static-top navbar-rtl">
+    <!-- Sidebar toggle button -->
+    <a (click)="event_resize();" id="sidebar-toggle" class="sidebar-toggle" data-toggle="offcanvas" role="button">
+        <span class="sr-only">Toggle navigation</span>
+    </a>
+    <div style="float:right;">
+      <cmm-top-menu></cmm-top-menu>
+    </div>
+    <a id="m_sidebar-toggle" class="m_sidebar-toggle" data-toggle="offcanvas" role="button">
+        <span class="sr-only">Toggle navigation2</span>
+    </a>
+
+    <cmm-navbar></cmm-navbar>
+  </nav>
+</header>
+

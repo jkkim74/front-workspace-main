@@ -1,0 +1,67 @@
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+
+  <div class="box box-info">
+   	<div class="box-body no-padding">
+
+      <div class="row no-margin">
+        <div class="col-sm-6">
+          <wj-radial-gauge [value]=".77" [min]="0" [max]="1" [format]="'p0'"></wj-radial-gauge>
+        </div>
+        <div class="col-sm-6">
+          <wj-radial-gauge
+            [step]="10"
+            [showTicks]="true"
+            [value]=".23" [min]="0" [max]="1" [format]="'p0'"></wj-radial-gauge>
+        </div>
+      </div>
+
+      <div class="row no-margin">
+        <div class="col-sm-6">
+          <h4>Sales: {{ dataList.items[10].sales | currency }}</h4>
+          <wj-linear-gauge [value]="dataList.items[10].sales" [min]="0" [max]="1500" [thumbSize]="30">
+              <wj-range [wjProperty]="'pointer'" [color]="'Green'"></wj-range>
+          </wj-linear-gauge>
+          <h4>Expenses: {{ dataList.items[10].expenses | currency }}</h4>
+          <wj-linear-gauge [value]="dataList.items[10].expenses" [min]="0" [max]="1500" [thumbSize]="30">
+              <wj-range [wjProperty]="'pointer'" [color]="'Red'"></wj-range>
+          </wj-linear-gauge>
+          <h4>Profit: {{ dataList.items[10].profit | currency }}</h4>
+          <wj-linear-gauge [value]="dataList.items[10].profit" [min]="0" [max]="1500" [thumbSize]="30">
+              <wj-range [wjProperty]="'pointer'" [color]="'Gold'"></wj-range>
+          </wj-linear-gauge>
+        </div>
+        <div class="col-sm-6">
+          <h4>Sales: {{ dataList.items[8].sales | currency }}</h4>
+          <wj-linear-gauge [value]="dataList.items[10].sales" [min]="0" [max]="1500" [thumbSize]="30">
+            <wj-range [wjProperty]="'pointer'" [color]="'Blue'" [thickness]=".5"></wj-range>
+            <wj-range [min]="0" [max]="500" [color]="'Green'"></wj-range>
+            <wj-range [min]="501" [max]="1000" [color]="'Yellow'"></wj-range>
+            <wj-range [min]="1001" [max]="1500" [color]="'Red'"></wj-range>
+          </wj-linear-gauge>
+          <h4>Expenses: {{ dataList.items[8].expenses | currency }}</h4>
+          <wj-linear-gauge [value]="dataList.items[10].expenses" [min]="0" [max]="1500" [thumbSize]="30">
+            <wj-range [wjProperty]="'pointer'" [thickness]=".5"></wj-range>
+            <wj-range [min]="0" [max]="300" [color]="'#1b998b'"></wj-range>
+            <wj-range [min]="301" [max]="600" [color]="'#27abc3'"></wj-range>
+            <wj-range [min]="601" [max]="900" [color]="'#fcd116'"></wj-range>
+            <wj-range [min]="901" [max]="1200" [color]="'#ff9000'"></wj-range>
+            <wj-range [min]="1201" [max]="1500" [color]="'#d83f36'"></wj-range>
+          </wj-linear-gauge>
+          <h4>Profit: {{ dataList.items[8].profit | currency }}</h4>
+          <wj-linear-gauge
+            [showText]="'All'"
+            [value]="dataList.items[10].profit" [min]="0" [max]="1500" [thumbSize]="30">
+            <wj-range [wjProperty]="'pointer'" [color]="'Gold'"></wj-range>
+          </wj-linear-gauge>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+

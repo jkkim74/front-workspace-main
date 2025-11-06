@@ -1,0 +1,11 @@
+<input #textInput id="{{name}}" name="{{name}}" [type]="displayType" class="form-control" [dir]="direction"
+[ngModel]="formatValue(value)" (ngModelChange)= "emitValue($event, textInput)" autocomplete='off'
+[ngClass]="{'border-warning': !isValid}" [ngStyle]="{height: inputHeight}"
+(blur)="event_blur($event)"
+ng-keypress="onKeyPress($event)"
+[readOnly]="readOnly" [maxLength]="maxLength"
+[placeholder]="placeholder | translate" [tooltip]="tooltip" style="font-size : 14px;">
+<span [dir]="direction" [ngClass]="{'del-icon-padding8': !groupInput}"
+  class="form-control-clear fa fa-remove form-control-feedback"
+  aria-hidden="true" *ngIf="value !== null && value !== '' && !readOnly && !inGrid" (click)="click_clear()"></span>
+

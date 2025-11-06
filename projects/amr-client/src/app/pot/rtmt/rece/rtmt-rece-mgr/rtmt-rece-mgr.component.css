@@ -1,0 +1,26 @@
+.infoHeader{}
+.infoHeader .col-3{}
+.infoHeader .infoHeaderList{padding:5px  0 10px;border:6px solid #d5d9de;border-radius:20px;background-color:#fff;text-align:center; cursor: pointer;}
+.infoHeader .chart_area{vertical-align:middle;display:inline-block;}
+.infoHeader .infoArea{text-align: -webkit-center; vertical-align:top;display:inline-block;}
+.infoHeader .infoArea .title{padding-bottom:5px;font-size:15px;font-weight:700;font-style:normal;display:block;}
+.infoHeader .valList .countVal{font-size:26px; font-weight:600;color:#000;}
+.infoHeader .valList .unit{padding-left:12px;font-size:25px;line-height:34px;font-weight:700;color:#000;}
+
+.infoHeaderFocus{padding:5px  0 10px;border:6px solid #018de7 !important;border-radius:20px;background-color:#fff;text-align:center; cursor: pointer;}
+#map {
+    width: 400px;
+    height: 300px;
+}
+
+table, th, td {
+  border: 1px solid black;
+  border-collapse: collapse;
+}
+
+:host ::ng-deep cmm-button.preset-color button {
+  background-color: #2ba4d1 !important;
+  color: #fff !important;
+  border-color: #2ba4d1;
+}
+/* .wj-flexgrid{cursor: pointer;} */

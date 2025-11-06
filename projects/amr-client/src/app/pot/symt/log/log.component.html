@@ -1,0 +1,72 @@
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<section class="content" style="padding-top: 0px !important">
+    <div class="box box-info">
+        <form class="form-horizontal" [formGroup]="searchForm">
+            <div class="box-body no-padding form-2">
+                
+                <div class="row no-margin">
+                    <div class="form-group form-group-sm">
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_mbrNm'" [label]="'대상'"></cmm-label><!-- 신청자 -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-textinput [name]="'searchForm_userId'" formControlName="userId"
+                                (keydown.enter)="click_Search(0)" [(ngModel)]="searchVo.userId"></cmm-textinput>
+                        </div>
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_makeDt'" [label]="'일시'"></cmm-label><!-- 로그등록일시 -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-daterange [name]="'searchForm_frstTegstDttm'" [daterange]="searchRange"
+                                (changed)="event_changedRange($event)"></cmm-daterange>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row no-margin">
+                    <div class="form-group form-group-sm">
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_rentlOffCd'" [label]="'L_RTL_OFFC'"></cmm-label><!-- 임대사업소 -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-selectbox [name]="'searchForm_rentlOffCd'" formControlName="rentlOffCd"
+                                (keydown.enter)="click_Search(0)" [addItem]="'all'" [codeId]="'POT_0070'"
+                                [(ngModel)]="searchVo.rentlOffCd"></cmm-selectbox>
+                        </div>
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_comment'" [label]="'로그'"></cmm-label><!-- 로그내용 -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-textinput [name]="'searchForm_comment'" formControlName="comment"
+                                (keydown.enter)="click_Search(0)" [(ngModel)]="searchVo.comment"></cmm-textinput>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="box-footer btn-groups">
+            <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+            <div class="pull-right">
+                <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search(0)"></cmm-button>
+            </div>
+        </div>
+    </div>
+    <div class="box no-margin">
+        <!-- GridList Start -->
+        <div class="box-body no-padding">
+            <cmm-wj-flex-grid #flexGrid [itemsSource]="gridList" [isReadOnly]="true" [allowSorting]="'MultiColumn'"
+                [allowDragging]="true" [displayRowCnts]="15" [headersVisibility]="'All'"
+                (initialized)="event_initGrid(flexGrid)" (dblclick)="event_clickGrid($event)" [refreshOnEdit]="false">
+            </cmm-wj-flex-grid>
+
+            <div style="display:none">
+                <wj-list-box #columnPicker class="column-picker" (dragstart)="handleDragStart($event)"
+                    (dragover)="handleDragOver($event)" (drop)="handleDrop($event)" (dragend)="handleDragEnd($event)">
+                </wj-list-box>
+            </div>
+            <cmm-paging2 #paging></cmm-paging2>
+            <cmm-excel-export #group_excelExport></cmm-excel-export>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,25 @@
+table,
+th,
+td {
+  border: 1px solid black;
+  border-collapse: collapse;
+}
+
+.landscape {
+  width: 297mm;
+  /* 세로 크기에 맞춤 */
+  height: 210mm;
+  /* 세로 크기에 맞춤 */
+  margin: 0;
+  /* 내부 여백 */
+  box-sizing: border-box;
+  transform: rotate(90deg);
+  /* 90도 회전 */
+  transform-origin: center;
+  padding: 20px; /* 내부 여백 */
+  padding-left: 60px;
+  /* 위치 설정 */
+  /* 화면 밖으로 이동 */
+  
+  /* 위쪽 정렬 */
+}

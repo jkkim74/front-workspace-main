@@ -1,0 +1,95 @@
+﻿<ng-container>
+	<!-- caption -->
+	<div class="tile-container">
+		<div class="tile-header" style="font-size: 15px;">기간별 임대실적</div>
+		<!-- <div class="buttons">
+			<div class="button" title="Close Tile">
+				<svg width="24" height="24" viewBox="0 0 24 24">
+					<path
+						d="M12.71,12l4.64-4.65a.49.49,0,1,0-.7-.7L12,11.29,7.35,6.65a.49.49,0,0,0-.7.7L11.29,12,6.65,16.65a.48.48,0,0,0,0,.7.48.48,0,0,0,.7,0L12,12.71l4.65,4.64a.48.48,0,0,0,.7,0,.48.48,0,0,0,0-.7Z"
+					/>
+				</svg>
+			</div>
+		</div> -->
+		<cmm-label [for]="'searchForm_rentlOffCd4'" [label]="''"></cmm-label>
+		<cmm-label [for]="'searchForm_dateType'" [label]="''"></cmm-label>
+		<div style="width: 20%;">
+			<form class="form-horizontal" [formGroup]="searchForm">
+				<cmm-selectbox 
+					[name]="'searchForm_rentlOffCd4'" 
+					formControlName="rentlOffCd" 
+					[addItem]="'all'"
+					[codeId]="'POT_0070'" 
+					(changed) = "changed_getData($event)"
+					[(ngModel)]="searchVo.rentlOffCd">
+				</cmm-selectbox>
+			</form>
+		</div>
+	</div>
+	<!-- content -->
+	<div class="tile-content">
+<!-- <tabset #tabSet style="width: -webkit-fill-available;">
+	<tab heading="연도별 임대현황 (최근 4년)"></tab>
+	<div class="box">
+
+	</div>
+	<tab heading="월별 임대현황 (최근 12개월)"></tab>
+	<tab heading="주별 임대현황 (최근 12개월)"></tab>
+</tabset> -->
+		<div style="width: 20%; align-self: end; padding-right: 1rem; padding-top: 0.5rem;">
+			<form class="form-horizontal" [formGroup]="searchForm">
+				<cmm-selectbox 
+					[name]="'searchForm_dateType'" 
+					formControlName="dateType" 
+					[codeId]="'COM_0109'" 
+					(changed) = "changed_getData($event)"
+					[(ngModel)]="searchVo.dateType">
+				</cmm-selectbox>
+			</form>
+		</div>
+		<!-- <wj-flex-chart [chartType]="'Line'" [itemsSource]="'data'" [bindingX]="'date'" [palette]="palette" style="width: -webkit-fill-available;">
+			<wj-flex-chart-axis [wjProperty]="'axisX'" [format]="'MMM yy'"> </wj-flex-chart-axis>
+			<wj-flex-chart-series [name]="'Sales'" [binding]="'sales'"> </wj-flex-chart-series>
+			<wj-flex-chart-series [name]="'Profit'" [binding]="'profit'" [chartType]="'LineSymbols'">
+			</wj-flex-chart-series>
+		</wj-flex-chart> -->
+		<!-- <div class="row no-margin">
+			<div class="col-sm-12"> -->
+				<wj-flex-chart
+					[chartType]="'Column'"
+					[itemsSource]="dataList"
+					[bindingX]="'date'"
+					[tooltipContent]="tooltipContent"
+					style="width: -webkit-fill-available; padding-right: 1rem !important; padding-left: 1rem !important;">
+            		<wj-flex-chart-legend [position]="'Bottom'"></wj-flex-chart-legend>
+					<wj-flex-chart-axis [wjProperty]="'axisX'"></wj-flex-chart-axis>
+					<wj-flex-chart-series [name]="'임대금액'" [binding]="'sumVal'">
+						<wj-flex-chart-axis 
+							#axisY 
+							wjProperty="axisY" 
+							position="Right" 
+							title="임대금액" 
+							[min] = "0"
+							[axisLine]="true">
+						</wj-flex-chart-axis>
+					</wj-flex-chart-series>
+					<wj-flex-chart-axis 
+						wjProperty="axisY" 
+						title="임대건수" 
+							[min] = "0"
+						[axisLine]="true">
+					</wj-flex-chart-axis>
+				<wj-flex-chart-series [name]="'임대건수'" [binding]="'countVal'" [chartType]="'LineSymbols'"></wj-flex-chart-series>
+
+					<wj-flex-chart-axis 
+						wjProperty="axisY" 
+						title="임대일수" 
+							[min] = "0"
+						[axisLine]="true">
+					</wj-flex-chart-axis>
+				<wj-flex-chart-series [name]="'임대일수'" [binding]="'countDate'" [chartType]="'LineSymbols'"></wj-flex-chart-series>
+				</wj-flex-chart>
+			<!-- </div>
+		</div> -->
+	</div>
+</ng-container>

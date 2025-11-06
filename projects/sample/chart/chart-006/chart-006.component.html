@@ -1,0 +1,60 @@
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+
+  <div class="box box-info">
+   	<div class="box-body no-padding">
+
+      <div class="row no-margin">
+        <div class="col-sm-6">
+          <wj-flex-grid #flexGrid
+            [itemsSource]="dataList"
+            [selectionMode]="'Row'"
+            [headersVisibility]="'Column'"
+            [style.height.px]="26*11+2"
+            [autoSizeMode]="'Both'"
+            [isReadOnly]="true"
+            (initialized)="event_initGrid(flexGrid)">
+          </wj-flex-grid>
+        </div>
+        <div class="col-sm-6">
+          <wj-flex-radar
+            [itemsSource]="dataList"
+            [bindingX]="'country'">
+            <wj-flex-radar-axis [wjProperty]="'axisY'" [min]="0" [max]="100"></wj-flex-radar-axis>
+            <wj-flex-radar-series [name]="'Sales'" [binding]="'sales'"></wj-flex-radar-series>
+            <wj-flex-radar-series [name]="'Downloads'" [binding]="'downloads'"></wj-flex-radar-series>
+          </wj-flex-radar>
+        </div>
+      </div>
+
+      <div class="row no-margin">
+        <div class="col-sm-6">
+          <wj-flex-radar
+            [chartType]="'Area'"
+            [itemsSource]="dataList"
+            [bindingX]="'country'">
+            <wj-flex-radar-axis [wjProperty]="'axisY'" [min]="0" [max]="100"></wj-flex-radar-axis>
+            <wj-flex-radar-series [name]="'Sales'" [binding]="'sales'"></wj-flex-radar-series>
+            <wj-flex-radar-series [name]="'Downloads'" [binding]="'downloads'"></wj-flex-radar-series>
+          </wj-flex-radar>
+        </div>
+        <div class="col-sm-6">
+          <wj-flex-radar
+            [itemsSource]="dataList"
+            [bindingX]="'country'"
+            [labelContent]="'{y}'">
+            <wj-flex-radar-axis [wjProperty]="'axisY'" [min]="0" [max]="100"></wj-flex-radar-axis>
+            <wj-flex-radar-series [name]="'Sales'" [binding]="'sales'"></wj-flex-radar-series>
+            <wj-flex-radar-series [name]="'Downloads'" [binding]="'downloads'"></wj-flex-radar-series>
+          </wj-flex-radar>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+

@@ -1,0 +1,9 @@
+<mat-select #inputBox id="{{name}}" name="{{name}}" class="form-control" [disabled]="readOnly"
+[(ngModel)]="value"
+(openedChange)="openedChange($event)"
+(selectionChange)="selectionChanged($event)">
+  <input #searchInput *ngIf="searchable" matInput placeholder="Search" class="form-control" (keyup)="filterDataSource(searchInput)">
+  <mat-option *ngFor="let item of dataSource" [value]="item.item">
+    {{item.itemLabel! | translate}}
+  </mat-option>
+</mat-select>

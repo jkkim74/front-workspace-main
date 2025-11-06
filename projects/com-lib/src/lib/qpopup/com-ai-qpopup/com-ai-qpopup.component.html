@@ -1,0 +1,62 @@
+<cmm-loading-spinner></cmm-loading-spinner>
+<div class="qpopup modal-primary" cmmDraggable="popup">
+  <div class="modal-header">
+    <h4 class="modal-title pull-left">{{title|translate}}</h4>
+    &nbsp;&nbsp;<!-- <small>[{{scrnId}}]</small> -->
+    <div class="pull-right">
+      <button type="button" class="close" aria-label="Close" (click)="click_Close($event)">
+        <i class="fa fa-close"></i>
+      </button>
+      <button type="button" class="close drop" (click)="click_changeBody(bodyState);">
+        <i class="fa" [ngClass]="{'fa-angle-up': bodyState === 'down', 'fa-angle-down': bodyState === 'up'}"></i>
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="bodyState === 'down'" class="box-body">
+
+    <form class="form-horizontal" [formGroup]="searchForm">
+      <div class="box box-info no-margin">
+        <div class="box-body no-padding form-2">
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+
+              <div class="input-group" style="padding: 5px;">
+                <div class="input-group-addon mic-icon" (click)="voiceTurn()">
+                  <i [ngClass]="{'xi-microphone-o': isUserSpeaking, 'xi-microphone-off': !isUserSpeaking}"></i>
+                </div>
+                <div class="col-sm-12 no-padding" style="display: flex;">
+                  <div class="col-sm-10 no-padding">
+                    <cmm-textinput [name]="'searchForm_searchKeyword'" formControlName="searchKeyword" [(ngModel)]="searchVo.searchKeyword" [groupInput]="true"></cmm-textinput>
+                  </div>
+                  <div class="col-sm-2 no-padding">
+                    <cmm-button [type]="'INQT'" [size]="'SM'" [width]="'100%'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </form>
+    <!-- Search Form End -->
+
+    <div class="box no-margin">
+      <div class="box-body no-padding mgb05" style="height: 500px; overflow: auto;">
+        <mat-list>
+          <div *ngFor="let item of chatList;">
+            <span class="query-text">{{item.query}}</span>
+            <span class="answ-text">{{item.response}}</span>
+          </div>
+        </mat-list>
+      </div>
+    </div>
+
+  </div>
+  <div *ngIf="bodyState === 'down'" class="modal-footer">
+    <cmm-button [type]="'OUTLINE'" [label]="'B_CLS'" (click)="click_Close($event)"></cmm-button>
+  </div>
+</div>

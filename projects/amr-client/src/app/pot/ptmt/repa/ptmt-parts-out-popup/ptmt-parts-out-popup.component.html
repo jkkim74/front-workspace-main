@@ -1,0 +1,23 @@
+<cmm-loading-spinner></cmm-loading-spinner>
+<div class="modal-info" cmmRtl>
+  <div class="modal-header">
+    <h4 class="modal-title pull-left">{{title|translate}}</h4>
+    &nbsp;&nbsp;<small>{{scrnId}}</small>
+    <button type="button" class="close pull-right" aria-label="Close" (click)="click_Close($event)">
+      <i class="fa fa-close"></i>
+    </button>
+  </div>
+  <div class="box box-info">
+    <div class="box">
+      <cmm-wj-flex-grid #flexGrid2 [itemsSource]="gridList2" [isReadOnly]="true" [allowSorting]="'MultiColumn'"
+        [allowDragging]="true" [headersVisibility]="'All'" [refreshOnEdit]="false" [displayRowCnts]="15"
+        (initialized)="event_initGrid2(flexGrid2)">
+      </cmm-wj-flex-grid><br />
+      <!-- <cmm-paging2 #paging2></cmm-paging2> -->
+    </div>
+  </div>
+  <div class="modal-footer">
+    <!-- <cmm-button [type]="'OUTLINE'" [label]="'B_APLY'" (click)="click_Confirm($event)"></cmm-button> -->
+    <cmm-button [type]="'OUTLINE'" [label]="'B_CLS'" (click)="click_Close($event)"></cmm-button>
+  </div>
+</div>

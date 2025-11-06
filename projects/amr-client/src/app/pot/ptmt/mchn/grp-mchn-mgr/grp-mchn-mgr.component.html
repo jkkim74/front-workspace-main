@@ -1,0 +1,130 @@
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+    <!-- Search Form Start -->
+    <div class="box box-info">
+        <form class="form-horizontal" [formGroup]="searchForm">
+            <div class="box-body no-padding form-2">
+
+                <div class="row no-margin">
+                    <div class="form-group form-group-sm">
+                        <div class="col-sm-2 control-label2 label2_tit">  
+                            <cmm-label [for]="'searchForm_groupFstNm'" [label]="'통계그룹1'"></cmm-label> <!-- 그룹1 -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-textinput [name]="'searchForm_groupFstNm'" formControlName="groupFstNm"
+                                (keydown.enter)="click_Search()"
+                                [(ngModel)]="searchVo.groupFstNm"></cmm-textinput>
+                        </div>
+                        <div class="col-sm-2 control-label2 label2_tit">  
+                            <cmm-label [for]="'searchForm_groupSndNm'" [label]="'통계그룹2'"></cmm-label> <!-- 그룹2 -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-textinput [name]="'searchForm_groupSndNm'" formControlName="groupSndNm"
+                                (keydown.enter)="click_Search()"
+                                [(ngModel)]="searchVo.groupSndNm"></cmm-textinput>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row no-margin">
+                    <div class="form-group form-group-sm">
+                        <div class="col-sm-2 control-label2 label2_tit">  
+                            <cmm-label [for]="'searchForm_amdNm'" [label]="'동력기(작업기)'"></cmm-label> <!-- 동력기 -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-textinput [name]="'searchForm_amdNm'" formControlName="amdNm"
+                                (keydown.enter)="click_Search()"
+                                [(ngModel)]="searchVo.amdNm"></cmm-textinput>
+                        </div>
+                        <div class="col-sm-2 control-label2 label2_tit">  
+                            <cmm-label [for]="'searchForm_mchnGrpNm'" [label]="'농기계그룹'"></cmm-label> <!-- 농기계그룹 -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-textinput [name]="'searchForm_mchnGrpNm'" formControlName="mchnGrpNm"
+                                (keydown.enter)="click_Search()"
+                                [(ngModel)]="searchVo.mchnGrpNm"></cmm-textinput>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row no-margin">
+                    <div class="form-group form-group-sm">
+                      
+                        <div class="col-sm-2 control-label2 label2_tit">  
+                            <cmm-label [for]="'searchForm_rentlOffId'" [label]="'L_RTL_OFFC'"></cmm-label>
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-selectbox [name]="'searchForm_rentlOffId'" formControlName="rentlOffCd" [(ngModel)]="searchVo.rentlOffCd"
+                                [codeId]="'POT_0070'" [addItem]="'all'"></cmm-selectbox>
+                        </div>
+                        <div class="col-sm-2 control-label2 label2_tit">  
+                            <cmm-label [for]="'searchForm_rentlOffId'" [label]="'상세기종'"></cmm-label>
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-textinput [name]="'searchForm_mchnDtlNm'" formControlName="mchnDtlNm"
+                                (keydown.enter)="click_Search()"
+                                [(ngModel)]="searchVo.mchnDtlNm"></cmm-textinput>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="box-footer btn-groups">
+            <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+            <div class="pull-right">
+                <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+            </div>
+        </div>
+    </div>
+    <!-- Search Form End -->
+
+    <div class="box">
+        <div class="box-header btn-groups">
+            <cmm-button [type]="'XLS'" [size]="'SM'" [label]="'B_XLS_DWNL'"
+            (click)="exportExcel(flexGrid, '농기계 현황')"></cmm-button>
+            <cmm-button [type]="'PDF'" [size]="'SM'" [label]="'B_PDF_DWNL'" 
+            (click)="exportPdf(flexGrid, '농기계 현황')"></cmm-button>
+            <div class="pull-right">
+                <cmm-button [type]="'NEW'" [label]="'수정'" (click)="click_New()"></cmm-button>
+            </div>
+        </div>
+
+        <!-- GridList Start -->
+        <div class="box-body no-padding">
+            <cmm-wj-flex-grid 
+                #flexGrid [itemsSource]="gridList"
+                [isReadOnly]="true"
+                [allowSorting]="'MultiColumn'"
+                [allowDragging]="true"
+                [displayRowCnts] = "15"
+                (dblclick)="event_clickGrid($event)"
+                (click) = "onSaveStateClick()" 
+                (dragend)="onSaveStateClick()"
+                [headersVisibility]="'All'"
+                (initialized)="event_initGrid(flexGrid)"
+                [refreshOnEdit] = "false" >
+            </cmm-wj-flex-grid>
+
+            <div style="display:none">
+                <wj-list-box #columnPicker class="column-picker"
+                    (dragstart)="handleDragStart($event)"
+                    (dragover)="handleDragOver($event)"
+                    (click)="onSaveStateClick()"
+                    (drop)="handleDrop($event)"
+                    (dragend)="handleDragEnd($event)">
+                </wj-list-box>
+            </div>
+            <cmm-paging2 #paging></cmm-paging2>
+            <cmm-excel-export #group_excelExport></cmm-excel-export>
+        </div>
+        <cmm-button [type]="'NEW'" [label]="'B_SAVE_RESET'" (click)="onResetStateClick()"></cmm-button>
+    </div>
+    
+
+
+	<div id="grid" style="visibility:hidden"></div>
+
+</section>
+<!-- /.content -->

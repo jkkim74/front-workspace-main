@@ -1,0 +1,33 @@
+<!--<cmm-loading-spinner></cmm-loading-spinner>-->
+<ng-template #spinner></ng-template>
+<div>
+  <div class=""> <!-- Size : modal-lg, modal-md, modal-sm -->
+    <div class="modal-content">
+      <div class="modal-header toolbar">
+        <div class="col-sm-10">
+          <h4 class="modal-title pull-left">{{title | translate}}</h4>&nbsp;&nbsp;<small>[{{scrnId}}]</small>
+        </div>
+        <!-- print -->
+        <div class="fa fa-print group-start" title="Print" (click)="click_print()"></div>
+        <!-- Close Button(X) -->
+        <div class="col-sm-1 pull-right">
+          <button type="button" class="close pull-right" aria-label="Close" (click)="click_Close($event)">
+            <i class="fa fa-close"></i>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="report no-padding">
+          <div id="htmlData" class="zoom" #zoomEle>
+            <div>
+              <ng-template cmmComponentLoader></ng-template>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer" style="background-color: rgba(0,0,0,0.23);">
+        <button type="button" class="btn btn-outline" (click)="click_Close($event)">{{ 'B_CLS' | translate }}</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,17 @@
+.box-file {position: relative;overflow: hidden;padding-bottom:5px;}
+.box-file .file_label {border-radius:3px 0 0 3px; float:left; border-right:none;}
+.box-file .inner_resul {position:relative; float:left; overflow:hidden;}
+.box-file .inner_resul .form-control{width:135px; height:26px; border-radius:0;float:left;}
+.box-file .inner_resul .btn {margin-left: 5px;float:left;}
+
+/* Rtl CSS */
+.box-file[dir="rtl"] .file_label {border-radius:3px 0 0 3px; float:right; border-right:none;}
+.box-file[dir="rtl"] .inner_resul {position:relative; float:right; overflow:hidden;}
+.box-file[dir="rtl"] .inner_resul .form-control{width:135px; height:26px; border-radius:0;float:right;}
+.box-file[dir="rtl"] .inner_resul .btn {margin-left: 5px;float:right;}
+
+/* div내의 모든 버튼을 비활성화 */
+.disabledbutton {
+	pointer-events: none;
+	opacity: 0.4;
+}

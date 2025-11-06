@@ -1,0 +1,29 @@
+<div class="input-group" [tooltip]="tooltip">
+  <input #modalInput id="{{name}}" name="{{name}}" [type]="displayType" class="form-control"
+    [readOnly]="readOnly || popupOnly" [ngStyle]="{'width': inputWidth, height: inputHeight}" [maxLength]="maxLength"
+    [ngClass]="{'border-warning': !isValid}" 
+    [disabled] = disabled
+    [ngModel]="formatValue(value)" (ngModelChange)="emitValue($event, modalInput)"
+    (blur)="event_blur($event)" (keyup.enter)="keyupEnter(modalInput)">
+
+  <span class="input-group-addon btn btn-block" 
+    [ngClass]="{'pointer-none': readOnly}"
+    [ngStyle]="{
+      'border-left': codeOnly && direction=='rtl'? '1px solid #ddd':'0',
+      'border-right': direction=='rtl'? '0':'1px solid #ddd'
+    }"
+    (click)="click_popup()"><i class="fa fa-search"></i></span>
+
+  <div [ngClass]="{hide: codeOnly}" class="input-group-addon no-margin no-padding no-border" style="width:100%; text-align:left; background-color: #eee; font-size: 12px">
+    <input type="text" class="form-control" style="width: 100%; border-left: 0px;" [ngStyle]="{height: inputHeight}"
+      [value]="valueNm" [readOnly]="true" [disabled]="true">
+  </div>
+</div>
+
+
+
+
+
+
+
+

@@ -1,0 +1,43 @@
+<cmm-loading-spinner></cmm-loading-spinner>
+<div class="modal-info">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h4 class="modal-title pull-left">{{title|translate}}</h4>
+      &nbsp;&nbsp;<small>{{scrnId}}</small>
+      <button type="button" class="close pull-right" aria-label="Close" (click)="click_Close($event)">
+        <i class="fa fa-close"></i>
+      </button>
+    </div>
+    <div class="popup_scan_wrap">
+	    <div class="popup_scan">
+
+	    	<div class="scan_date_box">
+          <ul class="scan_date">
+            <li [ngClass]="{'active':selectedAtchFileId===item.atchFileId}" (click)="click_rcpnDttm(item.rcpnDttm, item.atchFileId, item.cntrScnUrl)" *ngFor="let item of comCntrScnImgeList">{{item.rcpnDttm}}</li>
+          </ul>
+        </div>
+
+        <div class="">
+          <div class="img-zoom-container" style="height: 400px;">
+            <ngx-image-viewer #imageViewer [src]="[srcImage]" [config]="viewConfig"></ngx-image-viewer>
+            <div id="msg"></div>
+          </div>
+        </div>
+
+      </div>
+      <div class="scan_thum">
+        <ngx-slick-carousel #slickModal="slick-carousel" class="carousel" [config]="slideConfig">
+          <div ngxSlickItem *ngFor="let item of imgItems; let idx=index" class="slide">
+            <div [id]="'slick-slide'+idx" (click)="click_Picture(item.atchFileId, item.atchFileSrno)">
+              <img [cmmSvrUrl]="'cmm/imgView.do?atchFileId='+item.atchFileId+'&atchFileSrno='+item.atchFileSrno" style="width:200px;height:100px;"/>
+            </div>
+          </div>
+        </ngx-slick-carousel>
+      </div>
+      
+    </div>
+  </div>
+  <div class="modal-footer">
+    <cmm-button [type]="'OUTLINE'" [label]="'B_CLS'" (click)="click_Close($event)"></cmm-button>
+  </div>
+</div>

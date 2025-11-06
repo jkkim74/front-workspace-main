@@ -1,0 +1,1291 @@
+
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+	<!-- Search Form Start -->
+  <div class="box box-info">
+    <form class="form-horizontal" [formGroup]="searchForm">
+      <div class="box-body no-padding form-2">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'refNo'" [label]="'Reference Number'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'refNo'" formControlName="refNo" [(ngModel)]="searchVo.refNo" cmmValid [patternType]="'sadRefNo'"></cmm-textinput>
+            </div>
+            <div class="col-sm-6 input-group"></div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'Temporary Declaration to Server'" (click)="click_Search()"></cmm-button>
+        <cmm-button [type]="'INQT'" [label]="'Retrieve Previous Declaration'" (click)="click_Search()"></cmm-button>
+      </div>
+    </div>
+  </div>
+  <!-- Search Form End -->
+
+  <div class="box">
+    <form class="form-horizontal" [formGroup]="sadForm">
+    <div class="box-body no-padding form-2 top-border bottom-border ">
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [for]="'dclrTpCd'" [label]="'Mode of Declaration'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group">
+            <cmm-selectbox [name]="'dclrTpCd'" formControlName="dclrTpCd" [(ngModel)]="sadVo.dclrTpCd" [codeId]="'dclrTpCd'" [labelType]="'CodeLabel'"></cmm-selectbox>
+          </div>
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [for]="'dclrOfcCd'" [label]="'Processing Clearing office'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group">
+            <cmm-modal-select #dclrOfcCd [name]="'dclrOfcCd'" formControlName="dclrOfcCd" [(ngModel)]="sadVo.dclrOfcCd" 
+              (popup)="click_popupDclrOfcCd(dclrOfcCd)" (valueChange)="event_changeDclrOfcCd(dclrOfcCd)">
+            </cmm-modal-select>
+          </div>
+        </div>
+      </div>
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [for]="'dclrDt'" [label]="'Declaration Date'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group">
+            <cmm-dateinput [name]="'dclrDt'" formControlName="dclrDt" [(ngModel)]="sadVo.dclrDt"></cmm-dateinput>
+          </div>
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [for]="'telStr'" [label]="'Declarant'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group">
+            
+          </div>
+        </div>
+      </div>
+
+    </div>
+    </form>
+  </div>
+  <!-- Tab start -->
+  <tabset #tabSet>
+    <tab heading="{{ 'General' | translate }}" (selectTab)="event_selectTab(0)">
+      <form class="form-horizontal" [formGroup]="sadForm">
+      <div class="box">
+        <div class="box-header" cmmCollapse>
+          <h4 class="subtitle"><span>Clearance Detail</span></h4>
+        </div>
+        <div class="box-body no-padding form-2 bottom-border">
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'planCd'" [label]="'CL. Plan'"></cmm-label>
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-selectbox [name]="'planCd'" formControlName="planCd" [(ngModel)]="sadVo.planCd" [codeId]="'planCd'" [labelType]="'CodeLabel'"></cmm-selectbox>
+              </div>
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'sadTpCd'" [label]="'Type of SAD Form'"></cmm-label>
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-selectbox [name]="'sadTpCd'" formControlName="sadTpCd" [(ngModel)]="sadVo.sadTpCd" [codeId]="'sadTpCd'" [labelType]="'CodeLabel'"></cmm-selectbox>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'itemCnt'" [label]="'No. of Items'"></cmm-label>
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-numberinput [name]="'itemCnt'" formControlName="itemCnt" [(ngModel)]="sadVo.itemCnt" [readOnly]="true"></cmm-numberinput>
+              </div>
+              <div class="col-sm-6 input-group"></div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'pkgCnt'" [label]="'No. of Packages'"></cmm-label>
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-numberinput [name]="'pkgCnt'" formControlName="pkgCnt" [(ngModel)]="sadVo.pkgCnt" [digit]="'1.0-0'"></cmm-numberinput>
+              </div>
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'containerYn'" [label]="'Container Y/N'"></cmm-label>
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-radiobox [name]="'containerYn'" formControlName="containerYn" [(ngModel)]="sadVo.containerYn" [codeId]="'ynCd'" [labelType]="'Code'"></cmm-radiobox>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'grossWgt'" [label]="'Gross Weight'"></cmm-label>
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-numberinput [name]="'grossWgt'" formControlName="grossWgt" [(ngModel)]="sadVo.grossWgt" [digit]="'1.1-2'"></cmm-numberinput>
+              </div>
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'netWgt'" [label]="'Net Weight'"></cmm-label>
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-numberinput [name]="'netWgt'" formControlName="netWgt" [(ngModel)]="sadVo.netWgt" [digit]="'1.1-2'"></cmm-numberinput>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="box box-default">
+        <div class="box-header" cmmCollapse><!-- 국가 -->
+          <h4 class="subtitle"> <span> {{'Country'|translate}}</span></h4>
+        </div>
+        <div class="box-body no-padding form-2">
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'consigCntyCd'" [label]="'Consignment Country'"></cmm-label>
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-modal-select #consigCntyCd [name]="'consigCntyCd'" formControlName="consigCntyCd" [(ngModel)]="sadVo.consigCntyCd" 
+                  (popup)="click_popupCountryCd(consigCntyCd)" (valueChange)="event_changeCountryCd(consigCntyCd)">
+                </cmm-modal-select>
+              </div>
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'expCntyCd'" [label]="'Country of Export'"></cmm-label>
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-modal-select #expCntyCd [name]="'expCntyCd'" formControlName="expCntyCd" [(ngModel)]="sadVo.expCntyCd" 
+                  (popup)="click_popupCountryCd(expCntyCd)" (valueChange)="event_changeCountryCd(expCntyCd)">
+                </cmm-modal-select>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'tradeCntyCd'" [label]="'Trading Country'"></cmm-label>
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-modal-select #tradeCntyCd [name]="'tradeCntyCd'" formControlName="tradeCntyCd" [(ngModel)]="sadVo.tradeCntyCd" 
+                  (popup)="click_popupCountryCd(tradeCntyCd)" (valueChange)="event_changeCountryCd(tradeCntyCd)">
+                </cmm-modal-select>
+              </div>
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'destCntyCd'" [label]="'Country of Destination'"></cmm-label>
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-modal-select #destCntyCd [name]="'destCntyCd'" formControlName="destCntyCd" [(ngModel)]="sadVo.destCntyCd" 
+                  (popup)="click_popupCountryCd(destCntyCd)" (valueChange)="event_changeCountryCd(destCntyCd)">
+                </cmm-modal-select>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'destRegnCd'" [label]="'Country of Destination Region code'"></cmm-label>
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-selectbox2 [name]="'destRegnCd'" formControlName="destRegnCd" [(ngModel)]="sadVo.destRegnCd" [codeId]="'destRegnCd'" [addItem]="'select'"></cmm-selectbox2>
+              </div>
+              <div class="col-sm-6 input-group"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-header"><!-- 수출자 -->
+          <h4 class="subtitle"> <span> {{'Exporter'|translate}}</span></h4>
+        </div>
+        <div class="box-body no-padding form-2">
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'expBizNo'" [label]="'TIN'"></cmm-label>
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-modal-select #expBizNo [name]="'expBizNo'" formControlName="expBizNo" [(ngModel)]="sadVo.expBizNo"
+                  [codeOnly]="true" [patternType]="'bizNumber'" 
+                  (popup)="click_popupCompanyNo(expBizNo)">
+                </cmm-modal-select>
+              </div>
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'expBizNm'" [label]="'Name'"></cmm-label>
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-textinput [name]="'expBizNm'" formControlName="expBizNm" [(ngModel)]="sadVo.expBizNm" cmmValid></cmm-textinput>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'expBizAddr'" [label]="'Address'"></cmm-label>
+              </div>
+              <div class="col-sm-10 input-group">
+                <cmm-textinput [name]="'expBizAddr'" formControlName="expBizAddr" [(ngModel)]="sadVo.expBizAddr" cmmValid></cmm-textinput>
+              </div>
+            </div>
+          </div>
+
+          <div class="box-header"><!-- 수입자 -->
+            <h4 class="subtitle"> <span> {{'Importer'|translate}}</span></h4>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'impBizNo'" [label]="'TIN'"></cmm-label>
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-modal-select #impBizNo [name]="'impBizNo'" formControlName="impBizNo" [(ngModel)]="sadVo.impBizNo"
+                  [codeOnly]="true" [patternType]="'bizNumber'" 
+                  (popup)="click_popupCompanyNo(impBizNo)">
+                </cmm-modal-select>
+              </div>
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'impBizNm'" [label]="'Name'"></cmm-label>
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-textinput [name]="'impBizNm'" formControlName="impBizNm" [(ngModel)]="sadVo.impBizNm" cmmValid></cmm-textinput>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'impBizAddr'" [label]="'Address'"></cmm-label>
+              </div>
+              <div class="col-sm-10 input-group">
+                <cmm-textinput [name]="'impBizAddr'" formControlName="impBizAddr" [(ngModel)]="sadVo.impBizAddr" cmmValid></cmm-textinput>
+              </div>
+            </div>
+          </div>
+
+          <div class="box-header"><!-- 납세자 -->
+            <h4 class="subtitle"> <span> {{'Taxpayer'|translate}}</span></h4>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'payerBizNo'" [label]="'TIN'"></cmm-label>
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-modal-select #payerBizNo [name]="'payerBizNo'" formControlName="payerBizNo" [(ngModel)]="sadVo.payerBizNo"
+                  [codeOnly]="true" [patternType]="'bizNumber'" 
+                  (popup)="click_popupCompanyNo(payerBizNo)">
+                </cmm-modal-select>
+              </div>
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'payerBizNm'" [label]="'Name'"></cmm-label>
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-textinput [name]="'payerBizNm'" formControlName="payerBizNm" [(ngModel)]="sadVo.payerBizNm" cmmValid></cmm-textinput>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'payerBizAddr'" [label]="'Address'"></cmm-label>
+              </div>
+              <div class="col-sm-10 input-group">
+                <cmm-textinput [name]="'payerBizAddr'" formControlName="payerBizAddr" [(ngModel)]="sadVo.payerBizAddr" cmmValid></cmm-textinput>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'payerTelNo'" [label]="'Telephone'"></cmm-label>
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-textinput [name]="'payerTelNo'" formControlName="payerTelNo" [(ngModel)]="sadVo.payerTelNo" cmmValid [patternType]="'phoneNumber'"></cmm-textinput>
+              </div>
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'payerEmail'" [label]="'e-mail'"></cmm-label>
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-textinput [name]="'payerEmail'" formControlName="payerEmail" [(ngModel)]="sadVo.payerEmail" cmmValid></cmm-textinput>
+              </div>
+            </div>
+          </div>
+
+          <div class="box-header"><!-- 신고인 -->
+            <h4 class="subtitle"> <span> {{'Declarant'|translate}}</span></h4>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'declarantNo'" [label]="'Declarant - No. Declarant'"></cmm-label>
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-textinput [name]="'declarantNo'" formControlName="declarantNo" [(ngModel)]="sadVo.declarantNo" cmmValid></cmm-textinput>
+              </div>
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'declarantBizNm'" [label]="'Name'"></cmm-label>
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-textinput [name]="'declarantBizNm'" formControlName="declarantBizNm" [(ngModel)]="sadVo.declarantBizNm" cmmValid></cmm-textinput>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'declarantBizAddr'" [label]="'Address'"></cmm-label>
+              </div>
+              <div class="col-sm-10 input-group">
+                <cmm-textinput [name]="'declarantBizAddr'" formControlName="declarantBizAddr" [(ngModel)]="sadVo.declarantBizAddr" cmmValid></cmm-textinput>
+              </div>
+            </div>
+          </div>
+
+          <div class="box-header"><!-- 재무 -->
+            <h4 class="subtitle"> <span> {{'Financial'|translate}}</span></h4>
+            {{ sadVo.securityAcountNo }}
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'deliveryCondCd'" [label]="'Delivery Term Code'"></cmm-label>
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-selectbox2 [name]="'deliveryCondCd'" formControlName="deliveryCondCd" [(ngModel)]="sadVo.deliveryCondCd" [codeId]="'deliveryCondCd'"></cmm-selectbox2>
+              </div>
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'deliveryPlaceCd'" [label]="'Delivery Place'"></cmm-label>
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-modal-select #deliveryPlaceCd [name]="'deliveryPlaceCd'" formControlName="deliveryPlaceCd" [(ngModel)]="sadVo.deliveryPlaceCd" 
+                  (popup)="click_popupWarehouseCd(deliveryPlaceCd)" (valueChange)="event_changeWarehouseCd(deliveryPlaceCd)">
+                </cmm-modal-select>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'invoiceNo'" [label]="'Invoice No.'"></cmm-label>
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-textinput [name]="'invoiceNo'" formControlName="invoiceNo" [(ngModel)]="sadVo.invoiceNo" cmmValid></cmm-textinput>
+              </div>
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'invoiceDt'" [label]="'Invoice Date'"></cmm-label>
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-dateinput [name]="'invoiceDt'" formControlName="invoiceDt" [(ngModel)]="sadVo.invoiceDt" cmmValid></cmm-dateinput>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'invoiceTamt'" [label]="'Total Invoice Value'"></cmm-label>
+              </div>
+              <div class="col-sm-4 input-group">
+                <div class="col-sm-8 no-padding">
+                  <cmm-numberinput [name]="'invoiceTamt'" formControlName="invoiceTamt" [(ngModel)]="sadVo.invoiceTamt" cmmValid></cmm-numberinput>
+                </div>
+                <div class="col-sm-4 no-padding">
+                  <cmm-selectbox [name]="'invoiceTamtUnit'" formControlName="invoiceTamtUnit" [(ngModel)]="sadVo.invoiceTamtUnit" [codeId]="'unitCd'"></cmm-selectbox>
+                </div>
+              </div>
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'invoiceTamtExchange'" [label]="'Franc CFA / Exchange rate'"></cmm-label>
+              </div>
+              <div class="col-sm-4 input-group">
+                <span class="text-light-blue"> {{applyExchangeRate(sadVo.invoiceTamt, sadVo.invoiceTamtUnit) | number}}</span>
+                <span class="text-muted"> (1 USD : {{sadVo.exchangeRate | number}})</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'payMethodCd'" [label]="'Payment Method'" [required]="true"></cmm-label>
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-selectbox [name]="'payMethodCd'" formControlName="payMethodCd" [(ngModel)]="sadVo.payMethodCd" [codeId]="'payMethodCd'" [labelType]="'CodeLabel'" [addItem]="'select'"></cmm-selectbox>
+              </div>
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'payAcountNo'" [label]="'Prepayment/Credit Account No'"></cmm-label>
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-textinput [name]="'payAcountNo'" formControlName="payAcountNo" [(ngModel)]="sadVo.payAcountNo" cmmValid></cmm-textinput>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'payBankCd'" [label]="'Payment Bank'" [required]="true"></cmm-label>
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-selectbox [name]="'payBankCd'" formControlName="payBankCd" [(ngModel)]="sadVo.payBankCd" [codeId]="'bankCd'" [addItem]="'select'" (changed)="event_changePayBankCd()"></cmm-selectbox>
+              </div>
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'payBankBranchCd'" [label]="'Bank branch code'"></cmm-label>
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-selectbox [name]="'payBankBranchCd'" formControlName="payBankBranchCd" [(ngModel)]="sadVo.payBankBranchCd" [itemSource]="payBankBranchList" [addItem]="'select'"></cmm-selectbox>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'payBankAcountNo'" [label]="'Payment Bank Account No.'"></cmm-label>
+              </div>
+              <div class="col-sm-10 input-group">
+                <cmm-textinput [name]="'payBankAcountNo'" formControlName="payBankAcountNo" [(ngModel)]="sadVo.payBankAcountNo" cmmValid></cmm-textinput>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'securityTpCd'" [label]="'Security Distinction Type'"></cmm-label>
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-selectbox [name]="'securityTpCd'" formControlName="securityTpCd" [(ngModel)]="sadVo.securityTpCd" [codeId]="'securityTpCd'" [addItem]="'select'"></cmm-selectbox>
+              </div>
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'securityAcountNo'" [label]="'Security Account Number'"></cmm-label>
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-multiselect [name]="'securityAcountNo'" formControlName="securityAcountNo" [(ngModel)]="sadVo.securityAcountNo" [codeId]="'accountNo'" [labelType]="'Label'"></cmm-multiselect>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="trans1Cd" class="control-label col-sm-4 label_tit"><span>{{ 'Nature of Transaction 1' | translate }}</span></label>
+                <div class="input-group col-sm-8"><!-- 유형17 : 거래조건, 하위코드 필터링 처리 -->
+                  <cmm-selectbox [name]="'trans1Cd'" formControlName="trans1Cd" [(ngModel)]="sadVo.trans1Cd"
+                  [codeId]="'trans1Cd'" [addItem]="'select'" (changed)="event_changeTrans1Cd()"></cmm-selectbox>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="trans2Cd" class="control-label col-sm-4 label_tit"><span>{{ 'Nature of Transaction 2' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-selectbox [name]="'trans2Cd'" formControlName="trans2Cd" [(ngModel)]="sadVo.trans2Cd"
+                  [itemSource]="trnas2CdList" [addItem]="'select'"></cmm-selectbox>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="freightAmt" class="control-label col-sm-4 label_tit"><span>{{ 'Freight Charge' | translate }}</span></label>
+                <span class="input-group col-sm-8"><!-- 하나의 영역안에 두개의 input을 넣는경우 span처리 -->
+                  <div style="width: 70%;">
+                    <cmm-numberinput [name]="'freightAmt'" formControlName="freightAmt" cmmValid [(ngModel)]="sadVo.freightAmt"></cmm-numberinput>
+                  </div>
+                  <cmm-selectbox [name]="'freightAmtUnit'" formControlName="freightAmtUnit" [(ngModel)]="sadVo.freightAmtUnit"
+                  [codeId]="'unitCd'" [labelType]="'Code'" class="pull-right" style="width:30%;"></cmm-selectbox>
+                </span>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label class="control-label col-sm-4 label_tit"><span>{{ 'Franc CFA / Exchange rate' | translate }}</span></label>
+                <span class="col-sm-8 txt-one">
+                  <span class="text-light-blue"> {{applyExchangeRate(sadVo.freightAmt, sadVo.freightAmtUnit) | number}}</span>
+                  <span class="text-muted"> (1 USD : {{sadVo.exchangeRate | number}})</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="insurAmt" class="control-label col-sm-4 label_tit"><span>{{ 'Insurance' | translate }}</span></label>
+                <span class="input-group col-sm-8"><!-- 하나의 영역안에 두개의 input을 넣는경우 span처리 -->
+                  <div style="width: 70%;">
+                    <cmm-numberinput [name]="'insurAmt'" formControlName="insurAmt" cmmValid [(ngModel)]="sadVo.insurAmt"></cmm-numberinput>
+                  </div>
+                  <cmm-selectbox [name]="'insureAmtUnit'" formControlName="insureAmtUnit" [(ngModel)]="sadVo.insureAmtUnit"
+                  [codeId]="'unitCd'" [labelType]="'Code'" class="pull-right" style="width:30%;"></cmm-selectbox>
+                </span>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label class="control-label col-sm-4 label_tit"><span>{{ 'Franc CFA / Exchange rate' | translate }}</span></label>
+                <span class="col-sm-8 txt-one">
+                  <span class="text-light-blue"> {{applyExchangeRate(sadVo.insurAmt, sadVo.insureAmtUnit) | number}} (1 USD : {{sadVo.exchangeRate | number}})</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="otherAmt" class="control-label col-sm-4 label_tit"><span>{{ 'Other Charges' | translate }}</span></label>
+                <span class="input-group col-sm-8"><!-- 하나의 영역안에 두개의 input을 넣는경우 span처리 -->
+                  <div style="width: 70%;">
+                    <cmm-numberinput [name]="'otherAmt'" formControlName="otherAmt" cmmValid [(ngModel)]="sadVo.otherAmt"></cmm-numberinput>
+                  </div>
+                  <cmm-selectbox [name]="'otherAmtUnit'" formControlName="otherAmtUnit" [(ngModel)]="sadVo.otherAmtUnit"
+                  [codeId]="'unitCd'" [labelType]="'Code'" class="pull-right" style="width:30%;"></cmm-selectbox>
+                </span>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label class="control-label col-sm-4 label_tit"><span>{{ 'Franc CFA / Exchange rate' | translate }}</span></label>
+                <span class="input-group col-sm-8" style="padding: 5px;">
+                  <span class="text-light-blue"> {{applyExchangeRate(sadVo.otherAmt, sadVo.otherAmtUnit) | number}}</span>
+                  <span class="text-muted"> (1 USD : {{sadVo.exchangeRate | number}})</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="deductAmt" class="control-label col-sm-4 label_tit"><span>{{ 'Deductions' | translate }}</span></label>
+                <span class="input-group col-sm-8"><!-- 하나의 영역안에 두개의 input을 넣는경우 span처리 -->
+                  <div style="width: 70%;">
+                    <cmm-numberinput [name]="'deductAmt'" formControlName="deductAmt" cmmValid [(ngModel)]="sadVo.deductAmt"></cmm-numberinput>
+                  </div>
+                  <cmm-selectbox [name]="'deductAmtUnit'" formControlName="deductAmtUnit" [(ngModel)]="sadVo.deductAmtUnit"
+                  [codeId]="'unitCd'" [labelType]="'Code'" class="pull-right" style="width:30%;"></cmm-selectbox>
+                </span>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label class="control-label col-sm-4 label_tit"><span>{{ 'Franc CFA / Exchange rate' | translate }}</span></label>
+                <span class="input-group col-sm-8" style="padding: 5px;">
+                  <span class="text-light-blue"> {{applyExchangeRate(sadVo.deductAmt, sadVo.deductAmtUnit) | number}}</span>
+                  <span class="text-muted"> (1 USD : {{sadVo.exchangeRate | number}})</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="custumsTamt" class="control-label col-sm-4 label_tit"><span>{{ 'Total Customs Value(XAF)' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-numberinput [name]="'custumsTamt'" formControlName="custumsTamt" [(ngModel)]="sadVo.custumsTamt" [readOnly]="true"></cmm-numberinput>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="selfAssess" class="control-label col-sm-4 label_tit"><span>{{ 'Self Assessment' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-radiobox [name]="'selfAssess'" formControlName="selfAssess" [(ngModel)]="sadVo.selfAssess"
+                  [codeId]="'ynCd'" [labelType]="'Code'"></cmm-radiobox>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="box-header"><!-- 운송수단 -->
+            <h4 class="subtitle text-light-blue"> <span> {{'Transportation'|translate}}</span></h4>
+          </div>
+
+          <div class="row no-margin">
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="transModCd" class="control-label col-sm-4 label_tit"><span>{{ 'Transport Mode' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-selectbox2 [name]="'transModCd'" formControlName="transModCd" [(ngModel)]="sadVo.transModCd"
+                  [codeId]="'transModCd'" [addItem]="'select'"></cmm-selectbox2>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="transId" class="control-label col-sm-4 label_tit"><span>{{ 'Identity of Transport' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-textinput [name]="'transId'" formControlName="transId" cmmValid [(ngModel)]="sadVo.transId"></cmm-textinput>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="transCntyCd" class="control-label col-sm-4 label_tit"><span>{{ 'Nationality of Transport' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-modal-select #transCntyCd [name]="'transCntyCd'" formControlName="transCntyCd"
+                  [(ngModel)]="sadVo.transCntyCd" (popup)="click_popupCountryCd(transCntyCd)" (valueChange)="event_changeCountryCd(transCntyCd)"></cmm-modal-select>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="vesselNm" class="control-label col-sm-4 label_tit"><span>{{ 'Vessel Name' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-textinput [name]="'vesselNm'" formControlName="vesselNm" cmmValid [(ngModel)]="sadVo.vesselNm"></cmm-textinput>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="crn" class="control-label col-sm-4 label_tit"><span>{{ 'CRN' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-modal-select #crn [name]="'crn'" formControlName="crn" [codeOnly]="true"
+                  [(ngModel)]="sadVo.crn"></cmm-modal-select>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="blNo" class="control-label col-sm-4 label_tit"><span>{{ 'B/L No.' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-textinput [name]="'blNo'" formControlName="blNo" cmmValid [(ngModel)]="sadVo.blNo"></cmm-textinput>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="arrivalDt" class="control-label col-sm-4 label_tit"><span>{{ 'Arrival Date' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-dateinput [name]="'arrivalDt'" formControlName="arrivalDt" cmmValid [tooltip]="validTooltip(sadForm, 'arrivalDt')"
+                  [(ngModel)]="sadVo.arrivalDt"></cmm-dateinput>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="blPartialYn" class="control-label col-sm-4 label_tit"><span>{{ 'Partial of B/L' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-radiobox [name]="'blPartialYn'" formControlName="blPartialYn" [(ngModel)]="sadVo.blPartialYn"
+                  [codeId]="'ynCd'" [labelType]="'Code'"></cmm-radiobox>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="shipPlace" class="control-label col-sm-4 label_tit"><span>{{ 'Shipment Place' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-modal-select #shipPlace [name]="'shipPlace'" formControlName="shipPlace" [(ngModel)]="sadVo.shipPlace"></cmm-modal-select>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="containerCnt" class="control-label col-sm-4 label_tit"><span>{{ 'No. of Container' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-numberinput [name]="'containerCnt'" formControlName="containerCnt" cmmValid [(ngModel)]="sadVo.containerCnt" [digit]="'1.0-0'"></cmm-numberinput>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="dischargePlace" class="control-label col-sm-4 label_tit"><span>{{ 'Discharge Place' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-modal-select #dischargePlace [name]="'dischargePlace'" formControlName="dischargePlace" [(ngModel)]="sadVo.dischargePlace"></cmm-modal-select>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="dischargeDt" class="control-label col-sm-4 label_tit"><span>{{ 'Discharge Date' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-dateinput [name]="'dischargeDt'" formControlName="dischargeDt" cmmValid [tooltip]="validTooltip(sadForm, 'dischargeDt')"
+                  [(ngModel)]="sadVo.dischargeDt"></cmm-dateinput>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="entryExitOffice" class="control-label col-sm-4 label_tit"><span>{{ 'Entry/Exit Ofiice' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-modal-select #entryExitOffice [name]="'entryExitOffice'" formControlName="entryExitOffice" [(ngModel)]="sadVo.entryExitOffice"></cmm-modal-select>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="goodLocation" class="control-label col-sm-4 label_tit"><span>{{ 'Location of Goods' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-modal-select #goodLocation [name]="'goodLocation'" formControlName="goodLocation" [(ngModel)]="sadVo.goodLocation"></cmm-modal-select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="warehouse" class="control-label col-sm-4 label_tit"><span>{{ 'Warehouse' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-modal-select #warehouse [name]="'warehouse'" formControlName="warehouse" [(ngModel)]="sadVo.warehouse"
+                  (popup)="click_popupWarehouseCd(warehouse)" (valueChange)="event_changeWarehouseCd(warehouse)"></cmm-modal-select>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="preWarehouse" class="control-label col-sm-4 label_tit"><span>{{ 'Previous Bonded Warehouse' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-modal-select #preWarehouse [name]="'preWarehouse'" formControlName="preWarehouse" [(ngModel)]="sadVo.preWarehouse"
+                  (popup)="click_popupWarehouseCd(preWarehouse)" (valueChange)="event_changeWarehouseCd(preWarehouse)"></cmm-modal-select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="periodCnt" class="control-label col-sm-4 label_tit"><span>{{ 'Period(days)' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-numberinput [name]="'periodCnt'" formControlName="periodCnt" cmmValid [(ngModel)]="sadVo.periodCnt" [digit]="'1.0-0'"></cmm-numberinput>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      </form>
+    </tab>
+
+    <tab heading="{{ 'Item' | translate }}" (selectTab)="event_selectTab(1)">
+      <div class="box">
+        <div class="box-header"><!-- SubTitle-->
+          <h4 class="subtitle"> <span> {{'Item'|translate}} : {{editState}}</span></h4>
+          <div class="box-tools pull-right">
+            <button class="btn btn-sm btn-default" (click)="click_insertItemGrid(itemGrid)">{{'New Item'|translate}}</button>
+            <button class="btn btn-sm btn-default" (click)="click_updateItemGrid(itemGrid)">{{'Save Item'|translate}}</button>
+            <button class="btn btn-sm btn-default" (click)="click_deleteItemGrid(itemGrid)">{{'Delete Item'|translate}}</button>
+            <!--<button class="btn btn-sm btn-default" (click)="itemGrid.refresh()">{{'Refresh'|translate}}</button>-->
+          </div>
+        </div>
+        <!-- GridList Start -->
+        <div class="box-body no-padding">
+          <wj-flex-grid #itemGrid
+            [itemsSource]="itemList"
+            [selectionMode]="'RowRange'"
+            [headersVisibility]="'Column'"
+            [style.height.px]="26*(itemList.items.length+1)+2"
+            (initialized)="event_initItemGrid(itemGrid)"
+            (selectionChanged)="event_selectItemGrid($event)">
+          </wj-flex-grid>
+        </div>
+        <!-- GridList End -->
+        <wj-flex-grid #editResultGrid
+          [itemsSource]="editResultList"
+          [selectionMode]="'Row'"
+          [headersVisibility]="'Column'"
+          [style.height.px]="26*(editResultList.items.length+1)+2"
+          (initialized)="event_initEditGrid(editResultGrid)">
+        </wj-flex-grid>
+
+        <form class="form-horizontal" [formGroup]="itemForm">
+        <div class="box-body top-border no-padding">
+
+          <div class="row no-margin">
+            <div class="col-sm-12">
+              <div class="form-group form-group-sm">
+                <label for="commodityCd" class="control-label col-sm-2 label_tit"><span>{{ 'Commodity Code (8 digit)' | translate }}</span></label>
+                <div class="input-group col-sm-10">
+                  <cmm-modal-select #commodityCd [name]="'commodityCd'" formControlName="commodityCd"
+                  [(ngModel)]="itemVo.commodityCd" (popup)="click_popupCommodityCd(commodityCd)" (valueChange)="event_changeCommodityCd(commodityCd)"></cmm-modal-select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="col-sm-12">
+              <div class="form-group form-group-sm">
+                <label for="commodityNat1" class="control-label col-sm-2 label_tit"><span>{{ 'Commodity Code (national)' | translate }}</span></label>
+                <div class="input-group col-sm-10">
+                  <cmm-textinput [name]="'commodityNat'" formControlName="commodityNat" [(ngModel)]="itemVo.commodityNat"></cmm-textinput>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="markNumber1" class="control-label col-sm-4 label_tit"><span>{{ 'Mark and Numbers1' | translate }}</span></label>
+                <!-- <span class="input-group col-sm-8">
+                  <div style="width: 70%;">
+                    <cmm-textinput [name]="'markNumber1'" formControlName="markNumber1" cmmValid [(ngModel)]="itemVo.markNumber1"></cmm-textinput>
+                  </div>
+                  <cmm-selectbox [name]="'markNumberNu'" formControlName="markNumberNu" [(ngModel)]="itemVo.markNumberNu"
+                  [codeId]="'markNumberNu'" [labelType]="'CodeLabel'" class="pull-right" style="width: 30%;"></cmm-selectbox>
+                </span>-->
+
+                <div class="input-group col-sm-8">
+                  <div class="col-sm-8 no-padding">
+                    <cmm-textinput [groupInput]="true" [name]="'markNumber1'" formControlName="markNumber1" cmmValid [(ngModel)]="itemVo.markNumber1"></cmm-textinput>
+                  </div>
+                  <div class="col-sm-4 no-padding">
+                    <cmm-selectbox [name]="'markNumberNu'" formControlName="markNumberNu" [(ngModel)]="itemVo.markNumberNu"
+                    [codeId]="'markNumberNu'" [labelType]="'CodeLabel'"></cmm-selectbox>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="markNumber2" class="control-label col-sm-4 label_tit"><span>{{ 'Mark and Numbers2' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-textinput [name]="'markNumber2'" formControlName="markNumber2" cmmValid [(ngModel)]="itemVo.markNumber2"></cmm-textinput>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="originCd" class="control-label col-sm-4 label_tit"><span>{{ 'Country of Origin' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-modal-select #originCd [name]="'originCd'" formControlName="originCd"
+                  [(ngModel)]="itemVo.originCd" (popup)="click_popupCountryCd(originCd)" (valueChange)="event_changeCountryCd(originCd)"></cmm-modal-select>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="brandNm" class="control-label col-sm-4 label_tit"><span>{{ 'Brand Name' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-textinput [name]="'brandNm'" formControlName="brandNm" cmmValid [(ngModel)]="itemVo.brandNm"></cmm-textinput>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="col-sm-12">
+              <div class="form-group form-group-sm">
+                <label for="epcCd" class="control-label col-sm-2 label_tit"><span>{{ 'Customs Procedure Code' | translate }} (EPC)</span></label>
+                <div class="input-group col-sm-10">
+                  <cmm-selectbox2 [name]="'epcCd'" formControlName="epcCd" [(ngModel)]="itemVo.epcCd"
+                  [codeId]="'epcCd'" [addItem]="'select'"></cmm-selectbox2>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="col-sm-12">
+              <div class="form-group form-group-sm">
+                <label for="apcCd" class="control-label col-sm-2 label_tit"><span>{{ 'Customs Procedure Code' | translate }} (APC)</span></label>
+                <div class="input-group col-sm-10">
+                  <cmm-modal-select #apcCd [name]="'apcCd'" formControlName="apcCd"
+                  [(ngModel)]="itemVo.apcCd" (popup)="click_popupApcCd(apcCd)" (valueChange)="event_changeApcCd(apcCd)"></cmm-modal-select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="preferCd" class="control-label col-sm-4 label_tit"><span>{{ 'Preference Code' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-selectbox2 [name]="'preferCd'" formControlName="preferCd" [(ngModel)]="itemVo.preferCd"
+                  [codeId]="'preferCd'" [addItem]="'select'"></cmm-selectbox2>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="valMethodCd" class="control-label col-sm-4 label_tit"><span>{{ 'Valuation Method' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-selectbox2 [name]="'valMethodCd'" formControlName="valMethodCd" [(ngModel)]="itemVo.valMethodCd"
+                  [codeId]="'valMethodCd'" [addItem]="'select'"></cmm-selectbox2>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="preSadNo" class="control-label col-sm-4 label_tit"><span>{{ 'Preceding SAD No.' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-modal-select #preSadNo [name]="'preSadNo'" formControlName="preSadNo" [codeOnly]="true"
+                  [(ngModel)]="itemVo.preSadNo" [patternType]="'sadRefNo'"></cmm-modal-select>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="preSadDt" class="control-label col-sm-4 label_tit"><span>{{ 'Preceding SAD Date' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-dateinput [name]="'preSadDt'" formControlName="preSadDt" cmmValid [tooltip]="validTooltip(itemForm, 'preSadDt')"
+                  [(ngModel)]="itemVo.preSadDt"></cmm-dateinput>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="preSadItemNo" class="control-label col-sm-4 label_tit"><span>{{ 'Preceding SAD Item No.' | translate }}</span></label>
+                <span class="input-group col-sm-8">
+                  <div style="width: 70%;">
+                    <cmm-textinput [name]="'preSadItemNo'" formControlName="preSadItemNo" cmmValid [(ngModel)]="itemVo.preSadItemNo"></cmm-textinput>
+                  </div>
+                  <cmm-selectbox [name]="'partialItemYn'" formControlName="partialItemYn" [(ngModel)]="itemVo.partialItemYn"
+                  [codeId]="'partialItemYn'" [labelType]="'CodeLabel'" class="pull-right" style="width: 30%;"></cmm-selectbox>
+                </span>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="baseDuty" class="control-label col-sm-4 label_tit"><span>{{ 'Base of Duty' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-textinput [name]="'baseDuty'" formControlName="baseDuty" cmmValid [(ngModel)]="itemVo.baseDuty"></cmm-textinput>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="quantity" class="control-label col-sm-4 label_tit"><span>{{ 'Quantity' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-numberinput [name]="'quantity'" formControlName="quantity" [(ngModel)]="itemVo.quantity" [digit]="'1.0-0'"></cmm-numberinput>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="itemVo_measureUnit" class="control-label col-sm-4 label_tit"><span>{{ 'Unit of Measurement' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-selectbox2 [name]="'itemVo_measureUnit'" formControlName="measureUnit" [(ngModel)]="itemVo.measureUnit"
+                  [codeId]="'measureUnit'" [addItem]="'select'"></cmm-selectbox2>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="grossWeight" class="control-label col-sm-4 label_tit"><span>{{ 'Gross Weight' | translate }}(kg)</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-numberinput [name]="'grossWeight'" formControlName="grossWeight" [(ngModel)]="itemVo.grossWeight" [digit]="'1.1-2'"></cmm-numberinput>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="netWeight" class="control-label col-sm-4 label_tit"><span>{{ 'Net Weight' | translate }}(kg)</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-numberinput [name]="'netWeight'" formControlName="netWeight" [(ngModel)]="itemVo.netWeight" [digit]="'1.1-2'"></cmm-numberinput>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="itemVo_pkgCnt" class="control-label col-sm-4 label_tit"><span>{{ 'No. of Packages' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-numberinput [name]="'itemVo_pkgCnt'" formControlName="pkgCnt" [(ngModel)]="itemVo.pkgCnt" [digit]="'1.0-0'"></cmm-numberinput>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="pkgUnit" class="control-label col-sm-4 label_tit"><span>{{ 'Type of Package' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-selectbox2 [name]="'pkgUnit'" formControlName="pkgUnit" [(ngModel)]="itemVo.pkgUnit"
+                  [codeId]="'pkgUnit'" [addItem]="'select'"></cmm-selectbox2>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="customXaf" class="control-label col-sm-4 label_tit"><span>{{ 'Customs Value(XAF)' | translate }}</span></label>
+                <span class="input-group col-sm-8">
+                  <div style="width: 70%;">
+                    <cmm-numberinput [name]="'customXaf'" formControlName="customXaf" [(ngModel)]="itemVo.customXaf" [digit]="'1.0-0'" [readOnly]="true"></cmm-numberinput>
+                  </div><!-- 유형19 : 단위업무별 팝업 -->
+                  <button class="btn btn-sm btn-default" style="width: 30%;" (click)="click_popupMarketInfo()">
+                    <span class="fa fa-search"></span> {{'Market Value'|translate}}
+                  </button>
+                </span>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="customUsd" class="control-label col-sm-4 label_tit"><span>{{ 'Customs Value(USD)' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-numberinput [name]="'customUsd'" formControlName="customUsd" [(ngModel)]="itemVo.customUsd" [digit]="'1.0-0'" [readOnly]="true"></cmm-numberinput>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="vehicleYn" class="control-label col-sm-4 label_tit"><span>{{ 'Vehicle Y/N' | translate }}</span></label>
+                <div class="input-group col-sm-8"><!-- 유형20 : UI visible/invisible -->
+                  <cmm-radiobox [name]="'vehicleYn'" formControlName="vehicleYn" [(ngModel)]="itemVo.vehicleYn"
+                  [codeId]="'ynCd'" [labelType]="'Code'"></cmm-radiobox>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin" [ngClass]="{collapse: itemVo.vehicleYn === 'N'}">
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="chassisNo" class="control-label col-sm-4 label_tit"><span>{{ 'Chassis No.' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-textinput [name]="'chassisNo'" formControlName="chassisNo" cmmValid [(ngModel)]="itemVo.chassisNo"></cmm-textinput>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="vehicleBrand" class="control-label col-sm-4 label_tit"><span>{{ 'Brand Vehicle' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-textinput [name]="'vehicleBrand'" formControlName="vehicleBrand" cmmValid [(ngModel)]="itemVo.vehicleBrand"></cmm-textinput>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin" [ngClass]="{collapse: itemVo.vehicleYn === 'N'}">
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="vehicleColor" class="control-label col-sm-4 label_tit"><span>{{ 'Color' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-textinput [name]="'vehicleColor'" formControlName="vehicleColor" cmmValid [(ngModel)]="itemVo.vehicleColor"></cmm-textinput>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="vehicleModel" class="control-label col-sm-4 label_tit"><span>{{ 'Model of Vehicle' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-textinput [name]="'vehicleModel'" formControlName="vehicleModel" cmmValid [(ngModel)]="itemVo.vehicleModel"></cmm-textinput>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin" [ngClass]="{collapse: itemVo.vehicleYn === 'N'}">
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="firstEntryDt" class="control-label col-sm-4 label_tit"><span>{{ 'Date of first entry into circulation' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-dateinput [name]="'firstEntryDt'" formControlName="firstEntryDt" cmmValid [tooltip]="validTooltip(itemForm, 'firstEntryDt')"
+                  [(ngModel)]="itemVo.firstEntryDt"></cmm-dateinput>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="placeCnt" class="control-label col-sm-4 label_tit"><span>{{ 'Number of places' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-numberinput [name]="'placeCnt'" formControlName="placeCnt" [(ngModel)]="itemVo.placeCnt" [digit]="'1.0-0'"></cmm-numberinput>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        </form>
+
+        <!-- GridList Start -->
+        <div class="box-header"><!-- SubTitle-->
+          <h4 class="subtitle"> <span> {{'Model/Specification'|translate}}</span></h4>
+          <div class="box-tools pull-right">
+            <button class="btn btn-sm btn-default" (click)="click_insertModelGrid(modelGrid)">{{'Model Add'|translate}}</button>
+            <button class="btn btn-sm btn-default" (click)="click_deleteModelGrid(modelGrid)">{{'Model Delete'|translate}}</button>
+            <button class="btn btn-sm btn-default" (click)="modelGrid.refresh()">{{'Refresh'|translate}}</button>
+          </div>
+        </div>
+        <div class="box-body">
+          <wj-flex-grid #modelGrid
+            [itemsSource]="modelList"
+            [selectionMode]="'Row'"
+            [headersVisibility]="'Column'"
+            [style.height.px]="26*(modelList.items.length+1)+2"
+            (initialized)="event_initModelGrid(modelGrid)"
+            (selectionChanged)="event_selectModelGrid($event)">
+          </wj-flex-grid>
+        </div>
+        <!-- GridList End -->
+
+        <form class="form-horizontal" [formGroup]="modelForm">
+        <div class="box-body no-padding">
+
+          <div class="row no-margin">
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="modelNm" class="control-label col-sm-4 label_tit"><span>{{ 'Model/Specification' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-textinput [name]="'modelNm'" formControlName="modelNm" cmmValid [(ngModel)]="modelVo.modelNm"></cmm-textinput>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="cmpNm" class="control-label col-sm-4 label_tit"><span>{{ 'Component' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-textinput [name]="'cmpNm'" formControlName="cmpNm" cmmValid [(ngModel)]="modelVo.cmpNm"></cmm-textinput>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="qnt" class="control-label col-sm-4 label_tit"><span>{{ 'Quantity' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-numberinput [name]="'qnt'" formControlName="qnt" [(ngModel)]="modelVo.qnt" [digit]="'1.0-0'"></cmm-numberinput>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="measureUnit" class="control-label col-sm-4 label_tit"><span>{{ 'Unit of Measurement' | translate }}</span></label>
+                <div class="input-group col-sm-8"><!-- 유형21 : selectbox removeItem -->
+                  <cmm-selectbox2 [name]="'measureUnit'" formControlName="measureUnit" [(ngModel)]="modelVo.measureUnit"
+                  [codeId]="'measureUnit'" [addItem]="'select'" [removeItem]="'BLL,CRT'"></cmm-selectbox2>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="unitPrcAmt" class="control-label col-sm-4 label_tit"><span>{{ 'Unit Price' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-numberinput [name]="'unitPrcAmt'" formControlName="unitPrcAmt" [(ngModel)]="modelVo.unitPrcAmt" [digit]="'1.0-0'"></cmm-numberinput>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label for="itemInvAmt" class="control-label col-sm-4 label_tit"><span>{{ 'Item. Inv. Price' | translate }}</span></label>
+                <div class="input-group col-sm-8">
+                  <cmm-numberinput [name]="'itemInvAmt'" formControlName="itemInvAmt" [(ngModel)]="modelVo.itemInvAmt" [digit]="'1.0-0'"></cmm-numberinput>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        </form>
+      </div>
+    </tab>
+    <tab heading="{{ 'Container' | translate }}" (selectTab)="event_selectTab(1)">
+    </tab>
+    <tab heading="{{ 'Tax' | translate }}" (selectTab)="event_selectTab(1)">
+    </tab>
+    <tab heading="{{ 'Attachment' | translate }}" (selectTab)="event_selectTab(1)">
+    </tab>
+    <tab heading="{{ 'Information de la Declaration' | translate }}" (selectTab)="event_selectTab(1)">
+    </tab>
+    <tab heading="{{ 'Import facts Declaration Form' | translate }}" (selectTab)="event_selectTab(1)">
+    </tab>
+  </tabset>
+
+    <!-- Input Form Start -->
+    <form class="form-horizontal">
+      <div class="box-body no-padding">
+        <table class="table table-condensed">
+          <!-- Detail Form -->
+        </table>
+      </div>
+
+      <div class="box-footer">
+        <div class="pull-right">
+          <button (click)="click_transfer()" class="btn btn-primary">{{ 'Transfer' | translate }}</button>
+          <button (click)="click_tempSave()" class="btn btn-info">{{ 'Temporary Save to Server' | translate }}</button>
+        </div>
+      </div>
+    </form>
+    <!--
+    <p>
+      main-view works!
+    </p>
+  -->
+
+</section>
+<!-- /.content -->

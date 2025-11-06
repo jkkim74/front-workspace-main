@@ -1,0 +1,642 @@
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+  <!-- Search Form Start -->
+  <div class="box box-info">
+    <div class="box-header">
+      <h3 class="box-title">Code Popup</h3>
+    </div>
+    <form class="form-horizontal">
+      <div class="box-body no-padding form-2 bottom-border">
+        <!-- ComCode Popup -->
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'CodeDetlPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #codeDetlPopup [inputType]="'UPPER'"
+                [name]="'sglCd'" [(ngModel)]="inputObj.sglCd"
+                (popup)="click_popupCodeDetlPopup(codeDetlPopup)"
+                (valueChange)="event_changeCodeDetlPopup(codeDetlPopup)">
+              </cmm-modal-select>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'CodeDetlMltPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #codeDetlMltPopup [popupOnly]="true"
+                [name]="'mltCd'" [(ngModel)]="inputObj.mltCd"
+                (popup)="click_popupCodeDetlMltPopup(codeDetlMltPopup)">
+              </cmm-modal-select>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'CodeDetlLoadPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #codeDetlLoadPopup [inputType]="'UPPER'"
+                [name]="'loadCd'" [(ngModel)]="inputObj.loadCd"
+                (popup)="click_popupCodeDetlLoadPopup(codeDetlLoadPopup)"
+                (valueChange)="event_changeCodeDetlLoadPopup(codeDetlLoadPopup)">
+              </cmm-modal-select>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="''"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <span class="form-control"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CountryCode Popup -->
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComCntyCdPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #cntyCdPopup [inputType]="'UPPER'"
+                [name]="'cntyCd'" [(ngModel)]="inputObj.cntyCd"
+                (popup)="click_popupCntyCdPopup(cntyCdPopup)"
+                (valueChange)="event_changeCntyCdPopup(cntyCdPopup)">
+              </cmm-modal-select>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComCntyCdMltPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #cntyCdMltPopup [popupOnly]="true"
+                [name]="'cntyMltCd'" [(ngModel)]="inputObj.cntyMltCd"
+                (popup)="click_popupCntyCdMltPopup(cntyCdMltPopup)">
+              </cmm-modal-select>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComCntyCdLoadPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #cntyCdLoadPopup [inputType]="'UPPER'"
+                [name]="'cntyLoadCd'" [(ngModel)]="inputObj.cntyLoadCd"
+                (popup)="click_popupCntyCdLoadPopup(cntyCdLoadPopup)"
+                (valueChange)="event_changeCntyCdLoadPopup(cntyCdLoadPopup)">
+              </cmm-modal-select>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'CntyCdPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #cntyCdLoadPopup2 [inputType]="'UPPER'"
+                [name]="'cntyLoadCd2'" [(ngModel)]="inputObj.cntyLoadCd2"
+                (popup)="click_popupCntyCdLoadPopup(cntyCdLoadPopup2)"
+                (valueChange)="event_changeCntyCdLoadPopup(cntyCdLoadPopup2)">
+              </cmm-modal-select>
+            </div>
+          </div>
+        </div>
+
+        <!-- CurrencyCode Popup -->
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComCurrCdPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #currCdPopup [inputType]="'UPPER'"
+                  [name]="'currCd'" [(ngModel)]="inputObj.currCd"
+                  (popup)="click_popupCurrCdPopup(currCdPopup)"
+                  (valueChange)="event_changeCurrCdPopup(currCdPopup)">
+                </cmm-modal-select>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComCurrCdMltPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #currCdMltPopup [popupOnly]="true"
+                  [name]="'currMltCd'" [(ngModel)]="inputObj.currMltCd"
+                  (popup)="click_popupCurrCdMltPopup(currCdMltPopup)">
+                </cmm-modal-select>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComCurrCdLoadPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #currCdLoadPopup [inputType]="'UPPER'"
+                  [name]="'currLoadCd'" [(ngModel)]="inputObj.currLoadCd"
+                  (popup)="click_popupCurrCdLoadPopup(currCdLoadPopup)"
+                  (valueChange)="event_changeCurrCdLoadPopup(currCdLoadPopup)">
+                </cmm-modal-select>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="''"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <span class="form-control"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 지역코드 Popup -->
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComRegnCdPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #regnCdPopup [inputType]="'UPPER'"
+                  [name]="'regnCd'" [(ngModel)]="inputObj.regnCd"
+                  (popup)="click_popupRegnCdPopup(regnCdPopup)"
+                  (valueChange)="event_changeRegnCd(regnCdPopup)">
+                </cmm-modal-select>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComRegnCdMltPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #regnCdMltPopup [popupOnly]="true"
+                  [name]="'regnMltCd'" [(ngModel)]="inputObj.regnMltCd"
+                  (popup)="click_popupRegnCdMltPopup(regnCdMltPopup)">
+                </cmm-modal-select>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComRegnCdTpPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #regnCdTpPopup [inputType]="'UPPER'"
+                  [name]="'regnTpCd'" [(ngModel)]="inputObj.regnTpCd"
+                  (popup)="click_popupRegnCdTpPopup(regnCdTpPopup)"
+                  (valueChange)="event_changeRegnCd(regnCdTpPopup)">
+                </cmm-modal-select>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="''"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <span class="form-control"></span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- BankCode Popup -->
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComBnkCdPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #bnkCdPopup [inputType]="'UPPER'"
+                  [name]="'bnkCdPopup'" [(ngModel)]="inputObj.bnkCd"
+                  (popup)="click_popupBnkCdPopup(bnkCdPopup)"
+                  (valueChange)="event_changeBnkCdPopup(bnkCdPopup)">
+                </cmm-modal-select>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComBnkBrnkCdPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #bnkBrnkCdPopup [popupOnly]="true"
+                  [name]="'bnkBrnkCdPopup'" [(ngModel)]="inputObj.bnkBrnkCd"
+                  (popup)="click_popupBnkBrnkCdPopup(bnkBrnkCdPopup)"
+                  (valueChange)="event_changeBnkBrnkCdPopup(bnkBrnkCdPopup)">
+                </cmm-modal-select>
+            </div>
+          </div>
+        </div>
+
+        <!-- OrganCode Popup -->
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComOrgnPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #orgnPopup [inputType]="'UPPER'"
+                  [name]="'orgnPopup'" [(ngModel)]="inputObj.orgnCd"
+                  (popup)="click_popupOrgnPopup(orgnPopup)"
+                  (valueChange)="event_changeOrgnPopup(orgnPopup)">
+                </cmm-modal-select>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComOrgnMltPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #orgnMltPopup [popupOnly]="true"
+                  [name]="'orgnMltPopup'" [(ngModel)]="inputObj.orgnMltCd"
+                  (popup)="click_popupOrgnMltPopup(orgnMltPopup)">
+                </cmm-modal-select>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComOrgnTpPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #orgnTpPopup [inputType]="'UPPER'"
+                  [name]="'orgnTpPopup'" [(ngModel)]="inputObj.orgnTpCd"
+                  (popup)="click_popupOrgnTpPopup(orgnTpPopup)">
+                </cmm-modal-select>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComOrgnTreePopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #orgnTreePopup [inputType]="'UPPER'"
+                  [name]="'orgnTreeCd'" [(ngModel)]="inputObj.orgnTreeCd"
+                  (popup)="click_popupOrgnTreePopup(orgnTreePopup)">
+                </cmm-modal-select>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComOrgnTpMltPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-multi #orgnTpMltPopup
+                  [name]="'orgnTpMltPopup'" [(ngModel)]="inputObj.orgnTpMltCd"
+                  (popup)="click_popupOrgnTpMltPopup(orgnTpMltPopup)">
+                </cmm-modal-multi>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="''"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <span class="form-control"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComEmpPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #empPopup
+                [name]="'empPopup'" [(ngModel)]="inputObj.pbsrNo"
+                (popup)="click_popupEmpPopup(empPopup)"
+                (valueChange)="event_changeEmpPopup(empPopup)">
+              </cmm-modal-select>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComRolePopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #rolePopup
+                [name]="'rolePopup'" [(ngModel)]="inputObj.roleId"
+                (popup)="click_popupRolePopup(rolePopup)">
+              </cmm-modal-select>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="box-header">
+        <h3 class="box-title">Co Popup</h3>
+      </div>
+      <div class="box-body no-padding form-2 bottom-border">
+        <!-- Co Popup -->
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComCoPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #coPopup [inputType]="'UPPER'"
+                  [name]="'coPopup'" [(ngModel)]="inputObj.tin"
+                  (popup)="click_popupCoPopup(coPopup)"
+                  (valueChange)="event_changeCoPopup(coPopup)">
+                </cmm-modal-select>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComCoMltPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #coMltPopup [popupOnly]="true" [inputSize]="140"
+                  [name]="'coMltPopup'" [(ngModel)]="inputObj.tins"
+                  (popup)="click_popupCoMltPopup(coMltPopup)">
+                </cmm-modal-select>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComCoDetlPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #coDetlPopup [inputType]="'UPPER'"
+                  [name]="'coDetlPopup'" [(ngModel)]="inputObj.tin"
+                  (popup)="click_popupCoDetlPopup(coDetlPopup)"
+                  (valueChange)="event_changeCoDetlPopup(coDetlPopup)">
+                </cmm-modal-select>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComCoTpPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #coTpPopup
+                  [name]="'coTpPopup'" [(ngModel)]="inputObj.tpTin"
+                  (popup)="click_popupCoTpPopup(coTpPopup)"
+                  (valueChange)="event_changeCoTpPopup(coTpPopup)">
+                </cmm-modal-select>
+            </div>
+          </div>
+        </div>
+        
+        <!-- CoDclr Popup -->
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComCoDclrCdPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #coDclrCdPopup [inputType]="'UPPER'"
+                  [name]="'coDclrCdPopup'" [(ngModel)]="inputObj.coDclrCd"
+                  (popup)="click_popupCoDclrCdPopup(coDclrCdPopup)"
+                  (valueChange)="event_changeCoDclrCdPopup(coDclrCdPopup)">
+                </cmm-modal-select>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComCoDclrCdTpPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #coDclrCdTpPopup [inputType]="'UPPER'"
+                  [name]="'coDclrCdTpPopup'" [(ngModel)]="inputObj.coDclrCdTp"
+                  (popup)="click_popupCoDclrCdTpPopup(coDclrCdTpPopup)"
+                  (valueChange)="event_changeCoDclrCdTpPopup(coDclrCdTpPopup)">
+                </cmm-modal-select>
+            </div>
+          </div>
+        </div>
+
+        <!-- CoUser Popup -->
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComCoUserPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #coUserPopup
+                [name]="'coUserPopup'" [(ngModel)]="inputObj.userId"
+                (popup)="click_popupCoUserPopup(coUserPopup)"
+                (valueChange)="event_changeCoUserPopup(coUserPopup)">
+              </cmm-modal-select>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComCoDclrCdMltPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #coDclrCdMltPopup [inputSize]="150"
+                [name]="'coDclrCdMlt'" [(ngModel)]="inputObj.coDclrCdMlt"
+                (popup)="click_popupCoDclrCdMltPopup(coDclrCdMltPopup)">
+              </cmm-modal-select>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComTinPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #tinPopup
+                [name]="'tinPopup'" [(ngModel)]="inputObj.tin"
+                (popup)="click_popupTinPopup(tinPopup)">
+              </cmm-modal-select>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComTinMltPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #tinMltPopup [inputSize]="150"
+                [name]="'tinMltPopup'" [(ngModel)]="inputObj.tins"
+                (popup)="click_popupTinMltPopup(tinMltPopup)">
+              </cmm-modal-select>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="box-header">
+        <h3 class="box-title">Itt Popup</h3>
+      </div>
+      <div class="box-body no-padding form-2">
+        <!-- CntyItt Popup -->
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComCntyittPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #cntyittPopup [inputType]="'UPPER'"
+                  [name]="'cntyittPopup'" [(ngModel)]="inputObj.cntyitt"
+                  (popup)="click_popupCntyittPopup(cntyittPopup)"
+                  (valueChange)="event_changeCntyittPopup(cntyittPopup)">
+                </cmm-modal-select>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComIttPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #ittPopup [inputType]="'UPPER'"
+                  [name]="'ittPopup'" [(ngModel)]="inputObj.itt"
+                  (popup)="click_popupIttPopup(ittPopup)"
+                  (valueChange)="event_changeIttPopup(ittPopup)">
+                </cmm-modal-select>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComIttOrgnPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #ittOrgnPopup [inputType]="'UPPER'"
+                  [name]="'ittOrgnPopup'" [(ngModel)]="inputObj.ittOrgn"
+                  (popup)="click_popupIttOrgnPopup(ittOrgnPopup)"
+                  (valueChange)="event_changeIttOrgnPopup(ittOrgnPopup)">
+                </cmm-modal-select>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComIttUserPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #ittUserPopup [inputSize]="150"
+                  [name]="'ittUserPopup'" [(ngModel)]="inputObj.ittUser"
+                  (popup)="click_popupIttUserPopup(ittUserPopup)"
+                  (valueChange)="event_changeIttUserPopup(ittUserPopup)">
+                </cmm-modal-select>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="box-header">
+        <h3 class="box-title">Etc Popup</h3>
+      </div>
+      <div class="box-body no-padding form-2">
+        
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComWrhsPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #wrhsPopup [inputType]="'UPPER'"
+                  [name]="'wrhsPopup'" [(ngModel)]="inputObj.coDclrCd"
+                  (popup)="click_popupWrhsPopup(wrhsPopup)"
+                  (valueChange)="event_changeWrhs(wrhsPopup)">
+                </cmm-modal-select>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComWrhsTpPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #wrhsTpPopup [inputType]="'UPPER'"
+                  [name]="'wrhsTpPopup'" [(ngModel)]="inputObj.coDclrCd"
+                  (popup)="click_popupWrhsTpPopup(wrhsTpPopup)"
+                  (valueChange)="event_changeWrhs(wrhsTpPopup)">
+                </cmm-modal-select>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComVhclMnurCdPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #vhclMnurCdPopup [inputType]="'UPPER'"
+                  [name]="'vhclMnurCdPopup'" [(ngModel)]="inputObj.vhclMnurCd"
+                  (popup)="click_popupVhclMnurCdPopup(vhclMnurCdPopup)"
+                  (valueChange)="event_changeVhclMnurCd(vhclMnurCdPopup)">
+                </cmm-modal-select>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComVhclMdlCdPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #vhclMdlCdPopup [inputSize]="150"
+                  [name]="'vhclMdlCdPopup'" [(ngModel)]="inputObj.vhclMdlCd"
+                  (popup)="click_popupVhclMdlCdPopup(vhclMdlCdPopup)"
+                  (valueChange)="event_changeVhclMdlCd(vhclMdlCdPopup)">
+                </cmm-modal-select>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComPrcsSttsCdPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #prcsSttsCdPopup [inputType]="'UPPER'"
+                  [name]="'prcsSttsCdPopup'" [(ngModel)]="inputObj.prcsSttsCd"
+                  (popup)="click_popupPrcsSttsCdPopup(prcsSttsCdPopup)">
+                </cmm-modal-select>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComHsCdPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #hsCdPopup [inputType]="'UPPER'"
+                  [name]="'hsCdPopup'" [(ngModel)]="inputObj.hsCd"
+                  (popup)="click_popupHsCdPopup(hsCdPopup)"
+                  (valueChange)="event_changeHsCd(hsCdPopup)">
+                </cmm-modal-select>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'ComOvbcCdPopup'"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+              <cmm-modal-select #ovbcCdPopup [inputType]="'UPPER'"
+                  [name]="'ovbcCdPopup'" [(ngModel)]="inputObj.ovbcCd"
+                  (popup)="click_popupOvbcCdPopup(ovbcCdPopup)">
+                </cmm-modal-select>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="''"></cmm-label>
+            </div>
+            <div class="input-group col-sm-4">
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="box-header">
+        <h3 class="box-title">Container Screen Image Popup</h3>
+      </div>
+      <div class="box-body no-padding">
+        <input name="cntrNo" [(ngModel)]="cntrNo">
+        <button type="button" (click)="click_popupCntrScnImgePopup()" cmmBlur class="btn btn-default">
+          <i class="fa fa-rotate-left"></i> {{ '컨테이너 스캔 이미지 팝업 호출' }}
+        </button>
+      </div>
+      <div class="box-footer">
+        <button type="button" (click)="click_Reset()" cmmBlur class="btn btn-default">
+        	<i class="fa fa-rotate-left"></i> {{ 'B_INT' | translate }}
+        </button>
+        <button type="button" (click)="click_Search()" cmmBlur class="btn btn-result pull-right">
+        	<i class="fa fa-search"></i> {{ 'B_INQT' | translate }}
+        </button>
+      </div>
+    </form>
+  </div>
+  <!-- Search Form End -->
+
+  sglCd: {{inputObj.sglCd}}<br>
+  mltCd: {{inputObj.mltCd}}<br>
+  loadCd: {{inputObj.loadCd}}<br>
+
+  cntyCd: {{inputObj.cntyCd}}<br>
+  cntyMltCd: {{inputObj.cntyMltCd}}<br>
+  cntyLoadCd: {{inputObj.cntyLoadCd}}<br>
+
+  currCd: {{inputObj.currCd}}<br>
+  currMltCd: {{inputObj.currMltCd}}<br>
+  currLoadCd: {{inputObj.currLoadCd}}<br>
+</section>
+<!-- /.content -->

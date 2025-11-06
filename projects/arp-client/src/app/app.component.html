@@ -1,0 +1,14 @@
+<!--
+<cmm-login (logined)="event_logined($event)" *ngIf="!cmmLoginService.isLogin"></cmm-login>
+-->
+<div class="wrapper" style="overflow-y:hidden;">
+    <cmm-loading-spinner></cmm-loading-spinner>
+  <cmm-top-area></cmm-top-area>
+  <div>
+    <router-outlet></router-outlet>
+  </div>
+  <cmm-bottom-area cmmRtl></cmm-bottom-area>
+
+  <!-- Control Sidebar -->
+  <cmm-control-sidebar></cmm-control-sidebar>
+</div>

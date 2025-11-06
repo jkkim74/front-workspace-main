@@ -1,0 +1,183 @@
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+	<!-- Search Form Start -->
+  <div class="box box-info">
+    <form class="form-horizontal" [formGroup]="searchForm">
+      <div class="box-body no-padding form-2">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_searchKeywordFrom'" [label]="'L_RGSR_DT'" [required]="true" ></cmm-label><!-- 등록일자 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-daterange [name]="'searchForm_searchKeywordFrom'" [daterange]="searchRange" (changed)="event_changedRange($event)" ></cmm-daterange>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_impvOpinTpCd'" [label]="'L_IMPV_TP'"></cmm-label><!-- 개선구분 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'searchForm_impvOpinTpCd'" formControlName="impvOpinTpCd" [(ngModel)]="searchVo.impvOpinTpCd" [codeId]="'POT_0004'" [addItem]="'all'"></cmm-selectbox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_prcsSttsCd'" [label]="'L_PRCS_STTS'"></cmm-label><!-- 처리상태 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'searchForm_prcsSttsCd'" formControlName="prcsSttsCd" [(ngModel)]="searchVo.prcsSttsCd" [codeId]="'POT_0005'" [addItem]="'all'"></cmm-selectbox>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_orgnMgmtCd'" [label]="'L_ORGN_MGMT_CD'"></cmm-label><!-- 조직관리코드 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-modal-select #searchOrgnCd 
+                [name]="'searchForm_orgnCd'" formControlName="orgnCd" [(ngModel)]="searchVo.orgnCd"
+                (popup)="click_popupComOrgn(searchOrgnCd, 'S')" [inputType]="'UPPER'" [popupOnly]="true"
+                (valueChange)="event_changeComOrgn(searchOrgnCd, 3, 'S')">
+              </cmm-modal-select>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_impvOpinTtle'" [label]="'L_TTLE'"></cmm-label><!-- 제목 -->
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-textinput [name]="'searchForm_impvOpinTtle'" formControlName="impvOpinTtle" [(ngModel)]="searchVo.impvOpinTtle" cmmValid></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+      </div>
+    </div>
+  </div>
+  <!-- Search Form End -->
+
+  <div class="box ">
+
+    <!-- GridList Start -->
+    <div class="box-body no-padding">
+			<cmm-wj-flex-grid #flexGrid
+        [itemsSource]="gridList"
+        [isReadOnly]="true"
+        (initialized)="event_initGrid(flexGrid)"
+        (selectionChanged)="event_selectGrid($event)">
+			</cmm-wj-flex-grid>
+      <cmm-paging #paging (onChangePagingInfo)="event_changedPagingInfo($event)"></cmm-paging>
+    </div>
+    <!-- GridList End -->
+
+    <div class="box-header"><!-- SubTitle-->
+      <h4 class="subtitle"><span>{{ 'T_DTL_CN' | translate }}</span></h4>
+      <div class="box-tools pull-right">
+        <cmm-button [type]="'HIST'" (click)="click_History()"></cmm-button>
+      </div>
+    </div>
+
+    <!-- Input Form Start -->
+    <fieldset [disabled]="!detlEdit">
+    <form class="form-horizontal" [formGroup]="detlForm">
+      <div class="box-body no-padding form-2">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_impvOpinTpCd'" [label]="'L_IMPV_TP'"  [required]="true"></cmm-label><!-- 개선구분 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'detlForm_impvOpinTpCd'" formControlName="impvOpinTpCd" [(ngModel)]="detlVo.impvOpinTpCd" [codeId]="'POT_0004'" [addItem]="'select'" [readOnly]="!detlEdit"></cmm-selectbox>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_orgnMgmtCd'" [label]="'L_ORGN_MGMT_CD'" [required]="true"></cmm-label><!-- 조직관리코드 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-modal-select #detlOrgnCd 
+                [name]="'detlForm_orgnCd'" formControlName="orgnCd" [(ngModel)]="detlVo.orgnCd"
+                [inputType]="'UPPER'"  [popupOnly]="true"
+                (popup)="click_popupComOrgn(detlOrgnCd, 'I')" 
+                (valueChange)="event_changeComOrgn(detlOrgnCd, 3, 'I')">
+              </cmm-modal-select>
+            </div>            
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_impvOpinTtle'" [label]="'L_TTLE'" [required]="true"></cmm-label><!-- 제목 -->
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-textinput [name]="'detlForm_impvOpinTtle'" formControlName="impvOpinTtle" [(ngModel)]="detlVo.impvOpinTtle" cmmValid></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_impvOpinCn'" [label]="'L_CN'" [required]="true"></cmm-label><!-- 내용 -->
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-textarea [name]="'detlForm_impvOpinCn'" formControlName="impvOpinCn" [(ngModel)]="detlVo.impvOpinCn" [rows]="10" [maxByte]="15000"></cmm-textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'L_ATCH'" ></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-file-multiupload #fileUploader [bsopClsfCd]="'POT'" [readOnly]="!detlEdit" [oppbYn]="'Y'"></cmm-file-multiupload>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+    </fieldset>
+
+    <div class="box-footer">
+      <cmm-button [type]="'NEW'" [label]="'B_NEW'" (click)="click_New()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'RGSR'" [label]="'B_RGSR'" (click)="click_Regist()" [disabled]="! isRegist"></cmm-button>
+        <cmm-button [type]="'ATR'" [label]="'B_ATR'" (click)="click_Update()" [disabled]="isRegist || !detlEdit"></cmm-button>
+        <cmm-button [type]="'DEL'" [label]="'B_DEL'" (click)="click_Delete()" [disabled]="isRegist || !detlEdit"></cmm-button>
+      </div>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="box-header no-border"><!-- SubTitle-->
+      <h4 class="subtitle"><span> {{ 'L_ANSW_BRKD' | translate }} </span></h4>
+    </div>
+    <div class="box-body no-padding" *ngIf="detlVo.answList?.length > 0">
+      <div class="answ-item" *ngFor="let item of detlVo.answList">
+        <div>
+          <span class="text-aqua"><b>{{item.anpnNm}}</b></span>
+          <div class="pull-right mgt05">
+            <span><i class="fa fa-clock-o"></i> {{item.answDttm | cmmTimestamp}}</span>
+          </div>
+        </div>
+        <div class="txt-multi">{{item.answCn}}</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+<!-- /.content -->

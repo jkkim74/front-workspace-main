@@ -1,0 +1,55 @@
+
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+  <!-- Search Form Start -->
+  <div class="box box-info form-horizontal">
+    <div class="box-body no-padding form-2">
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [for]="'searchForm_schdDate'" [label]="'Schedule Date'"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group">
+            <cmm-dateinput [name]="'searchForm_schdDate'" [(ngModel)]="schdDate"></cmm-dateinput>
+          </div>
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="''"></cmm-label>
+          </div>
+          <div class="col-sm-4 input-group">
+            
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+      </div>
+    </div>
+  </div>
+  <!-- Search Form End -->
+
+
+  <div class="box">
+    <div class="box-body no-padding">
+			<cmm-schdl-month
+        [schdDate]="schdDate"
+        [schdlList]="schdlList"
+        (dayClick)="event_dayClick($event)"
+        (eventClick)="event_eventClick($event)"
+      ></cmm-schdl-month>
+    </div>
+
+    <div class="box-footer">
+      
+    </div>
+  </div>
+
+</section>
+<!-- /.content -->

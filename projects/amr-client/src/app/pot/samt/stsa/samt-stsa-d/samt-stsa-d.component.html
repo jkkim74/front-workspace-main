@@ -1,0 +1,212 @@
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+<!-- Main content -->
+<section class="content">
+  <div class="box ">
+    <div class="box-header"><!-- SubTitle-->
+      <h4 class="subtitle"><span>{{ 'T_MCHN_INF' | translate }}</span></h4>
+      <div class="box-tools pull-right">
+        <cmm-button [type]="'HIST'" (click)="click_History()"></cmm-button>
+      </div>
+    </div>
+
+    <form class="form-horizontal" [formGroup]="detlForm">
+      <div class="box-body no-padding form-2">
+
+        <fieldset [disabled]="!detlEdit">
+
+          <div class="row no-margin">
+            <div class="form-group">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'detlForm_mchnId'" [label]="'상세기종 검색'" [required]="false"></cmm-label>
+              </div>
+              <div class=" col-sm-4 input-group" style="display: none;">
+                <cmm-modal-select #ComMchnMasterPopupComponent [name]="'detlForm_mchnId'" [(ngModel)]="detlVo.mchnId"
+                  formControlName="mchnId" (popup)="click_mchnMasterPopup(ComMchnMasterPopupComponent)"
+                  [popupOnly]="true" [codeOnly]="true">
+                </cmm-modal-select>
+              </div>
+              <div class="col-sm-2 input-group">
+                <cmm-textinput [name]="'detlForm_searchId'" formControlName="searchId" [readOnly]="false"
+                  (keydown.enter)="click_mchnMasterPopup(ComMchnMasterPopupComponent)"
+                  [(ngModel)]="detlVo.searchId"></cmm-textinput>
+              </div>  
+              <div class="col-sm-2 input-group">
+                <cmm-button [type]="'INQT'" [size]="'SM'" [label]="'B_INQT'"
+                  (click)="click_mchnMasterPopup(ComMchnMasterPopupComponent)"></cmm-button>
+              </div>
+              <div class="col-sm-6 input-group">
+              </div>
+
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'detlForm_mchnId'" [label]="'L_MCHN_ID'" [required]="true"></cmm-label><!-- 농기계번호 -->
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-textinput [name]="'detlForm_mchnId'" formControlName="mchnId" [readOnly]="true"
+                  [(ngModel)]="detlVo.mchnId"></cmm-textinput>
+              </div>
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'detlForm_amdNm'" [label]="'L_MCHN_NM'" [required]="false"></cmm-label><!-- 동력기 -->
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-textinput [name]="'detlForm_amdNm'" formControlName="amdNm" [readOnly]="true"
+                  [(ngModel)]="detlVo.amdNm"></cmm-textinput>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="row no-margin">
+            <div class="form-group">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'detlForm_workNm'" [label]="'L_BUP_NAME'"></cmm-label><!-- 작업기 -->
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-textinput [name]="'detlForm_workNm'" formControlName="workNm" [readOnly]="true"
+                  [(ngModel)]="detlVo.workNm"></cmm-textinput>
+              </div>
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'detlForm_formNm'" [label]="'L_FRM'" [required]="false"></cmm-label><!-- 형식 -->
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-textinput [name]="'detlForm_formNm'" formControlName="formNm" [readOnly]="true"
+                  [(ngModel)]="detlVo.formNm"></cmm-textinput>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'detlForm_companyNm'" [label]="'L_MNUR'" [required]="false"></cmm-label><!-- 제조사 -->
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-textinput [name]="'detlForm_companyNm'" formControlName="companyNm" [readOnly]="true"
+                  [(ngModel)]="detlVo.companyNm"></cmm-textinput>
+              </div>
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'detlForm_amdType'" [label]="'L_MDL_STSZ'" [required]="false"></cmm-label><!-- 규격 -->
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-textinput [name]="'detlForm_amdType'" formControlName="amdType" [readOnly]="true"
+                  [(ngModel)]="detlVo.amdType"></cmm-textinput>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'detlForm_mchnGrpNm'" [label]="'L_MCHN_GRP'"
+                  [required]="false"></cmm-label><!-- 농기계그룹명 -->
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-textinput [name]="'detlForm_mchnGrpNm'" formControlName="mchnGrpNm" [readOnly]="true"
+                  [(ngModel)]="detlVo.mchnGrpNm"></cmm-textinput>
+              </div>
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'detlForm_amdType'" [label]="'L_MCHN_DTL'"
+                  [required]="false"></cmm-label><!-- 상세기종 -->
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-textinput [name]="'detlForm_mchnDtlNm'" formControlName="mchnDtlNm" [readOnly]="true"
+                  [(ngModel)]="detlVo.mchnDtlNm"></cmm-textinput>
+              </div>
+            </div>
+          </div>
+
+          <!-- ------------------------------------------------------------------------------- -->
+
+          <div class="box-header"><!-- SubTitle-->
+            <h4 class="subtitle"><span>{{ 'T_MCHN_CHK_INF' | translate }}</span></h4>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'detlForm_accYmd'" [label]="'사고일자'" [required]="true"></cmm-label><!-- 사고일자 -->
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-dateinput [name]="'detlForm_accYmd'" formControlName="accYmd" [(ngModel)]="detlVo.accYmd"
+                  cmmValid></cmm-dateinput>
+              </div>
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'detlForm_accDetail'" [label]="'사고내용'" [required]="true"></cmm-label><!-- 사고내용 -->
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-textinput [name]="'detlForm_accDetail'" formControlName="accDetail" 
+                  [(ngModel)]="detlVo.accDetail"></cmm-textinput>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'detlForm_accReason'" [label]="'사고이유'"
+                  [required]="false"></cmm-label><!-- 사고이유 -->
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-textinput [name]="'detlForm_accReason'" formControlName="accReason"
+                  [(ngModel)]="detlVo.accReason"></cmm-textinput>
+              </div>
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'detlForm_damageAmt'" [label]="'농업기계 피해금액(원)'"
+                  [required]="false"></cmm-label><!-- 농업기계 피해금액 -->
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-numberinput [name]="'detlForm_damageAmt'" formControlName="damageAmt"
+                  [(ngModel)]="detlVo.damageAmt"></cmm-numberinput>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group">
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'detlForm_accInjury'" [label]="'부상(명)'"
+                  [required]="false"></cmm-label><!-- 부상 -->
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-numberinput [name]="'detlForm_accInjury'" formControlName="accInjury"
+                  [(ngModel)]="detlVo.accInjury"></cmm-numberinput>
+              </div>
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'detlForm_accDeath'" [label]="'사망(명)'"
+                  [required]="false"></cmm-label><!-- 사망 -->
+              </div>
+              <div class="col-sm-4 input-group">
+                <cmm-numberinput [name]="'detlForm_accDeath'" formControlName="accDeath"
+                  [(ngModel)]="detlVo.accDeath"></cmm-numberinput>
+              </div>
+            </div>
+          </div>
+
+        </fieldset>
+
+      </div>
+    </form>
+
+    <div class="btn-groups">
+      <cmm-button [type]="'LIST'" [label]="'B_LST'" (click)="_click_List()"></cmm-button>
+      <div>
+        <div *ngIf="isRegist">
+          <cmm-button [type]="'RGSR'" [label]="'B_RGSR'" (click)="click_Regist()"></cmm-button>
+        </div>
+        <div *ngIf="!isRegist">
+          <cmm-button [type]="'ATR'" [label]="'B_ATR'" (click)="click_Update()"></cmm-button>
+        </div>
+        <div *ngIf="!isRegist">
+          <cmm-button [type]="'DEL'" [label]="'B_DEL'" (click)="click_Delete()"></cmm-button>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</section>

@@ -1,0 +1,183 @@
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+	<!-- Search Form Start -->
+  <div class="box box-info">
+    <form class="form-horizontal" [formGroup]="searchForm">
+      <div class="box-body no-padding form-2">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_searchKeywordFrom'" [label]="'L_MAKE_DT'" [required]="true" ></cmm-label><!-- 등록일자 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-daterange [name]="'searchForm_searchKeywordFrom'" [daterange]="searchRange" (changed)="event_changedRange($event)"></cmm-daterange>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_mdpnNm'" [label]="'L_MDPN'"></cmm-label><!-- 작성자 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'searchForm_mdpnNm'" formControlName="mdpnNm" [(ngModel)]="searchVo.mdpnNm"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_appClsfCd'" [label]="'L_APP_CLSF_CD'"></cmm-label><!-- 응용분류코드 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'searchForm_appClsfCd'" formControlName="appClsfCd" [(ngModel)]="searchVo.appClsfCd" [codeId]="'COM_0033'"></cmm-selectbox>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_ntarTtle'" [label]="'L_TTLE'"></cmm-label><!-- 제목 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'searchForm_ntarTtle'" formControlName="ntarTtle" [(ngModel)]="searchVo.ntarTtle"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+      </div>
+    </div>
+  </div>
+  <!-- Search Form End -->
+
+  <div class="box ">
+    <!-- GridList Start -->
+    <div class="box-body no-padding">
+      <cmm-wj-flex-grid #flexGrid
+        [itemsSource]="gridList"
+        [isReadOnly]="true"
+        (initialized)="event_initGrid(flexGrid)"
+        (selectionChanged)="event_selectGrid($event)">
+			</cmm-wj-flex-grid>
+      <cmm-paging #paging (onChangePagingInfo)="event_changedPagingInfo($event)"></cmm-paging>
+    </div>
+    <!-- GridList End -->
+
+    <div class="box-header"><!-- SubTitle-->
+      <h4 class="subtitle"><span>{{ 'T_DTL_CN' | translate }}</span></h4>
+      <div class="box-tools pull-right">
+        <cmm-button [type]="'HIST'" (click)="click_History()"></cmm-button>
+      </div>
+    </div>
+
+    <div class="box-body no-padding form-2">
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [for]="'detailForm_appClsfCd'" [label]="'L_APP_CLSF_CD'" ></cmm-label><!-- 응용분류코드 -->
+          </div>
+          <div class="col-sm-10 input-group txt-one">
+            <span>{{detlVo.appClsfCd | code:'COM_0033'}}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [for]="'detailForm_ntarTtle'" [label]="'L_TTLE'"></cmm-label><!-- 제목 -->
+          </div>
+          <div class="col-sm-10 input-group txt-one">
+            <span>{{detlVo.ntarTtle}}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row no-margin" >
+        <div class="form-group form-group-sm">
+          <div class="col-sm-12 input-group txt-multi">
+            <span>{{detlVo.ntarCn}}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [for]="'detailForm_ntarDelYn'" [label]="'L_MNGR_DEL_YN'"></cmm-label><!-- 관리자삭제여부 -->
+          </div>
+          <div class="col-sm-10 input-group txt-one">
+            <span>{{detlVo.ntarDelYn | code:'COM_0016'}}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'L_ATCH'" ></cmm-label>
+          </div>
+          <div class="col-sm-10 input-group">
+            <cmm-file-multiupload #fileUploader [bsopClsfCd]="'POT'" [readOnly]="true" [oppbYn]="'Y'"></cmm-file-multiupload>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="box-footer">
+      <div class="pull-right">
+        <cmm-button [type]="'DEL'" [label]="'B_DEL'" (click)="click_Delete()" [disabled]="!cmmnManagerYn || detlVo.ntarDelYn === 'Y'"></cmm-button>
+      </div>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="box-header no-border">
+      <h4 class="subtitle"><span>{{ 'L_SCMI_BRKD' | translate }}</span></h4>
+    </div>
+    <div class="box-body no-padding form-2 bottom-border" *ngIf="detlVo.scmiList?.length > 0">
+      <form class="form-horizontal">
+        <div class="multirow_add">
+          <div *ngFor="let item of detlVo.scmiList; let idx=index" class="answ-item">
+            <div>
+              <span class="text-aqua"><b>{{item.scmiMdpnNm}}</b></span>
+              <div class="pull-right mgt05">
+                <span><i class="fa fa-clock-o"></i> {{item.scmiMakeDttm | cmmTimestamp}}</span>
+              </div>
+            </div>
+            <div class="txt-multi">{{item.scmiCn}}</div>
+            <div class="pull-right">
+              <cmm-button [type]="'ANSW_DEL'" [size]="'XS'" [tip]="'L_DEL'" (click)="click_DeleteScmi(idx)"></cmm-button>
+            </div>
+            
+            <!-- Comment List -->
+            <div class="comment-list"  style="margin-top: 20px; margin-bottom: 5px;">
+              <form class="form-horizontal">
+                <div class="comment-item" *ngFor="let item2 of detlVo.scmiList[idx].twoDepScmiList; let jdx=index">
+                  <div>
+                    <span class="text-green"><b>{{item2.scmiMdpnNm}}</b></span>
+                    <div class="pull-right mgt05">
+                      <span><i class="fa fa-clock-o"></i> {{item2.scmiMakeDttm | cmmTimestamp}}</span>
+                    </div>
+                  </div>
+                  <div class="txt-multi">{{item2.scmiCn}}</div>
+                  <div class="pull-right" style="margin-top: -15px;">
+                    <cmm-button [type]="'ANSW_DEL'" [size]="'XS'" [tip]="'L_DEL'" (click)="click_DeleteTwoScmi(idx, jdx)"></cmm-button>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </form>
+    </div>
+
+  </div>
+
+</section>
+<!-- /.content -->

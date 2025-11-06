@@ -1,0 +1,106 @@
+<div class="modal-info">
+    <div class=""> <!-- Size : modal-lg, modal-md, modal-sm -->
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4 class="modal-title pull-left">{{title}}</h4>
+          &nbsp;&nbsp;<small>{{scrnId}}</small>
+          <button type="button" class="close pull-right" aria-label="Close" (click)="bsModalRef.hide()">
+            <i class="fa fa-close"></i>
+          </button>
+        </div>
+        <div class="form-horizontal form-group-sm box box-body">
+
+          <div class="row no-margin">
+            <div class="col-sm-12">
+              <div class="form-group form-group-sm">
+                <label class="control-label col-sm-2">{{ 'Commodity Code' | translate }}</label>
+                <div class="input-group col-sm-10">
+                  <span class="form-control">{{marketVo.commodityCd}}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label class="control-label col-sm-4">{{ 'Market value rate' | translate }}</label>
+                <div class="input-group col-sm-8">
+                  <span class="form-control">{{marketVo.marketValRate | number}}</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label class="control-label col-sm-4">{{ 'per' | translate }}</label>
+                <div class="input-group col-sm-8" style="vertical-align: middle;">
+                  <span class="form-control">{{marketVo.per}}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label class="control-label col-sm-4">{{ 'M.V. Basis' | translate }}</label>
+                <div class="input-group col-sm-8">
+                  <span class="form-control">{{marketVo.mvBasis | number}}</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label class="control-label col-sm-4">{{ 'M.V. Amount' | translate }}</label>
+                <div class="input-group col-sm-8" style="vertical-align: middle;">
+                  <span class="form-control">{{marketVo.mvAmt | number}}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label class="control-label col-sm-4">{{ 'Supplem. value' | translate }} 1</label>
+                <div class="input-group col-sm-8">
+                  <span class="form-control">{{marketVo.supVal1 | number}}</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group form-group-sm">
+                <label class="control-label col-sm-4">{{ 'Supplem. value' | translate }} 1 - {{ 'description' | translate }}</label>
+                <div class="input-group col-sm-8" style="vertical-align: middle;">
+                  <span class="form-control">{{marketVo.supVal1Desc}}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row no-margin">
+              <div class="col-sm-6">
+                <div class="form-group form-group-sm">
+                  <label class="control-label col-sm-4">{{ 'Supplem. value' | translate }} 2</label>
+                  <div class="input-group col-sm-8">
+                    <span class="form-control">{{marketVo.supVal2 | number}}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-group form-group-sm">
+                  <label class="control-label col-sm-4">{{ 'Supplem. value' | translate }} 2 - {{ 'description' | translate }}</label>
+                  <div class="input-group col-sm-8" style="vertical-align: middle;">
+                    <span class="form-control">{{marketVo.supVal2Desc}}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" (click)="click_Close($event)">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>

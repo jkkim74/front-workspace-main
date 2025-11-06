@@ -1,0 +1,28 @@
+.border-warning {
+  border-color: #f39c12;
+  box-shadow: none;
+}
+::-ms-clear {
+  display: none;
+}
+.form-control-clear {
+  z-index: 10;
+  pointer-events: auto;
+  cursor: pointer;
+  color: #d2d6de;
+}
+.del-icon-padding8 {
+  margin-top:8px;
+  margin-right:8px;
+}
+.form-control {
+   height: 26px;
+   line-height: 18px;
+   font-size: 14px;
+   padding: 5px;
+}
+
+.direction-rtl {
+  left: 5px;
+  right: auto;
+}

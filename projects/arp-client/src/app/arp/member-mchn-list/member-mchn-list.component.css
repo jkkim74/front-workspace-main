@@ -1,0 +1,500 @@
+/*mypage*/
+.mypage-wrap .mypage-main {
+  padding: 5rem 0 6rem;
+}
+.mypage-wrap .mypage-banner {
+  width: 100%;
+  border-radius: 10px 10px 0px 0px;
+  background: var(--gray01);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5rem 0 2.5rem;
+}
+.mypage-wrap .mypage-banner img {
+  width: 6.5rem;
+}
+.mypage-wrap .mypage-banner .tit-style06 {
+  margin: 0.75rem 0 1.5rem;
+}
+.mypage-wrap .mypage-nav {
+  display: flex;
+  border-radius: 0px 0px 10px 10px;
+  border: 1px solid var(--gray06);
+  box-sizing: border-box;
+}
+.mypage-wrap .mypage-nav > li {
+  width: 33.333%;
+  border-right: 1px solid var(--gray06);
+  box-sizing: border-box;
+}
+.mypage-wrap .mypage-nav > li:nth-last-child(1) {
+  border-right: 0;
+}
+.mypage-wrap .mypage-nav > li > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 2rem 0 1.875rem;
+}
+.mypage-wrap .mypage-nav > li > a img {
+  width: 1.5rem;
+}
+/*회원정보수정*/
+.mypage-wrap .verify-pw {
+  padding: 5rem 0;
+}
+.mypage-wrap .verify-pw .txt-style06 {
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+.mypage-wrap .edit-member {
+  padding: 5rem 0 6rem;
+}
+/*table-layout1*/
+.table-layout1 dl {
+  display: flex;
+  border-bottom: 1px solid var(--gray04);
+}
+.table-layout1 dl:nth-child(1) {
+  border-top: 3px solid var(--gray03);
+}
+.table-layout1 dl dt {
+  width: 212px;
+  display: flex;
+  align-items: center;
+  background: var(--gray01);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.25;
+  box-sizing: border-box;
+  padding-left: 40px;
+}
+.table-layout1 dl dd {
+  width: calc(100% - 212px);
+  padding: 1rem 1.25rem;
+  box-sizing: border-box;
+}
+.table-layout1 .input-wrap {
+  background: var(--white01);
+}
+.table-layout1 input,
+.table-layout1 select {
+  width: 285px;
+  height: 50px;
+  border-radius: 6px;
+  border: 1px solid var(--gray06);
+  box-sizing: border-box;
+  padding: 10px 20px;
+  color: var(--gray03);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.table-layout1 select {
+  /* background: url("../../img/icon/ico-select.svg") calc(100% - 1.25rem) center
+    no-repeat; */
+  background-size: 1rem;
+  padding: 10px 2.25rem 10px 1rem;
+}
+.table-layout1 input::placeholder {
+  color: var(--gray03);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.table-layout1 .input-wrap button {
+  border-radius: 6px;
+  border: 1px solid var(--gray03);
+  background: var(--gray03);
+  padding: 0 20px;
+  height: 50px;
+  box-sizing: border-box;
+  color: var(--white01);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-wrap {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 4rem;
+}
+.btn-wrap button {
+  padding: 10px 35px;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.5;
+  border-radius: 3px;
+  border: 1px solid var(--gray06);
+  background: var(--white01);
+  color: var(--black01);
+}
+.btn-wrap button.green {
+  border: 1px solid var(--green01);
+  background: var(--green01);
+  color: var(--white01);
+  padding: 10px 44px;
+}
+.table-layout1 .input-wrap .input-info {
+  color: var(--gray03);
+  font-weight: 400;
+  margin: 0.5rem 0;
+}
+.table-layout1 .input-wrap .input-info2 {
+  display: none;
+}
+.table-layout1 .input-row {
+  display: flex;
+  gap: 1.25rem;
+}
+.table-layout1 .input-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.table-layout1 .gray input {
+  background: var(--gray02);
+  color: var(--black01);
+}
+.table-layout1 .input-error input {
+  border: 1px solid var(--red01);
+}
+.table-layout1 .input-error .input-info {
+  color: var(--red01);
+  margin: 0.5rem 0 0;
+  display: block;
+}
+.table-layout1 .wid-489 input {
+  width: 489px;
+}
+.table-layout1 .input-tel {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.table-layout1 .input-tel span {
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.table-layout1 .input-tel input {
+  width: 82px;
+  padding: 10px 1rem;
+}
+.edit-member .table-layout1 dl:nth-last-child(2) {
+  border-bottom: 3px solid var(--gray03);
+}
+/*서류업로드*/
+.mypage-wrap .upload-wrap {
+  padding: 5rem 0 6rem;
+}
+.mypage-wrap .upload-wrap .title {
+  margin-bottom: 1.25rem;
+}
+.mypage-wrap .upload-wrap .title .btn-wrap {
+  gap: 10px;
+  justify-content: end;
+}
+.mypage-wrap .upload-wrap .title .btn-wrap button {
+  padding: 2px 1rem;
+  font-size: 1rem;
+}
+.mypage-wrap .upload-wrap .title .btn-wrap button.green {
+  padding: 2px 1.25rem;
+}
+/*장비임대내역*/
+.mypage-wrap .application-wrap {
+  padding: 5rem 0;
+}
+.mypage-wrap .application-wrap .appli-nav {
+  display: flex;
+  margin-bottom: 1.25rem;
+}
+.mypage-wrap .application-wrap .appli-nav > li > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 194px;
+  height: 48px;
+  box-sizing: border-box;
+  border: 1px solid var(--gray06);
+  border-right: 0;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+.mypage-wrap .application-wrap .appli-nav > li:nth-last-child(1) > a {
+  border-right: 1px solid var(--gray06);
+}
+.mypage-wrap .application-wrap .appli-nav > li.on > a {
+  border: 1px solid var(--green01);
+  border-right: 0;
+  background: var(--green01);
+  color: var(--white01);
+}
+.mypage-wrap .application-wrap .appli-nav > li.on:nth-last-child(1) > a {
+  border-right: 1px solid var(--green01);
+}
+.mypage-wrap .table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+.mypage-wrap .table-wrap table {
+  min-width: 1200px;
+}
+.mypage-wrap .application-wrap .table-layout2 tbody td {
+  text-align: center;
+}
+.mypage-wrap .complete-edu .table-layout2 .num {
+  width: 105px;
+}
+.mypage-wrap .complete-edu .table-wrap table {
+  min-width: auto;
+  width: 100%;
+}
+.mypage-wrap .complete-edu .table-layout2 .edu-name {
+  width: calc(100% - 105px);
+}
+.mypage-wrap .complete-edu .table-layout2 tbody td.edu-name {
+  text-align: left;
+}
+
+@media screen and (max-width: 1024px) {
+  .table-layout1 input,
+  .table-layout1 select {
+    width: 200px;
+  }
+}
+@media screen and (max-width: 700px) {
+  .mypage-wrap .mypage-main {
+    padding: 1.5rem 0;
+  }
+  .mypage-wrap .mypage-banner {
+    padding: 1.5rem 0 1.25rem;
+  }
+  .mypage-wrap .mypage-banner img {
+    display: none;
+  }
+  .mypage-wrap .mypage-banner .tit-style06 {
+    margin: 0 0 10px;
+  }
+  .mypage-wrap .mypage-nav {
+    flex-direction: column;
+  }
+  .mypage-wrap .mypage-nav > li {
+    width: 100%;
+    border-right: 0;
+    border-bottom: 1px solid var(--gray06);
+  }
+  .mypage-wrap .mypage-nav > li:nth-last-child(1) {
+    border-bottom: 0;
+  }
+  .mypage-wrap .mypage-nav > li > a {
+    padding: 0.5rem 0;
+    gap: 1rem;
+  }
+  .mypage-wrap .mypage-nav > li:nth-child(2) > a {
+    gap: 22px;
+  }
+  .mypage-wrap .mypage-nav > li:nth-child(3) > a {
+    gap: 14px;
+  }
+  .mypage-wrap .mypage-nav > li > a img {
+    width: 1.25rem;
+  }
+  .mypage-wrap .verify-pw {
+    padding: 1.5rem 0;
+  }
+  .mypage-wrap .verify-pw .txt-style06 {
+    margin-bottom: 0.5rem;
+    font-size: 10px;
+    font-weight: 300;
+  }
+  .table-layout1 dl dt {
+    width: 112px;
+    font-size: 14px;
+    line-height: 1.5;
+    padding-left: 14px;
+  }
+  .table-layout1 dl dd {
+    width: calc(100% - 112px);
+    padding: 0.5rem 1rem;
+  }
+  .table-layout1 input,
+  .table-layout1 select {
+    width: 100%;
+    height: 2rem;
+    border-radius: 3px;
+    font-size: 14px;
+    font-weight: 400;
+    padding: 0 8px;
+  }
+  .table-layout1 input::placeholder {
+    font-size: 14px;
+    font-weight: 400;
+  }
+  .btn-wrap {
+    margin-top: 1.5rem;
+    gap: 1rem;
+  }
+  .btn-wrap button {
+    font-size: 1rem;
+    padding: 4px 22px;
+  }
+  .btn-wrap button.green {
+    padding: 4px 22px;
+  }
+  .mypage-wrap .edit-member {
+    padding: 1.5rem 0 6rem;
+  }
+  .edit-member .table-layout1 dl dt {
+    width: 84px;
+  }
+  .edit-member .table-layout1 dl dd {
+    width: calc(100% - 84px);
+    padding: 0.5rem 0 0.5rem 1rem;
+  }
+  .edit-member .table-layout1 input,
+  .edit-member .table-layout1 select {
+    width: 173px;
+  }
+  .table-layout1 .input-wrap .input-info {
+    font-size: 8px;
+    font-weight: 300;
+    margin: 5px 0;
+    line-height: 1.5;
+  }
+  .table-layout1 .input-error .input-info {
+    margin: 5px 0 0;
+  }
+  .table-layout1 .input-row {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .table-layout1 .input-row2 {
+    flex-direction: row;
+  }
+  .table-layout1 .input-btn {
+    width: calc(100% - 181px);
+  }
+  .table-layout1 .input-btn button {
+    width: 100%;
+    height: 2rem;
+    padding: 0;
+    font-size: 14px;
+    font-weight: 400;
+  }
+  .table-layout1 .input-tel {
+    justify-content: space-between;
+  }
+  .table-layout1 .input-tel input {
+    width: 69px;
+  }
+  .table-layout1 dl:nth-child(1) {
+    border-top: 2px solid var(--gray03);
+  }
+  .edit-member .table-layout1 dl:nth-last-child(2) {
+    border-bottom: 2px solid var(--gray03);
+  }
+  .table-layout1 .wid-489 input {
+    width: 100%;
+  }
+  .table-layout1 select {
+    padding: 0 26px 0 12px;
+    /* background: url(../../img/icon/ico-select.svg) calc(100% - 12px) center
+      no-repeat; */
+    background-size: 10px;
+  }
+  .edit-member .btn-wrap button.green {
+    padding: 4px 44px;
+  }
+  .mypage-wrap .upload-wrap {
+    padding: 1.5rem 0;
+  }
+  .mypage-wrap .upload-wrap .title {
+    margin-bottom: 0.5rem;
+  }
+  .mypage-wrap .upload-wrap .title .btn-wrap {
+    margin-top: 0;
+    gap: 0.5rem;
+  }
+  .mypage-wrap .upload-wrap .title .btn-wrap button {
+    font-size: 14px;
+    padding: 1px 6px;
+  }
+  .mypage-wrap .upload-wrap .title .btn-wrap button.green {
+    font-size: 14px;
+    padding: 1px 12px;
+  }
+  .mypage-wrap .table-wrap table {
+    min-width: 700px;
+  }
+  .mypage-wrap .application-wrap {
+    padding: 1.5rem 0;
+  }
+  .mypage-wrap .application-wrap .appli-nav {
+    margin-bottom: 0.5rem;
+  }
+  .mypage-wrap .application-wrap .appli-nav > li {
+    width: 33.333%;
+  }
+  .mypage-wrap .application-wrap .appli-nav > li > a {
+    width: 100%;
+    height: 24px;
+    font-size: 14px;
+  }
+  .mypage-wrap .complete-edu .table-layout2 .num {
+    width: 52px;
+  }
+  .mypage-wrap .complete-edu .table-layout2 .edu-name {
+    width: calc(100% - 52px);
+  }
+}
+
+
+.table-wrapper111 {
+  overflow-x: auto;
+  margin: 20px 0;
+  border: 1px solid #ddd;
+}
+
+.table-wrapper111 .table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.table-wrapper111 .table th, 
+.table-wrapper111 .table td {
+  padding: 12px;
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+  border-left: none; /* 좌측 보더 제거 */
+  border-right: none; /* 우측 보더 제거 */
+}
+
+.table-wrapper111 .table thead th {
+  background-color: #f5f5f5;
+  font-weight: bold;
+  color: #333;
+}
+
+/* Hover 효과 제거 */
+/* .table-wrapper111 .table tbody tr:hover {
+  background-color: #e0f7fa;
+} */
+
+.table-wrapper111 .table th[rowspan="2"],
+.table-wrapper111 .table td[rowspan="2"] {
+  vertical-align: middle;
+}
+
+
+
+

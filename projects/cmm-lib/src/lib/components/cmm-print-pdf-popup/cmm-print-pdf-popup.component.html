@@ -1,0 +1,46 @@
+<ng-template #spinnerLoader></ng-template>
+
+<div class="modal-header toolbar">
+  <div class="col-sm-10">
+    <h4 class="modal-title pull-left">{{title | translate}}</h4>&nbsp;&nbsp;<small>[{{scrnId}}]</small>
+  </div>
+  <!-- Close Button(X) -->
+  <div class="col-sm-2 pull-right">
+    <button type="button" class="close" style="float:right !important;" aria-label="Close" (click)="click_Close($event)">
+      <i class="fa fa-close"></i>
+    </button>
+  </div>
+</div>
+<div class="modal-body" >
+  <div class="no-padding">
+    <div class="zoom" #zoomEle>
+      <div *ngIf="!isLoad" style="height:700px;">{{loadStat}} [ {{fileVo.procRate}} %]</div>
+      <div [ngClass]="{collapse: !isLoad}" style="height:700px;">
+        
+        <ngx-extended-pdf-viewer #pdfViewer [src]="pdfSrc" [height]="viewHeight"
+          [useBrowserLocale]="true"
+          [textLayer]="true"
+          [showHandToolButton]="true"
+          [showFindButton]="false"
+          [filenameForDownload]="title+'.pdf'"
+          [zoom]="zoom"
+          (pagesLoaded)="event_pagesLoaded($event)"
+          (beforePrint)="event_beforePrint($event, pdfViewer)"
+          (afterPrint)="event_afterPrint($event, pdfViewer)">
+        </ngx-extended-pdf-viewer>
+
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal-footer" style="background-color: rgba(0,0,0,0.43);">
+  <button type="button" class="btn btn-outline" (click)="click_Close($event)">{{ 'B_CLS' | translate }}</button>
+</div>
+
+<div class="report no-padding" style="height: 0"><!-- -->
+  <div #htmlEle id="htmlData"><!--  class="zoom" -->
+    <div>
+      <ng-container #printLoader></ng-container>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+
+  <div class="box box-info">
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+      </div>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="box-body no-padding">
+			<cmm-wj-flex-grid #flexGrid
+        [itemsSource]="gridList"
+        [isReadOnly]="true"
+        (initialized)="event_initGrid(flexGrid)">
+			</cmm-wj-flex-grid>
+    </div>
+    <div class="box-footer">
+      <cmm-button [type]="'PDF'" [label]="'Export PDF(Grid)'" (click)="exportPDF_Grid(flexGrid)"></cmm-button>
+      <cmm-button [type]="'PDF'" [label]="'Sample PDF'" (click)="exportPDF_Report(flexGrid)"></cmm-button>
+    </div>
+  </div>
+
+  <!-- FlexGrid -->
+	<div id="grid" style="visibility:hidden"></div>
+	<div id="footer" style="visibility:hidden"></div>
+
+</section>
+
+

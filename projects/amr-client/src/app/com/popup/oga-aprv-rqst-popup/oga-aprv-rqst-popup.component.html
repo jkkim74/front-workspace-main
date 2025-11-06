@@ -1,0 +1,124 @@
+<div class="modal-info">
+  <div class="modal-lg"> <!-- Size : modal-lg, modal-md, modal-sm -->
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title pull-left">{{ 'T_APRV_RQST' | translate }}</h4>  <!-- Approbation demandée !==결재요청==! -->
+        &nbsp;&nbsp;<small></small>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="bsModalRef.hide()">
+          <i class="fa fa-close"></i>
+        </button>
+      </div>
+      <div class="box-body">
+        <div class="box">
+          <form class="form-horizontal" [formGroup]="aprvRqstForm">
+            <div class="box-body top-border bottom-border no-padding form-2">
+              <div class="row no-margin">
+                <div class="form-group form-group-sm">
+                  <div class="col-sm-2 control-label2 label2_tit">
+                    <cmm-label [for]="'aprvRqstForm_aprvRqstEmpUserNm'" [label]="'L_REPN'" [required]="true"></cmm-label> <!-- Demandeur !==요청자==! -->
+                  </div>
+                  <div class="input-group col-sm-4">
+                    <cmm-textinput [name]="'aprvRqstForm_aprvRqstEmpUserNm'" formControlName="aprvRqstEmpUserNm" [(ngModel)]="aprvVo.aprvRqstEmpUserNm" [readOnly]="true"></cmm-textinput>
+                  </div>
+                  <div class="col-sm-2 control-label2 label2_tit">
+                    <cmm-label [for]="'aprvRqstForm_emrgAprvRqstYn'" [label]="'L_EMRG_YN'"></cmm-label>  <!-- Urgent O/N !==긴급여부==! -->
+                  </div>
+                  <div class="input-group col-sm-4">
+                    <cmm-radiobox [name]="'aprvRqstForm_emrgAprvRqstYn'" formControlName="emrgAprvRqstYn" [(ngModel)]="aprvVo.emrgAprvRqstYn" [itemSource]="checkYn"></cmm-radiobox>
+                  </div>
+                </div>
+              </div>
+              <div class="row no-margin">
+                <div class="form-group form-group-sm">
+                  <div class="col-sm-2 control-label2 label2_tit">
+                    <cmm-label [for]="'aprvRqstForm_aprvRqstCn'" [label]="'L_REQT_CN'" [required]="true"></cmm-label>  <!-- Détails de la demande !==요청내용==! -->
+                  </div>
+                  <div class="input-group col-sm-10">
+                    <cmm-textarea [name]="'aprvRqstForm_aprvRqstCn'" formControlName="aprvRqstCn" cmmValid tooltip [(ngModel)]="aprvVo.aprvRqstCn" [rows]="3"></cmm-textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- GridList Start -->
+        <div class="box mgt05 mgb05">
+          <tabset #tabSet>
+            <tab heading="{{ 'L_APRL_GRP' | translate }}" (selectTab)="event_selectTab(0)"> <!-- Groupe des niveaux d'approbation !==결재선그룹==! -->
+              <!-- GridList Start -->
+              <div class="box-body no-padding">
+                <cmm-wj-flex-grid #gridAprvLineList
+                  [itemsSource]="aprvLineList"
+                  [isReadOnly]="true"
+                  (initialized)="event_initGrid(gridAprvLineList)"
+                  (selectionChanged)="event_onSelectAprvLineGrid($event)">
+                </cmm-wj-flex-grid>
+                <cmm-paging #popupPage (onChangePagingInfo)="event_onChangePagingInfo($event)"></cmm-paging>
+              </div>
+            </tab>
+
+            <tab heading="{{ 'L_ORGN_CHRT' | translate }}" (selectTab)="event_selectTab(1)"> <!-- Organigramme !==조직도==! -->
+              <div class="box-body no-padding">
+                <div class="row no-margin">
+                  <div class="col-sm-7 no-padding">
+                    <div class="box-body no-padding">
+                      <wj-tree-view #treeView
+                        [itemsSource]="treeSource"
+                        [displayMemberPath]="'name'"
+                        [childItemsPath]="'children'"
+                        [showCheckboxes]="false"
+                        [isContentHtml]="true"
+                        [autoCollapse]="false"
+                        (itemClicked)="navTo(treeView)"
+                        [style.height.px]="236">
+                      </wj-tree-view>
+                    </div>
+                  </div>
+                  <div class="col-sm-5">
+                    <div class="box-body no-padding">
+                      <cmm-wj-flex-grid #gridTreeEmp
+                        [itemsSource]="treeEmpList"
+                        [selectionMode]="'Row'"
+                        [headersVisibility]="'Column'"
+                        [displayRowCnts]="8"
+                        (initialized)="event_initTreeGrid(gridTreeEmp)">
+                      </cmm-wj-flex-grid>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </tab>
+          </tabset>
+        </div>
+
+        <div class="box no-padding">
+          <div class="box-header">
+            <h4 class="subtitle text-light-blue"><span>{{ 'T_APPN_LST' | translate }}</span></h4>  <!-- Liste des approbateurs !==결재자목록==! -->
+            <div class="box-tools pull-right" [hidden]="!hiddend">
+              <button type="button" class="btn btn-sm btn-grid" (click)="click_addAprvIttUser()"><i class="fa fa-plus-circle"></i>{{'B_APPN_ADIT'|translate}}</button> <!-- Ajouter l'approbateur !==결재자추가==! -->
+              <button type="button" class="btn btn-sm btn-grid" (click)="click_delAprvIttUser()"><i class="fa fa-minus-circle"></i>{{'B_APPN_DEL'|translate}}</button> <!-- Supprimer l'approbateur !==결재자삭제==! -->
+            </div>
+          </div>
+
+          <!-- GridList Start -->
+          <div class="box-body no-padding">
+            <cmm-wj-flex-grid #gridAprvLineOrdList
+              [itemsSource]="aprvLineOrdList"
+              [displayRowCnts]="5"
+              [isReadOnly]="true"
+              (initialized)="event_initDtlGrid(gridAprvLineOrdList)">
+            </cmm-wj-flex-grid>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="pull-right">
+          <button type="button" (click)="click_Regist()" class="btn btn-outline">{{ 'B_APRV_RQST' | translate }}</button>  <!-- Demander l'approbation !==결재요청==! -->
+          <button type="button" class="btn btn-outline" (click)="click_Close($event)">{{ 'B_CLS' | translate }}</button>  <!-- Close !==닫기==! -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

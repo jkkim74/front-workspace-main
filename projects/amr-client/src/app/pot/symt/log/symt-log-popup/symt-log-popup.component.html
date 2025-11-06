@@ -1,0 +1,104 @@
+<cmm-loading-spinner></cmm-loading-spinner>
+<div class="modal-info" cmmRtl>
+
+  <div class="modal-header">
+    <h4 class="modal-title pull-left">{{title|translate}}</h4>
+    &nbsp;&nbsp;<small>{{scrnId}}</small>
+    <button type="button" class="close pull-right" aria-label="Close" (click)="click_Close($event)">
+      <i class="fa fa-close"></i>
+    </button>
+  </div>
+  <div class="box-body">
+
+    <!-- Search Form Start -->
+    <form class="form-horizontal" [formGroup]="searchForm">
+      <div class="box-header"><!-- SubTitle-->
+        <h4 class="subtitle"><span>{{ '로그 정보' | translate }}</span></h4>
+      </div>
+      <div class="box box-info">
+        <div class="box-body no-padding form-2">
+          <fieldset>
+            <div class="row no-margin">
+              <div class="form-group form-group-sm">
+                <div class="col-sm-1 control-label2 label2_tit">
+                  <cmm-label [for]="'detlForm_userNm'" [label]="'L_USER_ID'"></cmm-label><!-- 회원원ID -->
+                </div>
+                <div class="col-sm-2 input-group">
+                  <cmm-textinput [name]="'detlForm_userId'" formControlName="userId" [readOnly]="true"
+                    [(ngModel)]="detlVo.userId"></cmm-textinput>
+                </div>
+                <div class="col-sm-1 control-label2 label2_tit">
+                  <cmm-label [for]="'detlForm_rentlOffCd'" [label]="'사업장명'"></cmm-label><!-- 사업장명 -->
+                </div>
+                <div class="col-sm-2 input-group">
+                  <cmm-textinput [name]="'detlForm_rentlOffCd'" formControlName="rentlOffCd" [readOnly]="true"
+                    [(ngModel)]="detlVo.rentlOffCd"></cmm-textinput>
+                </div>
+                <div class="col-sm-1 control-label2 label2_tit">
+                  <cmm-label [for]="'detlForm_phoneNumber'" [label]="'로그타입'"></cmm-label><!-- 로그타입 -->
+                </div>
+                <div class="col-sm-2 input-group">
+                  <cmm-textinput [name]="'detlForm_logType'" formControlName="logType" [readOnly]="true" cmmValid
+                    [maxLength]="4" [(ngModel)]="detlVo.logType"></cmm-textinput>
+                </div>
+                <div class="col-sm-1 control-label2 label2_tit">
+                  <cmm-label [for]="'detlForm_rcptType'" [label]="'사용자 타입'"></cmm-label><!-- 사용자 타입 -->
+                </div>
+                <div class="col-sm-2 input-group">
+                  <cmm-textinput [name]="'detlForm_rcptType'" formControlName="rcptType" [readOnly]="true" cmmValid
+                    [maxLength]="4" [(ngModel)]="detlVo.rcptType"></cmm-textinput>
+                </div>
+              </div>
+            </div>
+            <div class="row no-margin">
+              <div class="form-group">
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [for]="'detlForm_frstRegstId'" [label]="'로그등록자ID'"></cmm-label><!-- 로그등록자ID -->
+                </div>
+                <div class="col-sm-4 input-group">
+                  <cmm-textinput [name]="'detlForm_frstRegstId'" formControlName="frstRegstId" [(ngModel)]="detlVo.frstRegstId"
+                    [readOnly]="true"></cmm-textinput>
+                </div>
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [for]="'detlForm_frstTegstDttm'" [label]="'로그등록일시'"></cmm-label><!-- 로그등록일시 -->
+                </div>
+                <div class="col-sm-4 input-group">
+                  <cmm-textinput [name]="'detlForm_frstTegstDttm'" formControlName="frstTegstDttm" [readOnly]="true"
+                    [(ngModel)]="detlVo.frstTegstDttm"></cmm-textinput>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+
+      <div class="box-header"><!-- SubTitle-->
+        <h4 class="subtitle"><span>{{ '로그' | translate }}</span></h4>
+      </div>
+      <div class="box box-info">
+        <div class="box-body no-padding form-2">
+          <fieldset>
+            <div class="row no-margin">
+              <div class="form-group">
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [for]="'detlForm_comment'" [label]="'로그'"></cmm-label><!-- 로그 -->
+                </div>
+                <div class="col-sm-10 input-group">
+                  <cmm-textarea [name]="'detlForm_comment'" formControlName="comment" [(ngModel)]="detlVo.comment" [readOnly]="true" 
+                    [rows]="5"></cmm-textarea>
+                </div>
+              </div>
+            </div>
+
+          </fieldset>
+        </div>
+      </div>
+    </form>
+
+  </div>
+  <div class="modal-footer">
+    <cmm-button [type]="'OUTLINE'" [label]="'B_APLY'" (click)="click_Confirm($event)"></cmm-button>
+    <cmm-button [type]="'OUTLINE'" [label]="'B_CLS'" (click)="click_Close($event)"></cmm-button>
+  </div>
+
+</div>

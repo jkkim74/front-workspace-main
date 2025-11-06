@@ -1,0 +1,241 @@
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+	<!-- Search Form Start -->
+  <div class="box box-info">
+
+    <!-- form start -->
+    <form class="form-horizontal" [formGroup]="searchForm">
+      <div class="box-body no-padding form-2">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_makeDt'" [label]="'L_MAKE_DTTM'" [required]="true"></cmm-label><!-- 등록일자 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-daterange [name]="'searchForm_makeDt'" [daterange]="searchRange" (changed)="event_changedRange($event)"></cmm-daterange>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_ntcTpCd'" [label]="'L_NTCN_TP'"></cmm-label><!-- 공지구분코드 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'searchForm_ntcTpCd'" formControlName="ntcTpCd" [(ngModel)]="searchVo.ntcTpCd" [codeId]="'POT_0004'" [addItem]="'all'"></cmm-selectbox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_trgtAppClsfCdVal'" [label]="'L_APP_CLSF_CD'" ></cmm-label><!-- 대상응용분류코드 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'searchForm_trgtAppClsfCdVal'" formControlName="trgtAppClsfCdVal" [(ngModel)]="searchVo.trgtAppClsfCdVal" [codeId]="'COM_0033'" [addItem]="'all'"></cmm-selectbox>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'ntcTtle'" [label]="'L_TTLE'"></cmm-label><!-- 제목 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'ntcTtle'" formControlName="ntcTtle" [(ngModel)]="searchVo.ntcTtle"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+      </div>
+    </div>
+  </div>
+  <!-- Search Form End -->
+
+  <div class="box">
+    <!-- GridList Start -->
+    <div class="box-body no-padding">
+      <tabset #tabSet>
+        <tab heading="{{ 'L_AL_NTC' | translate }}" (selectTab)="event_selectTab(0, $event)">
+          <cmm-wj-flex-grid #flexGrid
+            [itemsSource]="gridList"
+            [isReadOnly]="true"
+            (initialized)="event_initGrid(flexGrid)"
+            (selectionChanged)="event_selectGrid($event)">
+          </cmm-wj-flex-grid>
+          <cmm-paging #paging (onChangePagingInfo)="event_changedPagingInfo($event)"></cmm-paging>
+        </tab>
+        <tab heading="{{ 'L_INDV_NTC' | translate }}" (selectTab)="event_selectTab(1, $event)">
+          <cmm-wj-flex-grid #indivGrid
+            [itemsSource]="indivList"
+            [isReadOnly]="true"
+            (initialized)="event_initGrid(indivGrid)"
+            (selectionChanged)="event_selectIndivGrid($event)">
+          </cmm-wj-flex-grid>
+          <cmm-paging #indivPaging (onChangePagingInfo)="event_indiv_changedPagingInfo($event)"></cmm-paging>
+        </tab>
+      </tabset>
+    </div>
+    <!-- GridList End -->
+
+    <div class="box-header"><!-- SubTitle-->
+      <h4 class="subtitle"><span>{{ 'T_DTL_CN' | translate }}</span></h4>
+      <div class="box-tools pull-right">
+        <cmm-button [type]="'HIST'" (click)="click_History()"></cmm-button>
+      </div>
+    </div>
+
+    <!-- Input Form Start -->
+    <fieldset [disabled]="!detlEdit">
+    <form class="form-horizontal" [formGroup]="detlForm">
+      <div class="box-body no-padding form-2">
+        
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_ntcPtCd'" [label]="'L_NTC_PT'" [required]="true"></cmm-label><!--공지유형코드 -->
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-radiobox [name]="'detlForm_ntcPtCd'" formControlName="ntcPtCd" [(ngModel)]="detlVo.ntcPtCd" [codeId]="'POT_0052'" (changed)="event_changeNtcPtCd()"></cmm-radiobox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_inputTrgtAppClsfCdVal'" [label]="'L_APP_CLSF_CD'" [required]="true"></cmm-label><!-- 응용분류코드 -->
+            </div>
+            <div class="col-sm-10 input-group"><!-- 개별공지 -->
+              <cmm-checkbox *ngIf="detlVo.ntcPtCd !== '02'" [name]="'detlForm_inputTrgtAppClsfCdVal'" formControlName="inputTrgtAppClsfCdVal" [(ngModel)]="detlVo.inputTrgtAppClsfCdVal" [codeId]="'COM_0033'" [addItem]="'all'"></cmm-checkbox>
+              <cmm-checkbox *ngIf="detlVo.ntcPtCd === '02'" [name]="'detlForm_inputTrgtAppClsfCdVal'" formControlName="inputTrgtAppClsfCdVal" [(ngModel)]="detlVo.inputTrgtAppClsfCdVal" [codeId]="'COM_0033'" [addItem]="'all'" [removeItem]="'TRD'"></cmm-checkbox> <!-- 개별공지: 기관대상공지로서 대민포털은 제외함. -->
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_orgnCd'" [label]="'L_ORGN_CD'"  [required]="detlVo.ntcPtCd === '02'"></cmm-label><!-- 조직관리코드 -->
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-modal-multi #orgnTpMltPopup
+                [name]="'detlForm_orgnCd'" formControlName="orgnCd" [(ngModel)]="detlVo.orgnCd"
+                [readOnly]="detlVo.ntcPtCd == '01'"
+                (popup)="click_popupOrgnTpMltPopup(orgnTpMltPopup)">
+              </cmm-modal-multi>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_ntcTpCd'" [label]="'L_NTCN_TP'" [required]="true"></cmm-label><!-- 공지구분코드  -->
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-selectbox [name]="'detlForm_ntcTpCd'" formControlName="ntcTpCd" [(ngModel)]="detlVo.ntcTpCd" [codeId]="'POT_0004'" [addItem]="'select'" [labelType]="'CodeLabel'" [readOnly]="!detlEdit"></cmm-selectbox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_ntcTtle'" [label]="'L_TTLE'" [required]="true"></cmm-label><!-- 제목 -->
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-textinput [name]="'detlForm_ntcTtle'" formControlName="ntcTtle" [(ngModel)]="detlVo.ntcTtle" cmmValid></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_ntcCn'" [label]="'L_CN'" [required]="true"></cmm-label><!-- Détail 내용 -->
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-textarea [name]="'detlForm_ntcCn'" formControlName="ntcCn" [(ngModel)]="detlVo.ntcCn" [rows]="10" cmmValid></cmm-textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_ppupBltnYn'" [label]="'L_PPUPZONE_BLTN_YN'" [required]="true"></cmm-label><!-- 팝업존게시여부 -->
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-radiobox [name]="'detlForm_ppupBltnYn'" formControlName="ppupBltnYn" [(ngModel)]="detlVo.ppupBltnYn" [codeId]="'COM_0016'"></cmm-radiobox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_aprvDt'" [label]="'L_APRV_DTTM'"></cmm-label><!-- 결재처리일시 -->
+            </div>
+            <div class="col-sm-4 input-group txt-one">
+              <span>{{detlVo.aprvDt}}</span>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_mdpnNm'" [label]="'L_NTC_ITT'"></cmm-label><!-- 공지기관 -->
+            </div>
+            <div class="col-sm-4 input-group txt-one">
+              <span>{{detlVo.mdpnIttNm}}</span>
+            </div>            
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_makeDttm'" [label]="'L_MAKE_DTTM'"></cmm-label><!-- 작성일자 -->
+            </div>
+            <div class="col-sm-4 input-group txt-one">
+              <span>{{detlVo.makeDttm | cmmTimestamp}}</span>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlForm_mdpnNm'" [label]="'L_MDPN'"></cmm-label><!-- 작성자 -->
+            </div>
+            <div class="col-sm-4 input-group txt-one">
+              <span>{{detlVo.mdpnNm}}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'L_ATCH'" ></cmm-label>
+            </div>
+            <div class="col-sm-10 input-group">
+              <cmm-file-multiupload #fileUploader [bsopClsfCd]="'POT'" [readOnly]="!detlEdit" [oppbYn]="'Y'"></cmm-file-multiupload>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+    </fieldset>
+
+    <div class="box-footer">
+      <cmm-button [type]="'NEW'" [label]="'B_NEW'" (click)="click_New()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'RGSR'" [label]="'B_RGSR'" (click)="click_Regist()" [disabled]="! isRegist"></cmm-button>
+        <cmm-button [type]="'ATR'" [label]="'B_ATR'" (click)="click_Update()" [disabled]="isRegist || detlVo.prcsSttsCd === 'I01' || detlVo.prcsSttsCd === 'N03' || detlVo.prcsSttsCd === 'J03'"></cmm-button>
+        <cmm-button [type]="'WARN'" [label]="'B_EMRG_NTC'" (click)="click_emrgRegist()" [disabled]="isRegist || detlVo.prcsSttsCd === 'I01' || detlVo.prcsSttsCd === 'J03' || detlVo.prcsSttsCd === 'N03' || !ntcManagerYn"></cmm-button>
+        <cmm-button [type]="'POPUP'" [label]="'B_APRV_RQST'" (click)="click_aprvPrcs()" [disabled]="isRegist || detlVo.prcsSttsCd === 'I01' || detlVo.prcsSttsCd === 'J03' || detlVo.prcsSttsCd === 'N03'"></cmm-button>
+        <cmm-button [type]="'WARN'" [label]="'B_CNCL_NTC'" (click)="click_cancle()" [disabled]="isRegist || !detlVo.ntcMtrSrno || !cnclYn || detlVo.prtlBltnYn !== 'Y' || detlVo.prcsSttsCd !== 'N03'"></cmm-button>
+        <cmm-button [type]="'DEL'" [label]="'B_DEL'" (click)="click_Delete()" [disabled]="isRegist || !detlVo.ntcMtrSrno || detlVo.prcsSttsCd === 'I01' || detlVo.prcsSttsCd === 'N03'"></cmm-button><!-- 결재요청, 결재완료건은 삭제 불가 -->
+      </div>
+    </div>
+
+  </div>
+
+</section>
+<!-- /.content -->

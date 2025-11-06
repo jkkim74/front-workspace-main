@@ -1,0 +1,25 @@
+<div class="input-group" id="{{name}}">
+  <div class="input-group-addon" [ngClass]="{noApply: readOnly}" (click)="click_dateShowDropdowns()">
+    <i class="fa fa-calendar" style="margin-left: -7px;"></i>
+  </div>
+  <input type="text" class="form-control" [ngStyle]="{height: inputHeight}" autocomplete='off'
+    name="{{name}}" id="dt_{{name}}" (change)="dateChange()"
+    [readOnly]="readOnly" [disabled]="readOnly" style="font-size: 14px;">
+  <div class="input-group-addon" [ngClass]="{noApply: readOnly}" (click)="pop.toggle()" style="border-left:0; border-right:0;">
+    <i class="fa fa-clock-o" style="margin-left: -7px;"></i>
+  </div>
+  <div class="time-input no-padding bootstrap-timepicker" [ngStyle]="{height: inputHeight}">
+    <input #pop="bs-popover" name="{{name}}" id="tm_{{name}}" class="form-control" autocomplete='off'
+      [ngModel]="tm_value" (ngModelChange)= "time_changeValue($event)" (blur)="event_timeBlur($event)"
+      [popover]="popTemplate" [outsideClick]="true" placement="bottom" [disabled]="readOnly" [ngStyle]="{height: inputHeight}" style="font-size: 14px;"/>
+    <span class="form-control-clear fa fa-remove form-control-feedback"
+      [ngClass]="{'direction-rtl': direction === 'rtl'}"    
+      aria-hidden="true" *ngIf="value !== '' && !readOnly" (click)="click_clear()" [ngStyle]="{height: inputHeight}"></span>
+  </div>
+</div>
+<ng-template #popTemplate>
+  <timepicker [showMeridian]="meridian" [showSeconds]="seconds" [disabled]="readOnly" dir="ltr"
+    [minuteStep]="minuteStep" [secondsStep]="secondsStep"
+    [ngModel]="time" (ngModelChange)= "time_changeTime($event)">
+  </timepicker>
+</ng-template>

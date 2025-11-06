@@ -1,0 +1,86 @@
+<cmm-loading-spinner></cmm-loading-spinner>
+<div class="modal-info" cmmRtl>
+  
+  <div class="modal-header">
+    <h4 class="modal-title pull-left">{{title|translate}}</h4>
+    &nbsp;&nbsp;<small>{{scrnId}}</small>
+    <button type="button" class="close pull-right" aria-label="Close" (click)="click_Close($event)">
+      <i class="fa fa-close"></i>
+    </button>
+  </div>
+  <div class="box-body">
+
+    <!-- Search Form Start -->
+    <form class="form-horizontal" [formGroup]="searchForm">
+      <div class="box box-info">
+        <div class="box-body no-padding form-2">
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'coDclrCd'" [label]="'L_CO_DCLR_CD'"></cmm-label><!-- Code de déclaration d'entreprise  !== 업체신고코드 ==! -->
+              </div>
+              <div class="input-group col-sm-4">
+                <cmm-textinput [name]="'coDclrCd'" formControlName="coDclrCd" [(ngModel)]="searchVo.coDclrCd"></cmm-textinput>
+              </div>
+
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'coDclrTpCd'" [label]="'L_CO_TP_CD'"></cmm-label><!-- Type de déclaration d'entreprise  !== 업체신고유형 ==! -->
+              </div>
+              <div class="input-group col-sm-4">
+                <cmm-selectbox [name]="'coDclrTpCd'" [addItem]="'select'" formControlName="coDclrTpCd" [itemSource]="coDclrTpCdList" [(ngModel)]="searchVo.coDclrTpCd" [readOnly]="true"></cmm-selectbox>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="row no-margin">
+            <div class="form-group form-group-sm">
+
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'tin'" [label]="'L_TIN'"></cmm-label><!-- N° de RCCM  !== 사업자등록번호 ==! -->
+              </div>
+              <div class="input-group col-sm-4">
+                <cmm-textinput [name]="'tin'" formControlName="tin" [(ngModel)]="searchVo.tin"></cmm-textinput>
+              </div>
+
+              <div class="col-sm-2 control-label2 label2_tit">
+                <cmm-label [for]="'coNm'" [label]="'L_CO_NM_1'"></cmm-label><!-- Nom de l'entreprise  !== 업체명 ==! -->
+              </div>
+              <div class="input-group col-sm-4">
+                <cmm-textinput [name]="'coNm'" formControlName="coNm" [(ngModel)]="searchVo.coNm"></cmm-textinput>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+        <div class="box-footer">
+          <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button><!-- Initialiser  !== 초기화 ==! -->
+          <div class="pull-right">
+            <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button><!-- Voir  !== 조회 ==! -->
+          </div>
+        </div>
+      </div>
+    </form>
+    <!-- Search Form End -->
+
+    <div class="box">
+      <cmm-wj-flex-grid #flexGrid
+        [itemsSource]="gridList"
+        [isReadOnly]="true"
+        (initialized)="event_initGrid(flexGrid)"
+        (dblclick)="click_selectGrid($event)"
+        (selectionChanged)="event_selectGrid($event)">
+      </cmm-wj-flex-grid>
+      <cmm-paging #paging (onChangePagingInfo)="event_changedPagingInfo($event)"></cmm-paging>
+    </div>
+
+  </div>
+  <div class="modal-footer">
+    <cmm-button [type]="'OUTLINE'" [label]="'B_APLY'" (click)="click_Confirm($event)"></cmm-button>
+    <cmm-button [type]="'OUTLINE'" [label]="'B_CLS'" (click)="click_Close($event)"></cmm-button>
+  </div>
+    
+</div>

@@ -1,0 +1,6 @@
+.wijmo-select{
+  position: relative; 
+  height: 25px; 
+  top: -3px; 
+  overflow-y: hidden;
+}

@@ -1,0 +1,99 @@
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+    <!-- Search Form Start -->
+    <div class="box box-info">
+        <form class="form-horizontal" [formGroup]="searchForm">
+            <div class="box-body no-padding form-2">
+
+                <div class="row no-margin">
+                    <div class="form-group form-group-sm">
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label
+                            [for]="'searchForm_makeDt'"
+                            [label]="'조회기간'"
+                            ></cmm-label
+                            ><!-- 임대시작일 -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-daterange
+                            [name]="'searchForm_makeDt'"
+                            [daterange]="searchRange"
+                            (changed)="event_changedRange($event)"
+                            ></cmm-daterange>
+                        </div>
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_rentlOffCd'" [label]="'L_RTL_OFFC'"></cmm-label><!-- 임대사업소 -->
+                          </div>
+                          <div class="col-sm-4 input-group">
+                            <cmm-selectbox [name]="'searchForm_rentlOffCd'" formControlName="rentlOffCd"
+                              (keydown.enter)="click_Search(0)" [addItem]="'all'" [codeId]="'POT_0070'"
+                              [(ngModel)]="detlVo.rentlOffCd"></cmm-selectbox>
+                          </div>
+                    </div>
+                </div>
+
+                   
+
+
+            </div>
+        </form>
+        <div class="box-footer btn-groups">
+            <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+            <div class="pull-right">
+                <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search(0)"></cmm-button>
+            </div>
+        </div>
+    </div>
+    <!-- Search Form End -->
+
+    <div class="box">
+        <div class="box-header btn-groups">
+            <cmm-button [type]="'XLS'" [size]="'SM'" [label]="'B_XLS_DWNL'"
+            (click)="exportExcel(flexGrid, '단기임대 임대실적', 'N', rentlOffCd, searchDate)"></cmm-button>
+            <cmm-button [type]="'PDF'" [size]="'SM'" [label]="'B_PDF_DWNL'" 
+            (click)="exportPdf(flexGrid, '단기임대 임대실적')"></cmm-button>
+        </div>
+
+        <!-- GridList Start -->
+        
+        <div class="box-body no-padding">
+            <wj-flex-grid #grid [itemsSource]="gridList" [allowMerging]="'All'" [isReadOnly]="true" (initialized)="onInitialized(grid)"
+            [alternatingRowStep]="0" [autoGenerateColumns]="false">
+            <wj-flex-grid-column [binding]="'rentlOffCd'" [header]="'사업소'" [width]="'*'" [allowMerging]=true ></wj-flex-grid-column>
+            <wj-flex-grid-column [binding]="'name'" [header]="'구분'" [width]="'*'"></wj-flex-grid-column>
+            <wj-flex-grid-column [binding]="'mchnFormNmCount'" [header]="'기종'" [width]="'*'"></wj-flex-grid-column>
+            <wj-flex-grid-column [binding]="'mchnIdCount'" [header]="'대수'" [width]="'*'"></wj-flex-grid-column>
+            <wj-flex-grid-column [binding]="'ycgMbrNoCount'" [header]="'농가'" [width]="'*'"></wj-flex-grid-column>
+            <wj-flex-grid-column [binding]="'rentlPredSum'" [header]="'일수'"[width]="'*'" ></wj-flex-grid-column>
+            <wj-flex-grid-column [binding]="'dlvryTypeSum'" [header]="'배송건수'" [width]="'*'"></wj-flex-grid-column>
+            <wj-flex-grid-column [binding]="'wkLoadSum'" [header]="'작업면적(ha)'" [width]="'*'"></wj-flex-grid-column>
+            <wj-flex-grid-column [binding]="'payAmtSum'" [header]="'임대료'" [width]="'*'"></wj-flex-grid-column>
+            <wj-flex-grid-column [binding]="'dlvryAmtSum'" [header]="'배송료'" [width]="'*'"></wj-flex-grid-column>
+            <wj-flex-grid-column [binding]="'sumAmt'" [header]="'계'" [width]="'*'"></wj-flex-grid-column>
+            <wj-flex-grid-column [binding]="'payMethCdSum'" [header]="'카드결제금액'" [width]="'*'"></wj-flex-grid-column>
+            <wj-flex-grid-column [binding]="'faxNo'" [header]="'비고'" [width]="'*'"></wj-flex-grid-column>
+        </wj-flex-grid>
+
+            <div style="display:none">
+                <wj-list-box #columnPicker class="column-picker"
+                    (click)="onSaveStateClick()"
+                    (dragstart)="handleDragStart($event)"
+                    (dragover)="handleDragOver($event)"
+                    (drop)="handleDrop($event)"
+                    (dragend)="handleDragEnd($event)">
+                </wj-list-box>
+            </div>
+            <cmm-paging2 #paging></cmm-paging2>
+            <cmm-excel-export #group_excelExport></cmm-excel-export>
+        </div>
+        <cmm-button [type]="'NEW'" [label]="'B_SAVE_RESET'" (click)="onResetStateClick()"></cmm-button>
+        <!-- GridList End -->
+        <!-- <cmm-button [type]="'NEW'" [label]="'B_SAVE_GRID'" (click)="onSaveStateClick()"></cmm-button> -->
+    </div>
+    <div id="grid" style="visibility:hidden"></div>
+
+
+</section>
+<!-- /.content -->

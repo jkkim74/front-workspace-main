@@ -1,0 +1,162 @@
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+    <!-- Search Form Start -->
+    <div class="box box-info">
+        <form class="form-horizontal" [formGroup]="searchForm">
+            <div class="box-body no-padding form-2">   
+            <!-- <div class="row no-margin">
+                <div class="col-sm-2 control-label2 label2_tit">
+                    <cmm-label [for]="'searchForm_selectDt'" [label]="'조회단위'"></cmm-label><!-- 조건단위 
+                </div>
+                <div class="col-sm-10 input-group">
+                    <cmm-radiobox 
+                    [name]="'searchForm_selectDt'" 
+                    formControlName="selectDt" 
+                    [(ngModel)]="searchVo.selectDt" 
+    
+                    [codeId]="'COM_0111'"></cmm-radiobox>
+                </div>
+            </div> -->
+                            <div class="row no-margin" >
+                                <div class="col-sm-2 control-label2 label2_tit">
+                                    <cmm-label [for]="'searchForm_yearinput'" [label]="'조회기간'"></cmm-label>
+                                </div>
+                                <div class="col-sm-5 input-group">
+                                    <cmm-yearinput [name]="'form_yearinput'" formControlName="yearFirstInput" [(ngModel)]="searchVo.yearFirstInput"></cmm-yearinput>
+                                </div>
+                                <div class="col-sm-5 input-group">
+                                    <cmm-yearinput [name]="'searchForm_yearinput'" formControlName="yearEndInput" [(ngModel)]="searchVo.yearEndInput"></cmm-yearinput>
+                                </div>
+                            </div>
+                            <!-- <div class="row no-margin" *ngIf="isLong2">
+                                <!--<div class="col-sm-2 control-label2 label2_tit">
+                                    <cmm-label [for]="'searchForm_yearinput'" [label]="'작업일'"></cmm-label>
+                                </div>
+                                <div class="col-sm-10 input-group">
+                                    <cmm-yearinput [name]="'searchForm_yearinput'" formControlName="yearinput" [(ngModel)]="searchVo.yearinput"></cmm-yearinput>
+                                </div> 
+                            </div>
+                            <div class="row no-margin" *ngIf="isLong3">
+                                <div class="col-sm-2 control-label2 label2_tit">
+                                    <cmm-label [for]="'searchForm_makeDt'" [label]="'작업일'"></cmm-label> <!--작업일 
+                                </div>
+                                <div class="col-sm-10 input-group">
+                                    <cmm-daterange [name]="'searchForm_makeDt'" [daterange]="searchRange" (changed)="event_changedRange($event)"></cmm-daterange>
+                                </div>
+                            </div> -->
+                </div>
+        </form>
+        <div class="box-footer btn-groups">
+            <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+            <div class="pull-right">
+                <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+            </div>
+        </div>
+    </div>
+    <!-- Search Form End -->
+
+    <div class="box">
+        <div class="box-header btn-groups">
+            <cmm-button [type]="'XLS'" [size]="'SM'" [label]="'B_XLS_DWNL'"
+            (click)="exportExcel(flexGrid, '농기계 구매 실적')"></cmm-button>
+            <cmm-button [type]="'PDF'" [size]="'SM'" [label]="'B_PDF_DWNL'" 
+            (click)="exportPdf(flexGrid, '농기계 구매 실적')"></cmm-button>
+            <div class="pull-right">
+                <!-- <cmm-button [type]="'NEW'" [label]="'B_NEW'" (click)="click_New()"></cmm-button> -->
+            </div>
+        </div>
+        <!-- GridList Start -->
+        <!-- <div class="box-body no-padding" *ngIf="isIn"> -->
+            <cmm-wj-flex-grid *ngIf="isIn"
+                #flexGrid [itemsSource]="gridList" 
+                [isReadOnly]="true"
+                [allowSorting]="'MultiColumn'"
+                [allowDragging]="true"
+                [headersVisibility]="'All'"
+                [refreshOnEdit] = "false"
+                [displayRowCnts] = "15"
+                (click) = "onSaveStateClick()" 
+                (dragend)="onSaveStateClick()"
+                (click)="event_clickGrid($event)"
+                (initialized)="event_initGrid(flexGrid)">
+            </cmm-wj-flex-grid>
+
+            <div style="display:none">
+                <wj-list-box #columnPicker class="column-picker"
+                    (click)="onSaveStateClick()"
+                    (dragstart)="handleDragStart($event)"
+                    (dragover)="handleDragOver($event)"
+                    (drop)="handleDrop($event)"
+                    (dragend)="handleDragEnd($event)">
+                </wj-list-box>
+            </div>
+            <cmm-paging2 *ngIf="isIn" #paging></cmm-paging2>
+            <cmm-excel-export #group_excelExport></cmm-excel-export>
+        <!-- </div> -->
+        <!-- GridList End -->
+        <!-- <cmm-button [type]="'NEW'" [label]="'B_SAVE_GRID'" (click)="onSaveStateClick()"></cmm-button> -->
+
+    </div>
+    <div id="grid" style="visibility:hidden"></div>
+
+    <!-- <div style="width: 20%; align-self: end; padding-right: 1rem; padding-top: 0.5rem;"> -->
+        <!-- <form class="form-horizontal" [formGroup]="searchForm"> -->
+            <!-- <cmm-selectbox  -->
+                <!-- [name]="'searchForm_dateType'"  -->
+                <!-- formControlName="dateType"  -->
+                <!-- [codeId]="'COM_0113'"  -->
+                <!-- //(changed) = "changed_getData($event)"  -->
+                <!-- [(ngModel)]="searchVo3.dateType"> -->
+            <!-- </cmm-selectbox> -->
+<!--  -->
+        <!-- </form> -->
+    <!-- </div> -->
+    <div class="container-fluid">
+        <div class="form-group" [ngStyle]="{'display': display}">
+            <p>
+                <button class="btn btn-default" (click)="export('png')">그래프 다운로드</button>
+            </p>
+            <wj-flex-chart
+            #theChart
+            [chartType]="'Column'"
+            [itemsSource]="dataList"
+            [bindingX]="'date'"
+            [header]="chartHeader"
+            [tooltipContent]="tooltipContent"
+            style="width: -webkit-fill-available; padding-right: 1rem !important; padding-left: 1rem !important;">
+            <wj-flex-chart-legend [position]="'Bottom'"></wj-flex-chart-legend>
+            <wj-flex-chart-axis 
+            [wjProperty]="'axisX'"></wj-flex-chart-axis>
+            <wj-flex-chart-series [name]="'보유갯수'" [binding]="'total_count'">
+                <wj-flex-chart-axis 
+                    #axisY 
+                    wjProperty="axisY" 
+                    position="Right" 
+                    title="농기계 보유량" 
+                    [min] = "0"
+                    [axisLine]="true">
+                </wj-flex-chart-axis>
+            </wj-flex-chart-series>
+                <wj-flex-chart-axis 
+                    #axisY 
+                    wjProperty="axisY" 
+                    title="총금액" 
+                    [min] = "0"
+                    [axisLine]="true">
+                </wj-flex-chart-axis>
+                <wj-flex-chart-series [name]="'총금액'" [binding]="'total_price'" [chartType]="'LineSymbols'"></wj-flex-chart-series>
+        </wj-flex-chart>
+        </div>
+    </div>
+
+
+
+    
+
+
+
+
+</section>
+<!-- /.content -->

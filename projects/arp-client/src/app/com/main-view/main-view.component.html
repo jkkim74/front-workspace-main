@@ -1,0 +1,187 @@
+  <!--content-->
+  <div class="wrap main-wrap" id="app">
+    <!--section1-->
+    <section class="section1">
+      <div class="swiper mySwiper main-swiper">
+        <div class="swiper-wrapper">
+          <!-- <div class="swiper-slide swiper-slide1">
+            <div class="inner">
+              <h1 class="tit-style01">
+                의성군 농기계 임대사업에 <br />
+                오신걸 환영합니다
+              </h1>
+              <p class="txt-style01">
+                의성군 농기계임대사업소에는 128종 <br />
+                514대의 임대장비가 준비되어 있습니다
+              </p>
+              <div class="search-box">
+                <input type="search" placeholder="임대장비를 입력하세요" />
+                <button>
+                  <img src="assets/img/icon/ico-search.svg" alt="검색 아이콘" />
+                </button>
+              </div>
+            </div>
+          </div> -->
+          <div class="swiper-slide swiper-slide2">
+            <div class="inner">
+              <h1 class="tit-style01">
+                의성군 농기계 임대사업에 <br />
+                오신걸 환영합니다
+              </h1>
+              <p class="txt-style01">
+                의성군 농기계임대사업소에는 {{group}}종 <br />
+                {{all}}대의 임대장비가 준비되어 있습니다
+              </p>
+              <!-- <div class="search-box">
+                <input type="search" placeholder="임대장비를 입력하세요" />
+                <button>
+                  <img src="assets/img/icon/ico-search.svg" alt="검색 아이콘" />
+                </button>
+              </div> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!--section2-->
+    <section class="section2">
+      <div class="inner">
+        <!-- <h2 class="tit-style02">의성군 농기계 임대사업 소식</h2> -->
+        <div class="grid-wrap">
+          <div class="left-box">
+            <div class="top-box box-style">
+              <h3 class="tit-style03">분소별 예약하기</h3>
+              <div class="top-con">
+                <div class="icon-box">
+                  <img src="assets/img/main/calendar-icon.png" alt="달력 아이콘" />
+                </div>
+                <div class="link-box">
+                  <a routerLink="/arp/apply/OFF001" (keydown.enter)="enter('/arp/apply/OFF001')">
+                    본소
+                    <img src="assets/img/main/long-arrow.svg" alt="화살표 아이콘" />
+                  </a>
+                  <a routerLink="/arp/apply/OFF002" (keydown.enter)="enter('/arp/apply/OFF002')">
+                    안계
+                    <img src="assets/img/main/long-arrow.svg" alt="화살표 아이콘" />
+                  </a>
+                  <a routerLink="/arp/apply/OFF003" (keydown.enter)="enter('/arp/apply/OFF003')">
+                    금성
+                    <img src="assets/img/main/long-arrow.svg" alt="화살표 아이콘" />
+                  </a>
+                  <a routerLink="/arp/apply/OFF004" (keydown.enter)="enter('/arp/apply/OFF004')">
+                    점곡
+                    <img src="assets/img/main/long-arrow.svg" alt="화살표 아이콘" />
+                  </a>
+                  <a routerLink="/arp/apply/OFF005" (keydown.enter)="enter('/arp/apply/OFF005')">
+                    다인
+                    <img src="assets/img/main/long-arrow.svg" alt="화살표 아이콘" />
+                  </a>
+                  <a routerLink="/arp/apply/OFF006" (keydown.enter)="enter('/arp/apply/OFF006')">
+                    안평
+                    <img src="assets/img/main/long-arrow.svg" alt="화살표 아이콘" />
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="bottom-box box-style">
+              <h3 class="tit-style03">사업소 안내</h3>
+              <ul class="bottom-con">
+                <li>
+                  <p class="txt-style02">본소</p>
+                  <p class="txt-style03">054-830-6744</p>
+                  <p class="txt-style04">
+                    <img src="assets/img/main/ic-check.svg" alt="체크아이콘" />
+                    경상북도 의성군 봉양면 경북대로5225
+                  </p>
+                </li>
+                <li>
+                  <p class="txt-style02">안계</p>
+                  <p class="txt-style03">054-830-6484</p>
+                  <p class="txt-style04">
+                    <img src="assets/img/main/ic-check.svg" alt="체크아이콘" />
+                    경상북도 의성군 안계면 서부로 1800
+                  </p>
+                </li>
+              </ul>
+              <ul class="bottom-con">
+                <li>
+                  <p class="txt-style02">금성</p>
+                  <p class="txt-style03">054-830-6483</p>
+                  <p class="txt-style04">
+                    <img src="assets/img/main/ic-check.svg" alt="체크아이콘" />
+                    경상북도 의성군 금성면 탑운길 115
+                  </p>
+                </li>
+                <li>
+                  <p class="txt-style02">점곡</p>
+                  <p class="txt-style03">054-830-6482</p>
+                  <p class="txt-style04">
+                    <img src="assets/img/main/ic-check.svg" alt="체크아이콘" />
+                    경상북도 의성군 점곡면 동변길 159
+                  </p>
+                </li>
+              </ul>
+              <ul class="bottom-con">
+                <li>
+                  <p class="txt-style02">다인</p>
+                  <p class="txt-style03">054-830-6755</p>
+                  <p class="txt-style04">
+                    <img src="assets/img/main/ic-check.svg" alt="체크아이콘" />
+                    경상북도 의성군 다인면 비안다인로 1786-5
+                  </p>
+                </li>
+                <li>
+                  <p class="txt-style02">안평</p>
+                  <p class="txt-style03">054-830-6743</p>
+                  <p class="txt-style04">
+                    <img src="assets/img/main/ic-check.svg" alt="체크아이콘" />
+                    경상북도 의성군 안평면 봉호로 1010
+                  </p>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="right-box box-style">
+            <h3 class="tit-style03">공지사항</h3>
+            <div class="notice-list">
+              <div class="notice-item">
+                <a (click)="event_select1()"  (keydown.enter)="event_select1()" tabindex="0">
+                  <p class="new">{{noticeNew_1}}</p>
+                  <div class="notice-con">
+                    <div class="top">
+                      <h4 class="title tit-style04">
+                        {{this.noticeTitle_1}}
+                      </h4>
+                      <p class="date txt-style02">{{this.noticeTime_1}}</p>
+                    </div>
+                    <p class="txt txt-style02">
+                      {{this.noticeBody_1}}
+                    </p>
+                  </div>
+                </a>
+              </div>
+              <div class="notice-item">
+                <a (click)="event_select2()" (keydown.enter)="event_select2()"tabindex="0">
+                  <p class="new">{{noticeNew_2}}</p>
+                  <div class="notice-con">
+                    <div class="top">
+                      <h4 class="title tit-style04">
+                        {{this.noticeTible_2}}
+                      </h4>
+                      <p class="date txt-style02">{{this.noticeTime_2}}</p>
+                    </div>
+                    <p class="txt txt-style02">
+                      {{this.noticeBody_2}}
+                    </p>
+                  </div>
+                </a>
+              </div>
+            </div>
+            <div class="notice-more">
+              <a routerLink="/arp/notice"> 더보기 </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>

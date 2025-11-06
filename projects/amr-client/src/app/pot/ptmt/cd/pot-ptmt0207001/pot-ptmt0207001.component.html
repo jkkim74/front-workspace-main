@@ -1,0 +1,310 @@
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+	<!-- Search Form Start -->
+  <div class="box box-info">
+    <form class="form-horizontal" [formGroup]="searchForm">
+      <div class="box-body no-padding form-2">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searComnCd'" [label]="'L_COMN_CD'"></cmm-label><!-- 공통코드 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'searComnCd'" formControlName="searComnCd" [(ngModel)]="searchVo.searComnCd" cmmValid [inputType]="'UPPER'"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searComnCdNm'" [label]="'L_COMN_CD_NM'"></cmm-label><!-- 공통코드명 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'searComnCdNm'" formControlName="searComnCdNm" [(ngModel)]="searchVo.searComnCdNm" cmmValid></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searCdVdval'" [label]="'L_CD_VDVAL'"></cmm-label><!-- 코드유효값 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'searCdVdval'" formControlName="searCdVdval" [(ngModel)]="searchVo.searCdVdval" cmmValid [inputType]="'UPPER'"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searCdVdvalNm'" [label]="'L_CD_VDVAL_NM'"></cmm-label><!-- 코드유효값명 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'searCdVdvalNm'" formControlName="searCdVdvalNm" [(ngModel)]="searchVo.searCdVdvalNm" cmmValid></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+      </div>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="box-header"><!-- SubTitle-->
+      <h4 class="subtitle"><span>{{ 'T_COMN_CD_LST' | translate }}</span></h4><!-- 공통코드 목록 -->
+    </div>
+    <div class="box-body no-padding">
+			<cmm-wj-flex-grid #flexGrid
+        [itemsSource]="comnCdList"
+        [isReadOnly]="true"
+        (initialized)="event_initGrid(flexGrid)"
+        (selectionChanged)="event_selectGrid($event)">
+      </cmm-wj-flex-grid>
+      <cmm-paging #paging (onChangePagingInfo)="event_changedPagingInfo($event)"></cmm-paging>
+    </div>
+
+    <div class="box-header">
+      <h4 class="subtitle"><span>{{ 'T_COMN_CD_DTL_CN' | translate }}</span></h4><!-- 공통코드 상세내역 -->
+      <div class="box-tools pull-right">
+        <cmm-button [type]="'HIST'" (click)="click_History()"></cmm-button>
+      </div>
+    </div>
+    <fieldset [disabled]="!comnEdit">
+    <form class="form-horizontal" [formGroup]="comnCdForm">
+      <div class="box-body no-padding form-2">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'comnCdForm_bsopClsfCd'" [label]="'L_BSOP_CLSF_CD_NM'" [required]="true"></cmm-label><!-- 업무분류코드명 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'comnCdForm_bsopClsfCd'" formControlName="bsopClsfCd" [(ngModel)]="comnCdVo.bsopClsfCd" [codeId]="'COM_0022'" [addItem]="'select'" (changed)="event_changeBsopClsfCd($event)"></cmm-selectbox>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'comnCdForm_comnCd'" [label]="'L_COMN_CD'"></cmm-label><!-- 공통코드-->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'comnCdForm_comnCd'" formControlName="comnCd" [(ngModel)]="comnCdVo.comnCd" cmmValid [inputType]="'UPPER'" [readOnly]="true"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="box-body no-padding form-2 bottom-border">
+          <div formArrayName="langList" class="multirow_add">
+            <div class="row no-margin" *ngFor="let item of comnCdVo.langList; let i=index;" [formGroupName]="i">
+              <div class="form-group form-group-sm">
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [for]="'comnCdForm_langCn_'+item.langCd" [label]="'L_LANG_'+item.langCd" [required]="(item.langCd === pDmscLangCd)"></cmm-label>
+                </div>
+                <div class="input-group col-sm-10">
+                  <cmm-textinput [name]="'comnCdForm_langCn_'+item.langCd" formControlName="langCn" [(ngModel)]="comnCdVo.langList[i].langCn"></cmm-textinput>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'comnCdForm_uprComnCd'" [label]="'L_UPR_COMN_CD'"></cmm-label><!-- 상위공통코드 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'comnCdForm_uprComnCd'" formControlName="uprComnCd" [(ngModel)]="comnCdVo.uprComnCd" [itemSource]="uprComnCdList" [addItem]="'select'"></cmm-selectbox>
+            </div>
+            <div class="input-group col-sm-6"></div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'comnCdForm_cdDesc'" [label]="'L_COMN_CD_DESC'"></cmm-label><!-- 공통코드설명 -->
+            </div>
+            <div class="input-group col-sm-10">
+              <cmm-textarea [name]="'comnCdForm_cdDesc'" formControlName="cdDesc" [(ngModel)]="comnCdVo.cdDesc" cmmValid [rows]="3"></cmm-textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'comnCdForm_xtrnOfrYn'" [label]="'L_XTRN_OFR_YN'" [required]="true"></cmm-label><!-- 외부제공여부 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-radiobox [name]="'comnCdForm_xtrnOfrYn'" formControlName="xtrnOfrYn" [(ngModel)]="comnCdVo.xtrnOfrYn" [codeId]="'COM_0016'"></cmm-radiobox>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'comnCdForm_useYn'" [label]="'L_USE_YN'" [required]="true"></cmm-label><!-- 사용여부 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-radiobox [name]="'comnCdForm_useYn'" formControlName="useYn" [(ngModel)]="comnCdVo.useYn" [codeId]="'COM_0016'"></cmm-radiobox>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+    </fieldset>
+    <div class="box-footer">
+      <cmm-button [type]="'NEW'" [label]="'B_NEW'" (click)="click_New()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'RGSR'" [label]="'B_RGSR'" (click)="click_Regist()" [disabled]="! comnRegist"></cmm-button>
+        <cmm-button [type]="'ATR'" [label]="'B_ATR'" (click)="click_Update()" [disabled]="comnRegist"></cmm-button>
+        <cmm-button [type]="'DEL'" [label]="'B_DEL'" (click)="click_Delete()" [disabled]="comnRegist"></cmm-button>
+      </div>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="box-header"><!-- SubTitle-->
+      <h4 class="subtitle"><span>{{ 'T_COMN_CD_DTL_LST' | translate }}</span></h4><!-- 공통코드상세 목록 -->
+    </div>
+    <!-- GridList Start -->
+    <div class="box-body no-padding">
+      <cmm-wj-flex-grid #detlGrid
+        [itemsSource]="detlCdList"
+        [isReadOnly]="true"
+        (initialized)="event_detl_initGrid(detlGrid)"
+        (selectionChanged)="event_detl_selectGrid($event)">
+      </cmm-wj-flex-grid>
+      <cmm-paging #detlPaging (onChangePagingInfo)="event_detl_changedPagingInfo($event)"></cmm-paging>
+    </div>
+    <!-- GridList End -->
+
+    <div class="box-header">
+      <h4 class="subtitle"><span>{{ 'T_COMN_CD_DTL_DTL_CN' | translate }}</span></h4><!-- 공통코드상세 상세내역 -->
+      <div class="box-tools pull-right">
+        <cmm-button [type]="'HIST'" (click)="click_HistoryDetl()"></cmm-button>
+      </div>
+    </div>
+    <fieldset [disabled]="!detlEdit">
+    <form class="form-horizontal" [formGroup]="detlCdForm">
+      <div class="box-body no-padding form-2">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlCdForm_detlCdVdval'" [label]="'L_CD_VDVAL'" [required]="true"></cmm-label><!-- 코드유효값 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'detlCdForm_detlCdVdval'" formControlName="detlCdVdval" [(ngModel)]="detlCdVo.detlCdVdval" cmmValid [inputType]="'UPPER'" [readOnly]="!detlRegist"></cmm-textinput>
+            </div>
+            <div class="col-sm-6 input-group"></div>
+          </div>
+        </div>
+
+        <div class="box-body no-padding form-2 bottom-border">
+          <div formArrayName="langList" class="multirow_add">
+            <div class="row no-margin" *ngFor="let item of detlCdVo.langList; let i=index;" [formGroupName]="i">
+              <div class="form-group form-group-sm">
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [for]="'detlCdForm_langCn_'+item.langCd" [label]="'L_LANG_'+item.langCd" [required]="(item.langCd === pDmscLangCd)"></cmm-label>
+                </div>
+                <div class="input-group col-sm-10">
+                  <cmm-textinput [name]="'detlCdForm_langCn_'+item.langCd" formControlName="langCn" [(ngModel)]="detlCdVo.langList[i].langCn"></cmm-textinput>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlCdForm_userDefnVdval1'" [label]="'L_USER_DEFN_VDVAL1'"></cmm-label><!-- 사용자정의유효값1 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'detlCdForm_userDefnVdval1'" formControlName="userDefnVdval1" [(ngModel)]="detlCdVo.userDefnVdval1" cmmValid></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlCdForm_userDefnVdval2'" [label]="'L_USER_DEFN_VDVAL2'"></cmm-label><!-- 사용자정의유효값2 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'detlCdForm_userDefnVdval2'" formControlName="userDefnVdval2" [(ngModel)]="detlCdVo.userDefnVdval2" cmmValid></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlCdForm_userDefnVdval3'" [label]="'L_USER_DEFN_VDVAL3'"></cmm-label><!-- 사용자정의유효값3 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'detlCdForm_userDefnVdval3'" formControlName="userDefnVdval3" [(ngModel)]="detlCdVo.userDefnVdval3" cmmValid></cmm-textinput>
+            </div>
+            <div class="col-sm-6 input-group"></div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlCdForm_detlValdStrtDt'" [label]="'L_VALD_STRT_DT'"></cmm-label><!-- 유효시작일자 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-dateinput [name]="'detlCdForm_detlValdStrtDt'" formControlName="detlValdStrtDt" [(ngModel)]="detlCdVo.detlValdStrtDt"></cmm-dateinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlCdForm_detlValdEndDt'" [label]="'L_VALD_END_DT'"></cmm-label><!-- 유효종료일자 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-dateinput [name]="'detlCdForm_detlValdEndDt'" formControlName="detlValdEndDt" [(ngModel)]="detlCdVo.detlValdEndDt"></cmm-dateinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlCdForm_detlUprComnCd'" [label]="'L_UPR_COMN_CD'"></cmm-label><!-- 상위공통코드 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'detlCdForm_detlUprComnCd'" formControlName="detlUprComnCd" [(ngModel)]="detlCdVo.detlUprComnCd" [itemSource]="uprComnCdList" [addItem]="'select'" (changed)="event_changeUprComnCd($event)"></cmm-selectbox>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlCdForm_detlUprCdVdval'" [label]="'L_UPR_CD_VDVAL'"></cmm-label><!-- 상위코드유효값 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'detlCdForm_detlUprCdVdval'" formControlName="detlUprCdVdval" [(ngModel)]="detlCdVo.detlUprCdVdval" [itemSource]="uprCdValList" [addItem]="'select'"></cmm-selectbox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlCdForm_detlSortOrdr'" [label]="'L_SORT_ORDR'"></cmm-label><!-- 정렬순서 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-numberinput [name]="'detlCdForm_detlSortOrdr'" formControlName="detlSortOrdr" [(ngModel)]="detlCdVo.detlSortOrdr" cmmValid></cmm-numberinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'detlCdForm_detlUseYn'" [label]="'L_USE_YN'" [required]="true"></cmm-label><!-- 사용여부 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-radiobox [name]="'detlCdForm_detlUseYn'" formControlName="detlUseYn" [(ngModel)]="detlCdVo.detlUseYn" [codeId]="'COM_0016'"></cmm-radiobox>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+    </fieldset>
+    <div class="box-footer">
+      <cmm-button [type]="'NEW'" [label]="'B_NEW'" (click)="click_NewDetl()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'RGSR'" [label]="'B_RGSR'" (click)="click_RegistDetl()" [disabled]="! detlRegist"></cmm-button>
+        <cmm-button [type]="'ATR'" [label]="'B_ATR'" (click)="click_UpdateDetl()" [disabled]="detlRegist"></cmm-button>
+        <cmm-button [type]="'DEL'" [label]="'B_DEL'" (click)="click_DeleteDetl()" [disabled]="detlRegist"></cmm-button>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- /.content -->

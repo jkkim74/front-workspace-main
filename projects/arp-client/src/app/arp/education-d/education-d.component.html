@@ -1,0 +1,196 @@
+<div class="wrap join-wrap">
+    <!--subtop-->
+    <div class="sub-top">
+        <div class="inner">
+            <a class="back-btn" href="javascript:window.history.back();">
+                <img src="assets/img/icon/ico-back.svg" alt="뒤로가기 버튼">
+            </a>
+            <h2 class="tit-style05">교육신청</h2>
+            <ul class="sub-nav">
+                <li>
+                    <img src="assets/img/icon/ico-home.svg" alt="홈 아이콘">
+                </li>
+                <li class="txt-style05">HOME &gt; 교육신청 > 교육신청</li>
+            </ul>
+        </div>
+    </div>
+    <!--step-wrap-->
+    <section class="step-wrap">
+        <div class="inner arp-inner">
+            <form class="form-horizontal" [formGroup]="detlForm">
+                <div class="box-body no-padding form-2">
+                    <div class="inner">
+                        <fieldset>
+                            <div class="row no-margin">
+                            </div>
+                            <!-- <div class="row no-margin">
+                                <div class="form-group form-group-sm">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_trnCrsCd'" [label]="'L_TRNG_COUR'"
+                                            [required]="false"></cmm-label>교육과정
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        <cmm-selectbox #trnCrsCd [name]="'detlForm_trnCrsCd'" formControlName="trnCrsCd"
+                                            [readOnly]="true" [(ngModel)]="detlVo.trnCrsCd" [codeId]="'COM_0105'"></cmm-selectbox>
+                                    </div>
+                                    <div class="col-sm-1 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_trnTrsYr'" [label]="'L_TRNG_YEAR'"
+                                            [required]="false"></cmm-label>교육년도
+                                    </div>
+                                    <div class="col-sm-2 input-group">
+                                        <cmm-yearinput #trnTrsYr [name]="'detlForm_trnTrsYr'" formControlName="trnTrsYr"
+                                            [(ngModel)]="detlVo.trnTrsYr" cmmValid></cmm-yearinput>
+                                    </div>
+                                    <div class="col-sm-1 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_trnCrsTm'" [label]="'L_TRNG_COUNT'"
+                                            [required]="false"></cmm-label>교육회차
+                                    </div>
+                                    <div class="col-sm-2 input-group">
+                                        <cmm-numberinput #trnCrsTm [name]="'detlForm_trnCrsTm'" formControlName="trnCrsTm"
+                                            [(ngModel)]="detlVo.trnCrsTm" cmmValid></cmm-numberinput>
+                                    </div>
+                                </div>
+                            </div> -->
+            
+                            <div class="row no-margin">
+                                <div class="form-group form-group-sm">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_trnTitleNm'" [label]="'L_TRNG_TITLE'"
+                                            [required]="false"></cmm-label><!-- 교육명 -->
+                                    </div>
+                                    <div class="col-sm-10 input-group">
+                                        {{detlVo.trnTitleNm}}
+                                        <!-- <cmm-textinput #trnTitleNm class="test" [name]="'detlForm_trnTitleNm'" formControlName="trnTitleNm"
+                                            [readOnly]="true" [(ngModel)]="detlVo.trnTitleNm" cmmValid></cmm-textinput> -->
+                                    </div>
+                                </div>
+                            </div>
+            
+                            <div class="row no-margin">
+                                <div class="form-group form-group-sm">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_rcvStrYmd'" [label]="'L_TRNG_STR_YMD'"></cmm-label><!-- 신청시작일 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        {{detlVo.rcvStrYmd}}
+                                        <!-- <cmm-textinput [name]="'detlForm_rcvStrYmd'" formControlName="rcvStrYmd"
+                                            [readOnly]="true" [(ngModel)]="detlVo.rcvStrYmd" cmmValid></cmm-textinput> -->
+                                    </div>
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_rcvEndYmd'" [label]="'L_TRNG_DL'"></cmm-label><!-- 신청마감일 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        {{detlVo.rcvEndYmd}}
+                                        <!-- <cmm-textinput [name]="'detlForm_rcvEndYmd'" formControlName="rcvEndYmd"
+                                            [readOnly]="true" [(ngModel)]="detlVo.rcvEndYmd" cmmValid></cmm-textinput> -->
+                                    </div>
+                                </div>
+                            </div>
+            
+                            <div class="row no-margin">
+                                <div class="form-group form-group-sm">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_trnStrYmd'" [label]="'L_STR_YMD'"
+                                            [required]="false"></cmm-label><!-- 교육시작일 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        {{detlVo.trnStrYmd}}
+                                        <!-- <cmm-textinput [name]="'detlForm_trnStrYmd'" formControlName="trnStrYmd"
+                                            [readOnly]="true" [(ngModel)]="detlVo.trnStrYmd" cmmValid></cmm-textinput> -->
+                                    </div>
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_trnEndYmd'" [label]="'L_END_YMD'"
+                                            [required]="false"></cmm-label><!-- 교육종료일 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        {{detlVo.trnEndYmd}}
+                                        <!-- <cmm-textinput [name]="'detlForm_trnEndYmd'" formControlName="trnEndYmd"
+                                            [readOnly]="true" [(ngModel)]="detlVo.trnEndYmd" cmmValid></cmm-textinput> -->
+                                    </div>
+                                </div>
+                            </div>
+            
+                            <div class="row no-margin">
+                                <div class="form-group form-group-sm">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_trnPlace'" [label]="'L_TRNG_PLACE'"></cmm-label><!-- 교육장소 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        {{detlVo.trnPlace}}
+                                        <!-- <cmm-textinput [name]="'detlForm_trnPlace'" formControlName="trnPlace"
+                                            [readOnly]="true" [(ngModel)]="detlVo.trnPlace" cmmValid></cmm-textinput> -->
+                                    </div>
+                                    <div class="col-sm-1 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_trnTime'" [label]="'L_TRNG_TIME'"></cmm-label><!-- 교육시간 -->
+                                    </div>
+                                    <div class="col-sm-2 input-group">
+                                        {{detlVo.trnTime}}
+                                        <!-- <cmm-textinput [name]="'detlForm_trnTime'" formControlName="trnTime"
+                                            [readOnly]="true" [(ngModel)]="detlVo.trnTime" cmmValid></cmm-textinput> -->
+                                    </div>
+                                    <div class="col-sm-1 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_trnCap'" [label]="'L_TRNG_CAP'"></cmm-label><!-- 교육정원 -->
+                                    </div>
+                                    <div class="col-sm-2 input-group">
+                                        {{detlVo.trnCap}}
+                                        <!-- <cmm-textinput [name]="'detlForm_trnCap'" formControlName="trnCap"
+                                            [readOnly]="true" [(ngModel)]="detlVo.trnCap" cmmValid></cmm-textinput> -->
+                                    </div>
+                                </div>
+                            </div>
+            
+                            <div class="row no-margin">
+                                <div class="form-group form-group-sm">
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_effStrYmd'" [label]="'L_TRNG_EFF_STR_DATE'"
+                                            [required]="false"></cmm-label><!-- 교육유효시작일 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        {{detlVo.effStrYmd}}
+                                        <!-- <cmm-textinput [name]="'detlForm_effStrYmd'" formControlName="effStrYmd"
+                                            [readOnly]="true" [(ngModel)]="detlVo.effStrYmd" cmmValid></cmm-textinput> -->
+                                    </div>
+                                    <div class="col-sm-2 control-label2 label2_tit">
+                                        <cmm-label [for]="'detlForm_effEndYmd'" [label]="'L_TRNG_EFF_END_DATE'"
+                                            [required]="false"></cmm-label><!-- 교육유효만료일 -->
+                                    </div>
+                                    <div class="col-sm-4 input-group">
+                                        {{detlVo.effEndYmd}}
+                                        <!-- <cmm-textinput [name]="'detlForm_effEndYmd'" formControlName="effEndYmd"
+                                            [readOnly]="true" [(ngModel)]="detlVo.effEndYmd" cmmValid></cmm-textinput> -->
+                                    </div>
+                                </div>
+                            </div>
+            
+                            <div class="row no-margin">
+                                <div class="form-group form-group-sm">
+                                    <div class="col-sm-12 input-group">
+                                        <!-- <cmm-textarea 
+                                            formControlName="trnCntnt"
+                                            [name]="'detlForm_trnCntnt'" 
+                                            [readOnly] = "true"
+                                            [(ngModel)]="detlVo.trnCntnt">
+                                        </cmm-textarea> -->
+
+                                        <cmm-html-editor [name]="'detlForm_trnCntnt'" formControlName="trnCntnt" cmmValid
+                                            [readOnly] = "true"
+                                            [enableToolbar]="false"
+                                            [(ngModel)]="detlVo.trnCntnt"></cmm-html-editor>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                            <div class="btn-wrap">
+                                <button onclick = "location.href = 'javascript:history.back();'">목록</button>
+                                <button *ngIf="isApp" class="green" disabled>신청완료</button>
+                                <button *ngIf="isPos" class="green" (click) = "click_pos();">교육신청</button>
+                                <button *ngIf="isImPos" class="green" disabled>신청불가</button>
+                                <button *ngIf="isW" class="green" disabled>승인대기</button>
+                            </div>
+            </form>
+        </div>
+    </section>
+
+</div>

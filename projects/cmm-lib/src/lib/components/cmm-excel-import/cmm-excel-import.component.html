@@ -1,0 +1,14 @@
+<div [dir]="direction" class="box-file" [ngClass]="{'disabledbutton': disabled}">	
+  <label class="btn btn-search btn-sm file_label">
+    <span class="fa fa-file"></span>{{ 'L_BRWS' | translate }}
+    <input #importExcelFile type="file" id="importExcelFile" style="display: none;" 
+      accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel.sheet.macroEnabled.12"
+      (change)="onChangeFile($event)"/>
+  </label>
+  <div class="inner_resul">
+	<input type="text" class="form-control" disabled value="{{importExcelFile.value}}" style="width:200px;">
+	<button class="btn btn-sm btn-success" (click)="importExcel(excelGrid)"><i class="fa fa-file-excel-o"></i> {{ 'B_XLS_UPLD' | translate }}</button>	  
+  </div>
+</div>
+
+<wj-flex-grid #excelGrid style="display:none;" [itemsSource]="dataList"></wj-flex-grid>

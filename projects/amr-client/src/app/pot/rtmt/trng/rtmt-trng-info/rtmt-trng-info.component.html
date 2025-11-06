@@ -1,0 +1,108 @@
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+    <!-- Search Form Start -->
+    <div class="box box-info">
+        <form class="form-horizontal" [formGroup]="searchForm">
+            <div class="box-body no-padding form-2">
+                <div class="row no-margin">
+                    <div class="form-group form-group-sm">
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_trnCrsCd'" [label]="'L_TRNG_COUR'"></cmm-label><!-- 교육과정 -->
+                        </div>
+                        <div class="col-sm-10 input-group">
+                            <cmm-selectbox [name]="'searchForm_trnCrsCd'" formControlName="trnCrsCd" [addItem] = "'all'"
+                                (keydown.enter)="click_Search()"
+                                [codeId]="'COM_0105'" [(ngModel)]="searchVo.trnCrsCd"></cmm-selectbox>
+                        </div>
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_trnTrsYr'" [label]="'L_TRNG_YEAR'"></cmm-label><!-- 교육년도 -->
+                        </div>
+                        <div class="col-sm-10 input-group">
+                            <cmm-textinput [name]="'searchForm_trnTrsYr'" formControlName="trnTrsYr"
+                                (keydown.enter)="click_Search()"
+                                [(ngModel)]="searchVo.trnTrsYr"></cmm-textinput>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row no-margin">
+                    <div class="form-group form-group-sm">
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_trnTitleNm'" [label]="'L_TRNG_TITLE'"></cmm-label><!-- 교육명 -->
+                        </div>
+                        <div class="col-sm-10 input-group">
+                            <cmm-textinput [name]="'searchForm_trnTitleNm'" formControlName="trnTitleNm"
+                                (keydown.enter)="click_Search()"
+                                [(ngModel)]="searchVo.trnTitleNm"></cmm-textinput>
+                        </div>
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_trnSttCd'" [label]="'L_TRNG_STAT'"></cmm-label><!-- 교육상태 -->
+                        </div>
+                        <div class="col-sm-10 input-group">
+                            <cmm-selectbox [name]="'searchForm_trnSttCd'" formControlName="trnSttCd" [addItem] = "'all'"
+                                [codeId]="'COM_0106'" [(ngModel)]="searchVo.trnSttCd"></cmm-selectbox>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="box-footer btn-groups">
+            <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+            <div class="pull-right">
+                <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+            </div>
+        </div>
+    </div>
+    <!-- Search Form End -->
+
+    <div class="box">
+        <div class="box-header btn-groups">
+            <cmm-button [type]="'XLS'" [size]="'SM'" [label]="'B_XLS_DWNL'"
+            (click)="exportExcel(flexGrid, '교육목록')"></cmm-button>
+            <cmm-button [type]="'PDF'" [size]="'SM'" [label]="'B_PDF_DWNL'" 
+            (click)="exportPdf(flexGrid, '교육목록')"></cmm-button>
+            <div class="pull-right">
+                <cmm-button [type]="'NEW'" [label]="'B_NEW'" (click)="click_New()"></cmm-button>
+            </div>
+        </div>
+
+        <!-- GridList Start -->
+        <div class="box-body no-padding">
+            <cmm-wj-flex-grid
+                #flexGrid [itemsSource]="gridList"
+                [isReadOnly]="true"
+                [allowSorting]="'MultiColumn'"
+                [allowDragging]="true"
+                [headersVisibility]="'All'"
+                [displayRowCnts] = "15"
+                (click) = "onSaveStateClick()" 
+                (dragend)="onSaveStateClick()"
+                [refreshOnEdit] = "false"
+                (dblclick)="event_clickGrid($event)"
+                (initialized)="event_initGrid(flexGrid)" >
+            </cmm-wj-flex-grid>
+
+            <div style="display:none">
+                <wj-list-box #columnPicker class="column-picker"
+                    (click)="onSaveStateClick()"
+                    (dragstart)="handleDragStart($event)"
+                    (dragover)="handleDragOver($event)"
+                    (drop)="handleDrop($event)"
+                    (dragend)="handleDragEnd($event)">
+                </wj-list-box>
+            </div>
+            <cmm-paging2 #paging></cmm-paging2>
+            <cmm-excel-export #group_excelExport></cmm-excel-export>
+        </div>
+        <cmm-button [type]="'NEW'" [label]="'B_SAVE_RESET'" (click)="onResetStateClick()"></cmm-button>
+        <!-- GridList End -->
+        <!-- <cmm-button [type]="'NEW'" [label]="'B_SAVE_GRID'" (click)="onSaveStateClick()"></cmm-button> -->
+
+    </div>
+    <div id="grid" style="visibility:hidden"></div>
+
+
+</section>
+<!-- /.content -->

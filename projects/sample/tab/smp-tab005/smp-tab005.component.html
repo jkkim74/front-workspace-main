@@ -1,0 +1,89 @@
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+  <div class="box box-widget">
+    <div class="box-header no-border"><!-- SubTitle-->
+      <h4 class="subtitle"><span>Subtitle</span></h4>
+    </div>
+    <div class="box-body no-padding">
+      <tabset #tabSet class="tabTooltip">
+        <tab [heading]="'T_TRNP_MDFY_APFM_ADOR_CHG' | translate" (selectTab)="event_selectTab(0, $event)">
+          <div class="box-body no-padding">
+            <cmm-wj-flex-grid #flexGrid
+              [itemsSource]="gridList"
+              [isReadOnly]="true"
+              (initialized)="event_initGrid(flexGrid)">
+            </cmm-wj-flex-grid>
+          </div>
+        </tab>
+        <tab [heading]="'T_EXMP_PSMGT_INSC_LST' | translate" (selectTab)="event_selectTab(1, $event)">
+          <div class="box-body no-padding form-2 top-border bottom-border">
+
+            <div class="row no-margin">
+              <div class="form-group form-group-sm">
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [label]="'L_COMN_CD_ID'"></cmm-label>
+                </div>
+                <div class="col-sm-4 input-group txt-one">
+                  <span></span>
+                </div>
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [label]="'L_COMN_CD_NM'"></cmm-label>
+                </div>
+                <div class="col-sm-4 input-group txt-one">
+                  <span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="row no-margin">
+              <div class="form-group form-group-sm">
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [label]="'L_XTRN_OFR_YN'"></cmm-label>
+                </div>
+                <div class="col-sm-4 input-group">
+                  <cmm-radiobox [name]="'detlForm_xtrnOfrYn'" [codeId]="'COM_0016'"></cmm-radiobox>
+                </div>
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [label]="'L_USE_YN'"></cmm-label>
+                </div>
+                <div class="col-sm-4 input-group">
+                  <cmm-selectbox [name]="'detlForm_useYn'" [codeId]="'COM_0016'"></cmm-selectbox>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </tab>
+        <tab [heading]="'Removable Tab'" [removable]="true" (removed)="event_tabRemove($event)">
+          <div>Only Remove</div>
+        </tab>
+        <tab [heading]="'Disable & Enable Tab'">
+          <div>Disable & Enable Tab</div>
+        </tab>
+        <tab *ngIf="tabVisible" [heading]="'Remove & Add Tab'">
+          <div class="box-body no-padding">
+            <cmm-wj-flex-grid #flexGrid2
+              [itemsSource]="gridList"
+              [isReadOnly]="true"
+              (initialized)="event_initGrid2(flexGrid2)">
+            </cmm-wj-flex-grid>
+          </div>
+        </tab>
+        
+      </tabset>
+    </div>
+    <div class="box-footer">
+      <cmm-button [label]="'Tab1'" (click)="click_selectTab(0)"></cmm-button>
+      <cmm-button [label]="'Tab2'" (click)="click_selectTab(1)"></cmm-button>
+      <cmm-button [label]="'Disable & Enable Tab'" (click)="click_disableTab(3)"></cmm-button>
+      <cmm-button [label]="'Remove&Add Tab'" (click)="click_removeAddTab()"></cmm-button>
+    </div>
+  </div>
+
+
+</section>
+<!-- /.content -->
+

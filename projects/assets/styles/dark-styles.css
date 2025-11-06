@@ -1,0 +1,88 @@
+body.dark-mode{
+  --dark-background: #444;
+  --dark-label-background: #333;
+  --dark-font: #fff;
+  --mdc-theme-text-primary-on-background: #fff;
+}
+
+body.dark-mode { background-color: var(--dark-background); color: var(--dark-font);}
+body.dark-mode .content-wrapper { background-color: var(--dark-background);}
+
+body.dark-mode section.content-header { background-color: var(--dark-background);}
+body.dark-mode section.content-header small { color: var(--dark-font);}
+body.dark-mode section.content-header .breadcrumb>li { color: var(--dark-font);}
+body.dark-mode section.content-header .breadcrumb>li>a { color: var(--dark-font);}
+
+body.dark-mode section.content { background-color: var(--dark-background);}
+body.dark-mode .box { background-color: var(--dark-background);}
+body.dark-mode .form-group .control-label2 { background-color: var(--dark-label-background) !important;}
+body.dark-mode .box-footer { background-color: var(--dark-background);}
+
+body.dark-mode .form-control { background-color: var(--dark-background); color: var(--dark-font)}
+body.dark-mode .form-control[disabled] { background-color: var(--dark-background); color: var(--dark-font)}
+body.dark-mode .select2-selection { background-color: var(--dark-background);}
+body.dark-mode fieldset[disabled] .select2-selection { background-color: var(--dark-background);}
+body.dark-mode .select2-selection__rendered { color: var(--dark-font) !important;}
+body.dark-mode .select2-results__option { background-color: var(--dark-background); color: var(--dark-font)}
+body.dark-mode .select2-container--disabled .select2-selection { background-color: var(--dark-background);}
+body.dark-mode fieldset[disabled] .mdc-form-field {color: #999;}
+body.dark-mode .input-group-addon {background-color: #999;}
+body.dark-mode .mat-mdc-checkbox.mat-mdc-checkbox-disabled label {color: var(--dark-font);}
+
+body.dark-mode div.daterangepicker { color: #000; }
+body.dark-mode div.modal-content { background-color: var(--dark-background); }
+body.dark-mode .btn-etc { 
+  background-color: var(--dark-background);
+  color: var(--dark-font);
+}
+
+body.dark-mode .cdk-overlay-pane {background-color: var(--dark-background);}
+
+body.dark-mode .nav-tabs .nav-item.show .nav-link, 
+body.dark-mode .nav-tabs .nav-link.active {
+  color: var(--dark-font);
+  background-color: var(--dark-background);
+}
+
+body.dark-mode .main-sidebar {
+  background-color: var(--dark-background);
+}
+body.dark-mode .sidebar-menu {
+  background: var(--dark-background);
+}
+body.dark-mode .sidebar-menu .treeview > a {
+  color: var(--dark-font);
+}
+body.dark-mode .sidebar-menu .treeview > a > .pull-right-container i {
+  color: var(--dark-font);
+}
+
+/* Wijmo Grid */
+body.dark-mode .wj-cells .wj-cell.wj-state-selected {
+  background: var(--wijmo-selected);
+}
+body.dark-mode .wj-cells .wj-cell.wj-state-multi-selected {
+  background: var(--wijmo-multi-selected);
+}
+body.dark-mode .wj-flexchart {
+  background: var(--dark-background);
+}
+
+/* Main View */
+body.dark-mode .msection_box .inner_box {
+  background: var(--dark-background);
+}
+body.dark-mode .msection_box .box_top .box_tit {
+  color: var(--dark-font);
+}
+body.dark-mode .mnotice_list li .list_wrap .subject,
+body.dark-mode .mnotice_list li .list_wrap .subject-cont {
+  color: var(--dark-font);
+}
+body.dark-mode .mrate_list li .list_inner dt, 
+body.dark-mode .mrate_list li .list_inner dd {
+  color: var(--dark-font);
+}
+body.dark-mode .mquick_carousel .carousel_box .box_inner .tit {
+  color: var(--dark-font);
+}

@@ -1,0 +1,27 @@
+<ng-template #spinner></ng-template>
+<div>
+  <div class=""> <!-- Size : modal-lg, modal-md, modal-sm -->
+    <div class="modal-content">
+      <div class="modal-header toolbar" style="display: block;">
+        <h4 class="modal-title pull-left">{{ title | translate }}</h4>&nbsp;&nbsp;<small>{{scrnId}}</small>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="click_Close($event)">
+          <i class="fa fa-close"></i>
+        </button>
+      </div>
+      <div class="modal-body no-padding">
+        <div class="report" [ngStyle]="{'max-height': contentHeight}">
+          <div class="zoom" #zoomEle>
+            <div>
+
+              <ng-container #compLoader></ng-container>
+
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer" style="background-color: #00a7d0;">
+        <button type="button" class="btn btn-outline" (click)="click_Close($event)">{{ 'B_CLS' | translate }}</button>
+      </div>
+    </div>
+  </div>
+</div>

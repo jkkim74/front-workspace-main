@@ -1,0 +1,105 @@
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+    <!-- Search Form Start -->
+    <div class="box box-info">
+        <form class="form-horizontal" [formGroup]="searchForm">
+            <div class="box-body no-padding form-2">
+                <div class="row no-margin">
+                    <div class="form-group form-group-sm">
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_makeDt'" [label]="'임대시작일'"></cmm-label><!-- 임대시작일 -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-daterange [name]="'searchForm_makeDt'" [daterange]="searchRange"
+                                (changed)="event_changedRange($event)"></cmm-daterange>
+                        </div>
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_makeDt2'" [label]="'결제일자'"></cmm-label><!-- 결제일자 -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-daterange [name]="'searchForm_makeDt2'" [daterange]="searchRange2"
+                                (changed)="event_changedRange2($event)"></cmm-daterange>
+                        </div>
+                    </div>
+                </div>
+                <div class="row no-margin">
+                    <div class="form-group form-group-sm">
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_discCode'" [label]="'감면사유'"></cmm-label><!-- 감면사유 -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-selectbox [name]="'searchForm_discCode'" formControlName="discCode"
+                                [addItem]="'all'" [codeId]="'POT_0065'" 
+                                [removeItem]="'ML0009'"
+                                [(ngModel)]="searchVo.discCode"></cmm-selectbox>
+                        </div>
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_rentlOffCd'" [label]="'L_RTL_OFFC'"></cmm-label><!-- 임대사업소 -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-selectbox [name]="'searchForm_rentlOffCd'" formControlName="rentlOffCd"
+                                [addItem]="'all'" [codeId]="'POT_0070'"
+                                [(ngModel)]="searchVo.rentlOffCd"></cmm-selectbox>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="box-footer btn-groups">
+            <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+            <div class="pull-right">
+                <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+            </div>
+        </div>
+    </div>
+    <!-- Search Form End -->
+
+    <div class="box">
+        <div class="box-header btn-groups">
+            <cmm-button [type]="'XLS'" [size]="'SM'" [label]="'B_XLS_DWNL'"
+                (click)="exportExcel(flexGrid, '결제방식별 임대내역', 'Y', rentlOffCd, searchDate)"></cmm-button>
+            <cmm-button [type]="'PDF'" [size]="'SM'" [label]="'B_PDF_DWNL'"
+                (click)="exportPdf(flexGrid, '결제방식별 임대내역', 'Y')"></cmm-button>
+            <cmm-button [type]="'DEFAULT'" [size]="'SM'" [label]="'프린트출력'" (click)="printDoc()"></cmm-button>
+            <div class="pull-right">
+
+                <!-- <cmm-button [type]="'NEW'" [label]="'B_NEW'" (click)="click_New()"></cmm-button> -->
+            </div>
+        </div>
+        <!-- GridList Start -->
+        <cmm-wj-flex-grid #flexGrid [itemsSource]="gridList" [isReadOnly]="true" [allowSorting]="'MultiColumn'"
+            [allowDragging]="false" [headersVisibility]="'All'" [refreshOnEdit]="false" [displayRowCnts]="15"
+            (click)="event_clickGrid($event)" (initialized)="event_initGrid(flexGrid)">
+            <wj-flex-grid-column [binding]="'rentlOffCd'" [header]="'임대사업소'" [visible]="false"></wj-flex-grid-column>
+            <wj-flex-grid-column [binding]="'payMethCd'" [header]="'결제방식'" [visible]="false"></wj-flex-grid-column>
+            <wj-flex-grid-column [binding]="'index'" [header]="'No.'" [width]="'4*'" [align] = "'center'"></wj-flex-grid-column>
+            <wj-flex-grid-column [binding]="'workAmdNm'" [header]="'기종'" [width]="'12*'" [align] = "'center'"></wj-flex-grid-column>
+            <wj-flex-grid-column [binding]="'mbrNm'" [header]="'이름'" [width]="'7*'" [align] = "'center'"></wj-flex-grid-column>
+            <wj-flex-grid-column [binding]="'roadAddr'" [header]="'주소'" [width]="'25*'"></wj-flex-grid-column>
+            <wj-flex-grid-column [binding]="'rentBgnYmd'" [header]="'예약일'" [width]="'8*'" [align] = "'center'"></wj-flex-grid-column>
+            <wj-flex-grid-column [binding]="'rentEndYmd'" [header]="'예약만료일'" [width]="'8*'" [align] = "'center'"></wj-flex-grid-column>
+            <wj-flex-grid-column [binding]="'rentlPerd'" [header]="'임대일수'" [width]="'5*'"
+                [aggregate]="'Sum'" [align] = "'center'"></wj-flex-grid-column>
+            <wj-flex-grid-column [binding]="'basicRentlAmt'" [header]="'감면전 임대금액'" [width]="'8*'"
+                [aggregate]="'Sum'"></wj-flex-grid-column>
+            <wj-flex-grid-column [binding]="'rentlAmtTotal'" [header]="'감면후 임대금액'" [width]="'8*'"
+                [aggregate]="'Sum'"></wj-flex-grid-column>
+            <wj-flex-grid-column [binding]="'discCode'" [header]="'감면사유'" [width]="'8*'"></wj-flex-grid-column>    
+        </cmm-wj-flex-grid>
+        <cmm-paging2 #paging></cmm-paging2>
+        <cmm-excel-export #group_excelExport></cmm-excel-export>
+
+        <!-- </div> -->
+        <!-- GridList End -->
+        <cmm-button *ngIf="StorageLedger" [label]="'임대료 수납대장'"
+        (click)="click_StorageLedgerPrint()"></cmm-button>
+        <cmm-button *ngIf="PrintPermissionRegister" [label]="'임대 허가 대장'"
+        (click)="click_PermissionRegisterPrint()"></cmm-button>
+        <!-- <cmm-button [type]="'NEW'" [label]="'B_SAVE_GRID'" (click)="onSaveStateClick()"></cmm-button> -->
+
+    </div>
+    <div id="grid" style="visibility:hidden"></div>
+
+</section>

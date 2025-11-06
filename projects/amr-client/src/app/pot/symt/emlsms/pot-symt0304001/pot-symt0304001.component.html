@@ -1,0 +1,191 @@
+<cmm-page-header [pageHeader]="pageHeader" [ngClass]="{collapse:!headerVisible}"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+
+  <!-- Search Form Start -->
+  <div class="box box-info">
+    <form class="form-horizontal" [formGroup]="searchForm">
+      <div class="box-body no-padding form-2">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_searBsopClsfCd'" [label]="'L_BSOP_CLSF_CD'"></cmm-label><!-- 업무분류코드 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'searchForm_searBsopClsfCd'" formControlName="searBsopClsfCd" [(ngModel)]="searchVo.searBsopClsfCd" [codeId]="'COM_0022'" [addItem]="'all'"></cmm-selectbox>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_searSndrDttmStrt'" [label]="'L_SNDR_DTTM'" [required]="true"></cmm-label><!-- 발송일시 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-daterange [name]="'searchForm_searSndrDttmStrt'" [daterange]="searchRange" [opens]="'left'" (changed)="event_changedRange($event)"></cmm-daterange>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_searRcvrId'" [label]="'L_RCVR_ID'"></cmm-label><!-- 수신자ID -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'searchForm_searRcvrId'" formControlName="searRcvrId" [(ngModel)]="searchVo.searRcvrId" cmmValid [maxLength]="50"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_searEmlTtle'" [label]="'L_EML_TTLE'"></cmm-label><!-- 메일제목 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'searchForm_searEmlTtle'" formControlName="searEmlTtle" [(ngModel)]="searchVo.searEmlTtle" cmmValid [maxLength]="300"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_searEmlSttsCd'" [label]="'L_EML_STTS_CD'"></cmm-label><!-- 메일상태코드 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'searchForm_searEmlSttsCd'" formControlName="searEmlSttsCd" [(ngModel)]="searchVo.searEmlSttsCd" [codeId]="'COM_0041'" [addItem]="'select'"></cmm-selectbox>
+            </div>
+            <div class="col-sm-6 input-group"></div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+      </div>
+    </div>
+  </div>
+  <!-- Search Form End -->
+
+  <div class="box">
+   	<div class="box-body no-padding">
+      <cmm-wj-flex-grid #flexGrid
+        [itemsSource]="gridList"
+        [isReadOnly]="true"
+        (initialized)="event_initGrid(flexGrid)"
+        (selectionChanged)="event_selectGrid($event)">
+      </cmm-wj-flex-grid>
+      <cmm-paging #paging (onChangePagingInfo)="event_changedPagingInfo($event)"></cmm-paging>
+    </div>
+    
+    <div class="box-header">
+      <h4 class="subtitle"><span>{{'T_DTL_CN'|translate}}</span></h4>
+      <div class="box-tools pull-right">
+        <cmm-button [type]="'HIST'" (click)="click_History()"></cmm-button>
+      </div>
+    </div>
+    <div class="box-body no-padding form-2">
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'L_EML_ID'" ></cmm-label><!--  메일ID  -->
+          </div>
+          <div class="col-sm-4 input-group txt-one">
+            <span>{{detlVo.emlId}}</span>
+          </div>
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'L_BSOP_CLSF_CD'" ></cmm-label><!--  업무분류코드 -->
+          </div>
+          <div class="col-sm-4 input-group txt-one">
+            <span>{{detlVo.bsopClsfCd | code:'COM_0022':'CodeLabel' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'L_SNDR_ID'"></cmm-label><!--  발송자ID -->
+          </div>
+          <div class="col-sm-4 input-group txt-one">
+            <span>{{detlVo.sndrId}}</span>
+          </div>
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'L_SNDR_EML'" ></cmm-label><!--  발송자 메일 -->
+          </div>
+          <div class="col-sm-4 input-group txt-one">
+            <span>{{detlVo.sndrEml}}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'L_SNDR_DTTM'"></cmm-label><!-- 발송일시 -->
+          </div>
+          <div class="col-sm-4 input-group txt-one">
+            <span>{{detlVo.sndrDttm | cmmTimestamp}}</span>
+          </div>
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'L_RCVR_ID'"></cmm-label><!--  수신자ID -->
+          </div>
+          <div class="col-sm-4 input-group txt-one">
+            <span>{{detlVo.rcvrId}}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'L_RCVR_EML'"></cmm-label><!--  수신자이메일 -->
+          </div>
+          <div class="col-sm-10 input-group txt-one">
+            <span>{{detlVo.rcvrEml}}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'L_EML_TTLE'" ></cmm-label><!--  메일제목 -->
+          </div>
+          <div class="col-sm-10 input-group txt-one">
+            <span>{{detlVo.emlTtle}}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [label]="'L_EML_CN'"></cmm-label><!--  메일내용 -->
+          </div>
+          <div class="col-sm-10 input-group txt-multi">
+            <span>{{detlVo.emlCn}}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [for]="'emlSttsCd'" [label]="'L_EML_STTS_CD'" ></cmm-label><!--  메일상태코드 -->
+          </div>
+          <div class="col-sm-10 input-group txt-one">
+            <span>{{detlVo.emlSttsCd | code:'COM_0041':'CodeLabel' }}</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="box-footer">
+      <div class="pull-right">
+        <cmm-button [type]="'PRIMARY'" [label]="'B_RTRSN'" (click)="click_ReSend()" [disabled]="detlVo.emlSttsCd !== '02'"></cmm-button><!-- 오류상태인 경우 활성화 -->
+      </div>
+    </div>
+
+  </div>
+
+</section>

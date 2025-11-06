@@ -1,0 +1,191 @@
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+    <!-- Search Form Start -->
+    <div class="box box-info">
+        <form class="form-horizontal" [formGroup]="searchForm">
+            <div class="box-body no-padding form-2">
+
+                <div class="row no-margin">
+                    <div class="form-group form-group-sm">
+                        <div class="col-sm-2 control-label2 label2_tit">  
+                            <cmm-label [for]="'searchForm_mchnGrpNm'" [label]="'L_MCHN_GRP'"></cmm-label> <!-- 농기계그룹 -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-textinput [name]="'searchForm_mchnGrpNm'" formControlName="mchnGrpNm"
+                                (keydown.enter)="click_Search()"
+                                [(ngModel)]="searchVo.mchnGrpNm"></cmm-textinput>
+                        </div>
+                        <div class="col-sm-2 control-label2 label2_tit">  
+                            <cmm-label [for]="'searchForm_mchnDtlNm'" [label]="'L_MCHN_DTL'"></cmm-label> <!-- 상세기종 -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-textinput [name]="'searchForm_mchnDtlNm'" formControlName="mchnDtlNm"
+                                (keydown.enter)="click_Search()"
+                                [(ngModel)]="searchVo.mchnDtlNm"></cmm-textinput>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row no-margin">
+                    <div class="form-group form-group-sm">
+                        <div class="col-sm-2 control-label2 label2_tit">  
+                            <cmm-label [for]="'searchForm_amdNm'" [label]="'동력기(작업기)'"></cmm-label> <!-- 동력기 -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-textinput [name]="'searchForm_amdNm'" formControlName="amdNm"
+                                (keydown.enter)="click_Search()"
+                                [(ngModel)]="searchVo.amdNm"></cmm-textinput>
+                        </div>
+                        <div class="col-sm-2 control-label2 label2_tit">  
+                            <cmm-label [for]="'searchForm_mchnStsCd'" [label]="'L_EQMT_STS'"></cmm-label> <!-- 장비상태 -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-selectbox [name]="'searchForm_mchnStsCd'" formControlName="mchnStsCd" [(ngModel)]="searchVo.mchnStsCd"
+                                [codeId]="'COM_0096'" [addItem]="'all'"></cmm-selectbox>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row no-margin">
+                    <div class="form-group form-group-sm">
+                      
+                        <div class="col-sm-2 control-label2 label2_tit">  
+                            <cmm-label [for]="'searchForm_rentlOffId'" [label]="'L_RTL_OFFC'"></cmm-label>
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-selectbox [name]="'searchForm_rentlOffId'" formControlName="rentlOffCd" [(ngModel)]="searchVo.rentlOffCd"
+                                [codeId]="'POT_0070'" [addItem]="'all'"></cmm-selectbox>
+                        </div>
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_rentlTpCd'" [label]="'L_RENT_TYPE'"></cmm-label> <!-- 임대기간 -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-selectbox [name]="'searchForm_rentlTpCd'" formControlName="rentlTpCd" [(ngModel)]="searchVo.rentlTpCd"
+                                [codeId]="'COM_0101'" [addItem]="'all'"></cmm-selectbox>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row no-margin">
+                    <div class="form-group form-group-sm">
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_useYn'" [label]="'폐기여부'"></cmm-label> <!-- 사용여부 -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-selectbox [name]="'searchForm_useYn'" formControlName="useYn" [(ngModel)]="searchVo.useYn"
+                                [codeId]="'COM_0016'"></cmm-selectbox>
+                        </div>
+                        <div class="col-sm-2 control-label2 label2_tit">    
+                            <cmm-label [for]="'searchForm_delYn'" [label]="'삭제여부'"></cmm-label> <!-- 폐기여부 -->
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-selectbox [name]="'searchForm_delYn'" formControlName="delYn" [(ngModel)]="searchVo.delYn"
+                                [codeId]="'COM_0016'"></cmm-selectbox>
+                        </div>
+                    </div>
+                </div>
+<!-- 
+                <div class="row no-margin">
+                    <div class="form-group form-group-sm">
+                        <div class="col-sm-2 control-label2 label2_tit">  
+                            <cmm-label [for]="'searchForm_usgTpCd'" [label]="'L_USG'"></cmm-label> 
+                        </div>
+                        <div class="col-sm-10 input-group">
+                            <cmm-textinput [name]="'searchForm_usgTpCd'" formControlName="usgTpCd"
+                                [(ngModel)]="searchVo.usgTpCd"></cmm-textinput>
+                        </div>
+                        <div class="col-sm-2 control-label2 label2_tit">  
+                            <cmm-label [for]="'searchForm_oprtTpCd'" [label]="'L_OPRT_STS'"></cmm-label>
+                        </div>
+                        <div class="col-sm-10 input-group">
+                            <cmm-textinput [name]="'searchForm_oprtTpCd'" formControlName="oprtTpCd"
+                                [(ngModel)]="searchVo.oprtTpCd"></cmm-textinput>
+                        </div>
+                    </div>
+                </div> -->
+
+            </div>
+        </form>
+        <div class="box-footer btn-groups">
+            <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+            <div class="pull-right">
+                <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+            </div>
+        </div>
+    </div>
+    <!-- Search Form End -->
+
+    <div class="box">
+        <div class="box-header btn-groups">
+            <cmm-button [type]="'XLS'" [size]="'SM'" [label]="'B_XLS_DWNL'"
+            (click)="exportExcel(flexGrid, '농기계 현황')"></cmm-button>
+            <cmm-button [type]="'PDF'" [size]="'SM'" [label]="'B_PDF_DWNL'" 
+            (click)="exportPdf(flexGrid, '농기계 현황')"></cmm-button>
+            <div class="pull-right">
+                <cmm-button [type]="'NEW'" [label]="'B_NEW'" (click)="click_New()"></cmm-button>
+            </div>
+        </div>
+
+        <!-- GridList Start -->
+        <div class="box-body no-padding">
+            <cmm-wj-flex-grid 
+                #flexGrid [itemsSource]="gridList"
+                [isReadOnly]="true"
+                [allowSorting]="'MultiColumn'"
+                [allowDragging]="true"
+                [displayRowCnts] = "15"
+                (dblclick)="event_clickGrid($event)"
+                (click) = "onSaveStateClick()" 
+                (dragend)="onSaveStateClick()"
+                [headersVisibility]="'All'"
+                (initialized)="event_initGrid(flexGrid)"
+                [refreshOnEdit] = "false" >
+            </cmm-wj-flex-grid>
+
+            <div style="display:none">
+                <wj-list-box #columnPicker class="column-picker"
+                    (dragstart)="handleDragStart($event)"
+                    (dragover)="handleDragOver($event)"
+                    (click)="onSaveStateClick()"
+                    (drop)="handleDrop($event)"
+                    (dragend)="handleDragEnd($event)">
+                </wj-list-box>
+            </div>
+            <cmm-paging2 #paging></cmm-paging2>
+            <cmm-excel-export #group_excelExport></cmm-excel-export>
+        </div>
+        <cmm-button [type]="'NEW'" [label]="'B_SAVE_RESET'" (click)="onResetStateClick()"></cmm-button>
+
+        <cmm-print-btn
+        *ngIf="coreal"
+        #printSad0
+        [label]="'보험 서류'"
+        [title]="'보험 서류'"
+        [pblsYn]="'N'"
+        [autoClose]="true"
+        [publishAtPrint]="true"
+        (click)="click_printAllPopup()"
+        [printParam]="printParam"
+        [compClick]="false"
+        [enabled]="true"
+        [autoClose]="true"
+        [publishAtPrint]="true"
+        [pblsYn]="'Y'"
+        [printComponent]="RtPoti0122004a01Component"
+      ></cmm-print-btn>
+
+       <cmm-button *ngIf="coreal" [label]="'농기계 관리대장'"
+      (click)="click_mchnManagement()"></cmm-button>
+      
+        <!-- GridList End -->
+        <!-- <cmm-button [type]="'NEW'" [label]="'B_SAVE_GRID'" (click)="onSaveStateClick()"></cmm-button> -->
+    </div>
+    
+
+
+	<div id="grid" style="visibility:hidden"></div>
+
+</section>
+<!-- /.content -->

@@ -1,0 +1,49 @@
+
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+	<!-- Search Form Start -->
+  <div class="box form-horizontal">
+    <div class="box-body no-padding">
+
+      <!-- The timeline -->
+      <ul class="timeline timeline-inverse">
+        <!-- timeline time label -->
+        <li *ngFor="let tItem of timeList; let tIdx=index;" [ngClass]="{'time-label':tItem.timeTp === 'TimeLabel'}">
+          <ng-container *ngIf="tItem.timeTp === 'TimeLabel'">
+            <span *ngIf="tItem.actTp === 'DC'" class="bg-aqua">{{tItem.timeTitle}} : {{tItem.timeDt}}</span>
+            <span *ngIf="tItem.actTp === 'PB'" class="bg-green">{{tItem.timeTitle}} : {{tItem.timeDt}}</span>
+          </ng-container>
+
+          <ng-container *ngIf="tItem.timeTp === 'TimeItem'">
+            <i *ngIf="tItem.actTp === 'DC'" class="fa fa-user bg-aqua-active"></i>
+            <i *ngIf="tItem.actTp === 'PB'" class="fa fa-comments bg-yellow"></i>
+
+            <div class="timeline-item">
+              <span class="time"><i class="fa fa-clock-o"></i> {{tItem.timeDt}}</span>
+              <h3 class="timeline-header"><a>{{tItem.timeTitle}}</a></h3>
+              <div class="timeline-body">
+                {{tItem.timeCn}}
+              </div>
+            </div>
+          </ng-container>
+        </li>
+        <li>
+          <i class="fa fa-clock-o bg-gray"></i>
+        </li>
+      </ul>
+
+
+    </div>
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+      </div>
+    </div>
+  </div>
+
+</section>
+<!-- /.content -->

@@ -1,0 +1,70 @@
+<cmm-loading-spinner></cmm-loading-spinner>
+<div class="modal-info">
+  <div class="modal-lg"> <!-- Size : modal-lg, modal-md, modal-sm -->
+    <div class="modal-content" cmmRtl>
+      <div class="modal-header">
+        <h4 class="modal-title pull-left">{{title|translate}}</h4>&nbsp;&nbsp;<small>{{scrnId}}</small>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="click_Close($event)">
+          <i class="fa fa-close"></i>
+        </button>
+      </div>
+      <div class="box-body">
+        
+        <div class="box form-horizontal">
+          <div class="box-body no-padding form-2 top-border bottom-border">
+
+            <div class="row no-margin">
+              <div class="form-group form-group-sm">
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [label]="'Schedule ID'"></cmm-label>
+                </div>
+                <div class="col-sm-4 input-group txt-one">
+                  <span>{{detlVo.schdlId}}</span>
+                </div>
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [label]="'Title'"></cmm-label>
+                </div>
+                <div class="col-sm-4 input-group txt-one">
+                  <span>{{detlVo.title}}</span>
+                </div>
+              </div>
+            </div>
+    
+            <div class="row no-margin">
+              <div class="form-group form-group-sm">
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [label]="'Start Date'"></cmm-label>
+                </div>
+                <div class="col-sm-4 input-group txt-one">
+                  <span>{{detlVo.startDt}}</span>
+                </div>
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [label]="'End Date'"></cmm-label>
+                </div>
+                <div class="col-sm-4 input-group txt-one">
+                  <span>{{detlVo.endDt}}</span>
+                </div>
+              </div>
+            </div>
+    
+            <div class="row no-margin">
+              <div class="form-group form-group-sm">
+                <div class="col-sm-2 control-label2 label2_tit">
+                  <cmm-label [for]="'detlForm_schdlDetl'" [label]="'Detail'" ></cmm-label>
+                </div>
+                <div class="col-sm-10 input-group">
+                  <cmm-textarea [name]="'schdlDetl'" [(ngModel)]="detlVo.schdlDetl" [readArea]="true" [rows]="5"></cmm-textarea>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <cmm-button [type]="'OUTLINE'" [label]="'B_CLS'" (click)="click_Close($event)"></cmm-button>
+      </div>
+    </div>
+  </div>
+</div>

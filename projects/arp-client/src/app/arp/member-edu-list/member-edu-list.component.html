@@ -1,0 +1,87 @@
+<!--content-->
+<div class="wrap mypage-wrap">
+    <!--subtop-->
+    <div class="sub-top">
+        <div class="inner">
+            <a class="back-btn" href="javascript:window.history.back();">
+                <img src="assets/img/icon/ico-back.svg" alt="뒤로가기 버튼" />
+            </a>
+            <h2 class="tit-style05">교육신청내역</h2>
+            <ul class="sub-nav">
+                <li>
+                    <img src="assets/img/icon/ico-home.svg" alt="홈 아이콘" />
+                </li>
+                <li class="txt-style05">HOME > 마이페이지 > 나의신청내역 > 교육신청내역</li>
+            </ul>
+        </div>
+    </div>
+    <!--verify-pw-->
+    <section class="verify-pw">
+        <div class="inner">
+            <form [formGroup]="detlForm">
+                <div class="box form-horizontal no-padding" [ngStyle]="{'display' : display}">
+                    <cmm-wj-flex-grid #flexGrid id="arpGridTallRows" [itemsSource]="gridList" [isReadOnly]="true"
+                        [allowSorting]="false" [displayRowDefaultSize]="48" [flexRowCnts]="false"
+                        (click)="event_clickGrid($event)" (initialized)="event_initGrid4(flexGrid)">
+                    </cmm-wj-flex-grid>
+                    <!-- <cmm-paging3 #paging (onChangePagingInfo)="event_changedPagingInfo($event)"></cmm-paging3> -->
+                    <cmm-paging2 #paging></cmm-paging2>
+                </div>
+                <div class="box form-horizontal no-padding" [ngStyle]="{'display' : display2}">
+                    <div class="table-wrapper111">
+                        <div class="table">
+                            <thead>
+                                <tr style="border-top: 3px solid #333;">
+                                    <th rowspan="2" style="width: 10%;">교육번호</th>
+                                    <th rowspan="2" style="width: 30%;">교육명</th>
+                                    <th rowspan="2" style="width: 10%;">수료여부</th>
+                                    <th style="width: 25%;">교육시작일자</th>
+                                    <th style="width: 25%;">교육유효시작일</th>
+                                </tr>
+                                <tr>
+                                    <th style="width: 25%;">교육종료일자</th>
+                                    <th style="width: 25%;">교육유효만료일</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <ng-container *ngFor="let data of tableData">
+                                    <tr (click)="navigateToUrl('/arp/arp/education/d/' + data.trnCrsId)">
+                                        <td rowspan="2" style="width: 10%;">{{ data.trnCrsId }}</td>
+                                        <td rowspan="2" style="width: 30%;">{{ data.trnTitleNm }}</td>
+                                        <th rowspan="2" style="width: 10%;">{{ data.trnComStat }}</th>
+                                        <td style="width: 25%;">{{ data.rcvEndYmd }}</td>
+                                        <td style="width: 25%;">{{ data.trnStrYmd }}</td>
+                                    </tr>
+                                    <tr (click)="navigateToUrl('/arp/arp/education/d/' + data.trnCrsId)"> 
+                                        <td style="width: 25%;">{{ data.effStrYmd }}</td>
+                                        <td style="width: 25%;">{{ data.effEndYmd }}</td>
+                                    </tr>
+                                </ng-container>
+                            </tbody>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+</div>
+<!--home-indicator-->
+<div class="home-indicator">
+    <ul class="indicator-btn">
+        <li>
+            <a href="javascript:window.scrollTo(0,0);">
+                <img src="assets/img/icon/ico-tasks.svg" alt="작업아이콘" />
+            </a>
+        </li>
+        <li>
+            <a href="index.html">
+                <img src="assets/img/icon/ico-home2.svg" alt="홈아이콘" />
+            </a>
+        </li>
+        <li>
+            <a href="javascript:window.history.back();">
+                <img src="assets/img/icon/ico-back2.svg" alt="뒤로가기 아이콘" />
+            </a>
+        </li>
+    </ul>
+</div>

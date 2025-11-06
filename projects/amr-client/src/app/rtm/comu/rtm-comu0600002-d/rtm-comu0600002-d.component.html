@@ -1,0 +1,182 @@
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+<!-- Main content -->
+<section class="content">
+    <div class="box ">
+        <div class="box-header"><!-- SubTitle-->
+            <h4 class="subtitle"><span>{{ 'T_DTL_CN' | translate }}</span></h4>
+            <div class="box-tools pull-right">
+                <cmm-button [type]="'HIST'" (click)="click_History()"></cmm-button>
+            </div>
+        </div>
+
+        <form class="form-horizontal" [formGroup]="detlForm">
+            <div class="box-body no-padding form-2">
+
+                <fieldset [disabled]="!detlEdit">
+                    <div class="row no-margin">
+                        <div class="form-group form-group-sm">
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_ntarTtle'" [label]="'L_TTLE'"
+                                    [required]="true"></cmm-label><!-- 제목 -->
+                            </div>
+                            <div class="col-sm-10 input-group">
+                                <cmm-textinput [name]="'detlForm_ntarTtle'" formControlName="ntarTtle"
+                                    [(ngModel)]="detlVo.ntarTtle" cmmValid></cmm-textinput>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row no-margin">
+                        <div class="form-group form-group-sm">
+                            <div class="col-sm-2 control-label2 label2_tit">
+                                <cmm-label [for]="'detlForm_ntarCn'" [label]="'L_CN'"
+                                    [required]="true"></cmm-label><!-- 내용 -->
+                            </div>
+                            <div class="col-sm-10 input-group">
+                                <cmm-textarea [name]="'detlForm_ntarCn'" formControlName="ntarCn"
+                                    [(ngModel)]="detlVo.ntarCn" [rows]="10" [maxByte]="15000" cmmValid></cmm-textarea>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+                <div class="row no-margin">
+                    <div class="form-group form-group-sm">
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [label]="'L_ATCH'"></cmm-label>
+                        </div>
+                        <div class="col-sm-10 input-group">
+                            <cmm-file-multiupload #fileUploader [bsopClsfCd]="'POT'" [readOnly]="!detlEdit"
+                                [oppbYn]="'Y'"></cmm-file-multiupload>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </form>
+
+
+        <div class="btn-groups">
+            <cmm-button [type]="'LIST'" [label]="'B_LST'" (click)="_click_List()"></cmm-button>
+            <div>
+                <div>
+                    <cmm-button [type]="'RGSR'" [label]="'B_RGSR'" (click)="click_Regist()"
+                        [disabled]="! isRegist"></cmm-button>
+                </div>
+                <div>
+                    <cmm-button [type]="'ATR'" [label]="'B_ATR'" (click)="click_Update()"
+                        [disabled]="isRegist || !detlEdit"></cmm-button>
+                </div>
+                <div>
+                    <cmm-button [type]="'DEL'" [label]="'B_DEL'" (click)="click_Delete()"
+                        [disabled]="isRegist || !detlEdit"></cmm-button>
+                </div>
+                <div>
+                    <cmm-button [type]="'THUMB_UP'" [label]="'B_RCOG'" (click)="click_Rcog()"
+                        [disabled]="isRegist || detlVo.userRcogCnt > 0"></cmm-button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="box">
+        <div class="box-header no-border">
+            <h4 class="subtitle"><span>{{ 'L_SCMI_BRKD' | translate }}</span></h4>
+        </div>
+        <div class="box-body no-padding form-2 bottom-border" *ngIf="detlVo.scmiList?.length > 0">
+            <form class="form-horizontal" [formGroup]="detlForm">
+                <div formArrayName="scmiList" class="multirow_add">
+                    <div *ngFor="let item of formData.controls; let idx=index" [formGroupName]="idx" class="answ-item">
+                        <div>
+                            <span class="text-aqua"><b>{{item.value.scmiMdpnNm}}</b></span>
+                            <cmm-button *ngIf="loginUserInfoVo.userId === item.value.scmiMdpnId"
+                                [type]="'ANSW_EDITABLE'" [size]="'XS'" [tip]="'B_RGSR_ANSW'"
+                                (click)="click_SetUpdateScmi(idx)"></cmm-button>
+                            <div class="pull-right mgt05">
+                                <span><i class="fa fa-clock-o"></i> {{item.value.scmiMakeDttm | cmmTimestamp}}</span>
+                            </div>
+                        </div>
+                        <div *ngIf="!detlVo.scmiList[idx].upYn" class="txt-multi">{{item.value.scmiCn}}</div>
+                        <div *ngIf="detlVo.scmiList[idx].upYn" style="margin-bottom: 20px;">
+                            <cmm-textarea [name]="idx+'scmiListForm_scmiCn'" formControlName="scmiCn"
+                                [(ngModel)]="detlVo.scmiList[idx].scmiCn" [rows]="3"></cmm-textarea>
+                            <div class="pull-right mgt05">
+                                <cmm-button [type]="'ANSW_EDIT'" [size]="'XS'" [tip]="'B_ATR'"
+                                    (click)="click_UpdateScmi(idx)"></cmm-button>
+                                <cmm-button [type]="'ANSW_DEL'" [size]="'XS'" [tip]="'L_DEL'"
+                                    (click)="click_DeleteScmi(idx)"></cmm-button>
+                            </div>
+                        </div>
+
+                        <!-- Comment List -->
+                        <div class="comment-list">
+                            <form class="form-horizontal" [formGroup]="twoScmiForm">
+                                <div class="comment-item"
+                                    *ngFor="let item2 of detlVo.scmiList[idx].twoDepScmiList; let jdx=index">
+                                    <div>
+                                        <span class="text-green"><b>{{item2.scmiMdpnNm}}</b></span>
+                                        <cmm-button *ngIf="loginUserInfoVo.userId === item2.scmiMdpnId"
+                                            [type]="'ANSW_EDITABLE'" [size]="'XS'" [tip]="'B_RGSR_ANSW'"
+                                            (click)="click_SetUpdateTwoScmi(idx, jdx)"></cmm-button>
+                                        <div class="pull-right mgt05">
+                                            <span><i class="fa fa-clock-o"></i> {{item2.scmiMakeDttm |
+                                                cmmTimestamp}}</span>
+                                        </div>
+                                    </div>
+                                    <div *ngIf="!item2.up2Yn" class="txt-multi">{{item2.scmiCn}}</div>
+                                    <div *ngIf="item2.up2Yn" style="margin-bottom: 20px;">
+                                        <cmm-textarea [name]="idx+jdx+'twoDepForm_scmiCn'" formControlName="scmiCn"
+                                            [(ngModel)]="detlVo.scmiList[idx].twoDepScmiList[jdx].scmiCn"
+                                            [rows]="3"></cmm-textarea>
+                                        <div class="pull-right mgt05">
+                                            <cmm-button [type]="'ANSW_EDIT'" [size]="'XS'" [tip]="'B_ATR'"
+                                                (click)="click_UpdateTwoScmi(idx, jdx)"></cmm-button>
+                                            <cmm-button [type]="'ANSW_DEL'" [size]="'XS'" [tip]="'L_DEL'"
+                                                (click)="click_DeleteTwoScmi(idx, jdx)"></cmm-button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="pull-right mgb05">
+                                        <cmm-button *ngIf="!twoScmiList[idx].up2Yn" [type]="'PRIMARY'" [size]="'XS'"
+                                            [label]="'&nbsp;&nbsp;+&nbsp;&nbsp;'"
+                                            (click)="click_plusScmi(idx)"></cmm-button>
+                                        <cmm-button *ngIf="twoScmiList[idx].up2Yn" [type]="'INFO'" [size]="'XS'"
+                                            [label]="'B_SCMI_RGSR'" (click)="click_RegistTwoScmi(idx)"></cmm-button>
+                                        <cmm-button *ngIf="twoScmiList[idx].up2Yn" [type]="'DEFAULT'" [size]="'XS'"
+                                            [label]="'&nbsp;&nbsp;-&nbsp;&nbsp;'"
+                                            (click)="click_plusScmi(idx)"></cmm-button>
+                                    </div>
+                                    <div *ngIf="twoScmiList[idx].up2Yn">
+                                        <cmm-label [for]="'twoScmiForm_scmiCn'+idx" [label]="'L_SCMI_CN'"
+                                            [ngStyle]="{'display': 'none'}"></cmm-label>
+                                        <cmm-textarea [name]="'twoScmiForm_scmiCn'+idx" formControlName="scmiCn"
+                                            [(ngModel)]="twoScmiList[idx].scmiCn" [rows]="2"></cmm-textarea>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- answer form -->
+        <form class="form-horizontal" [formGroup]="scmiForm">
+            <div class="answer-wt box-body bottom-border">
+                <div>
+                    <cmm-label [for]="'scmiForm_scmiCn'" [label]="'L_ANSW_BRKD'" [required]="true"
+                        style='display:none;'></cmm-label>
+                    <cmm-textarea [name]="'scmiForm_scmiCn'" formControlName="scmiCn" [(ngModel)]="scmiVo.scmiCn"
+                        [rows]="3" [readOnly]="isRegist || !answRegist" cmmValid></cmm-textarea>
+                </div>
+                <div class="btn-answer-wt">
+                    <cmm-button [type]="'PRIMARY'" [label]="'B_RGSR'" (click)="click_RegistScmi()"
+                        [disabled]="isRegist || !answRegist"></cmm-button>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>

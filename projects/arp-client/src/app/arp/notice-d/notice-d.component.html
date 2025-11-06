@@ -1,0 +1,101 @@
+<div class="wrap join-wrap">
+    <!--subtop-->
+    <div class="sub-top">
+        <div class="inner">
+            <a class="back-btn" href="javascript:window.history.back();">
+                <img src="assets/img/icon/ico-back.svg" alt="뒤로가기 버튼">
+            </a>
+            <h2 class="tit-style05">공지사항</h2>
+            <ul class="sub-nav">
+                <li>
+                    <img src="assets/img/icon/ico-home.svg" alt="홈 아이콘">
+                </li>
+            <li class="txt-style05">HOME > 공지사항 > 상세보기</li>
+            </ul>
+        </div>
+    </div>
+    <!--step-wrap-->
+    <section class="step-wrap">
+        <div class="inner arp-inner">
+            <fieldset>
+                <form class="form-horizontal" [formGroup]="detlForm">
+                    <div class="box-body no-padding form-2">
+            
+                        <div class="row no-margin">
+                            <div class="form-group form-group-sm">
+                                <div class="col-sm-2 control-label2 label2_tit">
+                                    <cmm-label [for]="'detlForm_ntcTtle'" [label]="'L_TTLE'"
+                                        [required]="false"></cmm-label><!-- 제목 -->
+                                </div>
+                                <div class="col-sm-10 input-group">
+                                    {{detlVo.ntcTtle}}
+                                    <!-- <cmm-textinput [name]="'detlForm_ntcTtle'" formControlName="ntcTtle"
+                                        [(ngModel)]="detlVo.ntcTtle" cmmValid></cmm-textinput> -->
+                                </div>
+                            </div>
+                        </div>
+            
+                        <div class="row no-margin">
+                            <div class="form-group form-group-sm">
+                                <div class="col-sm-2 control-label2 label2_tit">
+                                    <cmm-label [for]="'detlForm_ntcCn'" [label]="'L_CN'"
+                                        [required]="false"></cmm-label><!-- Détail 내용 -->
+                                </div>
+                                <div class="col-sm-10 input-group">
+                                    <cmm-html-editor [name]="'detlForm_ntcCn'" formControlName="ntcCn" cmmValid
+                                        [readOnly] = "true"
+                                        [enableToolbar]="false"
+                                        [(ngModel)]="detlVo.ntcCn"></cmm-html-editor>
+                                    <!-- <cmm-textarea [name]="'detlForm_ntcCn'" formControlName="ntcCn" [(ngModel)]="detlVo.ntcCn"
+                                        [rows]="10" cmmValid></cmm-textarea> -->
+                                </div>
+                            </div>
+                        </div>
+            
+                        <div class="row no-margin">
+                            <div class="form-group form-group-sm">
+                                <div class="col-sm-2 control-label2 label2_tit">
+                                    <cmm-label [for]="'detlForm_makeDttm'" [label]="'L_MAKE_DTTM'"></cmm-label><!-- 작성일자 -->
+                                </div>
+                                <div class="col-sm-4 input-group txt-one">
+                                   {{detlVo.makeDttm | cmmTimestamp}}
+                                </div>
+                                <div class="col-sm-2 control-label2 label2_tit">
+                                    <cmm-label [for]="'detlForm_mdpnId'" [label]="'L_MDPN'"></cmm-label><!-- 작성자 -->
+                                </div>
+                                <div class="col-sm-4 input-group txt-one">
+                                    {{detlVo.mdpnId}}
+                                </div>
+                            </div>
+                        </div>
+            
+                        <div class="row no-margin">
+                            <div class="form-group form-group-sm">
+                                <div class="col-sm-2 control-label2 label2_tit">
+                                    <cmm-label [label]="'L_ATCH'"></cmm-label>
+                                </div>
+                                <div class="col-sm-10 input-group">
+                                    <cmm-file-multiupload-arp 
+                                        #fileUploader
+                                        [bsopClsfCd]="'POT'"
+                                        [readOnly] = "true"
+                                        [oppbYn]="'Y'">
+                                    </cmm-file-multiupload-arp>
+                                </div>
+                            </div>
+                        </div>
+
+                    <div class="btn-wrap">
+                        <button routerLink="/arp/notice" >목록</button>
+                        <!-- <button class="green" (click)="click_Regist()">
+                            임대신청
+                        </button> -->
+                    </div>
+            
+                    </div>
+                </form>
+            </fieldset>
+        </div>
+    </section>
+
+</div>

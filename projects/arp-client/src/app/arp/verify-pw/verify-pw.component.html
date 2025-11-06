@@ -1,0 +1,65 @@
+<!--content-->
+<div class="wrap mypage-wrap">
+    <!--subtop-->
+    <div class="sub-top">
+        <div class="inner">
+            <a class="back-btn" href="javascript:window.history.back();">
+                <img src="assets/img/icon/ico-back.svg" alt="뒤로가기 버튼" />
+            </a>
+            <h2 class="tit-style05">마이페이지</h2>
+            <ul class="sub-nav">
+                <li>
+                    <img src="assets/img/icon/ico-home.svg" alt="홈 아이콘" />
+                </li>
+                <li class="txt-style05">HOME > 마이페이지 > 회원정보수정</li>
+            </ul>
+        </div>
+    </div>
+    <!--verify-pw-->
+    <section class="verify-pw">
+    <form [formGroup]="detlForm">
+        <div class="inner">
+            <p class="txt-style06">
+                회원정보 수정을 위해서 비밀번호를 입력해주세요.
+            </p>
+            <div class="table-layout1">
+                <dl>
+                    <dt>비밀번호 확인</dt>
+                    <dd>
+                        <div class="input-wrap">
+                            <input type="password" [name]="'detlForm_pwd'" formControlName="pwd" [(ngModel)]="loginUserInfoVo.pwd"
+                                placeholder="비밀번호" />
+                        </div>
+                    </dd>
+                </dl>
+                <div class="btn-wrap">
+                    <button class="green" (click)="click_editMember()">
+                    <!-- <button class="green" onClick="location.href='edit-member.html'"> -->
+                        확인
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+    </section>
+</div>
+<!--home-indicator-->
+<div class="home-indicator">
+    <ul class="indicator-btn">
+        <li>
+            <a href="javascript:window.scrollTo(0,0);">
+                <img src="assets/img/icon/ico-tasks.svg" alt="작업아이콘" />
+            </a>
+        </li>
+        <li>
+            <a href="index.html">
+                <img src="assets/img/icon/ico-home2.svg" alt="홈아이콘" />
+            </a>
+        </li>
+        <li>
+            <a href="javascript:window.history.back();">
+                <img src="assets/img/icon/ico-back2.svg" alt="뒤로가기 아이콘" />
+            </a>
+        </li>
+    </ul>
+</div>

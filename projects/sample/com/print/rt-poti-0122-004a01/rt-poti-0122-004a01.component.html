@@ -1,0 +1,243 @@
+<div class="print" style="page-break-after: always">
+  <div
+    style="
+      font-family: 'arial', 'HY신명조', 'HY견명조';
+      color: #000;
+      margin-top: 5px;
+      margin-bottom: 5px;
+    "
+  ></div>
+  <table
+    cellspacing="0px"
+    cellpadding="0px"
+    width="700px"
+    height="16px"
+    style="border: hidden"
+  >
+    <br />
+    <br />
+    <tr>
+      <td
+        colspan="4"
+        style="
+          font-size: 30px;
+          text-align: center;
+          font-weight: bold;
+          border: none;
+        "
+      >
+        <div>{{ this.printParam.printParam.mchnDtlNm }}</div>
+      </td>
+    </tr>
+  </table>
+  <br />
+  <br />
+  <div>
+    <table
+      cellspacing="0px"
+      cellpadding="0px;"
+      style="font-family: Batang; font-weight: 700; font-size: 14px"
+    >
+      <tr height="40">
+        <td width="10%" style="text-align: center">관리번호</td>
+        <td colspan="5" width="48%" style="text-align: left">
+          {{ this.printParam.printParam.mchnId }}
+        </td>
+        <td rowspan="6" colspan="3" width="38%" style="text-align: center">
+          <img
+            [src]="imgSrc"
+            alt="Image"
+            style="width: 50mm; height: 50mm; object-fit: cover"
+          />
+        </td>
+      </tr>
+      <tr height="40">
+        <td width="10%" style="text-align: center">종류</td>
+        <td colspan="5" width="48%" style="text-align: left">
+          {{ this.usgTpCd }} | {{ this.printParam.printParam.workNm }}
+        </td>
+      </tr>
+      <tr>
+        <td width="10%" style="text-align: center">기 번</td>
+        <td colspan="5" width="48%" style="text-align: left">
+          {{ this.printParam.printParam.mchnIdntNo }}
+        </td>
+      </tr>
+      <tr height="40">
+        <td width="10%" style="text-align: center">기 종</td>
+        <td colspan="5" width="48%" style="text-align: left">
+          {{ this.printParam.printParam.mchnDtlNm }}({{
+            this.printParam.printParam.formNm
+          }})
+        </td>
+      </tr>
+      <tr height="40">
+        <td width="10%" style="text-align: center">규격</td>
+        <td colspan="5" width="48%" style="text-align: left">
+          {{ this.printParam.printParam.amdType }}
+        </td>
+      </tr>
+      <tr>
+        <td width="10%" style="text-align: center">내구연한</td>
+        <td width="19%" style="text-align: left">
+          {{ this.printParam.printParam.drblTrm }}년
+        </td>
+        <td colspan="2" width="9%" style="text-align: center">구입일자</td>
+        <td colspan="2" width="20%" style="text-align: center">
+          {{ this.printParam.printParam.purchsYmd }}
+        </td>
+      </tr>
+      <tr height="40">
+        <td rowspan="2" width="10%" style="text-align: center">
+          구입<br />정보
+        </td>
+        <td colspan="2" width="11%" style="text-align: center">
+          구입금액(100%)
+        </td>
+        <td colspan="2" width="8%" style="text-align: center">
+          구입금액({{ this.printParam.printParam.govSpptRate }}%)
+        </td>
+        <td colspan="2" width="8%" style="text-align: center">
+          구입금액({{ this.printParam.printParam.prvSpptRate }}%)
+        </td>
+        <td width="16%" style="text-align: center">
+          구입금액({{ this.printParam.printParam.ctySpptRate }}%)
+        </td>
+        <td width="16%" style="text-align: center">
+          구입금액({{ this.printParam.printParam.etcRate }}%)
+        </td>
+      </tr>
+      <tr height="40">
+        <td colspan="2" width="22%" style="text-align: center">
+          {{ this.purchsAmt }}
+        </td>
+        <td colspan="2" width="16%" style="text-align: center">
+          {{ this.gover }}
+        </td>
+        <td colspan="2" width="16%" style="text-align: center">
+          {{ this.prvper }}
+        </td>
+        <td width="16%" style="text-align: center">
+          {{ this.ctyper }}
+        </td>
+        <td width="16%" style="text-align: center">
+          {{ this.ectper }}
+        </td>
+      </tr>
+      <tr height="40">
+        <td width="10%" style="text-align: center">임대<br />정보</td>
+        <td colspan="8" width="86%" style="text-align: left">
+          지 역 : {{ this.printParam.printParam.rentloffname }} / 타지역 임대
+          불가능<br />
+          최대예약일 : {{ this.printParam.printParam.maxRentlCnt }}<br />
+          일일 임대 횟수 :{{ this.printParam.printParam.dlyRentlCnt }}<br />
+          정비 일수 : {{ this.printParam.printParam.examTrm }}<br />
+          운용 횟수 : {{ this.printParam.printParam.countdlyRentlCnt }}<br />
+          운용 일수 : {{ this.printParam.printParam.sumdlyRentlCnt }}
+        </td>
+      </tr>
+    </table>
+    <br />
+
+    <table
+      cellspacing="0px"
+      cellpadding="0px;"
+      style="font-family: 굴림; font-weight: 700; font-size: 16px"
+    >
+      <tr height="40">
+        <td width="4%" style="text-align: center">No</td>
+        <td width="16%" style="text-align: center">정비일자</td>
+        <td width="64%" style="text-align: center">내역</td>
+        <td width="16px" style="text-align: center">소요금액</td>
+      </tr>
+      <tr *ngFor="let repa of visibleRepairInfo; index as i" height="40">
+        <td width="4%" style="text-align: center">{{ i + 1 }}</td>
+        <td width="16%" style="text-align: center">{{ repa.reprYmd }}</td>
+        <td width="64%" style="text-align: left">▶ {{ repa.reprCntnts }}</td>
+        <td width="16%" style="text-align: right">{{ repa.sumAmt }}</td>
+      </tr>
+    </table>
+
+    <div
+      style="height: 0px; text-align: right"
+      id="img"
+      class="img userSginImg"
+    ></div>
+  </div>
+</div>
+
+<div *ngIf="countyn" class="print" style="page-break-after: always">
+  <div
+    style="
+      font-family: 'arial', 'HY신명조', 'HY견명조';
+      color: #000;
+      margin-top: 5px;
+      margin-bottom: 5px;
+    "
+  ></div>
+<br />
+<br />
+
+<div>
+  <table
+    cellspacing="0px"
+    cellpadding="0px;"
+    style="font-family: 굴림; font-weight: 700; font-size: 16px"
+  >
+    <tr height="40">
+      <td width="4%" style="text-align: center">No</td>
+      <td width="16%" style="text-align: center">정비일자</td>
+      <td width="64%" style="text-align: center">내역</td>
+      <td width="16px" style="text-align: center">소요금액</td>
+    </tr>
+    <tr *ngFor="let repa of endRepairInfo; index as i" height="40">
+      <td width="4%" style="text-align: center">{{ i + 13 }}</td>
+      <td width="16%" style="text-align: center">{{ repa.reprYmd }}</td>
+      <td width="64%" style="text-align: left">▶ {{ repa.reprCntnts }}</td>
+      <td width="16%" style="text-align: right;">{{ repa.sumAmt }}</td>
+    </tr>
+  </table>
+</div>
+</div>
+
+<div *ngIf="countyn" class="print" style="page-break-after: always">
+  <div
+    style="
+      font-family: 'arial', 'HY신명조', 'HY견명조';
+      color: #000;
+      margin-top: 5px;
+      margin-bottom: 5px;
+    "
+  ></div>
+<br />
+<br />
+
+<div>
+  <table
+    cellspacing="0px"
+    cellpadding="0px;"
+    style="font-family: 굴림; font-weight: 700; font-size: 16px"
+  >
+    <tr height="40">
+      <td width="4%" style="text-align: center">No</td>
+      <td width="16%" style="text-align: center">정비일자</td>
+      <td width="64%" style="text-align: center">내역</td>
+      <td width="16px" style="text-align: center">소요금액</td>
+    </tr>
+    <tr *ngFor="let repa of seendRepairInfo; index as i" height="40">
+      <td width="4%" style="text-align: center">{{ i + 39 }}</td>
+      <td width="16%" style="text-align: center">{{ repa.reprYmd }}</td>
+      <td width="64%" style="text-align: left">▶ {{ repa.reprCntnts }}</td>
+      <td width="16%" style="text-align: right;">{{ repa.sumAmt }}</td>
+    </tr>
+  </table>
+</div>
+</div>
+
+
+
+<cmm-file-singleupload
+  style="display: none"
+  #fileUploader
+  [bsopClsfCd]="'POT'"
+></cmm-file-singleupload>

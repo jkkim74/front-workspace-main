@@ -1,0 +1,660 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "oga-client": {
+      "projectType": "application",
+      "schematics": {},
+      "root": "projects/oga-client",
+      "sourceRoot": "projects/oga-client/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "outputPath": "../dices-oga-svr/src/main/resources/static/angular",
+            "baseHref": "/oga/angular/",
+            "index": "projects/oga-client/src/index.html",
+            "main": "projects/oga-client/src/main.ts",
+            "polyfills": [
+              "zone.js"
+            ],
+            "tsConfig": "projects/oga-client/tsconfig.app.json",
+            "allowedCommonJsDependencies": [
+              "text-mask-core",
+              "qrcode",
+              "lodash",
+              "moment",
+              "file-saver",
+              "nested-property",
+              "jszip",
+              "html2canvas",
+              "core-js",
+              "raf",
+              "rgbcolor",
+              "openai"
+            ],
+            "assets": [
+              "projects/oga-client/src/favicon.ico",
+              "projects/oga-client/src/assets",
+              {
+                "glob": "**/*",
+                "input": "node_modules/ngx-extended-pdf-viewer/bleeding-edge/",
+                "output": "/bleeding-edge/"
+              }
+            ],
+            "styles": [
+              {
+                "input": "node_modules/@grapecity/wijmo.styles/themes/wijmo.theme.light.css",
+                "bundleName": "wijmo-light",
+                "inject": false
+              },
+              {
+                "input": "node_modules/@grapecity/wijmo.styles/themes/wijmo.theme.dark.css",
+                "bundleName": "wijmo-dark",
+                "inject": false
+              },
+              "node_modules/bootstrap/dist/css/bootstrap.min.css",
+              "node_modules/bootstrap-datepicker/dist/css/bootstrap-datepicker3.min.css",
+              "node_modules/font-awesome/css/font-awesome.css",
+              "node_modules/ngx-toastr/toastr.css",
+              "node_modules/slick-carousel/slick/slick.css",
+              "node_modules/daterangepicker/daterangepicker.css",
+              "node_modules/select2/dist/css/select2.min.css",
+              "node_modules/angular-calendar/css/angular-calendar.css",
+              "node_modules/@angular/material/_theming.scss",
+              "node_modules/@angular/material/prebuilt-themes/indigo-pink.css",
+              "node_modules/@grapecity/wijmo.styles/wijmo.css",
+              "projects/assets/styles/base-layout.css",
+              "projects/assets/styles/xeicon.css",
+              "projects/assets/styles/cmm-styles.css",
+              "projects/assets/styles/wijmo-styles.css",
+              "projects/oga-client/src/assets/styles/oga-styles.css",
+              "projects/assets/styles/material-styles.css",
+              "projects/assets/styles/print-styles.css",
+              "projects/assets/styles/rtl-styles.css",
+              "projects/assets/styles/change-styles.css",
+              "projects/assets/styles/theme-styles.css",
+              "projects/assets/styles/dark-styles.css"
+            ],
+            "scripts": [
+              "node_modules/jquery/dist/jquery.min.js",
+              "node_modules/jqueryui/jquery-ui.min.js",
+              "node_modules/jquery-sparkline/jquery.sparkline.min.js",
+              "node_modules/jquery-knob/dist/jquery.knob.min.js",
+              "node_modules/popper.js/dist/umd/popper.min.js",
+              "node_modules/slick-carousel/slick/slick.min.js",
+              "node_modules/bootstrap/dist/js/bootstrap.js",
+              "node_modules/bootstrap-datepicker/dist/js/bootstrap-datepicker.min.js",
+              "node_modules/moment/min/moment.min.js",
+              "node_modules/jszip/dist/jszip.min.js",
+              "node_modules/daterangepicker/daterangepicker.js",
+              "node_modules/select2/dist/js/select2.full.min.js",
+              "projects/assets/js/base-layout.js",
+              "projects/assets/js/layout-init.js",
+              "projects/assets/js/html2pdf.bundle.js"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "5mb",
+                  "maximumError": "10mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "20kb",
+                  "maximumError": "100kb"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "buildOptimizer": false,
+              "optimization": false,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "sourceMap": false,
+              "namedChunks": true
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "configurations": {
+            "production": {
+              "browserTarget": "oga-client:build:production"
+            },
+            "development": {
+              "browserTarget": "oga-client:build:development",
+              "proxyConfig": "proxy.conf.json"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n",
+          "options": {
+            "browserTarget": "oga-client:build"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/oga-client/tsconfig.spec.json",
+            "assets": [
+              "projects/oga-client/src/favicon.ico",
+              "projects/oga-client/src/assets"
+            ],
+            "styles": [
+              "node_modules/bootstrap/dist/css/bootstrap.min.css",
+              "node_modules/bootstrap-datepicker/dist/css/bootstrap-datepicker3.min.css",
+              "node_modules/font-awesome/css/font-awesome.css",
+              "node_modules/ngx-toastr/toastr.css",
+              "node_modules/slick-carousel/slick/slick.css",
+              "node_modules/daterangepicker/daterangepicker.css",
+              "node_modules/select2/dist/css/select2.min.css",
+              "node_modules/angular-calendar/css/angular-calendar.css",
+              "node_modules/@grapecity/wijmo.styles/wijmo.css",
+              "node_modules/@grapecity/wijmo.styles/themes/wijmo.theme.light.css",
+              "projects/assets/styles/base-layout.css",
+              "projects/assets/styles/xeicon.css",
+              "projects/assets/styles/cmm-styles.css",
+              "projects/assets/styles/wijmo-styles.css",
+              "projects/oga-client/src/assets/styles/oga-styles.css",
+              "projects/assets/styles/material-styles.css",
+              "projects/assets/styles/print-styles.css",
+              "projects/assets/styles/rtl-styles.css",
+              "projects/assets/styles/change-styles.css",
+              "projects/assets/styles/theme-styles.css",
+              "projects/assets/styles/dark-styles.css"
+            ],
+            "scripts": [
+              "node_modules/jquery/dist/jquery.min.js",
+              "node_modules/jqueryui/jquery-ui.min.js",
+              "node_modules/jquery-sparkline/jquery.sparkline.min.js",
+              "node_modules/jquery-knob/dist/jquery.knob.min.js",
+              "node_modules/popper.js/dist/umd/popper.min.js",
+              "node_modules/slick-carousel/slick/slick.min.js",
+              "node_modules/bootstrap/dist/js/bootstrap.js",
+              "node_modules/bootstrap-datepicker/dist/js/bootstrap-datepicker.min.js",
+              "node_modules/moment/min/moment.min.js",
+              "node_modules/jszip/dist/jszip.min.js",
+              "node_modules/daterangepicker/daterangepicker.js",
+              "node_modules/select2/dist/js/select2.full.min.js",
+              "projects/assets/js/base-layout.js",
+              "projects/assets/js/layout-init.js"
+            ]
+          }
+        }
+      }
+    },
+    "arm-client": {
+      "projectType": "application",
+      "schematics": {},
+      "root": "projects/arm-client",
+      "sourceRoot": "projects/arm-client/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "outputPath": "../inplab-ycgarm-svr/src/main/resources/static/angular",
+            "baseHref": "/arm/angular/",
+            "index": "projects/arm-client/src/index.html",
+            "main": "projects/arm-client/src/main.ts",
+            "polyfills": [
+              "zone.js"
+            ],
+            "tsConfig": "projects/arm-client/tsconfig.app.json",
+            "allowedCommonJsDependencies": [
+              "text-mask-core",
+              "qrcode",
+              "lodash",
+              "moment",
+              "file-saver",
+              "nested-property",
+              "jszip",
+              "html2canvas",
+              "core-js",
+              "raf",
+              "rgbcolor",
+              "openai"
+            ],
+            "assets": [
+              "projects/arm-client/src/favicon.ico",
+              "projects/arm-client/src/assets",
+              {
+                "glob": "**/*",
+                "input": "node_modules/ngx-extended-pdf-viewer/bleeding-edge/",
+                "output": "/bleeding-edge/"
+              }
+            ],
+            "styles": [
+              {
+                "input": "node_modules/@grapecity/wijmo.styles/themes/wijmo.theme.light.css",
+                "bundleName": "wijmo-light",
+                "inject": false
+              },
+              {
+                "input": "node_modules/@grapecity/wijmo.styles/themes/wijmo.theme.dark.css",
+                "bundleName": "wijmo-dark",
+                "inject": false
+              },
+              "node_modules/bootstrap/dist/css/bootstrap.min.css",
+              "node_modules/bootstrap-datepicker/dist/css/bootstrap-datepicker3.min.css",
+              "node_modules/font-awesome/css/font-awesome.css",
+              "node_modules/ngx-toastr/toastr.css",
+              "node_modules/slick-carousel/slick/slick.css",
+              "node_modules/daterangepicker/daterangepicker.css",
+              "node_modules/select2/dist/css/select2.min.css",
+              "node_modules/angular-calendar/css/angular-calendar.css",
+              "node_modules/@angular/material/_theming.scss",
+              "node_modules/@angular/material/prebuilt-themes/indigo-pink.css",
+              "node_modules/@grapecity/wijmo.styles/wijmo.css",
+              "projects/assets/styles/base-layout.css",
+              "projects/assets/styles/xeicon.css",
+              "projects/assets/styles/cmm-styles.css",
+              "projects/assets/styles/wijmo-styles.css",
+              "projects/arm-client/src/assets/styles/arm-styles.css",
+              "projects/assets/styles/material-styles.css",
+              "projects/assets/styles/print-styles.css",
+              "projects/assets/styles/rtl-styles.css",
+              "projects/assets/styles/change-styles.css",
+              "projects/assets/styles/theme-styles.css",
+              "projects/assets/styles/dark-styles.css"
+            ],
+            "scripts": [
+              "node_modules/jquery/dist/jquery.min.js",
+              "node_modules/jqueryui/jquery-ui.min.js",
+              "node_modules/jquery-sparkline/jquery.sparkline.min.js",
+              "node_modules/jquery-knob/dist/jquery.knob.min.js",
+              "node_modules/popper.js/dist/umd/popper.min.js",
+              "node_modules/slick-carousel/slick/slick.min.js",
+              "node_modules/bootstrap/dist/js/bootstrap.js",
+              "node_modules/bootstrap-datepicker/dist/js/bootstrap-datepicker.min.js",
+              "node_modules/moment/min/moment.min.js",
+              "node_modules/jszip/dist/jszip.min.js",
+              "node_modules/daterangepicker/daterangepicker.js",
+              "node_modules/select2/dist/js/select2.full.min.js",
+              "projects/assets/js/base-layout.js",
+              "projects/assets/js/layout-init.js",
+              "projects/assets/js/html2pdf.bundle.js"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "5mb",
+                  "maximumError": "10mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "20kb",
+                  "maximumError": "100kb"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "buildOptimizer": false,
+              "optimization": false,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "sourceMap": false,
+              "namedChunks": true
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "configurations": {
+            "production": {
+              "browserTarget": "arm-client:build:production"
+            },
+            "development": {
+              "browserTarget": "arm-client:build:development",
+              "proxyConfig": "proxy.conf.json"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n",
+          "options": {
+            "browserTarget": "arm-client:build"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/arm-client/tsconfig.spec.json",
+            "assets": [
+              "projects/arm-client/src/favicon.ico",
+              "projects/arm-client/src/assets"
+            ],
+            "styles": [
+              "node_modules/bootstrap/dist/css/bootstrap.min.css",
+              "node_modules/bootstrap-datepicker/dist/css/bootstrap-datepicker3.min.css",
+              "node_modules/font-awesome/css/font-awesome.css",
+              "node_modules/ngx-toastr/toastr.css",
+              "node_modules/slick-carousel/slick/slick.css",
+              "node_modules/daterangepicker/daterangepicker.css",
+              "node_modules/select2/dist/css/select2.min.css",
+              "node_modules/angular-calendar/css/angular-calendar.css",
+              "node_modules/@grapecity/wijmo.styles/wijmo.css",
+              "node_modules/@grapecity/wijmo.styles/themes/wijmo.theme.light.css",
+              "projects/assets/styles/base-layout.css",
+              "projects/assets/styles/xeicon.css",
+              "projects/assets/styles/cmm-styles.css",
+              "projects/assets/styles/wijmo-styles.css",
+              "projects/arm-client/src/assets/styles/arm-styles.css",
+              "projects/assets/styles/material-styles.css",
+              "projects/assets/styles/print-styles.css",
+              "projects/assets/styles/rtl-styles.css",
+              "projects/assets/styles/change-styles.css",
+              "projects/assets/styles/theme-styles.css",
+              "projects/assets/styles/dark-styles.css"
+            ],
+            "scripts": [
+              "node_modules/jquery/dist/jquery.min.js",
+              "node_modules/jqueryui/jquery-ui.min.js",
+              "node_modules/jquery-sparkline/jquery.sparkline.min.js",
+              "node_modules/jquery-knob/dist/jquery.knob.min.js",
+              "node_modules/popper.js/dist/umd/popper.min.js",
+              "node_modules/slick-carousel/slick/slick.min.js",
+              "node_modules/bootstrap/dist/js/bootstrap.js",
+              "node_modules/bootstrap-datepicker/dist/js/bootstrap-datepicker.min.js",
+              "node_modules/moment/min/moment.min.js",
+              "node_modules/jszip/dist/jszip.min.js",
+              "node_modules/daterangepicker/daterangepicker.js",
+              "node_modules/select2/dist/js/select2.full.min.js",
+              "projects/assets/js/base-layout.js",
+              "projects/assets/js/layout-init.js"
+            ]
+          }
+        }
+      }
+    },
+    "trd-client": {
+      "projectType": "application",
+      "schematics": {},
+      "root": "projects/trd-client",
+      "sourceRoot": "projects/trd-client/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "outputPath": "../dices-trd-svr/src/main/resources/static/angular",
+            "baseHref": "/trd/angular/",
+            "index": "projects/trd-client/src/index.html",
+            "main": "projects/trd-client/src/main.ts",
+            "polyfills": [
+              "zone.js"
+            ],
+            "tsConfig": "projects/trd-client/tsconfig.app.json",
+            "allowedCommonJsDependencies": [
+              "text-mask-core",
+              "qrcode",
+              "lodash",
+              "moment",
+              "file-saver",
+              "nested-property",
+              "jszip",
+              "html2canvas",
+              "core-js",
+              "raf",
+              "rgbcolor",
+              "openai"
+            ],
+            "assets": [
+              "projects/trd-client/src/favicon.ico",
+              "projects/trd-client/src/assets",
+              {
+                "glob": "**/*",
+                "input": "node_modules/ngx-extended-pdf-viewer/bleeding-edge/",
+                "output": "/bleeding-edge/"
+              }
+            ],
+            "styles": [
+              {
+                "input": "node_modules/@grapecity/wijmo.styles/themes/wijmo.theme.light.css",
+                "bundleName": "wijmo-light",
+                "inject": false
+              },
+              {
+                "input": "node_modules/@grapecity/wijmo.styles/themes/wijmo.theme.dark.css",
+                "bundleName": "wijmo-dark",
+                "inject": false
+              },
+              "node_modules/bootstrap/dist/css/bootstrap.min.css",
+              "node_modules/bootstrap-datepicker/dist/css/bootstrap-datepicker3.min.css",
+              "node_modules/font-awesome/css/font-awesome.css",
+              "node_modules/ngx-toastr/toastr.css",
+              "node_modules/slick-carousel/slick/slick.css",
+              "node_modules/daterangepicker/daterangepicker.css",
+              "node_modules/select2/dist/css/select2.min.css",
+              "node_modules/angular-calendar/css/angular-calendar.css",
+              "node_modules/@angular/material/_theming.scss",
+              "node_modules/@angular/material/prebuilt-themes/indigo-pink.css",
+              "node_modules/@grapecity/wijmo.styles/wijmo.css",
+              "projects/assets/styles/base-layout.css",
+              "projects/assets/styles/xeicon.css",
+              "projects/assets/styles/cmm-styles.css",
+              "projects/assets/styles/wijmo-styles.css",
+              "projects/trd-client/src/assets/styles/trd-styles.css",
+              "projects/assets/styles/material-styles.css",
+              "projects/assets/styles/print-styles.css",
+              "projects/assets/styles/rtl-styles.css",
+              "projects/assets/styles/change-styles.css",
+              "projects/assets/styles/theme-styles.css",
+              "projects/assets/styles/dark-styles.css"
+            ],
+            "scripts": [
+              "node_modules/jquery/dist/jquery.min.js",
+              "node_modules/jqueryui/jquery-ui.min.js",
+              "node_modules/jquery-sparkline/jquery.sparkline.min.js",
+              "node_modules/jquery-knob/dist/jquery.knob.min.js",
+              "node_modules/popper.js/dist/umd/popper.min.js",
+              "node_modules/slick-carousel/slick/slick.min.js",
+              "node_modules/bootstrap/dist/js/bootstrap.js",
+              "node_modules/bootstrap-datepicker/dist/js/bootstrap-datepicker.min.js",
+              "node_modules/moment/min/moment.min.js",
+              "node_modules/jszip/dist/jszip.min.js",
+              "node_modules/daterangepicker/daterangepicker.js",
+              "node_modules/select2/dist/js/select2.full.min.js",
+              "projects/assets/js/base-layout.js",
+              "projects/assets/js/layout-init.js",
+              "projects/assets/js/html2pdf.bundle.js"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "5mb",
+                  "maximumError": "10mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "20kb",
+                  "maximumError": "100kb"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "buildOptimizer": false,
+              "optimization": false,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "configurations": {
+            "production": {
+              "browserTarget": "trd-client:build:production"
+            },
+            "development": {
+              "browserTarget": "trd-client:build:development",
+              "proxyConfig": "proxy.conf.json"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n",
+          "options": {
+            "browserTarget": "trd-client:build"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/trd-client/tsconfig.spec.json",
+            "assets": [
+              "projects/trd-client/src/favicon.ico",
+              "projects/trd-client/src/assets"
+            ],
+            "styles": [
+              "node_modules/bootstrap/dist/css/bootstrap.min.css",
+              "node_modules/bootstrap-datepicker/dist/css/bootstrap-datepicker3.min.css",
+              "node_modules/font-awesome/css/font-awesome.css",
+              "node_modules/ngx-toastr/toastr.css",
+              "node_modules/slick-carousel/slick/slick.css",
+              "node_modules/daterangepicker/daterangepicker.css",
+              "node_modules/select2/dist/css/select2.min.css",
+              "node_modules/angular-calendar/css/angular-calendar.css",
+              "node_modules/@angular/material/_theming.scss",
+              "node_modules/@angular/material/prebuilt-themes/indigo-pink.css",
+              "node_modules/@grapecity/wijmo.styles/wijmo.css",
+              "projects/assets/styles/base-layout.css",
+              "projects/assets/styles/xeicon.css",
+              "projects/assets/styles/cmm-styles.css",
+              "projects/assets/styles/wijmo-styles.css",
+              "projects/trd-client/src/assets/styles/trd-styles.css",
+              "projects/assets/styles/material-styles.css",
+              "projects/assets/styles/print-styles.css",
+              "projects/assets/styles/rtl-styles.css",
+              "projects/assets/styles/change-styles.css",
+              "projects/assets/styles/theme-styles.css",
+              "projects/assets/styles/dark-styles.css"
+            ],
+            "scripts": [
+              "node_modules/jquery/dist/jquery.min.js",
+              "node_modules/jqueryui/jquery-ui.min.js",
+              "node_modules/jquery-sparkline/jquery.sparkline.min.js",
+              "node_modules/jquery-knob/dist/jquery.knob.min.js",
+              "node_modules/popper.js/dist/umd/popper.min.js",
+              "node_modules/slick-carousel/slick/slick.min.js",
+              "node_modules/bootstrap/dist/js/bootstrap.js",
+              "node_modules/bootstrap-datepicker/dist/js/bootstrap-datepicker.min.js",
+              "node_modules/moment/min/moment.min.js",
+              "node_modules/jszip/dist/jszip.min.js",
+              "node_modules/daterangepicker/daterangepicker.js",
+              "node_modules/select2/dist/js/select2.full.min.js",
+              "projects/assets/js/base-layout.js",
+              "projects/assets/js/layout-init.js",
+              "projects/assets/js/html2pdf.bundle.js"
+            ]
+          }
+        }
+      }
+    },
+    "cmm-lib": {
+      "projectType": "library",
+      "root": "projects/cmm-lib",
+      "sourceRoot": "projects/cmm-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/cmm-lib/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/cmm-lib/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/cmm-lib/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "tsConfig": "projects/cmm-lib/tsconfig.spec.json",
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ]
+          }
+        }
+      }
+    },
+    "com-lib": {
+      "projectType": "library",
+      "root": "projects/com-lib",
+      "sourceRoot": "projects/com-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/com-lib/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/com-lib/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/com-lib/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "tsConfig": "projects/com-lib/tsconfig.spec.json",
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "cli": {
+    "analytics": "874d50f4-31c0-4e14-b4c1-d3d5109b642c"
+  }
+}

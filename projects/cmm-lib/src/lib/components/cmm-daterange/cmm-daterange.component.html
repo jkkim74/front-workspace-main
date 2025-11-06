@@ -1,0 +1,21 @@
+<div class="input-group">
+  <div class="input-group-addon" [ngClass]="{noApply: readOnly}" (click)="click_showDropdowns()">
+    <i class="fa fa-calendar" style="margin-left: -7px;"></i>
+  </div>
+  <input type="text" #inputBox class="form-control daterange" (change)="formatValue()" autocomplete='off'
+    name="{{name}}" id="{{name}}" [readOnly]="readOnly" [disabled]="readOnly" style="font-size: 14px;">
+  <span class="form-control-clear fa fa-remove form-control-feedback"
+    [ngClass]="{'direction-rtl': direction === 'rtl'}"
+    aria-hidden="true" *ngIf="!isBlank() && !readOnly" (click)="click_clear()"
+    [ngStyle]="{
+      'margin-right': addApply && direction !== 'rtl'? '34px':'0',
+      'margin-left': addApply && direction === 'rtl'? '34px':'0'
+    }"></span>
+  <div *ngIf="addApply" class="btn input-group-addon" (click)="click_applyCheck()"
+    [ngStyle]="{
+      'border-right': direction === 'rtl'? '0':'1px solid #ddd',
+      'border-left': direction === 'rtl'? '1px solid #ddd':'0'
+    }">
+    <i style="font-size:16px;" class="fa" [ngClass]="{'fa-square-o':readOnly, 'fa-check-square-o': !readOnly}"></i>
+  </div>
+</div>

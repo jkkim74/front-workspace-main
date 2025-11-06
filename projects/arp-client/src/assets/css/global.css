@@ -1,0 +1,336 @@
+/*header*/
+header {
+  background: #fff;
+  padding: 1.875rem 0 2.25rem;
+}
+header .login-area {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 2rem;
+}
+header .login-area .login-btn {
+  display: flex;
+  gap: 1rem;
+}
+header .login-area .login-btn > li > a {
+  padding: 0.5rem 1rem;
+  border-radius: 4.5px;
+  background: var(--gray01);
+  color: var(--green01);
+  font-weight: 500;
+}
+header .login-area .login-btn > li.green > a {
+  background: var(--green01);
+  color: var(--white01);
+}
+header .login-area .login-after {
+  display: none;
+}
+header .nav-area {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 84px;
+}
+header .nav-area .logo {
+  width: 292px;
+}
+header .nav-area .main-nav {
+  width: calc(100% - 376px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+header .nav-area .main-nav > li > a {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.66px;
+  font-family: var(--nanum);
+}
+header .nav-area .menu-open {
+  display: none;
+}
+/*footer*/
+footer {
+  background: var(--gray02);
+  padding: 3rem 0 4rem;
+}
+footer .inner {
+  display: flex;
+  gap: 146px;
+}
+footer .f-logo {
+  width: 292px;
+}
+footer .f-info {
+  width: calc(100% - 438px);
+}
+footer .f-info .info-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: var(--gray03);
+  font-weight: 700;
+  padding-bottom: 9px;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--gray04);
+}
+footer .f-info .info-top .f-etc {
+  display: flex;
+  align-items: center;
+  gap: 2.42rem;
+}
+footer .f-info .info-top .other-site {
+  padding: 0 90px 0 10px;
+  position: relative;
+}
+footer .f-info .info-top .other-site::after {
+  content: "";
+  width: 100%;
+  height: 1px;
+  background: var(--gray05);
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+}
+footer .f-info .info-bottom {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--gray05);
+}
+.side-menu {
+  display: none;
+}
+.home-indicator {
+  display: none;
+}
+/*subtop*/
+.sub-top {
+  width: 100%;
+  padding: 20px 0 24px;
+  background: url(../img/global/subtop-bg.png) no-repeat;
+  background-position: 50% 50%;
+  background-size: cover;
+}
+.sub-top .inner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+.sub-top .sub-nav {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.sub-top .sub-nav > li img {
+  width: 1rem;
+}
+.sub-top .back-btn {
+  display: none;
+}
+/*반응형*/
+@media screen and (max-width: 1300px) {
+  header .nav-area {
+    gap: 3.5rem;
+  }
+  header .nav-area .logo {
+    width: 14rem;
+  }
+  header .nav-area .main-nav {
+    width: calc(100% - 17.5rem);
+  }
+  header .nav-area .main-nav > li > a {
+    font-size: 1.25rem;
+  }
+  footer .inner {
+    gap: 3.5rem;
+  }
+  footer .f-logo {
+    width: 14rem;
+  }
+  footer .f-info {
+    width: calc(100% - 17.5rem);
+  }
+}
+@media screen and (max-width: 1024px) {
+  header {
+    padding: 1rem 0;
+    box-shadow: 0px 1px 10px 0px rgba(0, 0, 0, 0.1);
+  }
+  header .login-area {
+    display: none;
+  }
+  header .nav-area .main-nav {
+    display: none;
+  }
+  header .nav-area .logo {
+    width: 10.5rem;
+  }
+  header .nav-area .menu-open {
+    display: block;
+    width: 16px;
+    cursor: pointer;
+  }
+  footer .inner {
+    flex-direction: column;
+    gap: 8px;
+  }
+  footer .f-logo {
+    width: 10.5rem;
+  }
+  footer .f-info {
+    width: 100%;
+  }
+  footer .f-info .info-top {
+    justify-content: flex-start;
+    gap: 1.43rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+  }
+  footer .f-info .info-top .f-etc {
+    gap: 1.43rem;
+  }
+  footer .f-info .info-top .other-site::after {
+    display: none;
+  }
+  footer .f-info .info-bottom {
+    flex-direction: column;
+    gap: 6px;
+  }
+  footer .f-info .info-top .other-site {
+    padding: 0;
+    display: flex;
+  }
+  .side-menu {
+    width: 100%;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background: rgba(25, 25, 25, 0.4);
+    z-index: 99;
+    display: none;
+  }
+  .side-menu .menu-wrap {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 268px;
+    height: 100%;
+    background: var(--white01);
+  }
+  .side-menu .menu-tit {
+    height: 56px;
+    background: var(--green01);
+    padding: 0 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+  }
+  .side-menu .menu-tit p {
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--white01);
+  }
+  .side-menu .menu-tit img {
+    width: 16px;
+    cursor: pointer;
+  }
+  .side-menu .mob-nav > li {
+    border-bottom: 1px solid var(--gray04);
+  }
+  .side-menu .mob-nav > li > a {
+    display: flex;
+    align-items: center;
+    height: 2.5rem;
+    box-sizing: border-box;
+    padding: 0 1rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .side-menu .login-area {
+    margin-top: 1rem;
+    padding: 0 1rem;
+    box-sizing: border-box;
+  }
+  .side-menu .login-area .login-btn {
+    display: flex;
+    gap: 10px;
+  }
+  .side-menu .login-area .login-btn > li {
+    width: 50%;
+  }
+  .side-menu .login-area .login-btn > li > a {
+    padding: 10px 0;
+    border-radius: 4.5px;
+    background: var(--gray01);
+    color: var(--green01);
+    font-size: 1rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .side-menu .login-area .login-btn > li.green > a {
+    background: var(--green01);
+    color: var(--white01);
+  }
+  .side-menu .login-area .login-after {
+    display: none;
+  }
+  .home-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px;
+    box-sizing: border-box;
+    width: 100%;
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    background: var(--white01);
+    z-index: 99;
+  }
+  .home-indicator .indicator-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 58px;
+  }
+  .home-indicator .indicator-btn img {
+    width: 24px;
+  }
+}
+@media screen and (max-width: 700px) {
+  footer {
+    padding: 1rem 0 2.5rem;
+  }
+  footer .f-info .info-top {
+    font-size: 8px;
+  }
+  footer .f-info .info-bottom {
+    font-size: 8px;
+  }
+  .sub-top {
+    padding: 6px 0;
+  }
+  .sub-top .sub-nav {
+    display: none;
+  }
+  .sub-top .back-btn {
+    display: block;
+    width: 1.25rem;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+

@@ -1,0 +1,171 @@
+
+<!-- Content Header (Page header) -->
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+
+  <div class="box">
+    <!-- form start -->
+    <form class="form-horizontal" [formGroup]="textForm">
+      <div class="box-body no-padding form-2 top-border bottom-border">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_textInput'" [label]="'cmm-textinput'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'form_textInput'" formControlName="textInput" cmmValid [(ngModel)]="textVo.textInput"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_readOnly'" [label]="'readOnly'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'form_readOnly'" formControlName="readOnly" cmmValid [(ngModel)]="textVo.readOnly" [readOnly]="true"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_maxLength'" [label]="'maxLength: 3'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'form_maxLength'" formControlName="maxLength" cmmValid [(ngModel)]="textVo.maxLength" [maxLength]="3"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_inputType'" [label]="'UPPER'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'form_inputType'" formControlName="inputType" cmmValid [(ngModel)]="textVo.inputType" [inputType]="'UPPER'"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_displayType'" [label]="'password'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'form_displayType'" formControlName="displayType" cmmValid [(ngModel)]="textVo.displayType" [displayType]="'password'"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_placeholder'" [label]="'placeholder'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'form_placeholder'" formControlName="placeholder" cmmValid [(ngModel)]="textVo.placeholder" [placeholder]="'placeholder'"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_groupInput'" [label]="'groupInput'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <div class="col-sm-8 no-padding">
+                <cmm-textinput [name]="'form_groupInput'" formControlName="groupInput" cmmValid [(ngModel)]="textVo.groupInput" [groupInput]="true"></cmm-textinput>
+              </div>
+              <div class="col-sm-4 no-padding">
+                <cmm-selectbox [name]="'form_selectbox'" formControlName="selectbox" [(ngModel)]="textVo.selectbox" [codeId]="'COM_0022'"></cmm-selectbox>
+              </div>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_blur'" [label]="'event_blured'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'form_blur'" formControlName="noPattern" cmmValid [(ngModel)]="textVo.noPattern" (blured)="event_blured($event)"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="box-header"><!-- SubTitle-->
+        <h4 class="subtitle"><span>Pattern</span></h4>
+      </div>
+
+      <div class="box-body no-padding form-2 bottom-border">
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_hsCd'" [label]="'hsCd'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'form_hsCd'" formControlName="hsCd" cmmValid [(ngModel)]="textVo.hsCd" [patternType]="'hsCd12'"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_col001'" [label]="'col001'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'form_col001'" formControlName="col001" cmmValid [(ngModel)]="textVo.col001" [patternType]="'col001'"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_clr001'" [label]="'clr001'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'form_clr001'" formControlName="clr001" cmmValid [(ngModel)]="textVo.clr001" [patternType]="'clr001'"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'form_cag001'" [label]="'cag001'"></cmm-label>
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'form_cag001'" formControlName="cag001" cmmValid [(ngModel)]="textVo.cag001" [patternType]="'cag001'"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+
+    <div class="box-header"><!-- SubTitle-->
+      <h4 class="subtitle"><span>3단 정렬</span></h4>
+    </div>
+
+    <div class="box-body no-padding form-2">
+
+      <div class="row no-margin">
+        <div class="form-group form-group-sm">
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [for]="'step3_1'" [label]="'3단 정렬'" ></cmm-label>
+          </div>
+          <div class="col-sm-2 input-group">
+            <cmm-textinput [name]="'step3_1'" ></cmm-textinput>
+          </div>
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [for]="'step3_2'" [label]="'3단 정렬'" ></cmm-label>
+          </div>
+          <div class="col-sm-2 input-group">
+            <cmm-textinput [name]="'step3_2'" ></cmm-textinput>
+          </div>
+          <div class="col-sm-2 control-label2 label2_tit">
+            <cmm-label [for]="'step3_3'" [label]="'3단 정렬'" ></cmm-label>
+          </div>
+          <div class="col-sm-2 input-group">
+            <cmm-textinput [name]="'step3_3'" ></cmm-textinput>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="box-footer">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [label]="'Check Valid'" (click)="click_checkValid()"></cmm-button>
+      </div>
+    </div>
+    
+  </div>
+</section>
+<!-- /.content -->

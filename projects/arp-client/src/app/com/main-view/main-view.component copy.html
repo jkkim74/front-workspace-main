@@ -1,0 +1,115 @@
+<!-- Main content -->
+<section class="content">
+  <!-- cont_sec01 -->
+  <div class="row no-margin cont_sec01">
+    <div class="box box-default box-solid" style="margin-bottom:0;">
+      <!--
+      <div class="box-header with-border padding">
+        <h4 class="subtitle text-light-blue"><span>CUPIA Statistics</span></h4>
+        <div class="box-tools pull-right" style="display:none;">
+          <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i></button>
+        </div>
+      </div>
+      -->
+      <div class="box-body" style="padding:0px;">
+        <tabset #tabSet>
+          <!-- Notice -->
+          <tab heading="{{ 'L_AL_NTC' | translate }}" (selectTab)="event_selectTab(0, $event)">  <!-- Annonce à tous !==전체공지==! -->
+            <div class="box form-horizontal no-padding">
+              <cmm-wj-flex-grid #ntcAllGrid
+                [itemsSource]="ntcAllList"
+                [selectionMode]="'Row'"
+                [headersVisibility]="'Column'"
+                [style.height.px]="26*11+2"
+                [isReadOnly]="true"
+                [autoSizeMode]="'Both'"
+                (initialized)="event_initNtcGrid(ntcAllGrid)"
+                (selectionChanged)="event_selectNtcAll($event)">
+              </cmm-wj-flex-grid>
+            </div>
+          </tab>
+          <tab heading="{{ 'L_INDV_NTC' | translate }}" (selectTab)="event_selectTab(1, $event)">  <!-- Annonce individuel !==개별공지==! -->
+            <div class="box form-horizontal no-padding">
+              <cmm-wj-flex-grid #ntcIttGrid
+                [itemsSource]="ntcIttList"
+                [selectionMode]="'Row'"
+                [headersVisibility]="'Column'"
+                [style.height.px]="26*11+2"
+                [isReadOnly]="true"
+                [autoSizeMode]="'Both'"
+                (initialized)="event_initNtcGrid(ntcIttGrid)"
+                (selectionChanged)="event_selectNtcItt($event)">
+              </cmm-wj-flex-grid>
+            </div>
+          </tab>
+        </tabset>
+      </div>
+      <!-- Notice Detail -->
+      <div class="form-horizontal box-body top-border form-2" [ngClass]="{'collapse': !ntcDetail}" style="padding-top: 10px;">
+
+        <div class="row no-margin" style="border-top: 1px solid #ddd;">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'L_TTLE'"></cmm-label><!-- Titre !==제목==! -->
+            </div>
+            <div class="col-sm-10 input-group txt-one">
+              <span>{{ntcVo.ntcTtle}}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'L_NTCN_TP'"></cmm-label><!-- Code de catégorie d'annonce !== 공지구분코드 ==! -->
+            </div>
+            <div class="col-sm-4 input-group txt-one">
+              <span>{{ntcVo.ntcTpCd | code : 'POT_0004'}}</span>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [label]="'L_MAKE_DTTM'"></cmm-label><!--Date de saisie !==작성일시==! -->
+            </div>
+            <div class="col-sm-4 input-group txt-one">
+              <span>{{ntcVo.makeDttm | cmmTimestamp }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-12 input-group txt-multi" style="white-space: pre-line;"><span>{{ntcVo.ntcCn}}</span></div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <h5 class="detailtitle"><span>{{ 'L_ATCH' | translate }}</span></h5><!-- Pièce(s) jointe(s) !==첨부==! -->
+          <div class="col-sm-12 mgt05">
+            <cmm-file-multiupload #fileuploader [bsopClsfCd]="'POT'" [readOnly]="true" [oppbYn]="'Y'"></cmm-file-multiupload>
+          </div>
+        </div>
+
+      </div>
+      <!-- Aprv Detail -->
+      <div class="box-body no-padding top-border bottom-border" [ngClass]="{'collapse': !aprvDetail}">
+        <ng-container #aprvLoader></ng-container>
+      </div>
+      <!-- Todo Detail -->
+      <div class="box-body no-padding top-border bottom-border" [ngClass]="{'collapse': !todoDetail}">
+        <ng-container #todoLoader></ng-container>
+      </div>
+    </div>
+  </div>
+  <!-- //cont_sec01 -->
+
+  <!-- cont_sec02 -->
+  <com-emrg-mtr-popup *ngFor="let item of emrgMtrList; let idx = index"
+    [viewComponent]='emrgMtrPopup[idx]'
+    [mtrId]='item.ntcMtrSrno'
+    [dataParam]='item'
+    [posX]='50+idx*150'
+    [posY]='50+idx*50'
+    (outputEvt)='closeWithMtrId($event)'></com-emrg-mtr-popup>
+
+</section>
+<!-- /.content -->
+

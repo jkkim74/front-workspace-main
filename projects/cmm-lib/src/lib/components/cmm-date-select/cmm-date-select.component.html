@@ -1,0 +1,21 @@
+<span class="input-group" style="width:100%;">
+  <select *ngIf="daySelect" id="day_{{name}}" name="day_{{name}}" class="form-control select2" style="width:25%;"
+    [disabled]="readOnly" [(ngModel)]="value" (blur)="onTouched($event)">
+    <option *ngFor="let item of dayArray" [value]="item.item">{{item.itemLabel! | translate}}</option>
+  </select>
+  <label *ngIf="daySelect" style="width:5%; text-align:center;"> / </label>
+  <select id="month_{{name}}" name="month_{{name}}" class="form-control select2" style="width:25%;"
+    [disabled]="readOnly" [(ngModel)]="value" (blur)="onTouched($event)">
+    <option *ngFor="let item of monArray" [value]="item.item">{{item.itemLabel! | translate}}</option>
+  </select>
+  <label style="width:5%; text-align:center;"> / </label>
+  <div class="input-group" style="width:40%; display:inline-flex;">
+    <div class="input-group-addon" [ngClass]="{noApply: readOnly}" style="width:40px;" (click)="click_showDropdowns()">
+      <i class="fa fa-calendar-o"></i>
+    </div>
+    <input type="text" class="form-control date-own pull-right" autocomplete='off'
+      name="year_{{name}}" id="year_{{name}}" (change)="yearChange()" (blur)="event_yearBlur($event)"
+      [readOnly]="readOnly" [disabled]="readOnly" [maxLength]="4">
+  </div>
+</span>
+

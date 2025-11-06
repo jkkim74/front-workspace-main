@@ -1,0 +1,27 @@
+
+<div class="footer">
+  <!-- <div class="btn-group">
+    <button type="button" class="btn btn-sm btn-etc" (click)="moveToFirstPage()" [disabled]="pagingInfo.currentPageNo <= 1">
+      <span class="fa fa-fast-backward"></span>
+    </button>
+    <button type="button" class="btn btn-sm btn-etc" (click)="moveToPreviousPage()" [disabled]="pagingInfo.currentPageNo <= 1">
+      <span class="fa fa-step-backward"></span>
+    </button>
+    <button type="button" class="btn btn-sm btn-etc" disabled style="width:100px">
+      {{pagingInfo.currentPageNo}} / {{pagingInfo.totalPageCount}}
+    </button>
+    <button type="button" class="btn btn-sm btn-etc" (click)="moveToNextPage()" [disabled]="pagingInfo.currentPageNo >= pagingInfo.totalPageCount">
+      <span class="fa fa-step-forward"></span>
+    </button>
+    <button type="button" class="btn btn-sm btn-etc" (click)="moveToLastPage()" [disabled]="pagingInfo.currentPageNo >= pagingInfo.totalPageCount">
+      <span class="fa fa-fast-forward"></span>
+    </button>
+  </div> -->
+  <!-- <wj-menu style="line-height:1.4" class="btn btn-sm no-padding" [(value)]="pageSize" [header]="'L_PAGE_SIZE'|translate" (itemClicked)="pageSizeChange()">
+    <wj-menu-item *ngFor="let size of sizeArr;" [value]="size">{{size}}</wj-menu-item>
+  </wj-menu> -->
+  <div class="pull-right page_count">
+    <label class="control-label">조회 개수 : </label>
+    <strong class="tc_num">{{pagingInfo.totalRecordCount}}</strong>
+  </div>
+</div>

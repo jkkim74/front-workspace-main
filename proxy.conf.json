@@ -1,0 +1,10 @@
+{
+  "/amr/**/*": {
+    "target": "http://13.125.71.59:8581/",
+		"secure": false
+  },
+  "/arp/**/*": {
+    "target": "http://13.125.71.59:8581/",
+		"secure": false
+  }
+}

@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="initial-scale=1.0,user-scalable=no,maximum-scale=1,width=device-width"
+    />
+    <title>의성군 농기계임대사업</title>
+    <!--jquery-->
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <!--swiper-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <!--daypiker-->
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css"
+    />
+    <!--font-->
+    <link
+      rel="stylesheet"
+      as="style"
+      crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css"
+    />
+    <!--css-->
+    <link rel="stylesheet" href="assets/css/index.css" />
+  </head>
+  <body>
+    <!--header-->
+    <header>
+      <div class="inner">
+        <div class="login-area">
+          <!--로그인 전 display:flex-->
+          <ul class="login-btn login-before">
+            <li><a href="login.html">로그인</a></li>
+            <li class="green"><a href="join.html">회원가입</a></li>
+          </ul>
+          <!--로그인 후 display:none-->
+          <ul class="login-btn login-after">
+            <li><a href="mypage.html">마이페이지</a></li>
+            <li><a href="#">로그아웃</a></li>
+          </ul>
+        </div>
+        <div class="nav-area">
+          <a href="index.html" class="logo">
+            <img
+              src="assets/img/global/logo.png"
+              alt="의성군 농기계 임대사업"
+            />
+          </a>
+          <ul class="main-nav">
+            <li>
+              <a href="about.html">임대사업소개</a>
+            </li>
+            <li>
+              <a href="step.html">임대절차</a>
+            </li>
+            <li>
+              <a href="cost.html">임대사용료</a>
+            </li>
+            <li>
+              <a href="apply.html">임대신청</a>
+            </li>
+            <li>
+              <a href="education.html">교육목록</a>
+            </li>
+            <li>
+              <a href="bylaw.html">조례</a>
+            </li>
+          </ul>
+          <div class="menu-open">
+            <img src="assets/img/icon/ico-menu.svg" alt="메뉴아이콘" />
+          </div>
+        </div>
+      </div>
+    </header>
+    <!--side-menu-->
+    <div class="side-menu">
+      <div class="menu-wrap">
+        <div class="menu-tit">
+          <p>전체메뉴</p>
+          <img
+            class="menu-close"
+            src="assets/img/icon/ico-close.svg"
+            alt="닫기 아이콘"
+          />
+        </div>
+        <ul class="mob-nav">
+          <li>
+            <a href="about.html">임대사업소개</a>
+          </li>
+          <li>
+            <a href="step.html">임대절차</a>
+          </li>
+          <li>
+            <a href="cost.html">임대사용료</a>
+          </li>
+          <li>
+            <a href="apply.html">임대신청</a>
+          </li>
+          <li>
+            <a href="education.html">교육목록</a>
+          </li>
+          <li>
+            <a href="bylaw.html">조례</a>
+          </li>
+        </ul>
+        <div class="login-area">
+          <!--로그인 전 display:flex-->
+          <ul class="login-btn login-before">
+            <li><a href="login.html">로그인</a></li>
+            <li class="green"><a href="join.html">회원가입</a></li>
+          </ul>
+          <!--로그인 후 display:none-->
+          <ul class="login-btn login-after">
+            <li><a href="mypage.html">마이페이지</a></li>
+            <li><a href="#">로그아웃</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <!--content-->
+    <div class="wrap sub-wrap">
+      <!--subtop-->
+      <div class="sub-top">
+        <div class="inner">
+          <a class="back-btn" href="javascript:window.history.back();">
+            <img src="assets/img/icon/ico-back.svg" alt="뒤로가기 버튼" />
+          </a>
+          <h2 class="tit-style05">임대신청</h2>
+          <ul class="sub-nav">
+            <li>
+              <img src="assets/img/icon/ico-home.svg" alt="홈 아이콘" />
+            </li>
+            <li class="txt-style05">HOME > 임대신청 > 임대장비선택</li>
+          </ul>
+        </div>
+      </div>
+      <!--임대신청 장비선택-->
+      <section class="apply-select padding">
+        <div class="inner2">
+          <div class="title-area">
+            <h3 class="sub-tit">곡물정선기 (총4건)</h3>
+            <ul class="btn-modal">
+              <li><a href="javascript:openModal('modal7');">안전수칙</a></li>
+              <li><a href="javascript:openModal('modal8');">준수사항</a></li>
+            </ul>
+          </div>
+          <div class="list-wrap">
+            <div class="list-item">
+              <p class="num">번호 : 484</p>
+              <div class="info-wrap">
+                <div class="img-box">
+                  <img src="assets/img/sub/apply-03.png" alt="곡물정선기" />
+                </div>
+                <div class="info-box">
+                  <div class="info-table">
+                    <dl>
+                      <dt>장비명</dt>
+                      <dd>곡물정선기</dd>
+                    </dl>
+                    <dl>
+                      <dt>날짜선택</dt>
+                      <dd>
+                        <div class="input-wrap">
+                          <input
+                            type="date"
+                            data-placeholder="임대일선택"
+                            required
+                            aria-required="true"
+                            value="{startDateValue}"
+                            className="{styles.selectDay}"
+                            onChange="{StartDateValueHandler}"
+                          />
+                          <p>~</p>
+                          <input
+                            type="date"
+                            data-placeholder="반납일선택"
+                            required
+                            aria-required="true"
+                            value="{startDateValue}"
+                            className="{styles.selectDay}"
+                            onChange="{StartDateValueHandler}"
+                          />
+                        </div>
+                      </dd>
+                    </dl>
+                    <dl>
+                      <dt>용도</dt>
+                      <dd>참깨</dd>
+                    </dl>
+                    <dl>
+                      <dt>종류</dt>
+                      <dd>BH-25</dd>
+                    </dl>
+                    <dl>
+                      <dt>연식</dt>
+                      <dd>(모) 참깨정선기 2018-01</dd>
+                    </dl>
+                    <dl>
+                      <dt>임대일수</dt>
+                      <dd>2일 가능</dd>
+                    </dl>
+                    <dl>
+                      <dt>임대장소</dt>
+                      <dd>농업기술센터 출고 및 입고</dd>
+                    </dl>
+                    <dl>
+                      <dt>사용료</dt>
+                      <dd><span class="price">0원</span></dd>
+                    </dl>
+                  </div>
+                  <div class="btn-list">
+                    <button onclick="javascript:openModal('modal6');">
+                      장비정보 자세히보기
+                    </button>
+                    <button class="green">임대신청</button>
+                  </div>
+                </div>
+                <div id="datepicker-container">
+                  <div id="datepicker"></div>
+                  <ul class="maker">
+                    <li>
+                      <span class="color"></span>
+                      예약가능
+                    </li>
+                    <li>
+                      <span class="color"></span>
+                      예약불가능
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+
+            <div class="list-item">
+              <p class="num">번호 : 484</p>
+              <div class="info-wrap">
+                <div class="img-box">
+                  <img src="assets/img/sub/apply-03.png" alt="곡물정선기" />
+                </div>
+                <div class="info-box">
+                  <div class="info-table">
+                    <dl>
+                      <dt>장비명</dt>
+                      <dd>곡물정선기</dd>
+                    </dl>
+                    <dl>
+                      <dt>날짜선택</dt>
+                      <dd>
+                        <div class="input-wrap">
+                          <input
+                            type="date"
+                            data-placeholder="임대일선택"
+                            required
+                            aria-required="true"
+                            value="{startDateValue}"
+                            className="{styles.selectDay}"
+                            onChange="{StartDateValueHandler}"
+                          />
+                          <p>~</p>
+                          <input
+                            type="date"
+                            data-placeholder="반납일선택"
+                            required
+                            aria-required="true"
+                            value="{startDateValue}"
+                            className="{styles.selectDay}"
+                            onChange="{StartDateValueHandler}"
+                          />
+                        </div>
+                      </dd>
+                    </dl>
+                    <dl>
+                      <dt>용도</dt>
+                      <dd>참깨</dd>
+                    </dl>
+                    <dl>
+                      <dt>종류</dt>
+                      <dd>BH-25</dd>
+                    </dl>
+                    <dl>
+                      <dt>연식</dt>
+                      <dd>(모) 참깨정선기 2018-01</dd>
+                    </dl>
+                    <dl>
+                      <dt>임대일수</dt>
+                      <dd>2일 가능</dd>
+                    </dl>
+                    <dl>
+                      <dt>임대장소</dt>
+                      <dd>농업기술센터 출고 및 입고</dd>
+                    </dl>
+                    <dl>
+                      <dt>사용료</dt>
+                      <dd><span class="price">0원</span></dd>
+                    </dl>
+                  </div>
+                  <div class="btn-list">
+                    <button onclick="javascript:openModal('modal6');">
+                      장비정보 자세히보기
+                    </button>
+                    <button class="green">임대신청</button>
+                  </div>
+                </div>
+                <div id="datepicker-container">
+                  <div id="datepicker"></div>
+                  <ul class="maker">
+                    <li>
+                      <span class="color"></span>
+                      예약가능
+                    </li>
+                    <li>
+                      <span class="color"></span>
+                      예약불가능
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <!--home-indicator-->
+    <div class="home-indicator">
+      <ul class="indicator-btn">
+        <li>
+          <a href="javascript:window.scrollTo(0,0);">
+            <img src="assets/img/icon/ico-tasks.svg" alt="작업아이콘" />
+          </a>
+        </li>
+        <li>
+          <a href="index.html">
+            <img src="assets/img/icon/ico-home2.svg" alt="홈아이콘" />
+          </a>
+        </li>
+        <li>
+          <a href="javascript:window.history.back();">
+            <img src="assets/img/icon/ico-back2.svg" alt="뒤로가기 아이콘" />
+          </a>
+        </li>
+      </ul>
+    </div>
+    <!--footer-->
+    <footer>
+      <div class="inner">
+        <a href="index.html" class="f-logo">
+          <img
+            src="assets/img/global/logo-gray.png"
+            alt="의성군 농기계임대사업"
+          />
+        </a>
+        <div class="f-info">
+          <div class="info-top">
+            <ul class="f-etc">
+              <li><a href="#">개인정보처리방침</a></li>
+              <li><a href="#">회원약관</a></li>
+              <li><a href="#">이메일문단수집거부</a></li>
+            </ul>
+            <a href="#" class="other-site">관련사이트</a>
+          </div>
+          <div class="info-bottom">
+            <div class="left-info">
+              <p>
+                농업기술센터: 경북 의성군 의성읍 도효자로 87-56 / 전화:
+                054-650-8200 <br />
+                남부농기계임대사업소: 경북 의성군 풍양면 삼강로 451-1 / 전화:
+                054-650-8144
+              </p>
+            </div>
+            <div class="right-info">
+              <p>copyright(c) 농기계임대사업 All rights reserved.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!--장비정보자세히보기 popup-->
+    <div class="popup modal6">
+      <div class="pop-con apply-pop">
+        <h2>농산물줄기절단기</h2>
+        <p class="info">
+          <span class="bold"> 일일 임대 1회 가능</span> <br />
+          <span class="bold red"> 임대 일수 : 2일 가능 합니다.</span> <br />
+          농업인안전공제 또는 농기계종합보험 가입자만 임대 <br />
+          장비구분 : 농업기술센터 (의성임대사업소) <br />
+          하루에 다른 기종과 같이 <span class="bold red">임대 불가능</span>
+          <br /><br />
+
+          ○ 작업용도 : 감자, 양파순제거 작업 <br />
+          ○ 작업기종 : 트랙터 부착용 - 소요마력 : 37kw (50)이상 - 작 업 폭 : 160
+          <br />
+          ○ 작업요령 : 트랙터 RPM 540 , PTO회전수 1단으로 작업
+        </p>
+        <p class="tel">
+          농기계담당자와 상담후 예약바랍니다. <br />
+          전화 : 650-8200, 8134~38(농기계임대사업소)
+        </p>
+        <div class="btn-wrap">
+          <button class="green close">확인</button>
+        </div>
+      </div>
+    </div>
+    <!--안전수칙 popup-->
+    <div class="popup modal7">
+      <div class="pop-con apply-pop">
+        <h2>안전수칙</h2>
+        <p class="info">
+          농기계 사고예방을 위한 지침서 <br />
+          농작업을 안전하게 하기 위한 기본사항 <br />
+          <span class="depth1">
+            농작업자는 자신은 물론 타인에게 위해를 가하지 않도록 평소부터
+            안전의식을 갖고 작업에 임해야 한다. 또한, 농업용 기계 기구의
+            일상점검이나 적정한 조작 등을 통해 농작업을 안전하게 실시할 수
+            있도록 노력하면서 주변환경도 배려해야 한다
+          </span>
+          <span class="depth1">
+            농작업을 시키기 위하여 타인의 농작업자를 고용할 경우, 고용주로서
+            피고용자에 대한 안전성을 확보하면서 주변환경에도 배려한다.
+          </span>
+          <span class="depth1">
+            농작업자 및 고용주는 농작업 안전에 관한 교육 및 홍보활동 등에
+            적극적으로 참가하여 안전의식을 높이고, 도로교통법 등 관계법령을
+            숙지하는 등 안전한 농작업을 위해 노력해야 한다.
+          </span>
+          농작업 제한 대상<br />
+          <span class="depth1">
+            다음 해당하는 자는 농업기계를 운전조작시 고속작업 등 위험을 수반한
+            농작업을 수행하지 말아야 하고 또한 시키지도 말아야 한다.
+          </span>
+          <span class="depth2"
+            >음주를 하였거나 약물을 복용하고 있어 작업에 지장이 있는 자</span
+          >
+          <span class="depth2">
+            병, 부상, 과로 등으로 정상적인 작업이 곤란한 자</span
+          >
+          <span class="depth2">
+            임신 중이거나 해당 작업이 임신 또는 출산과 관련하여 기능장애 등
+            건강상태에 악영향을 미친다고 생각되는 자</span
+          >
+          <span class="depth2">
+            연소자 및 미숙련자(숙련 작업자의 지도하에 실시하는 경우 제외)
+          </span>
+          농작업시 유의 사항 <br />
+          <span class="depth1">
+            하루의 작업을 시작하기 전에는 준비운동을, 작업 후에는 정리운동을
+            하여 몸을 풀어준다.또한 기후존건이나 작업자의 몸 상태를 감안하여
+            무리없는 작업을 하도록 해야하며, 여러명이 작업할 경우에는 사전에
+            그날의 작업에 대해 미리 협의한다.
+          </span>
+          <span class="depth1">
+            기상조건이나 포장조건 등에 의해 작업이 순조롭게 진행되지 않을 때
+            무리하여 작업하면 결과적으로 사고의 원인이 될 가능성이 많기 때문에
+            여유를 갖고 무리없는 작업계획을 세운다.
+          </span>
+          <span class="depth1">
+            가능한 한 하루의 작업시간은 8시간을 넘지 않도록 하며 피로가 축적되지
+            않도록 2시간 마다 정기적으로 휴식을 취하도록 한다.
+          </span>
+          농기계 안전취급 관리 요령 <br />
+          <span class="depth1"> 바른 취급법을 익히자</span>
+          <span class="depth2">
+            취급설명서 숙지 : 구조, 조작법, 일상점검정비, 정기점검정비</span
+          >
+          <span class="depth2">
+            취급설명서 보관 : 눈에 잘 띄는 곳에 보관 - 의심나면 즉시 확인</span
+          >
+          <span class="depth1">작업에 알맞은 복장을 착용하자</span>
+          <span class="depth2"
+            >몸에 착 붙은 작업복 착용(헐렁항 옷, 긴소매, 큰장갑은 사고
+            유발)</span
+          >
+          <span class="depth2">
+            작업화는 코가 단단하고 미끄러지지 않는 것을 착용한다.
+          </span>
+          <span class="depth1">
+            자신을 과시하지 말고 언제나 신중히 운전하자</span
+          >
+          <span class="depth1">
+            주의해야할 장소 : 교차로, 빗물이 있는 도로, 비탈길, 커브길, 포장
+            출입구 등</span
+          >
+          <span class="depth1">점검 정비는 반드시 엔진을 끄고 하자</span>
+          <span class="depth2">
+            위험부위 : 벨트, 체인, 예취날, 경운날, 스크류, 분리침, 동력 취출축
+            등</span
+          >
+          <span class="depth2">
+            결함이 있으면 정비한 후에 운전 : 연료 냉각수, 이상음, 배기색 불량,
+            압축불량, 클러치, 변속장치, 브레이크 작동불량 등
+          </span>
+        </p>
+        <div class="btn-wrap">
+          <button class="green close">확인</button>
+        </div>
+      </div>
+    </div>
+    <!--준수사항 popup-->
+    <div class="popup modal8">
+      <div class="pop-con apply-pop">
+        <h2>준수사항</h2>
+        <p class="info">
+          <span class="depth1"> 준수사항 </span>
+          <span class="depth1"> 농기계임대 준수사항 </span>
+          <span class="depth1">
+            신청 농기계는 농업용으로만 사용하고 사용기간을 지켜야 합니다.
+          </span>
+          <span class="depth1">
+            사용료의 납부기간은 사용허가일로부터 사용일 전까지 납부하여야
+            합니다.
+          </span>
+          <span class="depth1">
+            농기계 작업종료 후 청소 및 세척 등을 통하여 반환하고 농기계를 반환할
+            때에는 고장유무에 대하여 소속직원의 확인을 받아야 합니다.
+          </span>
+          <span class="depth1">
+            임대 농기계를 농작업 이외의 목적으로 사용하거나, 타인에게 양도 또는
+            영업행위, 사용신청 사항이 허위 또는 부정한 방법으로 사용신청을 한
+            사실이 밝혀지면 사용허가를 취소하게 됩니다.
+          </span>
+          <span class="depth1">
+            사용허가조건을 이행하지 아니하는 경우에는 사용허가를 제한 받습니다.
+          </span>
+          <span class="depth1">
+            사용자가 주의의무를 태만히 하여 농기계를 망실 또는 훼손하였을 경우
+            변상하여야 합니다.
+          </span>
+          <span class="depth1">
+            농기계를 출고한 후에 발생한 인적·물적패해 사고 등에 대하여는
+            사용자가 모든 책임을 져야 합니다.
+          </span>
+          <span class="depth1">
+            임대 농기계의 구조 및 성능을 변경하여서는 안 됩니다.
+          </span>
+          <span class="depth1">
+            농기계 임대 사용조건 및 준수사항 위반시 삼진 아웃제도를 적용 합니다.
+          </span>
+          <span class="depth2">1차 : 사용정지 3개월</span>
+          <span class="depth2"> 2차 : 사용정지 6개월</span>
+          <span class="depth2"> 3차 : 사용정지 1년</span>
+        </p>
+        <div class="btn-wrap">
+          <button class="green close">확인</button>
+        </div>
+      </div>
+    </div>
+    <!--js-->
+    <script src="assets/js/global.js"></script>
+    <script src="assets/js/sub.js"></script>
+  </body>
+</html>

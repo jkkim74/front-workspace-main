@@ -1,0 +1,83 @@
+<div class="box-header"><!-- SubTitle-->
+  <h4 class="subtitle"><span>Sub Title</span></h4>
+  <div class="box-tools pull-right">
+    <cmm-button [type]="'HIST'" (click)="click_History()"></cmm-button>
+  </div>
+</div>
+
+<!-- Input Form Start -->
+<fieldset [disabled]="!detlEdit">
+<form class="form-horizontal" [formGroup]="detlForm">
+  <div class="box-body no-padding form-2">
+
+    <div class="row no-margin">
+      <div class="form-group form-group-sm">
+        <div class="col-sm-2 control-label2 label2_tit">
+          <cmm-label [for]="'detlForm_comnCd'" [label]="'L_COMN_CD_ID'" [required]="true"></cmm-label>
+        </div>
+        <div class="input-group col-sm-4">
+          <cmm-textinput [name]="'detlForm_comnCd'" formControlName="comnCd" cmmValid [(ngModel)]="detlVo.comnCd"></cmm-textinput>
+        </div>
+        <div class="col-sm-2 control-label2 label2_tit">
+          <cmm-label [for]="'detlForm_comnCdNm'" [label]="'L_COMN_CD_NM'" [required]="true"></cmm-label>
+        </div>
+        <div class="input-group col-sm-4">
+          <cmm-textinput [name]="'detlForm_comnCdNm'" formControlName="comnCdNm" cmmValid [(ngModel)]="detlVo.comnCdNm"></cmm-textinput>
+        </div>
+      </div>
+    </div>
+
+    <div class="row no-margin">
+      <div class="form-group form-group-sm">
+        <div class="col-sm-2 control-label2 label2_tit">
+          <cmm-label [for]="'detlForm_cdDesc'" [label]="'L_COMN_CD_DESC'" ></cmm-label>
+        </div>
+        <div class="input-group col-sm-10">
+          <cmm-textinput [name]="'detlForm_cdDesc'" formControlName="cdDesc" cmmValid [(ngModel)]="detlVo.cdDesc"></cmm-textinput>
+        </div>
+      </div>
+    </div>
+
+    <div class="row no-margin">
+      <div class="form-group form-group-sm">
+        <div class="col-sm-2 control-label2 label2_tit">
+          <cmm-label [for]="'detlForm_bsopClsfCd'" [label]="'L_BSOP_CLSF_CD'"></cmm-label>
+        </div>
+        <div class="input-group col-sm-4">
+          <cmm-selectbox [name]="'detlForm_bsopClsfCd'" formControlName="bsopClsfCd" [(ngModel)]="detlVo.bsopClsfCd" [codeId]="'COM_0022'" [addItem]="'select'" [readOnly]="!detlEdit"></cmm-selectbox>
+        </div>
+        <div class="col-sm-2 control-label2 label2_tit">
+          <cmm-label [for]="'detlForm_useYn'" [label]="'L_USE_YN'" [required]="true"></cmm-label>
+        </div>
+        <div class="input-group col-sm-4">
+          <cmm-radiobox [name]="'detlForm_useYn'" formControlName="useYn" [(ngModel)]="detlVo.useYn" [codeId]="'COM_0016'"></cmm-radiobox>
+        </div>
+      </div>
+    </div>
+
+    <div class="row no-margin">
+      <div class="col-sm-12 no-padding">
+        <h5 class="detailtitle"><span>detail Title</span></h5>
+      </div>
+    </div>
+
+    <div class="row no-margin">
+      <div class="form-group form-group-sm">
+        <div class="col-sm-2 control-label2 label2_tit">
+          <cmm-label [for]="'detlForm_uprComnCd'" [label]="'L_UPR_COMN_CD'"></cmm-label>
+        </div>
+        <div class="input-group col-sm-4">
+          <cmm-textinput [name]="'detlForm_uprComnCd'" formControlName="uprComnCd" [(ngModel)]="detlVo.uprComnCd"></cmm-textinput>
+        </div>
+        <div class="col-sm-2 control-label2 label2_tit">
+          <cmm-label [for]="'detlForm_testCheck'" [label]="'L_XTRN_OFR_YN'"></cmm-label>
+        </div>
+        <div class="input-group col-sm-4">
+          <cmm-checkbox [name]="'detlForm_testCheck'" formControlName="testCheck" [(ngModel)]="detlVo.testCheck" [codeId]="'COM_0016'"></cmm-checkbox>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</form>
+</fieldset>

@@ -1,0 +1,52 @@
+<!--content-->
+<div class="wrap mypage-wrap">
+    <!--subtop-->
+    <div class="sub-top">
+        <div class="inner">
+            <a class="back-btn" href="javascript:window.history.back();">
+                <img src="assets/img/icon/ico-back.svg" alt="뒤로가기 버튼" />
+            </a>
+            <h2 class="tit-style05">마이페이지</h2>
+            <ul class="sub-nav">
+                <li>
+                    <img src="assets/img/icon/ico-home.svg" alt="홈 아이콘" />
+                </li>
+                <li class="txt-style05">HOME > 마이페이지</li>
+            </ul>
+        </div>
+    </div>
+    <!--maypage-->
+    <section class="mypage-main">
+        <div class="inner">
+            <div class="mypage-banner">
+                <img src="assets/img/mypage/user-icon.png" alt="유저 아이콘" />
+                <h5 class="tit-style06">{{this.cmmLoginService.loginUserInfoVo.userNm}} 님</h5>
+                <p class="txt-style06">
+                    환영합니다! 
+                    <!-- 농기계임대사업 홈페이지 정상 이용이 가능 합니다. -->
+                </p>
+            </div>
+            <ul class="mypage-nav txt-style07">
+                <li>
+                    <a routerLink="/arp/req-member-mod" (keydown.enter)="enter('/arp/req-member-mod')">
+                    <!-- <a routerLink="/arp/req-member-mod" > -->
+                        <img src="assets/img/icon/ico-setting.svg" alt="세팅 아이콘" />
+                        회원정보수정
+                    </a>
+                </li>
+                <li>
+                    <a routerLink="/arp/member-mchn-list" (keydown.enter)="enter('/arp/member-mchn-list')">
+                        <img src="assets/img/icon/ico-monitor.svg" alt="모니터 아이콘" />
+                        임대이력 조회
+                    </a>
+                </li>
+                <li>
+                    <a routerLink="/arp/member-edu-list" (keydown.enter)="enter('/arp/member-edu-list')">
+                        <img src="assets/img/icon/ico-directbox.svg" alt="서류 업로드" />
+                        교육이력 조회
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </section>
+</div>

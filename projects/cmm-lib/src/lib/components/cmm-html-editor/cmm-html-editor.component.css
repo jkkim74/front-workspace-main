@@ -1,0 +1,15 @@
+.border-warning {
+  border-color: #f39c12;
+  box-shadow: none;
+}
+
+.writeArea {
+  resize: vertical;
+}
+
+.readArea {
+  resize: none;
+  background: #ffffff;
+  border: 0;
+  padding: 0;
+}

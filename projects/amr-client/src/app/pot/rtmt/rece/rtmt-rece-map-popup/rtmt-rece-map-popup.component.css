@@ -1,0 +1,89 @@
+.css-kufly7 {
+    width: 513px;
+    padding-top: 50px;
+    padding-left: 25px;
+    padding-right: 25px;
+    background: #FFFFFF;
+    border-radius: 20px;
+    cursor: default;
+    padding-bottom: 51px;
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.css-5l8cu2 {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: #9C9C9C;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+    -webkit-align-items: center;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.css-l7pzdy {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-align-items: center;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.css-1kd7hn5 {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    gap: 25px;
+}
+
+.css-x4hroa {
+    width: 463px;
+    height: 201px;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    background: #F9F9F9;
+    border-radius: 20px;
+    margin-top: 40px;
+    padding: 20px;
+    margin-bottom: 40px;
+}
+
+.css-1d59j01 {
+    width: 100%;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    gap: 25px;
+    -webkit-box-pack: justify;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+}
+
+.css-1yh2kpt {
+    position: absolute;
+    bottom: -34px;
+    right: 50%;
+    -webkit-transform: translateX(50%);
+    -moz-transform: translateX(50%);
+    -ms-transform: translateX(50%);
+    transform: translateX(50%);
+    z-index: 10;
+}

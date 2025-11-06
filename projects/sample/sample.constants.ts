@@ -1,0 +1,108 @@
+export class SampleConstants{
+  public static menu = new Array(
+    {uprMenuId: 'SMP0000', menuId: 'SMP0100', menuNm: 'FORM', acesUrlr: '', menuIcon: 'fa-edit'},
+    {uprMenuId: 'SMP0100', menuId: 'SMP0101', menuNm: 'Label', acesUrlr: '/sample/form/smp-form001', menuIcon: ''},
+    {uprMenuId: 'SMP0100', menuId: 'SMP0102', menuNm: 'TextInput', acesUrlr: '/sample/form/smp-form002', menuIcon: ''},
+    {uprMenuId: 'SMP0100', menuId: 'SMP0103', menuNm: 'NumberInput', acesUrlr: '/sample/form/smp-form003', menuIcon: ''},
+    {uprMenuId: 'SMP0100', menuId: 'SMP0104', menuNm: 'DateInput', acesUrlr: '/sample/form/smp-form004', menuIcon: ''},
+    {uprMenuId: 'SMP0100', menuId: 'SMP0105', menuNm: 'Checkbox', acesUrlr: '/sample/form/smp-form005', menuIcon: ''},
+    {uprMenuId: 'SMP0100', menuId: 'SMP0106', menuNm: 'Radiobox', acesUrlr: '/sample/form/smp-form006', menuIcon: ''},
+    {uprMenuId: 'SMP0100', menuId: 'SMP0107', menuNm: 'Selectbox', acesUrlr: '/sample/form/smp-form007', menuIcon: ''},
+    {uprMenuId: 'SMP0100', menuId: 'SMP0108', menuNm: 'Textarea', acesUrlr: '/sample/form/smp-form008', menuIcon: ''},
+    {uprMenuId: 'SMP0100', menuId: 'SMP0109', menuNm: 'Html Editor', acesUrlr: '/sample/form/smp-form009', menuIcon: ''},
+    {uprMenuId: 'SMP0100', menuId: 'SMP0110', menuNm: 'Button', acesUrlr: '/sample/form/smp-form010', menuIcon: ''},
+    {uprMenuId: 'SMP0100', menuId: 'SMP0111', menuNm: 'Validation', acesUrlr: '/sample/form/smp-form011', menuIcon: ''},
+    {uprMenuId: 'SMP0100', menuId: 'SMP0112', menuNm: 'PIPE', acesUrlr: '/sample/form/smp-form012', menuIcon: ''},
+    {uprMenuId: 'SMP0100', menuId: 'SMP0113', menuNm: 'Captcha', acesUrlr: '/sample/form/smp-form013', menuIcon: ''},
+    {uprMenuId: 'SMP0100', menuId: 'SMP0114', menuNm: 'MultiForm', acesUrlr: '/sample/form/smp-form014', menuIcon: ''},
+    {uprMenuId: 'SMP0100', menuId: 'SMP0115', menuNm: 'Modify Data', acesUrlr: '/sample/form/smp-form015', menuIcon: ''},
+    
+    {uprMenuId: 'SMP0000', menuId: 'SMP0200', menuNm: 'GRID', acesUrlr: '', menuIcon: 'fa-table'},
+    {uprMenuId: 'SMP0200', menuId: 'SMP0201', menuNm: 'SIMPLE LIST', acesUrlr: '/sample/grid/smp-grid001', menuIcon: ''},
+    {uprMenuId: 'SMP0200', menuId: 'SMP0202', menuNm: 'HEADER GROUP', acesUrlr: '/sample/grid/smp-grid002', menuIcon: ''},
+    {uprMenuId: 'SMP0200', menuId: 'SMP0203', menuNm: 'MULTI GRID', acesUrlr: '/sample/grid/smp-grid003', menuIcon: ''},
+    {uprMenuId: 'SMP0200', menuId: 'SMP0204', menuNm: 'EDITING', acesUrlr: '/sample/grid/smp-grid004', menuIcon: ''},
+    {uprMenuId: 'SMP0200', menuId: 'SMP0205', menuNm: 'FIXED', acesUrlr: '/sample/grid/smp-grid005', menuIcon: ''},
+    {uprMenuId: 'SMP0200', menuId: 'SMP0206', menuNm: 'MASTER/DETAIL', acesUrlr: '/sample/grid/smp-grid006', menuIcon: ''},
+    {uprMenuId: 'SMP0200', menuId: 'SMP0207', menuNm: 'TREE GRID', acesUrlr: '/sample/grid/smp-grid007', menuIcon: ''},
+    {uprMenuId: 'SMP0200', menuId: 'SMP0208', menuNm: 'STATE/LINK', acesUrlr: '/sample/grid/smp-grid008', menuIcon: ''},
+    {uprMenuId: 'SMP0200', menuId: 'SMP0209', menuNm: 'EXCEL', acesUrlr: '/sample/grid/smp-grid009', menuIcon: ''},
+    {uprMenuId: 'SMP0200', menuId: 'SMP0210', menuNm: 'PDF', acesUrlr: '/sample/grid/smp-grid010', menuIcon: ''},
+    {uprMenuId: 'SMP0200', menuId: 'SMP0211', menuNm: 'MERGE', acesUrlr: '/sample/grid/smp-grid011', menuIcon: ''},
+    {uprMenuId: 'SMP0200', menuId: 'SMP0212', menuNm: 'FORMAT', acesUrlr: '/sample/grid/smp-grid012', menuIcon: ''},
+    {uprMenuId: 'SMP0200', menuId: 'SMP0213', menuNm: 'WORDWRAP', acesUrlr: '/sample/grid/smp-grid013', menuIcon: ''},
+    {uprMenuId: 'SMP0200', menuId: 'SMP0214', menuNm: 'FOOTER', acesUrlr: '/sample/grid/smp-grid014', menuIcon: ''},
+    {uprMenuId: 'SMP0200', menuId: 'SMP0215', menuNm: 'CellMaker', acesUrlr: '/sample/grid/smp-grid015', menuIcon: ''},
+
+    {uprMenuId: 'SMP0000', menuId: 'SMP0300', menuNm: 'FILE', acesUrlr: '', menuIcon: 'fa-file-archive-o'},
+    {uprMenuId: 'SMP0300', menuId: 'SMP0301', menuNm: 'SINGLE FILE', acesUrlr: '/sample/file/smp-file001', menuIcon: ''},
+    {uprMenuId: 'SMP0300', menuId: 'SMP0302', menuNm: 'MULTI FILE', acesUrlr: '/sample/file/smp-file002', menuIcon: ''},
+    {uprMenuId: 'SMP0300', menuId: 'SMP0303', menuNm: 'IMAGE FILE', acesUrlr: '/sample/file/smp-file003', menuIcon: ''},
+    // {uprMenuId: 'SMP0300', menuId: 'SMP0304', menuNm: 'OCR FILE', acesUrlr: '/sample/file/smp-file004', menuIcon: ''},
+
+    {uprMenuId: 'SMP0000', menuId: 'SMP0400', menuNm: 'TAB', acesUrlr: '', menuIcon: 'fa-folder'},
+    {uprMenuId: 'SMP0400', menuId: 'SMP0401', menuNm: 'TabSet', acesUrlr: '/sample/tab/smp-tab001', menuIcon: ''},
+    {uprMenuId: 'SMP0400', menuId: 'SMP0402', menuNm: 'Head Tooltip', acesUrlr: '/sample/tab/smp-tab002', menuIcon: ''},
+    {uprMenuId: 'SMP0400', menuId: 'SMP0403', menuNm: 'Disable/Enable', acesUrlr: '/sample/tab/smp-tab003', menuIcon: ''},
+    {uprMenuId: 'SMP0400', menuId: 'SMP0404', menuNm: 'Tab in Tab', acesUrlr: '/sample/tab/smp-tab004', menuIcon: ''},
+    {uprMenuId: 'SMP0400', menuId: 'SMP0405', menuNm: 'Button Control', acesUrlr: '/sample/tab/smp-tab005', menuIcon: ''},
+
+    {uprMenuId: 'SMP0000', menuId: 'SMP0500', menuNm: 'POPUP', acesUrlr: '', menuIcon: 'fa-files-o'},
+    {uprMenuId: 'SMP0500', menuId: 'SMP0501', menuNm: 'Simple Message', acesUrlr: '/sample/popup/smp-popup001', menuIcon: ''},
+    {uprMenuId: 'SMP0500', menuId: 'SMP0502', menuNm: 'Modal Message', acesUrlr: '/sample/popup/smp-popup002', menuIcon: ''},
+    {uprMenuId: 'SMP0500', menuId: 'SMP0503', menuNm: 'Common Popup', acesUrlr: '/sample/popup/smp-popup003', menuIcon: ''},
+    {uprMenuId: 'SMP0500', menuId: 'SMP0504', menuNm: 'Quick Popup', acesUrlr: '/sample/popup/smp-popup004', menuIcon: ''},
+    {uprMenuId: 'SMP0500', menuId: 'SMP0505', menuNm: 'View Popup', acesUrlr: '/sample/popup/smp-popup005', menuIcon: ''},
+    
+    {uprMenuId: 'SMP0000', menuId: 'SMP0600', menuNm: 'COMPONENT LOAD', acesUrlr: '', menuIcon: 'fa-pencil'},
+    {uprMenuId: 'SMP0600', menuId: 'SMP0601', menuNm: 'Export Component', acesUrlr: '/sample/comp/smp-comp001', menuIcon: ''},
+    {uprMenuId: 'SMP0600', menuId: 'SMP0602', menuNm: 'Load Component', acesUrlr: '/sample/comp/smp-comp002', menuIcon: ''},
+        
+    {uprMenuId: 'SMP0000', menuId: 'SMP0700', menuNm: 'PRINT', acesUrlr: '', menuIcon: 'fa-pencil'},
+    {uprMenuId: 'SMP0700', menuId: 'SMP0701', menuNm: 'HTML Report', acesUrlr: '/sample/print/smp-print001', menuIcon: ''},
+    {uprMenuId: 'SMP0700', menuId: 'SMP0702', menuNm: 'PDF Report', acesUrlr: '/sample/print/smp-print002', menuIcon: ''},
+
+    {uprMenuId: 'SMP0000', menuId: 'SMP0800', menuNm: 'ETC', acesUrlr: '', menuIcon: 'fa-map-o'},
+    {uprMenuId: 'SMP0800', menuId: 'SMP0801', menuNm: 'SLIDE', acesUrlr: '/sample/etc/smp-etc001', menuIcon: ''},
+    {uprMenuId: 'SMP0800', menuId: 'SMP0806', menuNm: 'VIDEO', acesUrlr: '/sample/etc/smp-etc005', menuIcon: ''},
+    {uprMenuId: 'SMP0800', menuId: 'SMP0807', menuNm: 'TIMELINE', acesUrlr: '/sample/etc/smp-etc006', menuIcon: ''},
+    {uprMenuId: 'SMP0800', menuId: 'SMP0808', menuNm: 'Reply&Comment', acesUrlr: '/sample/etc/smp-etc007', menuIcon: ''},
+    {uprMenuId: 'SMP0800', menuId: 'SMP0809', menuNm: 'Spinner', acesUrlr: '/sample/etc/smp-etc008', menuIcon: ''},
+    
+    {uprMenuId: 'SMP0000', menuId: 'SMP0900', menuNm: 'CHART', acesUrlr: '', menuIcon: 'fa-bar-chart'},
+    {uprMenuId: 'SMP0900', menuId: 'SMP0901', menuNm: 'Column Chart', acesUrlr: '/sample/chart/chart-001', menuIcon: ''},
+    {uprMenuId: 'SMP0900', menuId: 'SMP0902', menuNm: 'Bar Chart', acesUrlr: '/sample/chart/chart-002', menuIcon: ''},
+    {uprMenuId: 'SMP0900', menuId: 'SMP0903', menuNm: 'Line Chart', acesUrlr: '/sample/chart/chart-003', menuIcon: ''},
+    {uprMenuId: 'SMP0900', menuId: 'SMP0904', menuNm: 'Bubble Chart', acesUrlr: '/sample/chart/chart-004', menuIcon: ''},
+    {uprMenuId: 'SMP0900', menuId: 'SMP0905', menuNm: 'Pie Chart', acesUrlr: '/sample/chart/chart-005', menuIcon: ''},
+    {uprMenuId: 'SMP0900', menuId: 'SMP0906', menuNm: 'Radar Chart', acesUrlr: '/sample/chart/chart-006', menuIcon: ''},
+    {uprMenuId: 'SMP0900', menuId: 'SMP0907', menuNm: 'Guage Chart', acesUrlr: '/sample/chart/chart-007', menuIcon: ''},		
+
+    {uprMenuId: 'SMP0000', menuId: 'SMP1000', menuNm: 'SCHEDULE', acesUrlr: '', menuIcon: 'fa-pencil'},
+    {uprMenuId: 'SMP1000', menuId: 'SMP1001', menuNm: 'Monthly: CRUD', acesUrlr: '/sample/schdl/smp-schdl001', menuIcon: ''},
+    {uprMenuId: 'SMP1000', menuId: 'SMP1002', menuNm: 'Monthly: Read', acesUrlr: '/sample/schdl/smp-schdl002', menuIcon: ''},
+    // {uprMenuId: 'SMP1000', menuId: 'SMP1003', menuNm: 'Day', acesUrlr: '/sample/schdl/smp-schdl003', menuIcon: ''},
+
+    {uprMenuId: 'SMP0000', menuId: 'SMP1100', menuNm: 'Dynamic Column', acesUrlr: '', menuIcon: 'fa-industry'},
+    {uprMenuId: 'SMP1100', menuId: 'SMP1101', menuNm: 'Input', acesUrlr: '/sample/dynamic/smp-dynamic001', menuIcon: ''},
+    {uprMenuId: 'SMP1100', menuId: 'SMP1102', menuNm: 'View', acesUrlr: '/sample/dynamic/smp-dynamic002', menuIcon: ''},
+    {uprMenuId: 'SMP1100', menuId: 'SMP1103', menuNm: 'Sample', acesUrlr: '/sample/dynamic/smp-dynamic003', menuIcon: ''},
+    {uprMenuId: 'SMP1100', menuId: 'SMP1104', menuNm: 'Modify Input', acesUrlr: '/sample/dynamic/smp-dynamic004', menuIcon: ''},
+    {uprMenuId: 'SMP1100', menuId: 'SMP1105', menuNm: 'Modify View', acesUrlr: '/sample/dynamic/smp-dynamic005', menuIcon: ''},
+    {uprMenuId: 'SMP1100', menuId: 'SMP1106', menuNm: 'Grid Input', acesUrlr: '/sample/dynamic/smp-dynamic006', menuIcon: ''},
+    {uprMenuId: 'SMP1100', menuId: 'SMP1107', menuNm: 'Grid View', acesUrlr: '/sample/dynamic/smp-dynamic007', menuIcon: ''},
+    {uprMenuId: 'SMP1100', menuId: 'SMP1108', menuNm: 'Grid Mdfy Input', acesUrlr: '/sample/dynamic/smp-dynamic008', menuIcon: ''},
+    {uprMenuId: 'SMP1100', menuId: 'SMP1109', menuNm: 'Grid Mdfy View', acesUrlr: '/sample/dynamic/smp-dynamic009', menuIcon: ''},
+
+    /*
+    {uprMenuId: 'SMP0000', menuId: 'SMP0901', menuNm: 'Util', acesUrlr: '', menuIcon: 'fa-cogs'},
+    {uprMenuId: 'SMP0901', menuId: 'SMP0902', menuNm: 'ObjectUtil', acesUrlr: '/sample/util/util-001', menuIcon: ''},
+    {uprMenuId: 'SMP0901', menuId: 'SMP0903', menuNm: 'ArrayUtil', acesUrlr: '/sample/util/util-002', menuIcon: ''},
+    {uprMenuId: 'SMP0901', menuId: 'SMP0904', menuNm: 'StringUtil', acesUrlr: '/sample/util/util-003', menuIcon: ''},
+    {uprMenuId: 'SMP0901', menuId: 'SMP0905', menuNm: 'DateUtil', acesUrlr: '/sample/util/util-004', menuIcon: ''},
+    {uprMenuId: 'SMP0901', menuId: 'SMP0906', menuNm: 'ValidUtil', acesUrlr: '/sample/util/util-005', menuIcon: ''}
+    */
+
+
+  );
+}

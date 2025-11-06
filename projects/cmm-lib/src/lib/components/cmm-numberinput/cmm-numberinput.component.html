@@ -1,0 +1,12 @@
+<input id="{{name}}" name="{{name}}" type="text" class="form-control"
+  [ngModel]="formatedValue" (ngModelChange)= "emitValue($event)"
+  [ngClass]="{'border-warning': !isValid}" [ngStyle]="{height: inputHeight}"
+  [maxLength]="maxLength" [readOnly]="readOnly"
+  [placeholder]="placeholder | translate" [tooltip]="tooltip"
+  (blur)="event_blur($event)" style="font-size: 14px;">
+<span [ngClass]="{
+    'del-icon-padding8': !groupInput,
+    'direction-rtl': direction === 'rtl'
+  }"
+  class="form-control-clear fa fa-remove form-control-feedback"
+  aria-hidden="true" *ngIf="value !== 0 && value !== null && !readOnly && !inGrid" (click)="click_clear()"></span>

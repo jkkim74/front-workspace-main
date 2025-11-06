@@ -1,0 +1,170 @@
+<cmm-page-header [pageHeader]="pageHeader"></cmm-page-header>
+
+<!-- Main content -->
+<section class="content">
+  <!-- Search Form Start -->
+  <div class="box box-info">
+    <form class="form-horizontal" [formGroup]="searchForm">
+      <div class="box-body no-padding form-2">
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_mbrNm'" [label]="'L_REPN_NM'"></cmm-label><!-- 신청자 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'searchForm_mbrNm'" formControlName="mbrNm" (keydown.enter)="click_Search()"
+                [(ngModel)]="searchVo.mbrNm"></cmm-textinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_mbrId'" [label]="'L_ID'"></cmm-label><!-- ID -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'searchForm_mbrId'" formControlName="mbrId" (keydown.enter)="click_Search()"
+                [(ngModel)]="searchVo.mbrId"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_phoneMobileNumber'" [label]="'L_TLPH_MOBL'"></cmm-label><!-- 전화번호/휴대전화번호 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-numberinput [name]="'searchForm_celPhLst'" formControlName="celPhLst" [placeholder]="'(끝자리 4자리)'"
+                (keydown.enter)="click_Search()" cmmValid [maxLength]="4"
+                [(ngModel)]="searchVo.celPhLst"></cmm-numberinput>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_rcptUsrId'" [label]="'L_RCPNT'"></cmm-label><!-- 접수자 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-textinput [name]="'searchForm_rcptUsrId'" formControlName="rcptUsrId"
+                (keydown.enter)="click_Search()" [(ngModel)]="searchVo.rcptUsrId"></cmm-textinput>
+            </div>
+          </div>
+        </div>
+
+        <!-- <div class="row no-margin">
+                    <div class="form-group form-group-sm">
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_rentBgnYmd'" [label]="'L_RSRV_DT'"></cmm-label>임대시작일
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-dateinput [name]="'searchForm_rentBgnYmd'" formControlName="rentBgnYmd"
+                                [(ngModel)]="detlVo.rentBgnYmd"></cmm-dateinput>
+                        </div>
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_rentEndYmd'" [label]="'L_XPIR_DT_01'"></cmm-label>임대종료일
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-dateinput [name]="'searchForm_rentEndYmd'" formControlName="rentEndYmd"
+                                [(ngModel)]="detlVo.rentEndYmd"></cmm-dateinput>
+                        </div>
+                    </div>
+                </div> -->
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_rentlOffCd'" [label]="'L_RTL_OFFC'"></cmm-label><!-- 임대사업소 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'searchForm_rentlOffCd'" formControlName="rentlOffCd" [addItem]="'all'"
+                [codeId]="'POT_0070'" [(ngModel)]="searchVo.rentlOffCd"></cmm-selectbox>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_odrStsCd'" [label]="'L_PRCS_STTS'"></cmm-label><!-- 임대상태 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'searchForm_odrStsCd'" formControlName="odrStsCd" [addItem]="'all'"
+                [removeItem]="'ODR001,ODR003,ODR002,ODR006,ODR007'" [codeId]="'POT_0078'"
+                [(ngModel)]="searchVo.odrStsCd"></cmm-selectbox>
+            </div>
+          </div>
+        </div>
+
+        <div class="row no-margin">
+          <div class="form-group form-group-sm">
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_makeDt'" [label]="'L_RSRV_DT'"></cmm-label><!-- 임대시작일 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-daterange [name]="'searchForm_makeDt'" [daterange]="searchRange"
+                (changed)="event_changedRange($event)"></cmm-daterange>
+            </div>
+            <div class="col-sm-2 control-label2 label2_tit">
+              <cmm-label [for]="'searchForm_rentlTpCd'" [label]="'L_RENT_TYPE'"></cmm-label> <!-- 임대기간 -->
+            </div>
+            <div class="col-sm-4 input-group">
+              <cmm-selectbox [name]="'searchForm_rentlTpCd'" formControlName="rentlTpCd"
+                [(ngModel)]="searchVo.rentlTpCd" [codeId]="'COM_0101'" [addItem]="'all'"></cmm-selectbox>
+            </div>
+          </div>
+        </div>
+
+        <!-- <div class="row no-margin">
+                    <div class="form-group form-group-sm">
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_mbrId'" [label]="'L_MOBL_NO'"></cmm-label>휴대전화번호
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-textinput [name]="'searchForm_mbrId'" formControlName="mbrId" [(ngModel)]="searchVo.mbrId"></cmm-textinput>
+                        </div>
+                        <div class="col-sm-2 control-label2 label2_tit">
+                            <cmm-label [for]="'searchForm_rentBgnYmd'" [label]="'L_RENT_TYPE'"></cmm-label>임대기간
+                        </div>
+                        <div class="col-sm-4 input-group">
+                            <cmm-daterange [name]="'searchForm_rentBgnYmd'" [daterange]="searchRange"
+                                (changed)="event_changedRange($event)"></cmm-daterange>
+                        </div>
+                    </div>
+                </div> -->
+      </div>
+    </form>
+    <div class="box-footer btn-groups">
+      <cmm-button [type]="'INT'" [label]="'B_INT'" (click)="click_Reset()"></cmm-button>
+      <div class="pull-right">
+        <cmm-button [type]="'INQT'" [label]="'B_INQT'" (click)="click_Search()"></cmm-button>
+      </div>
+    </div>
+  </div>
+  <!-- Search Form End -->
+
+  <div class="box">
+    <div class="box-header btn-groups">
+      <cmm-button [type]="'XLS'" [size]="'SM'" [label]="'B_XLS_DWNL'"
+        (click)="exportExcel(flexGrid, '미수금 목록', 'Y')"></cmm-button>
+      <cmm-button [type]="'PDF'" [size]="'SM'" [label]="'B_PDF_DWNL'"
+        (click)="exportPdf(flexGrid, '미수금 목록', 'Y')"></cmm-button>
+      <div class="pull-right">
+        <!-- <cmm-button [type]="'NEW'" [label]="'B_NEW'" (click)="click_New()"></cmm-button> -->
+        <cmm-button *ngIf="ispay" [type]="'INFO'" [label]="'B_PAY'" (click)="click_payPopup()"></cmm-button>
+      </div>
+    </div>
+    <!-- GridList Start -->
+    <div class="box-body no-padding">
+      <cmm-wj-flex-grid #flexGrid [itemsSource]="gridList" [isReadOnly]="true" [allowSorting]="'MultiColumn'"
+        [allowDragging]="true" [headersVisibility]="'All'" [refreshOnEdit]="false" [displayRowCnts]="15"
+        (click)="onSaveStateClick()" (dragend)="onSaveStateClick()" (dblclick)="event_clickGrid($event)"
+        (initialized)="event_initGrid(flexGrid)">
+      </cmm-wj-flex-grid>
+
+      <div style="display:none">
+        <wj-list-box #columnPicker class="column-picker" (click)="onSaveStateClick()"
+          (dragstart)="handleDragStart($event)" (dragover)="handleDragOver($event)" (drop)="handleDrop($event)"
+          (dragend)="handleDragEnd($event)">
+        </wj-list-box>
+      </div>
+      <cmm-paging2 #paging></cmm-paging2>
+      <cmm-excel-export #group_excelExport></cmm-excel-export>
+    </div>
+    <cmm-button [type]="'NEW'" [label]="'B_SAVE_RESET'" (click)="onResetStateClick()"></cmm-button>
+    <!-- <cmm-button [type]="'NEW'" [label]="'B_SAVE_GRID'" (click)="onSaveStateClick()"></cmm-button> -->
+    <!-- GridList End -->
+  </div>
+  <div id="grid" style="visibility:hidden"></div>
+
+
+</section>
+<!-- /.content -->
